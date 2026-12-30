@@ -1,0 +1,1079 @@
+配置,★,地点,階,主役,取り巻き,条件付き確率%,初期行動数,同行者の条件付き候補,この編成では無効,重複処理など,初期敵ID
+E001,1,川沿いの草原,2,アルミラージ,なし,100.0,3,なし,なし,なし,map1_bounty_almiraj
+E001,1,川沿いの草原,3,アルミラージ,なし,100.0,3,なし,なし,なし,map1_bounty_almiraj
+E002,1,街道の井戸,3,井守のグラム,スライム ／ ヴェスパー,100.0,4,なし,なし,なし,map1_well_keeper|slime|cave_bat
+E003,1,木漏れ日の小道,2,アルミラージ,なし,100.0,3,なし,なし,なし,map1_bounty_almiraj
+E003,1,木漏れ日の小道,3,アルミラージ,なし,100.0,3,なし,なし,なし,map1_bounty_almiraj
+E004,1,森境の旧道,3,朽門の騎士,なし,100.0,3,なし,なし,なし,map1_old_road_knight
+E005,1,花咲く丘,2,オベロン,スクル,5.4375,4,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel
+E005,1,花咲く丘,2,オベロン,モルキノ,5.4375,4,なし,なし,なし,map1_bounty_oberon|poison_cap
+E005,1,花咲く丘,2,オベロン,ピクシー,5.4375,4,なし,なし,なし,map1_bounty_oberon|prank_pixie
+E005,1,花咲く丘,2,オベロン,レプス,5.4375,4,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus
+E005,1,花咲く丘,2,オベロン,フロルラ,5.4375,4,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_florula
+E005,1,花咲く丘,2,オベロン,マイコニド,2.8125,4,なし,なし,なし,map1_bounty_oberon|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル,1.822916667,5,スクル D01 怒り ／ スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|nut_squirrel
+E005,1,花咲く丘,2,オベロン,スクル ／ モルキノ,3.645833333,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|poison_cap
+E005,1,花咲く丘,2,オベロン,スクル ／ ピクシー,3.645833333,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|prank_pixie
+E005,1,花咲く丘,2,オベロン,スクル ／ レプス,3.645833333,5,スクル D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_lepus
+E005,1,花咲く丘,2,オベロン,スクル ／ フロルラ,3.645833333,5,スクル D01 怒り ／ フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|nut_squirrel|map1_florula
+E005,1,花咲く丘,2,オベロン,モルキノ ／ モルキノ,1.822916667,5,なし,なし,なし,map1_bounty_oberon|poison_cap|poison_cap
+E005,1,花咲く丘,2,オベロン,モルキノ ／ ピクシー,3.645833333,5,なし,なし,なし,map1_bounty_oberon|poison_cap|prank_pixie
+E005,1,花咲く丘,2,オベロン,モルキノ ／ レプス,3.645833333,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|poison_cap|map1_lepus
+E005,1,花咲く丘,2,オベロン,モルキノ ／ フロルラ,3.645833333,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|poison_cap|map1_florula
+E005,1,花咲く丘,2,オベロン,ピクシー ／ レプス,3.645833333,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|prank_pixie|map1_lepus
+E005,1,花咲く丘,2,オベロン,ピクシー ／ フロルラ,3.645833333,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|prank_pixie|map1_florula
+E005,1,花咲く丘,2,オベロン,レプス ／ レプス,1.822916667,5,レプス D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_lepus
+E005,1,花咲く丘,2,オベロン,レプス ／ フロルラ,3.645833333,5,レプス D01 怒り ／ フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_lepus|map1_florula
+E005,1,花咲く丘,2,オベロン,フロルラ ／ フロルラ,1.822916667,5,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_oberon|map1_florula|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ マイコニド,1.5625,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,モルキノ ／ マイコニド,1.5625,5,なし,なし,なし,map1_bounty_oberon|poison_cap|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,レプス ／ マイコニド,1.5625,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,フロルラ ／ マイコニド,1.5625,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_florula|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル ／ モルキノ,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|poison_cap
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル ／ ピクシー,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|prank_pixie
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル ／ レプス,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_lepus
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル ／ フロルラ,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ モルキノ ／ レプス,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|poison_cap|map1_lepus
+E005,1,花咲く丘,2,オベロン,スクル ／ モルキノ ／ フロルラ,1.342525399,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|poison_cap|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ ピクシー ／ レプス,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|prank_pixie|map1_lepus
+E005,1,花咲く丘,2,オベロン,スクル ／ ピクシー ／ フロルラ,1.342525399,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|prank_pixie|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ レプス ／ レプス,0.6712627,6,スクル D01 怒り ／ レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_lepus
+E005,1,花咲く丘,2,オベロン,スクル ／ レプス ／ フロルラ,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ フロルラ ／ フロルラ,0.6712627,6,スクル D01 怒り ／ フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_florula|map1_florula
+E005,1,花咲く丘,2,オベロン,モルキノ ／ レプス ／ レプス,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_lepus|map1_lepus
+E005,1,花咲く丘,2,オベロン,モルキノ ／ レプス ／ フロルラ,1.342525399,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_lepus|map1_florula
+E005,1,花咲く丘,2,オベロン,モルキノ ／ フロルラ ／ フロルラ,0.6712627,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_florula|map1_florula
+E005,1,花咲く丘,2,オベロン,ピクシー ／ レプス ／ レプス,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_lepus|map1_lepus
+E005,1,花咲く丘,2,オベロン,ピクシー ／ レプス ／ フロルラ,1.342525399,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_lepus|map1_florula
+E005,1,花咲く丘,2,オベロン,ピクシー ／ フロルラ ／ フロルラ,0.6712627,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_florula|map1_florula
+E005,1,花咲く丘,2,オベロン,レプス ／ レプス ／ フロルラ,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|map1_florula
+E005,1,花咲く丘,2,オベロン,レプス ／ フロルラ ／ フロルラ,0.6712627,6,レプス D01 怒り ／ フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_florula|map1_florula
+E005,1,花咲く丘,2,オベロン,スクル ／ スクル ／ マイコニド,0.283018868,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,スクル ／ レプス ／ マイコニド,0.566037736,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,スクル ／ フロルラ ／ マイコニド,0.566037736,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_florula|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,レプス ／ レプス ／ マイコニド,0.283018868,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,レプス ／ フロルラ ／ マイコニド,0.566037736,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_florula|mushroom_soldier
+E005,1,花咲く丘,2,オベロン,フロルラ ／ フロルラ ／ マイコニド,0.283018868,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_florula|map1_florula|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,スクル,5.4375,4,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel
+E005,1,花咲く丘,3,オベロン,モルキノ,5.4375,4,なし,なし,なし,map1_bounty_oberon|poison_cap
+E005,1,花咲く丘,3,オベロン,ピクシー,5.4375,4,なし,なし,なし,map1_bounty_oberon|prank_pixie
+E005,1,花咲く丘,3,オベロン,レプス,5.4375,4,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus
+E005,1,花咲く丘,3,オベロン,フロルラ,5.4375,4,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_florula
+E005,1,花咲く丘,3,オベロン,マイコニド,2.8125,4,なし,なし,なし,map1_bounty_oberon|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル,1.822916667,5,スクル D01 怒り ／ スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|nut_squirrel
+E005,1,花咲く丘,3,オベロン,スクル ／ モルキノ,3.645833333,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|poison_cap
+E005,1,花咲く丘,3,オベロン,スクル ／ ピクシー,3.645833333,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|prank_pixie
+E005,1,花咲く丘,3,オベロン,スクル ／ レプス,3.645833333,5,スクル D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_lepus
+E005,1,花咲く丘,3,オベロン,スクル ／ フロルラ,3.645833333,5,スクル D01 怒り ／ フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|nut_squirrel|map1_florula
+E005,1,花咲く丘,3,オベロン,モルキノ ／ モルキノ,1.822916667,5,なし,なし,なし,map1_bounty_oberon|poison_cap|poison_cap
+E005,1,花咲く丘,3,オベロン,モルキノ ／ ピクシー,3.645833333,5,なし,なし,なし,map1_bounty_oberon|poison_cap|prank_pixie
+E005,1,花咲く丘,3,オベロン,モルキノ ／ レプス,3.645833333,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|poison_cap|map1_lepus
+E005,1,花咲く丘,3,オベロン,モルキノ ／ フロルラ,3.645833333,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|poison_cap|map1_florula
+E005,1,花咲く丘,3,オベロン,ピクシー ／ レプス,3.645833333,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|prank_pixie|map1_lepus
+E005,1,花咲く丘,3,オベロン,ピクシー ／ フロルラ,3.645833333,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|prank_pixie|map1_florula
+E005,1,花咲く丘,3,オベロン,レプス ／ レプス,1.822916667,5,レプス D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_lepus
+E005,1,花咲く丘,3,オベロン,レプス ／ フロルラ,3.645833333,5,レプス D01 怒り ／ フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_lepus|map1_florula
+E005,1,花咲く丘,3,オベロン,フロルラ ／ フロルラ,1.822916667,5,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_oberon|map1_florula|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ マイコニド,1.5625,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,モルキノ ／ マイコニド,1.5625,5,なし,なし,なし,map1_bounty_oberon|poison_cap|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,レプス ／ マイコニド,1.5625,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,フロルラ ／ マイコニド,1.5625,5,フロルラ B01 棘の体,なし,なし,map1_bounty_oberon|map1_florula|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル ／ モルキノ,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|poison_cap
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル ／ ピクシー,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|prank_pixie
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル ／ レプス,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_lepus
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル ／ フロルラ,0.6712627,6,スクル D01 怒り ／ スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ モルキノ ／ レプス,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|poison_cap|map1_lepus
+E005,1,花咲く丘,3,オベロン,スクル ／ モルキノ ／ フロルラ,1.342525399,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|poison_cap|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ ピクシー ／ レプス,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|prank_pixie|map1_lepus
+E005,1,花咲く丘,3,オベロン,スクル ／ ピクシー ／ フロルラ,1.342525399,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|prank_pixie|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ レプス ／ レプス,0.6712627,6,スクル D01 怒り ／ レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_lepus
+E005,1,花咲く丘,3,オベロン,スクル ／ レプス ／ フロルラ,1.342525399,6,スクル D01 怒り ／ レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ フロルラ ／ フロルラ,0.6712627,6,スクル D01 怒り ／ フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_florula|map1_florula
+E005,1,花咲く丘,3,オベロン,モルキノ ／ レプス ／ レプス,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_lepus|map1_lepus
+E005,1,花咲く丘,3,オベロン,モルキノ ／ レプス ／ フロルラ,1.342525399,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_lepus|map1_florula
+E005,1,花咲く丘,3,オベロン,モルキノ ／ フロルラ ／ フロルラ,0.6712627,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|poison_cap|map1_florula|map1_florula
+E005,1,花咲く丘,3,オベロン,ピクシー ／ レプス ／ レプス,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_lepus|map1_lepus
+E005,1,花咲く丘,3,オベロン,ピクシー ／ レプス ／ フロルラ,1.342525399,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_lepus|map1_florula
+E005,1,花咲く丘,3,オベロン,ピクシー ／ フロルラ ／ フロルラ,0.6712627,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|prank_pixie|map1_florula|map1_florula
+E005,1,花咲く丘,3,オベロン,レプス ／ レプス ／ フロルラ,0.6712627,6,レプス D01 怒り ／ レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|map1_florula
+E005,1,花咲く丘,3,オベロン,レプス ／ フロルラ ／ フロルラ,0.6712627,6,レプス D01 怒り ／ フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_florula|map1_florula
+E005,1,花咲く丘,3,オベロン,スクル ／ スクル ／ マイコニド,0.283018868,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,スクル ／ レプス ／ マイコニド,0.566037736,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,スクル ／ フロルラ ／ マイコニド,0.566037736,6,スクル D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_florula|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,レプス ／ レプス ／ マイコニド,0.283018868,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,レプス ／ フロルラ ／ マイコニド,0.566037736,6,レプス D01 怒り ／ フロルラ B01 棘の体,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_florula|mushroom_soldier
+E005,1,花咲く丘,3,オベロン,フロルラ ／ フロルラ ／ マイコニド,0.283018868,6,フロルラ B01 棘の体 ／ フロルラ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件 ／ R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_florula|map1_florula|mushroom_soldier
+E006,1,羽音の野原,2,オベロン,スクル,3.75,4,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel
+E006,1,羽音の野原,2,オベロン,ラットル,3.75,4,なし,なし,なし,map1_bounty_oberon|cave_rat
+E006,1,羽音の野原,2,オベロン,カラブス,3.75,4,なし,なし,なし,map1_bounty_oberon|map1_carabus
+E006,1,羽音の野原,2,オベロン,レプス,3.75,4,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus
+E006,1,羽音の野原,2,オベロン,アペル,3.75,4,なし,なし,なし,map1_bounty_oberon|map1_aper
+E006,1,羽音の野原,2,オベロン,カマバネ,3.75,4,なし,なし,なし,map1_bounty_oberon|eq3_mantis
+E006,1,羽音の野原,2,オベロン,ハリベル,3.75,4,なし,なし,なし,map1_bounty_oberon|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ヒナバナ,3.75,4,なし,なし,なし,map1_bounty_oberon|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル,0.793650794,5,スクル D01 怒り ／ スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|nut_squirrel
+E006,1,羽音の野原,2,オベロン,スクル ／ ラットル,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|cave_rat
+E006,1,羽音の野原,2,オベロン,スクル ／ カラブス,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_carabus
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス,1.587301587,5,スクル D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_lepus
+E006,1,羽音の野原,2,オベロン,スクル ／ アペル,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_aper
+E006,1,羽音の野原,2,オベロン,スクル ／ カマバネ,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ ハリベル,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ ヒナバナ,1.587301587,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ラットル ／ ラットル,0.793650794,5,なし,なし,なし,map1_bounty_oberon|cave_rat|cave_rat
+E006,1,羽音の野原,2,オベロン,ラットル ／ カラブス,1.587301587,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_carabus
+E006,1,羽音の野原,2,オベロン,ラットル ／ レプス,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|cave_rat|map1_lepus
+E006,1,羽音の野原,2,オベロン,ラットル ／ アペル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_aper
+E006,1,羽音の野原,2,オベロン,ラットル ／ カマバネ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_mantis
+E006,1,羽音の野原,2,オベロン,ラットル ／ ハリベル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ラットル ／ ヒナバナ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カラブス ／ レプス,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_carabus|map1_lepus
+E006,1,羽音の野原,2,オベロン,カラブス ／ アペル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|map1_aper
+E006,1,羽音の野原,2,オベロン,カラブス ／ カマバネ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,カラブス ／ ハリベル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,カラブス ／ ヒナバナ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ レプス,0.793650794,5,レプス D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_lepus
+E006,1,羽音の野原,2,オベロン,レプス ／ アペル,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_aper
+E006,1,羽音の野原,2,オベロン,レプス ／ カマバネ,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,レプス ／ ハリベル,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,レプス ／ ヒナバナ,1.587301587,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,アペル ／ アペル,0.793650794,5,なし,なし,なし,map1_bounty_oberon|map1_aper|map1_aper
+E006,1,羽音の野原,2,オベロン,アペル ／ カマバネ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_mantis
+E006,1,羽音の野原,2,オベロン,アペル ／ ハリベル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,アペル ／ ヒナバナ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カマバネ ／ カマバネ,0.793650794,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,カマバネ ／ ハリベル,1.587301587,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,カマバネ ／ ヒナバナ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ハリベル ／ ハリベル,0.793650794,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ハリベル ／ ヒナバナ,1.587301587,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ヒナバナ ／ ヒナバナ,0.793650794,5,なし,なし,なし,map1_bounty_oberon|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ ラットル,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|cave_rat
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ カラブス,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_carabus
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ レプス,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_lepus
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ アペル,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_aper
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ カマバネ,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ ハリベル,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ スクル ／ ヒナバナ,0.17699115,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ ラットル ／ レプス,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|map1_lepus
+E006,1,羽音の野原,2,オベロン,スクル ／ ラットル ／ カマバネ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ ラットル ／ ハリベル,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ ラットル ／ ヒナバナ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ カラブス ／ レプス,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|map1_lepus
+E006,1,羽音の野原,2,オベロン,スクル ／ カラブス ／ カマバネ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ カラブス ／ ハリベル,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ カラブス ／ ヒナバナ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス ／ レプス,0.17699115,6,スクル D01 怒り ／ レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_lepus
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス ／ アペル,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_aper
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス ／ カマバネ,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス ／ ハリベル,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ レプス ／ ヒナバナ,0.353982301,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ アペル ／ カマバネ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ アペル ／ ハリベル,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ アペル ／ ヒナバナ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ カマバネ ／ カマバネ,0.17699115,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,スクル ／ カマバネ ／ ハリベル,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ カマバネ ／ ヒナバナ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ ハリベル ／ ハリベル,0.17699115,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,スクル ／ ハリベル ／ ヒナバナ,0.353982301,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,スクル ／ ヒナバナ ／ ヒナバナ,0.17699115,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ラットル ／ レプス ／ レプス,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|map1_lepus
+E006,1,羽音の野原,2,オベロン,ラットル ／ レプス ／ カマバネ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,ラットル ／ レプス ／ ハリベル,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ラットル ／ レプス ／ ヒナバナ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ラットル ／ カマバネ ／ カマバネ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,ラットル ／ カマバネ ／ ハリベル,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ラットル ／ カマバネ ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ラットル ／ ハリベル ／ ハリベル,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,ラットル ／ ハリベル ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ラットル ／ ヒナバナ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カラブス ／ レプス ／ レプス,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|map1_lepus
+E006,1,羽音の野原,2,オベロン,カラブス ／ レプス ／ カマバネ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,カラブス ／ レプス ／ ハリベル,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,カラブス ／ レプス ／ ヒナバナ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カラブス ／ カマバネ ／ カマバネ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,カラブス ／ カマバネ ／ ハリベル,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,カラブス ／ カマバネ ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カラブス ／ ハリベル ／ ハリベル,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,カラブス ／ ハリベル ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カラブス ／ ヒナバナ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ レプス ／ アペル,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|map1_aper
+E006,1,羽音の野原,2,オベロン,レプス ／ レプス ／ カマバネ,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,2,オベロン,レプス ／ レプス ／ ハリベル,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,レプス ／ レプス ／ ヒナバナ,0.17699115,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ アペル ／ カマバネ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_mantis
+E006,1,羽音の野原,2,オベロン,レプス ／ アペル ／ ハリベル,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,レプス ／ アペル ／ ヒナバナ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ カマバネ ／ カマバネ,0.17699115,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,レプス ／ カマバネ ／ ハリベル,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,レプス ／ カマバネ ／ ヒナバナ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ ハリベル ／ ハリベル,0.17699115,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,レプス ／ ハリベル ／ ヒナバナ,0.353982301,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,レプス ／ ヒナバナ ／ ヒナバナ,0.17699115,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,アペル ／ カマバネ ／ カマバネ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,2,オベロン,アペル ／ カマバネ ／ ハリベル,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,アペル ／ カマバネ ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,アペル ／ ハリベル ／ ハリベル,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,2,オベロン,アペル ／ ハリベル ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,アペル ／ ヒナバナ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カマバネ ／ カマバネ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カマバネ ／ ハリベル ／ ヒナバナ,0.353982301,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,カマバネ ／ ヒナバナ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ハリベル ／ ハリベル ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,2,オベロン,ハリベル ／ ヒナバナ ／ ヒナバナ,0.17699115,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル,3.333333333,4,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel
+E006,1,羽音の野原,3,オベロン,ラットル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|cave_rat
+E006,1,羽音の野原,3,オベロン,ワーグ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|wolf_pup
+E006,1,羽音の野原,3,オベロン,カラブス,3.333333333,4,なし,なし,なし,map1_bounty_oberon|map1_carabus
+E006,1,羽音の野原,3,オベロン,レプス,3.333333333,4,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus
+E006,1,羽音の野原,3,オベロン,アペル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|map1_aper
+E006,1,羽音の野原,3,オベロン,カマバネ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ハリベル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ヒナバナ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル,0.625,5,スクル D01 怒り ／ スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|nut_squirrel
+E006,1,羽音の野原,3,オベロン,スクル ／ ラットル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|cave_rat
+E006,1,羽音の野原,3,オベロン,スクル ／ ワーグ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|wolf_pup
+E006,1,羽音の野原,3,オベロン,スクル ／ カラブス,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_carabus
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス,1.25,5,スクル D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ アペル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_aper
+E006,1,羽音の野原,3,オベロン,スクル ／ カマバネ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ ハリベル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ ヒナバナ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ラットル ／ ラットル,0.625,5,なし,なし,なし,map1_bounty_oberon|cave_rat|cave_rat
+E006,1,羽音の野原,3,オベロン,ラットル ／ ワーグ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|wolf_pup
+E006,1,羽音の野原,3,オベロン,ラットル ／ カラブス,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_carabus
+E006,1,羽音の野原,3,オベロン,ラットル ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|cave_rat|map1_lepus
+E006,1,羽音の野原,3,オベロン,ラットル ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_aper
+E006,1,羽音の野原,3,オベロン,ラットル ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ラットル ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ラットル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ワーグ ／ ワーグ,0.625,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|wolf_pup
+E006,1,羽音の野原,3,オベロン,ワーグ ／ カラブス,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|map1_carabus
+E006,1,羽音の野原,3,オベロン,ワーグ ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|wolf_pup|map1_lepus
+E006,1,羽音の野原,3,オベロン,ワーグ ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|map1_aper
+E006,1,羽音の野原,3,オベロン,ワーグ ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ワーグ ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ワーグ ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カラブス ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_carabus|map1_lepus
+E006,1,羽音の野原,3,オベロン,カラブス ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|map1_aper
+E006,1,羽音の野原,3,オベロン,カラブス ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,カラブス ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,カラブス ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ レプス,0.625,5,レプス D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_lepus
+E006,1,羽音の野原,3,オベロン,レプス ／ アペル,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_aper
+E006,1,羽音の野原,3,オベロン,レプス ／ カマバネ,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,レプス ／ ハリベル,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,レプス ／ ヒナバナ,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,アペル ／ アペル,0.625,5,なし,なし,なし,map1_bounty_oberon|map1_aper|map1_aper
+E006,1,羽音の野原,3,オベロン,アペル ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_mantis
+E006,1,羽音の野原,3,オベロン,アペル ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,アペル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カマバネ ／ カマバネ,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,カマバネ ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,カマバネ ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ハリベル ／ ハリベル,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ハリベル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ヒナバナ ／ ヒナバナ,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ ラットル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|cave_rat
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ ワーグ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|wolf_pup
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ カラブス,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_carabus
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ レプス,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ アペル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_aper
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ カマバネ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ ハリベル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ スクル ／ ヒナバナ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ ラットル ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ ラットル ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ ラットル ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ ラットル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ ワーグ ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ ワーグ ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ ワーグ ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ ワーグ ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ カラブス ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ カラブス ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ カラブス ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ カラブス ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス ／ レプス,0.149253731,6,スクル D01 怒り ／ レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_lepus
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス ／ アペル,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_aper
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス ／ カマバネ,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス ／ ハリベル,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ レプス ／ ヒナバナ,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ アペル ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ アペル ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ アペル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ カマバネ ／ カマバネ,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,スクル ／ カマバネ ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ カマバネ ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ ハリベル ／ ハリベル,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,スクル ／ ハリベル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,スクル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ラットル ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|map1_lepus
+E006,1,羽音の野原,3,オベロン,ラットル ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ラットル ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ラットル ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ラットル ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ラットル ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ラットル ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ラットル ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ラットル ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ラットル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ワーグ ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|map1_lepus
+E006,1,羽音の野原,3,オベロン,ワーグ ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,ワーグ ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,ワーグ ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ワーグ ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ワーグ ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ワーグ ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カラブス ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|map1_lepus
+E006,1,羽音の野原,3,オベロン,カラブス ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,カラブス ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,カラブス ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カラブス ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,カラブス ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,カラブス ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カラブス ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,カラブス ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カラブス ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ レプス ／ アペル,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|map1_aper
+E006,1,羽音の野原,3,オベロン,レプス ／ レプス ／ カマバネ,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,3,オベロン,レプス ／ レプス ／ ハリベル,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,レプス ／ レプス ／ ヒナバナ,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ アペル ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_mantis
+E006,1,羽音の野原,3,オベロン,レプス ／ アペル ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,レプス ／ アペル ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ カマバネ ／ カマバネ,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,レプス ／ カマバネ ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,レプス ／ カマバネ ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ ハリベル ／ ハリベル,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,レプス ／ ハリベル ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,レプス ／ ヒナバナ ／ ヒナバナ,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,アペル ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,3,オベロン,アペル ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,アペル ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,アペル ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,3,オベロン,アペル ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,アペル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カマバネ ／ カマバネ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カマバネ ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,カマバネ ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ハリベル ／ ハリベル ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,3,オベロン,ハリベル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル,3.333333333,4,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel
+E006,1,羽音の野原,4,オベロン,ラットル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|cave_rat
+E006,1,羽音の野原,4,オベロン,ワーグ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|wolf_pup
+E006,1,羽音の野原,4,オベロン,カラブス,3.333333333,4,なし,なし,なし,map1_bounty_oberon|map1_carabus
+E006,1,羽音の野原,4,オベロン,レプス,3.333333333,4,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus
+E006,1,羽音の野原,4,オベロン,アペル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|map1_aper
+E006,1,羽音の野原,4,オベロン,カマバネ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ハリベル,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ヒナバナ,3.333333333,4,なし,なし,なし,map1_bounty_oberon|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル,0.625,5,スクル D01 怒り ／ スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|nut_squirrel
+E006,1,羽音の野原,4,オベロン,スクル ／ ラットル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|cave_rat
+E006,1,羽音の野原,4,オベロン,スクル ／ ワーグ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|wolf_pup
+E006,1,羽音の野原,4,オベロン,スクル ／ カラブス,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_carabus
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス,1.25,5,スクル D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ アペル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|map1_aper
+E006,1,羽音の野原,4,オベロン,スクル ／ カマバネ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ ハリベル,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ ヒナバナ,1.25,5,スクル D01 怒り,なし,なし,map1_bounty_oberon|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ラットル ／ ラットル,0.625,5,なし,なし,なし,map1_bounty_oberon|cave_rat|cave_rat
+E006,1,羽音の野原,4,オベロン,ラットル ／ ワーグ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|wolf_pup
+E006,1,羽音の野原,4,オベロン,ラットル ／ カラブス,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_carabus
+E006,1,羽音の野原,4,オベロン,ラットル ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|cave_rat|map1_lepus
+E006,1,羽音の野原,4,オベロン,ラットル ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|map1_aper
+E006,1,羽音の野原,4,オベロン,ラットル ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ラットル ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ラットル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|cave_rat|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ワーグ ／ ワーグ,0.625,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|wolf_pup
+E006,1,羽音の野原,4,オベロン,ワーグ ／ カラブス,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|map1_carabus
+E006,1,羽音の野原,4,オベロン,ワーグ ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|wolf_pup|map1_lepus
+E006,1,羽音の野原,4,オベロン,ワーグ ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|map1_aper
+E006,1,羽音の野原,4,オベロン,ワーグ ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ワーグ ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ワーグ ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|wolf_pup|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カラブス ／ レプス,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_carabus|map1_lepus
+E006,1,羽音の野原,4,オベロン,カラブス ／ アペル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|map1_aper
+E006,1,羽音の野原,4,オベロン,カラブス ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,カラブス ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,カラブス ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_carabus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ レプス,0.625,5,レプス D01 怒り ／ レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_lepus
+E006,1,羽音の野原,4,オベロン,レプス ／ アペル,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|map1_aper
+E006,1,羽音の野原,4,オベロン,レプス ／ カマバネ,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,レプス ／ ハリベル,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,レプス ／ ヒナバナ,1.25,5,レプス D01 怒り,なし,なし,map1_bounty_oberon|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,アペル ／ アペル,0.625,5,なし,なし,なし,map1_bounty_oberon|map1_aper|map1_aper
+E006,1,羽音の野原,4,オベロン,アペル ／ カマバネ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_mantis
+E006,1,羽音の野原,4,オベロン,アペル ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,アペル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|map1_aper|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カマバネ ／ カマバネ,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,カマバネ ／ ハリベル,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,カマバネ ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ハリベル ／ ハリベル,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ハリベル ／ ヒナバナ,1.25,5,なし,なし,なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ヒナバナ ／ ヒナバナ,0.625,5,なし,なし,なし,map1_bounty_oberon|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ ラットル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|cave_rat
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ ワーグ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|wolf_pup
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ カラブス,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_carabus
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ レプス,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ アペル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|map1_aper
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ カマバネ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ ハリベル,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ スクル ／ ヒナバナ,0.149253731,6,スクル D01 怒り ／ スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|nut_squirrel|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ ラットル ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ ラットル ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ ラットル ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ ラットル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|cave_rat|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ ワーグ ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ ワーグ ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ ワーグ ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ ワーグ ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|wolf_pup|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ カラブス ／ レプス,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ カラブス ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ カラブス ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ カラブス ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_carabus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス ／ レプス,0.149253731,6,スクル D01 怒り ／ レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_lepus
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス ／ アペル,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|map1_aper
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス ／ カマバネ,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス ／ ハリベル,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ レプス ／ ヒナバナ,0.298507463,6,スクル D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ アペル ／ カマバネ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ アペル ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ アペル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|map1_aper|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ カマバネ ／ カマバネ,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,スクル ／ カマバネ ／ ハリベル,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ カマバネ ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ ハリベル ／ ハリベル,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,スクル ／ ハリベル ／ ヒナバナ,0.298507463,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,スクル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,スクル D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|nut_squirrel|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ラットル ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|map1_lepus
+E006,1,羽音の野原,4,オベロン,ラットル ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ラットル ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ラットル ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ラットル ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ラットル ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ラットル ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ラットル ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ラットル ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ラットル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|cave_rat|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ワーグ ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|map1_lepus
+E006,1,羽音の野原,4,オベロン,ワーグ ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,ワーグ ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,ワーグ ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ワーグ ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ワーグ ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ワーグ ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|wolf_pup|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カラブス ／ レプス ／ レプス,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|map1_lepus
+E006,1,羽音の野原,4,オベロン,カラブス ／ レプス ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,カラブス ／ レプス ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,カラブス ／ レプス ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カラブス ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,カラブス ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,カラブス ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カラブス ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,カラブス ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カラブス ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_carabus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ レプス ／ アペル,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|map1_aper
+E006,1,羽音の野原,4,オベロン,レプス ／ レプス ／ カマバネ,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_mantis
+E006,1,羽音の野原,4,オベロン,レプス ／ レプス ／ ハリベル,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,レプス ／ レプス ／ ヒナバナ,0.149253731,6,レプス D01 怒り ／ レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_lepus|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ アペル ／ カマバネ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_mantis
+E006,1,羽音の野原,4,オベロン,レプス ／ アペル ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,レプス ／ アペル ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|map1_aper|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ カマバネ ／ カマバネ,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,レプス ／ カマバネ ／ ハリベル,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,レプス ／ カマバネ ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ ハリベル ／ ハリベル,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,レプス ／ ハリベル ／ ヒナバナ,0.298507463,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,レプス ／ ヒナバナ ／ ヒナバナ,0.149253731,6,レプス D01 怒り,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_lepus|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,アペル ／ カマバネ ／ カマバネ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_mantis
+E006,1,羽音の野原,4,オベロン,アペル ／ カマバネ ／ ハリベル,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,アペル ／ カマバネ ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,アペル ／ ハリベル ／ ハリベル,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_stingbee
+E006,1,羽音の野原,4,オベロン,アペル ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,アペル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|map1_aper|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カマバネ ／ カマバネ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_mantis|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カマバネ ／ ハリベル ／ ヒナバナ,0.298507463,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,カマバネ ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_mantis|eq3_bloom|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ハリベル ／ ハリベル ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_stingbee|eq3_bloom
+E006,1,羽音の野原,4,オベロン,ハリベル ／ ヒナバナ ／ ヒナバナ,0.149253731,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_bounty_oberon|eq3_stingbee|eq3_bloom|eq3_bloom
+E007,3,獣群の谷,4,グリムガル,なし,70.0,3,なし,なし,なし,map1_bounty_grimgar
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 谷跳びのグルネ,0.416666667,5,谷跳びのグルネ D02 不屈 ／ 谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_frog
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 谷翅のウィスパ,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_wisp
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 裂糸のヴェノラ,0.833333333,5,谷跳びのグルネ D02 不屈,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_weaver
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 角殻のカルド,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hornbeetle
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 苔角のフェルン,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_mossstag
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 灰牙のヴォルク,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_greymane
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 谷風のルクス,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 土潜りのネブラ,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,谷跳びのグルネ ／ 針翅のノクシア,0.833333333,5,谷跳びのグルネ D02 不屈,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 裂糸のヴェノラ,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_weaver
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 角殻のカルド,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hornbeetle
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 苔角のフェルン,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_mossstag
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_greymane
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,谷翅のウィスパ ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,裂糸のヴェノラ ／ 角殻のカルド,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hornbeetle
+E007,3,獣群の谷,4,グリムガル,裂糸のヴェノラ ／ 苔角のフェルン,0.833333333,5,なし,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_mossstag
+E007,3,獣群の谷,4,グリムガル,裂糸のヴェノラ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,裂糸のヴェノラ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,裂糸のヴェノラ ／ 針翅のノクシア,0.833333333,5,裂糸のヴェノラ E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,角殻のカルド ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_greymane
+E007,3,獣群の谷,4,グリムガル,角殻のカルド ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,角殻のカルド ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,角殻のカルド ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,苔角のフェルン ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_greymane
+E007,3,獣群の谷,4,グリムガル,苔角のフェルン ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,苔角のフェルン ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,苔角のフェルン ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,灰牙のヴォルク ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,灰牙のヴォルク ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,灰牙のヴォルク ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,谷風のルクス ／ 谷風のルクス,0.416666667,5,谷風のルクス B05 切り返し ／ 谷風のルクス B05 切り返し,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_hawk|map1_valley_hawk
+E007,3,獣群の谷,4,グリムガル,谷風のルクス ／ 土潜りのネブラ,0.833333333,5,谷風のルクス B05 切り返し ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,谷風のルクス ／ 針翅のノクシア,0.833333333,5,谷風のルクス B05 切り返し,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,土潜りのネブラ ／ 土潜りのネブラ,0.416666667,5,土潜りのネブラ E01 群れの本能 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_burrower
+E007,3,獣群の谷,4,グリムガル,土潜りのネブラ ／ 針翅のノクシア,0.833333333,5,土潜りのネブラ E01 群れの本能,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_needlewing
+E007,3,獣群の谷,4,グリムガル,針翅のノクシア ／ 針翅のノクシア,0.416666667,5,針翅のノクシア E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_needlewing|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,なし,70.0,3,なし,なし,なし,map1_bounty_grimgar
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 谷跳びのグルネ,0.416666667,5,谷跳びのグルネ D02 不屈 ／ 谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_frog
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 谷翅のウィスパ,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_wisp
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 裂糸のヴェノラ,0.833333333,5,谷跳びのグルネ D02 不屈,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_weaver
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 角殻のカルド,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hornbeetle
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 苔角のフェルン,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_mossstag
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 灰牙のヴォルク,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_greymane
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 谷風のルクス,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 土潜りのネブラ,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,谷跳びのグルネ ／ 針翅のノクシア,0.833333333,5,谷跳びのグルネ D02 不屈,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 裂糸のヴェノラ,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_weaver
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 角殻のカルド,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hornbeetle
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 苔角のフェルン,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_mossstag
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_greymane
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,谷翅のウィスパ ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,裂糸のヴェノラ ／ 角殻のカルド,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hornbeetle
+E007,3,獣群の谷,5,グリムガル,裂糸のヴェノラ ／ 苔角のフェルン,0.833333333,5,なし,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_mossstag
+E007,3,獣群の谷,5,グリムガル,裂糸のヴェノラ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,裂糸のヴェノラ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,裂糸のヴェノラ ／ 針翅のノクシア,0.833333333,5,裂糸のヴェノラ E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,角殻のカルド ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_greymane
+E007,3,獣群の谷,5,グリムガル,角殻のカルド ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,角殻のカルド ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,角殻のカルド ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,苔角のフェルン ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_greymane
+E007,3,獣群の谷,5,グリムガル,苔角のフェルン ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,苔角のフェルン ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,苔角のフェルン ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,灰牙のヴォルク ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,灰牙のヴォルク ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,灰牙のヴォルク ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,谷風のルクス ／ 谷風のルクス,0.416666667,5,谷風のルクス B05 切り返し ／ 谷風のルクス B05 切り返し,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_hawk|map1_valley_hawk
+E007,3,獣群の谷,5,グリムガル,谷風のルクス ／ 土潜りのネブラ,0.833333333,5,谷風のルクス B05 切り返し ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,谷風のルクス ／ 針翅のノクシア,0.833333333,5,谷風のルクス B05 切り返し,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,土潜りのネブラ ／ 土潜りのネブラ,0.416666667,5,土潜りのネブラ E01 群れの本能 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_burrower
+E007,3,獣群の谷,5,グリムガル,土潜りのネブラ ／ 針翅のノクシア,0.833333333,5,土潜りのネブラ E01 群れの本能,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_needlewing
+E007,3,獣群の谷,5,グリムガル,針翅のノクシア ／ 針翅のノクシア,0.416666667,5,針翅のノクシア E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_needlewing|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,なし,70.0,3,なし,なし,なし,map1_bounty_grimgar
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 谷跳びのグルネ,0.416666667,5,谷跳びのグルネ D02 不屈 ／ 谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_frog
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 谷翅のウィスパ,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_wisp
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 裂糸のヴェノラ,0.833333333,5,谷跳びのグルネ D02 不屈,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_weaver
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 角殻のカルド,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hornbeetle
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 苔角のフェルン,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_mossstag
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 灰牙のヴォルク,0.833333333,5,谷跳びのグルネ D02 不屈,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_greymane
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 谷風のルクス,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 土潜りのネブラ,0.833333333,5,谷跳びのグルネ D02 不屈 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,谷跳びのグルネ ／ 針翅のノクシア,0.833333333,5,谷跳びのグルネ D02 不屈,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_frog|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 裂糸のヴェノラ,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_weaver
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 角殻のカルド,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hornbeetle
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 苔角のフェルン,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_mossstag
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_greymane
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,谷翅のウィスパ ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,裂糸のヴェノラ ／ 角殻のカルド,0.833333333,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hornbeetle
+E007,3,獣群の谷,6,グリムガル,裂糸のヴェノラ ／ 苔角のフェルン,0.833333333,5,なし,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_mossstag
+E007,3,獣群の谷,6,グリムガル,裂糸のヴェノラ ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,裂糸のヴェノラ ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,裂糸のヴェノラ ／ 針翅のノクシア,0.833333333,5,裂糸のヴェノラ E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,角殻のカルド ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_greymane
+E007,3,獣群の谷,6,グリムガル,角殻のカルド ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,角殻のカルド ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,角殻のカルド ／ 針翅のノクシア,0.833333333,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,苔角のフェルン ／ 灰牙のヴォルク,0.833333333,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_greymane
+E007,3,獣群の谷,6,グリムガル,苔角のフェルン ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,苔角のフェルン ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,苔角のフェルン ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,灰牙のヴォルク ／ 谷風のルクス,0.833333333,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,灰牙のヴォルク ／ 土潜りのネブラ,0.833333333,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,灰牙のヴォルク ／ 針翅のノクシア,0.833333333,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,谷風のルクス ／ 谷風のルクス,0.416666667,5,谷風のルクス B05 切り返し ／ 谷風のルクス B05 切り返し,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_hawk|map1_valley_hawk
+E007,3,獣群の谷,6,グリムガル,谷風のルクス ／ 土潜りのネブラ,0.833333333,5,谷風のルクス B05 切り返し ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,谷風のルクス ／ 針翅のノクシア,0.833333333,5,谷風のルクス B05 切り返し,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,土潜りのネブラ ／ 土潜りのネブラ,0.416666667,5,土潜りのネブラ E01 群れの本能 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_burrower
+E007,3,獣群の谷,6,グリムガル,土潜りのネブラ ／ 針翅のノクシア,0.833333333,5,土潜りのネブラ E01 群れの本能,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_needlewing
+E007,3,獣群の谷,6,グリムガル,針翅のノクシア ／ 針翅のノクシア,0.416666667,5,針翅のノクシア E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_needlewing|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,なし,70.0,3,なし,なし,なし,map1_bounty_grimgar
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 裂糸のヴェノラ,0.697674419,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_weaver
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 角殻のカルド,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hornbeetle
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 苔角のフェルン,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_mossstag
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 灰牙のヴォルク,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_greymane
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 岩針のグラニス,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_rockscorpion
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,谷翅のウィスパ ／ 針翅のノクシア,0.697674419,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_wisp|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 角殻のカルド,0.697674419,5,裂糸のヴェノラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hornbeetle
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 苔角のフェルン,0.697674419,5,なし,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_mossstag
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,裂糸のヴェノラ E01 同族なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,裂糸のヴェノラ ／ 針翅のノクシア,0.697674419,5,裂糸のヴェノラ E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_weaver|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 灰牙のヴォルク,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_greymane
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 岩針のグラニス,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_rockscorpion
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,角殻のカルド ／ 針翅のノクシア,0.697674419,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hornbeetle|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 灰牙のヴォルク,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_greymane
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 岩針のグラニス,0.697674419,5,なし,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_rockscorpion
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,苔角のフェルン ／ 針翅のノクシア,0.697674419,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_mossstag|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,灰牙のヴォルク ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,灰牙のヴォルク ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,灰牙のヴォルク ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,灰牙のヴォルク ／ 針翅のノクシア,0.697674419,5,なし,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_greymane|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,岩針のグラニス ／ 谷風のルクス,0.697674419,5,谷風のルクス B05 切り返し,なし,なし,map1_bounty_grimgar|map1_valley_rockscorpion|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,岩針のグラニス ／ 崖駆けのラズカ,0.697674419,5,崖駆けのラズカ B01 棘の体,なし,なし,map1_bounty_grimgar|map1_valley_rockscorpion|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,岩針のグラニス ／ 土潜りのネブラ,0.697674419,5,土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_rockscorpion|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,岩針のグラニス ／ 針翅のノクシア,0.697674419,5,針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_rockscorpion|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,谷風のルクス ／ 谷風のルクス,0.348837209,5,谷風のルクス B05 切り返し ／ 谷風のルクス B05 切り返し,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_hawk|map1_valley_hawk
+E007,3,獣群の谷,7,グリムガル,谷風のルクス ／ 崖駆けのラズカ,0.697674419,5,谷風のルクス B05 切り返し ／ 崖駆けのラズカ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_hawk|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,谷風のルクス ／ 土潜りのネブラ,0.697674419,5,谷風のルクス B05 切り返し ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,谷風のルクス ／ 針翅のノクシア,0.697674419,5,谷風のルクス B05 切り返し,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_hawk|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,崖駆けのラズカ ／ 崖駆けのラズカ,0.348837209,5,崖駆けのラズカ B01 棘の体 ／ 崖駆けのラズカ B01 棘の体,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map1_bounty_grimgar|map1_valley_ridgecat|map1_valley_ridgecat
+E007,3,獣群の谷,7,グリムガル,崖駆けのラズカ ／ 土潜りのネブラ,0.697674419,5,崖駆けのラズカ B01 棘の体 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_ridgecat|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,崖駆けのラズカ ／ 針翅のノクシア,0.697674419,5,崖駆けのラズカ B01 棘の体,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_ridgecat|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,土潜りのネブラ ／ 土潜りのネブラ,0.348837209,5,土潜りのネブラ E01 群れの本能 ／ 土潜りのネブラ E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_burrower
+E007,3,獣群の谷,7,グリムガル,土潜りのネブラ ／ 針翅のノクシア,0.697674419,5,土潜りのネブラ E01 群れの本能,針翅のノクシア E01 同族なし,なし,map1_bounty_grimgar|map1_valley_burrower|map1_valley_needlewing
+E007,3,獣群の谷,7,グリムガル,針翅のノクシア ／ 針翅のノクシア,0.348837209,5,針翅のノクシア E01 群れの本能 ／ 針翅のノクシア E01 群れの本能,なし,なし,map1_bounty_grimgar|map1_valley_needlewing|map1_valley_needlewing
+E008,5,荊冠の古城,5,モルドレッド,ニクテル ／ ヴェスティ,100.0,4,ヴェスティ C03 燃焼活性,なし,なし,map1_castle_mordred|map1_nycter|map1_vesti
+E009,5,荊冠の古城,9,荊冠王,骨の騎士 ／ 呪いの像 ／ ニクテル ／ ヴェスティ,100.0,8,ヴェスティ C03 燃焼活性,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map1_castle_lord|m04_007|cursed_idol|map1_nycter|map1_vesti
+E010,2,古い地下墓地,3,骨鐘のヴェルム,なし,100.0,2,なし,なし,なし,map2_catacombs_verm
+E011,2,古い地下墓地,6,冥燭のノクス,なし,100.0,2,なし,なし,なし,map2_catacombs_nox
+E012,2,古い地下墓地,2,墓灯のモルヴァン,なし,100.0,3,なし,なし,なし,map2_bounty_morvan
+E012,2,古い地下墓地,5,墓灯のモルヴァン,なし,100.0,3,なし,なし,なし,map2_bounty_morvan
+E013,2,古い地下墓地,4,レヴナント,スケルトン,50.0,4,なし,なし,なし,wandering_armor|skeleton
+E013,2,古い地下墓地,4,レヴナント,ノクレイヴ,50.0,4,なし,なし,なし,wandering_armor|dark_crow
+E013,2,古い地下墓地,5,レヴナント,スケルトン,50.0,4,なし,なし,なし,wandering_armor|skeleton
+E013,2,古い地下墓地,5,レヴナント,ノクレイヴ,50.0,4,なし,なし,なし,wandering_armor|dark_crow
+E014,2,白石の採石場,2,晶殻のガルド,なし,55.0,3,なし,なし,なし,map2_bounty_gald
+E014,2,白石の採石場,2,晶殻のガルド,ゴブリン,15.0,4,なし,なし,なし,map2_bounty_gald|goblin
+E014,2,白石の採石場,2,晶殻のガルド,アルブレイド,15.0,4,なし,なし,なし,map2_bounty_gald|m01_002
+E014,2,白石の採石場,2,晶殻のガルド,スパル,15.0,4,なし,なし,なし,map2_bounty_gald|eq3_spark_golem
+E014,2,白石の採石場,3,晶殻のガルド,なし,55.0,3,なし,なし,なし,map2_bounty_gald
+E014,2,白石の採石場,3,晶殻のガルド,ガーディアン,15.0,4,なし,なし,なし,map2_bounty_gald|stone_statue
+E014,2,白石の採石場,3,晶殻のガルド,スパル,15.0,4,なし,なし,なし,map2_bounty_gald|eq3_spark_golem
+E014,2,白石の採石場,3,晶殻のガルド,ゴブリン,15.0,4,なし,なし,なし,map2_bounty_gald|goblin
+E015,2,石守りの峠,4,グランドル,なし,100.0,3,なし,なし,なし,map2_pass_grondel
+E016,2,青晶の洞窟,1,晶殻のガルド,なし,55.0,3,なし,なし,なし,map2_bounty_gald
+E016,2,青晶の洞窟,1,晶殻のガルド,ガーディアン,11.25,4,なし,なし,なし,map2_bounty_gald|stone_statue
+E016,2,青晶の洞窟,1,晶殻のガルド,パピリオン,11.25,4,なし,なし,なし,map2_bounty_gald|paper_golem
+E016,2,青晶の洞窟,1,晶殻のガルド,イリシア,11.25,4,なし,なし,なし,map2_bounty_gald|eq3_crystal_fae
+E016,2,青晶の洞窟,1,晶殻のガルド,シルフ,11.25,4,なし,なし,なし,map2_bounty_gald|wind_spirit
+E016,2,青晶の洞窟,2,晶殻のガルド,なし,55.0,3,なし,なし,なし,map2_bounty_gald
+E016,2,青晶の洞窟,2,晶殻のガルド,ガーディアン,11.25,4,なし,なし,なし,map2_bounty_gald|stone_statue
+E016,2,青晶の洞窟,2,晶殻のガルド,パピリオン,11.25,4,なし,なし,なし,map2_bounty_gald|paper_golem
+E016,2,青晶の洞窟,2,晶殻のガルド,イリシア,11.25,4,なし,なし,なし,map2_bounty_gald|eq3_crystal_fae
+E016,2,青晶の洞窟,2,晶殻のガルド,シルフ,11.25,4,なし,なし,なし,map2_bounty_gald|wind_spirit
+E017,4,封じられた貯水殿,5,底渦のナグラス,なし,100.0,3,なし,なし,なし,map2_bounty_naglas
+E017,4,封じられた貯水殿,7,底渦のナグラス,なし,100.0,3,なし,なし,なし,map2_bounty_naglas
+E018,3,風鳴りの山道,4,ヴァルストーム,なし,100.0,3,なし,なし,なし,map2_trail_valstorm
+E019,3,風鳴りの山道,1,裂風のアエロク,なし,35.0,3,なし,なし,なし,map2_bounty_aerok
+E019,3,風鳴りの山道,1,裂風のアエロク,フェルガル,21.666666667,4,なし,なし,なし,map2_bounty_aerok|canyon_wolf
+E019,3,風鳴りの山道,1,裂風のアエロク,ハーピー,21.666666667,4,ハーピー E04 仇討ち,なし,なし,map2_bounty_aerok|harpy
+E019,3,風鳴りの山道,1,裂風のアエロク,シルフ,21.666666667,4,なし,なし,なし,map2_bounty_aerok|wind_spirit
+E019,3,風鳴りの山道,2,裂風のアエロク,なし,35.0,3,なし,なし,なし,map2_bounty_aerok
+E019,3,風鳴りの山道,2,裂風のアエロク,フェルガル,21.666666667,4,なし,なし,なし,map2_bounty_aerok|canyon_wolf
+E019,3,風鳴りの山道,2,裂風のアエロク,ハーピー,21.666666667,4,ハーピー E04 仇討ち,なし,なし,map2_bounty_aerok|harpy
+E019,3,風鳴りの山道,2,裂風のアエロク,シルフ,21.666666667,4,なし,なし,なし,map2_bounty_aerok|wind_spirit
+E020,3,森王の門,3,樹門のバルク,なし,100.0,2,なし,なし,なし,map2_gate_bulk
+E021,3,森王の門,6,森王シルヴァン,なし,100.0,3,なし,なし,なし,map2_gate_sylvan
+E022,3,森王の門,4,サンダーバード,なし,100.0,3,なし,なし,なし,thunderbird
+E022,3,森王の門,5,サンダーバード,なし,100.0,3,なし,なし,なし,thunderbird
+E023,3,白波の浜,2,潮牙のバルル,なし,65.0,3,なし,なし,なし,map3_bounty_barl
+E023,3,白波の浜,2,潮牙のバルル,モム,11.666666667,4,モム B02 毒の体,なし,なし,map3_bounty_barl|map3_coral_momu
+E023,3,白波の浜,2,潮牙のバルル,ハーピー,11.666666667,4,ハーピー E04 仇討ち,なし,なし,map3_bounty_barl|harpy
+E023,3,白波の浜,2,潮牙のバルル,カイル,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_shore_kail
+E023,3,白波の浜,3,潮牙のバルル,なし,65.0,3,なし,なし,なし,map3_bounty_barl
+E023,3,白波の浜,3,潮牙のバルル,カイル,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_shore_kail
+E023,3,白波の浜,3,潮牙のバルル,モム,11.666666667,4,モム B02 毒の体,なし,なし,map3_bounty_barl|map3_coral_momu
+E023,3,白波の浜,3,潮牙のバルル,ハーピー,11.666666667,4,ハーピー E04 仇討ち,なし,なし,map3_bounty_barl|harpy
+E024,3,珊瑚の浅瀬,3,珊瑚甲のシェルカ,なし,100.0,3,なし,なし,なし,map3_coral_shelka
+E025,3,潮風の断崖,2,潮翼のカエルム,なし,45.0,3,なし,なし,なし,map3_bounty_caelum
+E025,3,潮風の断崖,2,潮翼のカエルム,ハーピー,18.333333333,4,ハーピー E04 仇討ち,なし,なし,map3_bounty_caelum|harpy
+E025,3,潮風の断崖,2,潮翼のカエルム,シルフ,18.333333333,4,なし,なし,なし,map3_bounty_caelum|wind_spirit
+E025,3,潮風の断崖,2,潮翼のカエルム,リラ,18.333333333,4,なし,なし,なし,map3_bounty_caelum|map3_glint_lira
+E025,3,潮風の断崖,4,潮翼のカエルム,なし,45.0,3,なし,なし,なし,map3_bounty_caelum
+E025,3,潮風の断崖,4,潮翼のカエルム,ストリクス,13.75,4,なし,なし,なし,map3_bounty_caelum|owl_sage
+E025,3,潮風の断崖,4,潮翼のカエルム,リラ,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_glint_lira
+E025,3,潮風の断崖,4,潮翼のカエルム,シルフ,13.75,4,なし,なし,なし,map3_bounty_caelum|wind_spirit
+E025,3,潮風の断崖,4,潮翼のカエルム,ハーピー,13.75,4,ハーピー E04 仇討ち,なし,なし,map3_bounty_caelum|harpy
+E026,3,潮騒の洞窟,2,潮翼のカエルム,なし,45.0,3,なし,なし,なし,map3_bounty_caelum
+E026,3,潮騒の洞窟,2,潮翼のカエルム,ネーラ,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_tide_nera
+E026,3,潮騒の洞窟,2,潮翼のカエルム,カイル,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_shore_kail
+E026,3,潮騒の洞窟,2,潮翼のカエルム,シルフ,13.75,4,なし,なし,なし,map3_bounty_caelum|wind_spirit
+E026,3,潮騒の洞窟,2,潮翼のカエルム,ナミレイ,13.75,4,なし,なし,なし,map3_bounty_caelum|eq3_tide_ghost
+E026,3,潮騒の洞窟,3,潮翼のカエルム,なし,45.0,3,なし,なし,なし,map3_bounty_caelum
+E026,3,潮騒の洞窟,3,潮翼のカエルム,シル・リム,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_rime_syl
+E026,3,潮騒の洞窟,3,潮翼のカエルム,ネーラ,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_tide_nera
+E026,3,潮騒の洞窟,3,潮翼のカエルム,カイル,13.75,4,なし,なし,なし,map3_bounty_caelum|map3_shore_kail
+E026,3,潮騒の洞窟,3,潮翼のカエルム,ナミレイ,13.75,4,なし,なし,なし,map3_bounty_caelum|eq3_tide_ghost
+E027,3,真珠の入り江,2,潮牙のバルル,なし,65.0,3,なし,なし,なし,map3_bounty_barl
+E027,3,真珠の入り江,2,潮牙のバルル,ニアド,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_pearl_niad
+E027,3,真珠の入り江,2,潮牙のバルル,カイル,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_shore_kail
+E027,3,真珠の入り江,2,潮牙のバルル,ラメラ,11.666666667,4,ラメラ B02 毒の体,なし,なし,map3_bounty_barl|map3_pearl_lamella
+E027,3,真珠の入り江,4,潮牙のバルル,なし,65.0,3,なし,なし,なし,map3_bounty_barl
+E027,3,真珠の入り江,4,潮牙のバルル,ラメラ,11.666666667,4,ラメラ B02 毒の体,なし,なし,map3_bounty_barl|map3_pearl_lamella
+E027,3,真珠の入り江,4,潮牙のバルル,ニアド,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_pearl_niad
+E027,3,真珠の入り江,4,潮牙のバルル,カイル,11.666666667,4,なし,なし,なし,map3_bounty_barl|map3_shore_kail
+E028,4,水没街区,3,沈門のザルク,なし,100.0,2,なし,なし,なし,map3_city_zalk
+E029,4,水没街区,6,沈都のネリス,なし,100.0,3,なし,なし,なし,map3_city_neris
+E030,4,水没街区,2,沈鐘のデルギス,なし,75.0,3,なし,なし,なし,map3_bounty_delgis
+E030,4,水没街区,2,沈鐘のデルギス,セルラ,5.0,4,なし,なし,なし,map3_bounty_delgis|map3_coral_cerula
+E030,4,水没街区,2,沈鐘のデルギス,オッシア,5.0,5,なし,なし,なし,map3_bounty_delgis|map3_drowned_ossia
+E030,4,水没街区,2,沈鐘のデルギス,ヴェリス,5.0,5,なし,なし,なし,map3_bounty_delgis|map3_drowned_velis
+E030,4,水没街区,2,沈鐘のデルギス,沈衛のラグナ,5.0,5,沈衛のラグナ D05 経年劣化,なし,なし,map3_bounty_delgis|eq3_drowned_marshal
+E030,4,水没街区,2,沈鐘のデルギス,ナミレイ,5.0,4,なし,なし,なし,map3_bounty_delgis|eq3_tide_ghost
+E030,4,水没街区,5,沈鐘のデルギス,なし,75.0,3,なし,なし,なし,map3_bounty_delgis
+E030,4,水没街区,5,沈鐘のデルギス,ネヴァル,3.571428571,5,ネヴァル B05 切り返し,なし,なし,map3_bounty_delgis|map3_drowned_neval
+E030,4,水没街区,5,沈鐘のデルギス,水の大海蛇,3.571428571,5,なし,なし,なし,map3_bounty_delgis|m03_006
+E030,4,水没街区,5,沈鐘のデルギス,クラル,3.571428571,4,クラル A04 硬い外殻,なし,なし,map3_bounty_delgis|map3_drowned_krall
+E030,4,水没街区,5,沈鐘のデルギス,セラグ,3.571428571,5,なし,なし,なし,map3_bounty_delgis|map3_drowned_serag
+E030,4,水没街区,5,沈鐘のデルギス,オッシア,3.571428571,5,なし,なし,なし,map3_bounty_delgis|map3_drowned_ossia
+E030,4,水没街区,5,沈鐘のデルギス,ヴェリス,3.571428571,5,なし,なし,なし,map3_bounty_delgis|map3_drowned_velis
+E030,4,水没街区,5,沈鐘のデルギス,沈衛のラグナ,3.571428571,5,沈衛のラグナ D05 経年劣化,なし,なし,map3_bounty_delgis|eq3_drowned_marshal
+E031,4,月潮の祭壇,4,月潮のセレーネ,なし,100.0,3,なし,なし,なし,map3_altar_selene
+E032,4,月潮の祭壇,2,沈鐘のデルギス,なし,75.0,3,なし,なし,なし,map3_bounty_delgis
+E032,4,月潮の祭壇,2,沈鐘のデルギス,アウレア,6.25,5,なし,なし,なし,map3_bounty_delgis|map3_moon_aurea
+E032,4,月潮の祭壇,2,沈鐘のデルギス,ゼフィール,6.25,5,なし,なし,なし,map3_bounty_delgis|map3_moon_zephyr
+E032,4,月潮の祭壇,2,沈鐘のデルギス,セルーン,6.25,5,なし,セルーン E08 指定相方なし,なし,map3_bounty_delgis|map3_moon_selun
+E032,4,月潮の祭壇,2,沈鐘のデルギス,セラフィ,6.25,4,セラフィ＝月獣の加護,なし,なし,map3_bounty_delgis|eq3_moon_guard
+E032,4,月潮の祭壇,3,沈鐘のデルギス,なし,75.0,3,なし,なし,なし,map3_bounty_delgis
+E032,4,月潮の祭壇,3,沈鐘のデルギス,ニンビス,5.0,5,ニンビス A05 魔力の衣,なし,なし,map3_bounty_delgis|map3_moon_nimbis
+E032,4,月潮の祭壇,3,沈鐘のデルギス,セルーン,5.0,5,なし,セルーン E08 指定相方なし,なし,map3_bounty_delgis|map3_moon_selun
+E032,4,月潮の祭壇,3,沈鐘のデルギス,オルファ,5.0,5,なし,なし,なし,map3_bounty_delgis|map3_moon_wisp
+E032,4,月潮の祭壇,3,沈鐘のデルギス,セラフィ,5.0,4,セラフィ＝月獣の加護,なし,なし,map3_bounty_delgis|eq3_moon_guard
+E032,4,月潮の祭壇,3,沈鐘のデルギス,ゼフィール,5.0,5,なし,なし,なし,map3_bounty_delgis|map3_moon_zephyr
+E033,4,海王の宮殿,3,潮門のトリトン,なし,100.0,2,なし,なし,なし,map3_palace_triton
+E034,4,海王の宮殿,6,海王ネプトス,なし,100.0,3,なし,なし,なし,map3_palace_neptos
+E035,5,深淵の海溝,5,深淵のモルラ,なし,100.0,3,なし,なし,なし,map3_bounty_morla
+E035,5,深淵の海溝,7,深淵のモルラ,なし,100.0,3,なし,なし,なし,map3_bounty_morla
+E036,4,灰の山麓,2,灰翼のアシュカン,なし,55.0,3,なし,なし,なし,map4_bounty_ashkarn
+E036,4,灰の山麓,2,灰翼のアシュカン,アッシュル,11.25,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_drake
+E036,4,灰の山麓,2,灰翼のアシュカン,ヴォルネ,11.25,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_hound
+E036,4,灰の山麓,2,灰翼のアシュカン,鉄喰いワーム,11.25,5,なし,なし,なし,map4_bounty_ashkarn|iron_worm
+E036,4,灰の山麓,2,灰翼のアシュカン,カンバル,11.25,4,なし,なし,なし,map4_bounty_ashkarn|eq3_ash_beetle
+E036,4,灰の山麓,4,灰翼のアシュカン,なし,55.0,3,なし,なし,なし,map4_bounty_ashkarn
+E036,4,灰の山麓,4,灰翼のアシュカン,ヴォルネ,9.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_hound
+E036,4,灰の山麓,4,灰翼のアシュカン,灰渡りモント,9.0,4,なし,灰渡りモント E08 指定相方なし,なし,map4_bounty_ashkarn|map4_ash_mont
+E036,4,灰の山麓,4,灰翼のアシュカン,イグニス,9.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_ignis
+E036,4,灰の山麓,4,灰翼のアシュカン,カンバル,9.0,4,なし,なし,なし,map4_bounty_ashkarn|eq3_ash_beetle
+E036,4,灰の山麓,4,灰翼のアシュカン,アッシュル,9.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_drake
+E037,4,黒曜の岩場,2,黒晶のオブシルン,なし,70.0,3,なし,なし,なし,map4_bounty_obsidurn
+E037,4,黒曜の岩場,2,黒晶のオブシルン,鉄喰いワーム,10.0,5,なし,なし,なし,map4_bounty_obsidurn|iron_worm
+E037,4,黒曜の岩場,2,黒晶のオブシルン,クァーン,10.0,5,クァーン D04 装甲崩壊,なし,なし,map4_bounty_obsidurn|map4_obsid_quarn
+E037,4,黒曜の岩場,2,黒晶のオブシルン,呪いの像,10.0,5,なし,なし,なし,map4_bounty_obsidurn|cursed_idol
+E037,4,黒曜の岩場,3,黒晶のオブシルン,なし,70.0,3,なし,なし,なし,map4_bounty_obsidurn
+E037,4,黒曜の岩場,3,黒晶のオブシルン,呪いの像,15.0,5,なし,なし,なし,map4_bounty_obsidurn|cursed_idol
+E037,4,黒曜の岩場,3,黒晶のオブシルン,クァーン,15.0,5,クァーン D04 装甲崩壊,なし,なし,map4_bounty_obsidurn|map4_obsid_quarn
+E038,5,灼熱の登山道,2,灰翼のアシュカン,なし,55.0,3,なし,なし,なし,map4_bounty_ashkarn
+E038,5,灼熱の登山道,2,灰翼のアシュカン,フリット,15.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_flame_flit
+E038,5,灼熱の登山道,2,灰翼のアシュカン,カルドラ,15.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_flame_kardra
+E038,5,灼熱の登山道,2,灰翼のアシュカン,フラム,15.0,4,フラム B06 魔力反攻,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map4_bounty_ashkarn|eq3_flame_demon
+E038,5,灼熱の登山道,4,灰翼のアシュカン,なし,55.0,3,なし,なし,なし,map4_bounty_ashkarn
+E038,5,灼熱の登山道,4,灰翼のアシュカン,フリット,15.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_flame_flit
+E038,5,灼熱の登山道,4,灰翼のアシュカン,イグニス,15.0,5,なし,なし,なし,map4_bounty_ashkarn|map4_ash_ignis
+E038,5,灼熱の登山道,4,灰翼のアシュカン,フラム,15.0,4,フラム B06 魔力反攻,なし,同じ一撃に対する能動的な反撃・異常付与は陣営で計1件,map4_bounty_ashkarn|eq3_flame_demon
+E039,5,雲上の尾根,2,星爪のステラヴ,なし,55.0,3,なし,なし,なし,map4_bounty_stellar
+E039,5,雲上の尾根,2,星爪のステラヴ,ニヴァル,15.0,5,なし,なし,なし,map4_bounty_stellar|map4_cloud_nival
+E039,5,雲上の尾根,2,星爪のステラヴ,ルミエル,15.0,5,ルミエル＝雲上の癒光,なし,なし,map4_bounty_stellar|map4_cloud_lumiel
+E039,5,雲上の尾根,2,星爪のステラヴ,シロハネ,15.0,5,なし,なし,なし,map4_bounty_stellar|eq3_frost_bird
+E039,5,雲上の尾根,4,星爪のステラヴ,なし,55.0,3,なし,なし,なし,map4_bounty_stellar
+E039,5,雲上の尾根,4,星爪のステラヴ,サフィール,11.25,4,なし,なし,なし,map4_bounty_stellar|map4_cloud_safir
+E039,5,雲上の尾根,4,星爪のステラヴ,ゼオン,11.25,5,ゼオン＝星角の狙撃,なし,なし,map4_bounty_stellar|map4_cloud_zeon
+E039,5,雲上の尾根,4,星爪のステラヴ,ニヴァル,11.25,5,なし,なし,なし,map4_bounty_stellar|map4_cloud_nival
+E039,5,雲上の尾根,4,星爪のステラヴ,シロハネ,11.25,5,なし,なし,なし,map4_bounty_stellar|eq3_frost_bird
+E040,5,熔晶の洞穴,2,黒晶のオブシルン,なし,70.0,3,なし,なし,なし,map4_bounty_obsidurn
+E040,5,熔晶の洞穴,2,黒晶のオブシルン,クリオット,10.0,5,なし,なし,なし,map4_bounty_obsidurn|map4_melt_kryot
+E040,5,熔晶の洞穴,2,黒晶のオブシルン,荊糸のヴェルナ,10.0,5,荊糸のヴェルナ A04 硬い外殻,なし,なし,map4_bounty_obsidurn|map1_castle_weaver
+E040,5,熔晶の洞穴,2,黒晶のオブシルン,クリュム,10.0,5,クリュム B06 魔力反攻,なし,なし,map4_bounty_obsidurn|eq3_coolant_slime
+E040,5,熔晶の洞穴,4,黒晶のオブシルン,なし,70.0,3,なし,なし,なし,map4_bounty_obsidurn
+E040,5,熔晶の洞穴,4,黒晶のオブシルン,シャーラ,7.5,5,なし,なし,なし,map4_bounty_obsidurn|map4_melt_shara
+E040,5,熔晶の洞穴,4,黒晶のオブシルン,クリオット,7.5,5,なし,なし,なし,map4_bounty_obsidurn|map4_melt_kryot
+E040,5,熔晶の洞穴,4,黒晶のオブシルン,クリュム,7.5,5,クリュム B06 魔力反攻,なし,なし,map4_bounty_obsidurn|eq3_coolant_slime
+E040,5,熔晶の洞穴,4,黒晶のオブシルン,荊糸のヴェルナ,7.5,5,荊糸のヴェルナ A04 硬い外殻,なし,なし,map4_bounty_obsidurn|map1_castle_weaver
+E041,5,雷鳴の稜線,4,雷角のザイグ,なし,100.0,3,なし,なし,なし,map4_ridge_zaig
+E042,5,星降る泉,3,星泉のアステル,なし,100.0,3,なし,なし,なし,map4_spring_aster
+E043,5,星降る泉,1,星爪のステラヴ,なし,55.0,3,なし,なし,なし,map4_bounty_stellar
+E043,5,星降る泉,1,星爪のステラヴ,ルミエル,7.5,5,ルミエル＝雲上の癒光,なし,なし,map4_bounty_stellar|map4_cloud_lumiel
+E043,5,星降る泉,1,星爪のステラヴ,ルミナリ,7.5,4,なし,なし,なし,map4_bounty_stellar|map4_spring_lumi
+E043,5,星降る泉,1,星爪のステラヴ,星泉晶モーラ,7.5,4,なし,なし,なし,map4_bounty_stellar|map3_trench_reference_mola
+E043,5,星降る泉,1,星爪のステラヴ,ステリア,7.5,4,なし,なし,なし,map4_bounty_stellar|eq3_star_fairy
+E043,5,星降る泉,1,星爪のステラヴ,ゼオン,7.5,5,ゼオン＝星角の狙撃,なし,なし,map4_bounty_stellar|map4_cloud_zeon
+E043,5,星降る泉,1,星爪のステラヴ,ニヴァル,7.5,5,なし,なし,なし,map4_bounty_stellar|map4_cloud_nival
+E043,5,星降る泉,2,星爪のステラヴ,なし,55.0,3,なし,なし,なし,map4_bounty_stellar
+E043,5,星降る泉,2,星爪のステラヴ,ルミエル,7.5,5,ルミエル＝雲上の癒光,なし,なし,map4_bounty_stellar|map4_cloud_lumiel
+E043,5,星降る泉,2,星爪のステラヴ,ルミナリ,7.5,4,なし,なし,なし,map4_bounty_stellar|map4_spring_lumi
+E043,5,星降る泉,2,星爪のステラヴ,星泉晶モーラ,7.5,4,なし,なし,なし,map4_bounty_stellar|map3_trench_reference_mola
+E043,5,星降る泉,2,星爪のステラヴ,ステリア,7.5,4,なし,なし,なし,map4_bounty_stellar|eq3_star_fairy
+E043,5,星降る泉,2,星爪のステラヴ,ゼオン,7.5,5,ゼオン＝星角の狙撃,なし,なし,map4_bounty_stellar|map4_cloud_zeon
+E043,5,星降る泉,2,星爪のステラヴ,ニヴァル,7.5,5,なし,なし,なし,map4_bounty_stellar|map4_cloud_nival
+E044,6,天蓋の祭壇,3,星門のオリオン,なし,100.0,2,なし,なし,なし,map4_canopy_orion
+E045,6,天蓋の祭壇,6,天蓋主カエロス,なし,100.0,3,なし,なし,なし,map4_canopy_caeloth
+E046,6,原初の竜窟,5,灰竜バルーク,なし,100.0,2,なし,なし,なし,map4_den_baruk
+E047,6,原初の竜窟,9,原竜リュザン,なし,100.0,3,なし,なし,なし,map4_den_ryuzan
+E048,6,原初の竜窟,7,炉喰いのカイゼド,なし,100.0,3,なし,なし,なし,map4_bounty_kaized
+E048,6,原初の竜窟,8,炉喰いのカイゼド,なし,100.0,3,なし,なし,なし,map4_bounty_kaized
+E049,5,地下搬送路,2,歯輪獣ギアヴルフ,なし,55.0,3,なし,なし,なし,map5_bounty_gearwulf
+E049,5,地下搬送路,2,歯輪獣ギアヴルフ,クァーン,15.0,5,クァーン D04 装甲崩壊,なし,なし,map5_bounty_gearwulf|map4_obsid_quarn
+E049,5,地下搬送路,2,歯輪獣ギアヴルフ,ミルガ,15.0,5,なし,なし,なし,map5_bounty_gearwulf|map5_trans_mill
+E049,5,地下搬送路,2,歯輪獣ギアヴルフ,送風巨兵ダン,15.0,5,なし,なし,なし,map5_bounty_gearwulf|eq3_fan_giant
+E049,5,地下搬送路,4,歯輪獣ギアヴルフ,なし,55.0,3,なし,なし,なし,map5_bounty_gearwulf
+E049,5,地下搬送路,4,歯輪獣ギアヴルフ,ヴォルティス,15.0,5,なし,なし,なし,map5_bounty_gearwulf|map5_trans_voltis
+E049,5,地下搬送路,4,歯輪獣ギアヴルフ,ミルガ,15.0,5,なし,なし,なし,map5_bounty_gearwulf|map5_trans_mill
+E049,5,地下搬送路,4,歯輪獣ギアヴルフ,送風巨兵ダン,15.0,5,なし,なし,なし,map5_bounty_gearwulf|eq3_fan_giant
+E050,5,廃棄された工廠,4,炉心機バスティオン,なし,100.0,3,なし,なし,なし,map5_foundry_bastion
+E051,5,自律機関区,2,自律王ヴォルドラント,なし,65.0,3,なし,なし,なし,map5_bounty_voldrant
+E051,5,自律機関区,2,自律王ヴォルドラント,トリクセル,11.666666667,5,なし,なし,なし,map5_bounty_voldrant|map5_auto_trixel
+E051,5,自律機関区,2,自律王ヴォルドラント,プラティン,11.666666667,5,なし,なし,なし,map5_bounty_voldrant|map5_auto_plating
+E051,5,自律機関区,2,自律王ヴォルドラント,機構猟兵レクト,11.666666667,5,なし,なし,なし,map5_bounty_voldrant|eq3_auto_ranger
+E051,5,自律機関区,4,自律王ヴォルドラント,なし,65.0,3,なし,なし,なし,map5_bounty_voldrant
+E051,5,自律機関区,4,自律王ヴォルドラント,ヴェクロン,8.75,4,ヴェクロン D05 経年劣化,なし,なし,map5_bounty_voldrant|map5_auto_veklon
+E051,5,自律機関区,4,自律王ヴォルドラント,プラティン,8.75,5,なし,なし,なし,map5_bounty_voldrant|map5_auto_plating
+E051,5,自律機関区,4,自律王ヴォルドラント,ヴォルティス,8.75,5,なし,なし,なし,map5_bounty_voldrant|map5_trans_voltis
+E051,5,自律機関区,4,自律王ヴォルドラント,機構猟兵レクト,8.75,5,なし,なし,なし,map5_bounty_voldrant|eq3_auto_ranger
+E052,5,封印回廊,4,封門のグラムス,なし,100.0,2,なし,なし,なし,map5_seal_gramus
+E053,5,封印回廊,2,侵蝕のアスモド,なし,75.0,3,なし,なし,なし,map5_bounty_asmod
+E053,5,封印回廊,2,侵蝕のアスモド,荊冠の黒騎士,6.25,5,荊冠の黒騎士 F02 断末魔,なし,真の撃破のみ死亡時効果。捕食・退場では発動なし,map5_bounty_asmod|map1_castle_knight
+E053,5,封印回廊,2,侵蝕のアスモド,ヴェルグラ,6.25,5,なし,なし,なし,map5_bounty_asmod|map5_seal_velgra
+E053,5,封印回廊,2,侵蝕のアスモド,シヴラ,6.25,5,シヴラ＝侵蝕の封印,なし,なし,map5_bounty_asmod|map5_seal_shivra
+E053,5,封印回廊,2,侵蝕のアスモド,封灯のエルム,6.25,5,なし,なし,なし,map5_bounty_asmod|eq3_seal_ghost
+E053,5,封印回廊,3,侵蝕のアスモド,なし,75.0,3,なし,なし,なし,map5_bounty_asmod
+E053,5,封印回廊,3,侵蝕のアスモド,マルヴォラ,5.0,5,なし,なし,なし,map5_bounty_asmod|map5_seal_malvora
+E053,5,封印回廊,3,侵蝕のアスモド,シヴラ,5.0,5,シヴラ＝侵蝕の封印,なし,なし,map5_bounty_asmod|map5_seal_shivra
+E053,5,封印回廊,3,侵蝕のアスモド,封灯のエルム,5.0,5,なし,なし,なし,map5_bounty_asmod|eq3_seal_ghost
+E053,5,封印回廊,3,侵蝕のアスモド,荊冠の黒騎士,5.0,5,荊冠の黒騎士 F02 断末魔,なし,真の撃破のみ死亡時効果。捕食・退場では発動なし,map5_bounty_asmod|map1_castle_knight
+E053,5,封印回廊,3,侵蝕のアスモド,ヴェルグラ,5.0,5,なし,なし,なし,map5_bounty_asmod|map5_seal_velgra
+E054,5,合金の貯蔵庫,2,歯輪獣ギアヴルフ,なし,55.0,3,なし,なし,なし,map5_bounty_gearwulf
+E054,5,合金の貯蔵庫,2,歯輪獣ギアヴルフ,送風巨兵ダン,45.0,5,なし,なし,なし,map5_bounty_gearwulf|eq3_fan_giant
+E054,5,合金の貯蔵庫,4,歯輪獣ギアヴルフ,なし,55.0,3,なし,なし,なし,map5_bounty_gearwulf
+E054,5,合金の貯蔵庫,4,歯輪獣ギアヴルフ,ジャルゴ,22.5,5,なし,なし,なし,map5_bounty_gearwulf|map5_alloy_jargo
+E054,5,合金の貯蔵庫,4,歯輪獣ギアヴルフ,送風巨兵ダン,22.5,5,なし,なし,なし,map5_bounty_gearwulf|eq3_fan_giant
+E055,6,中枢昇降塔,4,昇降機アーコン,なし,100.0,3,なし,なし,なし,map5_tower_arkon
+E056,6,中枢昇降塔,2,自律王ヴォルドラント,なし,65.0,3,なし,なし,なし,map5_bounty_voldrant
+E056,6,中枢昇降塔,2,自律王ヴォルドラント,ヴォルティス,11.666666667,5,なし,なし,なし,map5_bounty_voldrant|map5_trans_voltis
+E056,6,中枢昇降塔,2,自律王ヴォルドラント,タルドール,11.666666667,5,タルドール D04 装甲崩壊,なし,なし,map5_bounty_voldrant|map5_tower_taldor
+E056,6,中枢昇降塔,2,自律王ヴォルドラント,塔翔のフェル,11.666666667,5,なし,なし,なし,map5_bounty_voldrant|eq3_tower_falcon
+E056,6,中枢昇降塔,3,自律王ヴォルドラント,なし,65.0,3,なし,なし,なし,map5_bounty_voldrant
+E056,6,中枢昇降塔,3,自律王ヴォルドラント,ヴォルクラクス,8.75,5,なし,なし,なし,map5_bounty_voldrant|map5_tower_volkrax
+E056,6,中枢昇降塔,3,自律王ヴォルドラント,ヴォルティス,8.75,5,なし,なし,なし,map5_bounty_voldrant|map5_trans_voltis
+E056,6,中枢昇降塔,3,自律王ヴォルドラント,塔翔のフェル,8.75,5,なし,なし,なし,map5_bounty_voldrant|eq3_tower_falcon
+E056,6,中枢昇降塔,3,自律王ヴォルドラント,タルドール,8.75,5,タルドール D04 装甲崩壊,なし,なし,map5_bounty_voldrant|map5_tower_taldor
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,なし,75.0,3,なし,なし,なし,map5_bounty_asmod
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,シヴラ,5.0,5,シヴラ＝侵蝕の封印,なし,なし,map5_bounty_asmod|map5_seal_shivra
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,フリス,5.0,5,なし,なし,なし,map5_bounty_asmod|map5_lab_frith
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,ノエドラ,5.0,5,ノエドラ＝変異毒棘,なし,なし,map5_bounty_asmod|map5_lab_noedra
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,侵蝕蔓ヴェルド,5.0,4,侵蝕蔓ヴェルド A03 小再生,なし,なし,map5_bounty_asmod|eq3_lab_vine
+E057,6,侵蝕実験棟,3,侵蝕のアスモド,実験翅モルファ,5.0,4,実験翅モルファ A04 硬い外殻,なし,なし,map5_bounty_asmod|eq3_lab_moth
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,なし,75.0,3,なし,なし,なし,map5_bounty_asmod
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,ゼモルグ,5.0,5,なし,なし,なし,map5_bounty_asmod|map5_lab_zemorg
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,ノエドラ,5.0,5,ノエドラ＝変異毒棘,なし,なし,map5_bounty_asmod|map5_lab_noedra
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,シヴラ,5.0,5,シヴラ＝侵蝕の封印,なし,なし,map5_bounty_asmod|map5_seal_shivra
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,侵蝕蔓ヴェルド,5.0,4,侵蝕蔓ヴェルド A03 小再生,なし,なし,map5_bounty_asmod|eq3_lab_vine
+E057,6,侵蝕実験棟,5,侵蝕のアスモド,実験翅モルファ,5.0,4,実験翅モルファ A04 硬い外殻,なし,なし,map5_bounty_asmod|eq3_lab_moth
+E058,6,古代都市の心臓,3,城核のヴェルティグ,なし,100.0,2,なし,なし,なし,map5_core_vertig
+E059,6,古代都市の心臓,7,都心核ルメギス,なし,100.0,3,なし,なし,なし,map5_core_lumegis
+E060,7,零号封印区,5,封骸オルテス,なし,100.0,2,なし,なし,なし,map5_null_orthez
+E061,7,零号封印区,10,零号アズラヴェル,なし,100.0,3,なし,なし,なし,map5_null_azravel
+E062,7,零号封印区,8,零界のヌロクス,なし,100.0,3,なし,なし,なし,map5_bounty_nullox
+E062,7,零号封印区,9,零界のヌロクス,なし,100.0,3,なし,なし,なし,map5_bounty_nullox
+E063,4,氷河の獣道,2,氷牙のヴァルロ,なし,75.0,3,なし,なし,なし,map6_valro
+E063,4,氷河の獣道,2,氷牙のヴァルロ,霜牙のルーナク,25.0,4,霜牙のルーナク B01 棘の体,なし,なし,map6_valro|map6_lunak
+E063,4,氷河の獣道,4,氷牙のヴァルロ,なし,75.0,3,なし,なし,なし,map6_valro
+E063,4,氷河の獣道,4,氷牙のヴァルロ,グラシエン,25.0,5,なし,なし,なし,map6_valro|map3_palace_glacien
+E064,6,蒼氷の竜洞,5,氷竜グラシル,なし,100.0,3,なし,なし,なし,map6_gracil
+E065,8,白嶽の渓谷,3,白嶽王グルド,なし,70.0,3,なし,なし,なし,map6_guld
+E065,8,白嶽の渓谷,3,白嶽王グルド,雪踏みのバルホ,15.0,5,雪踏みのバルホ C08 目覚めの怒り,なし,なし,map6_guld|map6_balho
+E065,8,白嶽の渓谷,3,白嶽王グルド,白嶽のゴラド,15.0,5,白嶽のゴラド E03 指揮官,なし,指揮は味方のみに適用。攻撃上昇の重複は大きい方,map6_guld|map6_gorad
+E065,8,白嶽の渓谷,5,白嶽王グルド,なし,70.0,3,なし,なし,なし,map6_guld
+E065,8,白嶽の渓谷,5,白嶽王グルド,白嶽のゴラド,30.0,5,白嶽のゴラド E03 指揮官,なし,指揮は味方のみに適用。攻撃上昇の重複は大きい方,map6_guld|map6_gorad
+E066,9,吹雪の双関,1,吹雪霊セイラン,なし,100.0,3,なし,なし,なし,map6_seiran
+E067,9,吹雪の双関,2,氷冠鳥リヴェル,なし,100.0,3,なし,なし,なし,map6_rivel
+E068,10,砕氷の闘殿,5,打撃武王ドルガン,なし,100.0,3,なし,なし,なし,map6_dorgan
+E069,4,胞茸の森,2,胞殻のラガム,なし,75.0,3,なし,なし,なし,map7_ragam
+E069,4,胞茸の森,2,胞殻のラガム,茸殻のポルガ,12.5,4,茸殻のポルガ E01 群れの本能,なし,なし,map7_ragam|map7_polga
+E069,4,胞茸の森,2,胞殻のラガム,胞子のミルネ,12.5,4,胞子のミルネ A03 小再生,なし,なし,map7_ragam|map7_milne
+E069,4,胞茸の森,4,胞殻のラガム,なし,75.0,3,なし,なし,なし,map7_ragam
+E069,4,胞茸の森,4,胞殻のラガム,胞子のミルネ,25.0,4,胞子のミルネ A03 小再生,なし,なし,map7_ragam|map7_milne
+E070,5,風胞の広場,4,風胞の女王ティルネ,なし,100.0,3,なし,なし,なし,map7_tirne
+E071,7,夢胞子の花園,2,夢羽のファレミア,なし,75.0,3,なし,なし,なし,map7_faremia
+E071,7,夢胞子の花園,2,夢羽のファレミア,幻翅のリュシェ,25.0,5,なし,なし,なし,map7_faremia|map7_lyche
+E071,7,夢胞子の花園,4,夢羽のファレミア,なし,75.0,3,なし,なし,なし,map7_faremia
+E071,7,夢胞子の花園,4,夢羽のファレミア,迷胞のムルク,25.0,5,迷胞のムルク B02 毒の体,なし,なし,map7_faremia|map7_murk
+E072,7,千蟲の巣窟,6,蟲皇ヴェルガザ,なし,100.0,3,なし,なし,なし,map7_velgaza
+E073,8,粘菌の大空洞,4,粘菌核モルゼア,なし,100.0,3,なし,なし,なし,map7_molzea
+E074,10,菌糸の大迷宮,4,毒菌核クロミル,なし,100.0,3,なし,なし,なし,map7_kromil
+E075,10,菌糸の大迷宮,8,菌糸王ミコラード,なし,100.0,3,なし,なし,なし,map7_micolard
+E076,3,亡霊の宿場,2,塩宿の主フォルノ,なし,75.0,3,なし,なし,なし,map8_forno
+E076,3,亡霊の宿場,2,塩宿の主フォルノ,塩影のサルナ,12.5,4,なし,なし,なし,map8_forno|map8_sarna
+E076,3,亡霊の宿場,2,塩宿の主フォルノ,白骸のホロス,12.5,4,なし,なし,なし,map8_forno|map8_holos
+E076,3,亡霊の宿場,4,塩宿の主フォルノ,なし,75.0,3,なし,なし,なし,map8_forno
+E076,3,亡霊の宿場,4,塩宿の主フォルノ,白骸のホロス,25.0,4,なし,なし,なし,map8_forno|map8_holos
+E077,4,呪塩の霊廟,5,塩骸の群王サルヴァン,なし,100.0,3,なし,なし,なし,map8_salvan
+E078,8,塩晶の地層宮,4,晶塩の埋葬騎兵,なし,100.0,3,なし,なし,なし,map8_cavalry
+E079,8,塩晶の地層宮,8,土竜テラガル,なし,100.0,3,なし,なし,なし,map8_terragal
+E080,3,漂着の砂浜,2,漂羽のカルヴィ,なし,75.0,3,なし,なし,なし,map9_calvi
+E080,3,漂着の砂浜,2,漂羽のカルヴィ,波羽のミラグ,12.5,4,波羽のミラグ A01 先陣,なし,同一対象への先陣補正はR1に1回のみ,map9_calvi|map9_mirag
+E080,3,漂着の砂浜,2,漂羽のカルヴィ,礁牙のラグーン,12.5,4,なし,なし,なし,map9_calvi|map9_lagoon
+E080,3,漂着の砂浜,3,漂羽のカルヴィ,なし,75.0,3,なし,なし,なし,map9_calvi
+E080,3,漂着の砂浜,3,漂羽のカルヴィ,波羽のミラグ,12.5,4,波羽のミラグ A01 先陣,なし,同一対象への先陣補正はR1に1回のみ,map9_calvi|map9_mirag
+E080,3,漂着の砂浜,3,漂羽のカルヴィ,礁牙のラグーン,12.5,4,なし,なし,なし,map9_calvi|map9_lagoon
+E081,4,潮紋の水路,4,潮甲主エクリオ,なし,100.0,3,なし,なし,なし,map9_ecrio
+E082,7,潮賊の隠れ港,2,潮賊頭レイヴォ,なし,75.0,3,なし,なし,なし,map9_reivo
+E082,7,潮賊の隠れ港,2,潮賊頭レイヴォ,波刃のリヴァン,12.5,5,波刃のリヴァン F01 遺志継承,なし,なし,map9_reivo|map9_rivan
+E082,7,潮賊の隠れ港,2,潮賊頭レイヴォ,潮槍のノルク,12.5,5,潮槍のノルク E03 指揮官,なし,なし,map9_reivo|map9_nork
+E082,7,潮賊の隠れ港,4,潮賊頭レイヴォ,なし,75.0,3,なし,なし,なし,map9_reivo
+E082,7,潮賊の隠れ港,4,潮賊頭レイヴォ,潮槍のノルク,25.0,5,潮槍のノルク E03 指揮官,なし,なし,map9_reivo|map9_nork
+E083,8,潮流の竜礁,4,渦礁の槍魚アルド,なし,100.0,3,なし,なし,なし,map9_aldo
+E084,8,潮流の竜礁,7,水竜アクエリス,なし,100.0,3,なし,なし,なし,map9_aqueris
+E085,10,穿潮の闘殿,5,刺突武王スピノル,なし,100.0,3,なし,なし,なし,map9_spinor
+E086,5,幻影の回廊,2,鏡膜核ヴィルミ,なし,75.0,3,なし,なし,なし,map10_vilmi
+E086,5,幻影の回廊,2,鏡膜核ヴィルミ,幻膜のメイラ,25.0,4,幻膜のメイラ A05 魔力の衣,なし,なし,map10_vilmi|map10_meira
+E086,5,幻影の回廊,4,鏡膜核ヴィルミ,なし,75.0,3,なし,なし,なし,map10_vilmi
+E086,5,幻影の回廊,4,鏡膜核ヴィルミ,幻膜のメイラ,12.5,4,幻膜のメイラ A05 魔力の衣,なし,なし,map10_vilmi|map10_meira
+E086,5,幻影の回廊,4,鏡膜核ヴィルミ,映影のファント,12.5,4,なし,なし,なし,map10_vilmi|map10_phant
+E087,6,氷鏡の湖,4,氷映の大核グリシェ,なし,100.0,3,なし,なし,なし,map10_glichet
+E088,7,黒鏡の礼拝堂,5,黒鏡侯ネグラド,なし,100.0,3,なし,なし,なし,map10_negrad
+E089,8,双鏡の神殿,5,鏡像の双守護者・正影ルシアム＋鏡像の双守護者・反影ノクシアム,なし,100.0,4,なし,なし,なし,map10_luciam|map10_noxiam
+E090,9,光鏡の妖精郷,6,妖精王エルフィーネ,なし,100.0,3,なし,なし,なし,map10_elphine
+E091,10,裂鏡の剣殿,4,剣映のフィオラ,なし,100.0,3,なし,なし,なし,map10_fiora
+E092,10,裂鏡の剣殿,7,斬撃武王セイヴァン,なし,100.0,3,なし,なし,なし,map10_seivan
+E093,5,脈動の外殻,2,外殻蟹グラーヴ,なし,75.0,3,なし,なし,なし,map11_grave
+E093,5,脈動の外殻,2,外殻蟹グラーヴ,膜喰いのオルミ,12.5,4,なし,膜喰いのオルミ E02 同族なし,なし,map11_grave|map11_ormi
+E093,5,脈動の外殻,2,外殻蟹グラーヴ,脈嚢のヒュラム,12.5,4,なし,脈嚢のヒュラム E02 同族なし,なし,map11_grave|map11_hyrum
+E093,5,脈動の外殻,4,外殻蟹グラーヴ,なし,75.0,3,なし,なし,なし,map11_grave
+E093,5,脈動の外殻,4,外殻蟹グラーヴ,脈嚢のヒュラム,25.0,4,なし,脈嚢のヒュラム E02 同族なし,なし,map11_grave|map11_hyrum
+E094,7,脈水の洞道,4,脈水の主ルヴォラ,なし,100.0,3,なし,なし,なし,map11_luvora
+E095,8,捕食の温室,2,捕食花グロリア,なし,75.0,3,なし,なし,単独なので専用の餌を呼ぶ,map11_gloria
+E095,8,捕食の温室,2,捕食花グロリア,捕食葉のヴェルディ,12.5,5,捕食葉のヴェルディ A06 獲物の匂い,なし,初期の同行者を固定,map11_gloria|map11_verdi
+E095,8,捕食の温室,2,捕食花グロリア,根嚢のグランネ,12.5,5,なし,なし,初期の同行者を固定,map11_gloria|map11_granne
+E095,8,捕食の温室,4,捕食花グロリア,なし,75.0,3,なし,なし,単独なので専用の餌を呼ぶ,map11_gloria
+E095,8,捕食の温室,4,捕食花グロリア,根嚢のグランネ,25.0,5,なし,なし,初期の同行者を固定,map11_gloria|map11_granne
+E096,10,生命の培養殿,5,培養花メルティナ,なし,100.0,3,なし,なし,なし,map11_meltina
+E097,10,生命の培養殿,9,生命の融合母体セントラ,なし,100.0,3,なし,なし,なし,map11_centra
+E098,6,風蝕の岩門,2,風蝕巨像バルドナ,なし,75.0,3,なし,バルドナ E07 トルグ不在,なし,map12_baldona
+E098,6,風蝕の岩門,2,風蝕巨像バルドナ,風蝕のクラム,12.5,4,風蝕のクラム D04 装甲崩壊,バルドナ E07 トルグ不在,なし,map12_baldona|map12_cram
+E098,6,風蝕の岩門,2,風蝕巨像バルドナ,峡岩のトルグ,12.5,4,峡岩のトルグ A06 獲物の匂い,なし,なし,map12_baldona|map12_torg
+E098,6,風蝕の岩門,4,風蝕巨像バルドナ,なし,75.0,3,なし,バルドナ E07 トルグ不在,なし,map12_baldona
+E098,6,風蝕の岩門,4,風蝕巨像バルドナ,峡岩のトルグ,25.0,4,峡岩のトルグ A06 獲物の匂い,なし,なし,map12_baldona|map12_torg
+E099,7,稲光の峡路,3,峡風獣バラヴァ,なし,100.0,2,なし,なし,なし,map12_barava
+E100,7,稲光の峡路,6,雷峰鳥ヴォルニア,なし,100.0,3,なし,なし,なし,map12_volnia
+E101,8,風穴の断崖,2,雷嶺のアスカロ,なし,75.0,3,なし,なし,なし,map12_askaro
+E101,8,風穴の断崖,2,雷嶺のアスカロ,崖猟のザーヴァ,12.5,5,崖猟のザーヴァ A06 獲物の匂い,なし,なし,map12_askaro|map12_zava
+E101,8,風穴の断崖,2,雷嶺のアスカロ,峡羽のオルピア,12.5,5,なし,なし,なし,map12_askaro|map12_orpia
+E101,8,風穴の断崖,4,雷嶺のアスカロ,なし,75.0,3,なし,なし,なし,map12_askaro
+E101,8,風穴の断崖,4,雷嶺のアスカロ,峡羽のオルピア,25.0,5,なし,なし,なし,map12_askaro|map12_orpia
+E102,9,古巨人の集落,5,最古の巨人ガイロス,なし,100.0,3,なし,なし,なし,map12_gairos
+E103,10,天風の竜峰,6,風竜アエリオン,なし,100.0,3,なし,なし,なし,map12_aerion
+E104,6,失時の廃墟,2,古時計兵クロノム,なし,75.0,3,なし,なし,なし,map13_chronom
+E104,6,失時の廃墟,2,古時計兵クロノム,遺刻のメルクス,12.5,4,遺刻のメルクス G02 単属性反射,なし,遺刻のメルクスは雷反射。本体へ自動転用しない ／ メルクス以外への単体攻撃は反射されない,map13_chronom|map13_merx
+E104,6,失時の廃墟,2,古時計兵クロノム,時残のフェルネ,12.5,4,時残のフェルネ D06 覚醒,なし,なし,map13_chronom|map13_ferne
+E104,6,失時の廃墟,4,古時計兵クロノム,なし,75.0,3,なし,なし,なし,map13_chronom
+E104,6,失時の廃墟,4,古時計兵クロノム,時残のフェルネ,25.0,4,時残のフェルネ D06 覚醒,なし,なし,map13_chronom|map13_ferne
+E105,7,止刻の回廊,4,止刻侯エンロス,なし,100.0,3,なし,なし,なし,map13_enros
+E106,8,双刻の時計塔,5,時の双対者・進時機プロクロス＋時の双対者・逆時機リトクロス,なし,100.0,4,なし,なし,なし,map13_procros|map13_retrocros
+E107,9,断時の関門,2,氷刻の公ヴァレイン,なし,100.0,3,なし,なし,なし,map13_valein
+E108,9,断時の関門,3,雷竜トネリオ,なし,100.0,3,なし,なし,なし,map13_tonerio
+E109,10,永遠の狭間,2,永刻の狩人オルヴァス,なし,75.0,3,なし,なし,なし,map13_orvas
+E109,10,永遠の狭間,2,永刻の狩人オルヴァス,永刻のネリク,12.5,5,永刻のネリク＝永刻の波,なし,なし,map13_orvas|map13_nerik
+E109,10,永遠の狭間,2,永刻の狩人オルヴァス,時滓のシェルヴ,12.5,5,なし,なし,なし,map13_orvas|map13_shelv
+E109,10,永遠の狭間,4,永刻の狩人オルヴァス,なし,75.0,3,なし,なし,なし,map13_orvas
+E109,10,永遠の狭間,4,永刻の狩人オルヴァス,時滓のシェルヴ,25.0,5,なし,なし,なし,map13_orvas|map13_shelv
+E110,7,万象の前庭,2,書護獣ルフェリス,なし,75.0,3,なし,なし,なし,map14_lufelis
+E110,7,万象の前庭,2,書護獣ルフェリス,綴文のカルダ,12.5,5,綴文のカルダ E03 指揮官,なし,なし,map14_lufelis|map14_kalda
+E110,7,万象の前庭,2,書護獣ルフェリス,書盾のヴェグ,12.5,5,書盾のヴェグ D05 経年劣化,なし,なし,map14_lufelis|map14_veg
+E110,7,万象の前庭,4,書護獣ルフェリス,なし,75.0,3,なし,なし,なし,map14_lufelis
+E110,7,万象の前庭,4,書護獣ルフェリス,書盾のヴェグ,25.0,5,書盾のヴェグ D05 経年劣化,なし,なし,map14_lufelis|map14_veg
+E111,8,結界の閲覧室,2,結界霊マルディア,なし,75.0,3,なし,なし,なし,map14_maldia
+E111,8,結界の閲覧室,2,結界霊マルディア,抗呪のラグメ,12.5,5,抗呪のラグメ D06 覚醒,なし,なし,map14_maldia|map14_ragme
+E111,8,結界の閲覧室,2,結界霊マルディア,文殻のグラモ,12.5,5,なし,なし,なし,map14_maldia|map14_gramo
+E111,8,結界の閲覧室,4,結界霊マルディア,なし,75.0,3,なし,なし,なし,map14_maldia
+E111,8,結界の閲覧室,4,結界霊マルディア,文殻のグラモ,25.0,5,なし,なし,なし,map14_maldia|map14_gramo
+E112,9,光文の聖廊,5,光竜ルミアード,なし,100.0,3,なし,なし,なし,map14_lumiard
+E113,9,三環の記録殿,5,三位一体の守護者・焔章イグニア＋三位一体の守護者・氷章グラシア＋三位一体の守護者・雷章トニア,なし,100.0,6,なし,なし,R1は取り巻き込みの範囲1回、追加の即時攻撃なし,map14_ignia|map14_glacia|map14_tonia
+E114,10,禁書の深庫,3,禁庫機ガローネ,なし,100.0,3,なし,なし,なし,map14_garone
+E115,10,禁書の深庫,7,禁書獣エルドリス,なし,100.0,3,なし,なし,なし,map14_eldris
+E116,7,変生の荒地,4,錬甲皇カーヴァ,なし,100.0,3,なし,なし,なし,map15_carva
+E117,8,錬成の地炉,5,地炉侯ゾルケン,なし,100.0,3,なし,なし,なし,map15_zorken
+E118,9,焦蝕の実験場,3,焦蝕のベリガナ,なし,75.0,3,なし,なし,なし,map15_beligana
+E118,9,焦蝕の実験場,3,焦蝕のベリガナ,焦魂のザルヘ,12.5,5,焦魂のザルヘ F02 断末魔,なし,真の撃破のみ死亡時効果。捕食・退場では発動なし,map15_beligana|map15_zarhe
+E118,9,焦蝕の実験場,3,焦蝕のベリガナ,漏蝕のヴィラ,12.5,5,漏蝕のヴィラ D02 不屈,なし,なし,map15_beligana|map15_vila
+E118,9,焦蝕の実験場,5,焦蝕のベリガナ,なし,75.0,3,なし,なし,なし,map15_beligana
+E118,9,焦蝕の実験場,5,焦蝕のベリガナ,漏蝕のヴィラ,25.0,5,漏蝕のヴィラ D02 不屈,なし,なし,map15_beligana|map15_vila
+E119,9,自律兵器工房,6,自律兵器の中枢アクシオン,なし,100.0,3,なし,なし,なし,map15_axion
+E120,10,紅蓮の錬窯,4,炉殻虫ヴェルドナ,なし,100.0,3,なし,なし,なし,map15_verdona
+E121,10,紅蓮の錬窯,8,炎竜イグネラード,なし,100.0,3,なし,なし,なし,map15_ignelard
+E122,7,逆さ岩原,2,逆地竜ガルガノ,なし,75.0,3,なし,なし,なし,map16_gargano
+E122,7,逆さ岩原,2,逆地竜ガルガノ,逆岩のゴルデ,12.5,5,逆岩のゴルデ E07 護衛の返礼,なし,なし,map16_gargano|map16_golde
+E122,7,逆さ岩原,2,逆地竜ガルガノ,落崖のトルナ,12.5,5,なし,落崖のトルナ E05 指定相方なし,なし,map16_gargano|map16_torna
+E122,7,逆さ岩原,4,逆地竜ガルガノ,なし,75.0,3,なし,なし,なし,map16_gargano
+E122,7,逆さ岩原,4,逆地竜ガルガノ,落崖のトルナ,25.0,5,なし,落崖のトルナ E05 指定相方なし,なし,map16_gargano|map16_torna
+E123,8,岩機の門,5,地殻衛兵バルクラン,なし,100.0,3,なし,なし,なし,map16_balkran
+E124,9,落界の石段,5,落鎚巨兵ドルヴァン,なし,100.0,3,なし,なし,なし,map16_dolvan
+E125,9,逆影の竜底,6,闇竜ノクタリス,なし,100.0,3,なし,なし,なし,map16_noctalis
+E126,10,地殻の反転門,2,反天獣レグナ,なし,100.0,3,なし,なし,なし,map16_regna
+E127,10,地殻の反転門,3,裏界の門守ガルゼア,なし,100.0,3,なし,なし,なし,map16_galzea
+E128,11,神獣の苑,2,聖角獣アレグリア,なし,75.0,3,なし,なし,なし,map17_alegria
+E128,11,神獣の苑,2,聖角獣アレグリア,暁角のオーレン,12.5,5,暁角のオーレン＝暁の角,なし,なし,map17_alegria|map17_oren
+E128,11,神獣の苑,2,聖角獣アレグリア,根守のグラティア,12.5,5,根守のグラティア＝聖樹の庇護,なし,なし,map17_alegria|map17_gratia
+E128,11,神獣の苑,4,聖角獣アレグリア,なし,75.0,3,なし,なし,なし,map17_alegria
+E128,11,神獣の苑,4,聖角獣アレグリア,根守のグラティア,25.0,5,根守のグラティア＝聖樹の庇護,なし,なし,map17_alegria|map17_gratia
+E129,11,万獣の原,6,原初獣王ヴァルガル,なし,100.0,3,なし,なし,なし,map17_valgar
+E130,12,永霜の原野,2,永霜王フェルナード,なし,75.0,3,なし,なし,なし,map17_fernard
+E130,12,永霜の原野,2,永霜王フェルナード,永霜のフェルヴ,12.5,5,永霜のフェルヴ A06 獲物の匂い,なし,なし,map17_fernard|map17_ferv
+E130,12,永霜の原野,2,永霜王フェルナード,霜古竜フィルガ,12.5,5,霜古竜フィルガ D06 覚醒,なし,なし,map17_fernard|map17_filga
+E130,12,永霜の原野,4,永霜王フェルナード,なし,75.0,3,なし,なし,なし,map17_fernard
+E130,12,永霜の原野,4,永霜王フェルナード,霜古竜フィルガ,25.0,5,霜古竜フィルガ D06 覚醒,なし,なし,map17_fernard|map17_filga
+E131,12,生命の根源樹,5,源樹の守護核イルメラ,なし,100.0,3,なし,なし,なし,map17_ilmera
+E132,12,生命の根源樹,10,創生獣アルセリオン,なし,100.0,3,なし,なし,なし,map17_arcelion
+E133,11,死者の荒野,2,曠野の亡将リグヴァ,なし,75.0,3,なし,なし,亡兵を実際に呼べた場合のみ指揮,map18_rigva
+E133,11,死者の荒野,2,曠野の亡将リグヴァ,朽牙のゾルグ,12.5,5,朽牙のゾルグ F04 不死,リグヴァ E03 初期同行あり,指揮は味方のみに適用。攻撃上昇の重複は大きい方,map18_rigva|map18_zorg
+E133,11,死者の荒野,2,曠野の亡将リグヴァ,亡灯のエルノ,12.5,5,亡灯のエルノ B03 灼熱の体,リグヴァ E03 初期同行あり,指揮は味方のみに適用。攻撃上昇の重複は大きい方,map18_rigva|map18_erno
+E133,11,死者の荒野,4,曠野の亡将リグヴァ,なし,75.0,3,なし,なし,亡兵を実際に呼べた場合のみ指揮,map18_rigva
+E133,11,死者の荒野,4,曠野の亡将リグヴァ,亡灯のエルノ,25.0,5,亡灯のエルノ B03 灼熱の体,リグヴァ E03 初期同行あり,指揮は味方のみに適用。攻撃上昇の重複は大きい方,map18_rigva|map18_erno
+E134,11,亡骸の軍墓,6,終焉の群体・黒冠ザルヴァン＋終焉の群体・墓刃ドルヴェ＋終焉の群体・骸盾モルグナ,なし,100.0,4,なし,なし,なし,map18_zalvan|map18_dolve|map18_morgna
+E135,12,魔族の城郭,2,城郭侯ヴェルナス,なし,75.0,3,なし,なし,なし,map18_vernas
+E135,12,魔族の城郭,2,城郭侯ヴェルナス,黒炎のヴァグロ,12.5,5,黒炎のヴァグロ F03 死亡時爆発,なし,真の撃破のみ死亡時効果。捕食・退場では発動なし ／ 相方の死亡処理が終わった翌Rから適応,map18_vernas|map18_vagro
+E135,12,魔族の城郭,2,城郭侯ヴェルナス,魔盾のカルディ,12.5,5,魔盾のカルディ E07 護衛の返礼,なし,相方の死亡処理が終わった翌Rから適応,map18_vernas|map18_kaldi
+E135,12,魔族の城郭,4,城郭侯ヴェルナス,なし,75.0,3,なし,なし,なし,map18_vernas
+E135,12,魔族の城郭,4,城郭侯ヴェルナス,魔盾のカルディ,25.0,5,魔盾のカルディ E07 護衛の返礼,なし,相方の死亡処理が終わった翌Rから適応,map18_vernas|map18_kaldi
+E136,12,終焉の祭殿,5,終灯の公エルムダ,なし,100.0,3,なし,なし,なし,map18_elmuda
+E137,12,終焉の祭殿,10,滅界公ゾルマディア,なし,100.0,3,なし,なし,なし,map18_zolmadia
+E138,12,不滅兵の陣地,2,不滅の戦士ガルヴィス,なし,75.0,3,なし,なし,なし,map19_galvis
+E138,12,不滅兵の陣地,2,不滅の戦士ガルヴィス,永兵のロヴァン,12.5,5,永兵のロヴァン E03 指揮官,なし,指揮は味方のみに適用。攻撃上昇の重複は大きい方 ／ 復活はガルヴィス本人の1回だけ。指揮はロヴァン生存時のみ,map19_galvis|map19_rovan
+E138,12,不滅兵の陣地,2,不滅の戦士ガルヴィス,永槍のセリク,12.5,5,なし,永槍のセリク E05 指定相方なし,なし,map19_galvis|map19_serik
+E138,12,不滅兵の陣地,4,不滅の戦士ガルヴィス,なし,75.0,3,なし,なし,なし,map19_galvis
+E138,12,不滅兵の陣地,4,不滅の戦士ガルヴィス,永槍のセリク,25.0,5,なし,永槍のセリク E05 指定相方なし,なし,map19_galvis|map19_serik
+E139,12,四刃の戦砦,6,四方の戦将・剣将レグヴァ＋四方の戦将・槍将セイン＋四方の戦将・槌将ドルク＋四方の戦将・旗将ヴェルディ,なし,100.0,4,なし,なし,なし,map19_regva|map19_sein|map19_dolk|map19_verdi
+E140,12,永劫の決戦場,1,巨戦将バルザーク,なし,100.0,3,なし,なし,なし,map19_balzark
+E141,12,永劫の決戦場,2,戦王アーヴェル,なし,100.0,3,なし,なし,なし,map19_arvel
+E142,11,異形の星巣,2,異星喰らいゼノーヴァ,なし,75.0,3,なし,なし,単独なので専用の餌を呼ぶ,map20_xenova
+E142,11,異形の星巣,2,異星喰らいゼノーヴァ,星殻のグラセル,12.5,5,星殻のグラセル＝重殻の守り,なし,初期の同行者を固定,map20_xenova|map20_grasel
+E142,11,異形の星巣,2,異星喰らいゼノーヴァ,虚線のネクサ,12.5,5,虚線のネクサ＝星間狙撃,なし,初期の同行者を固定,map20_xenova|map20_nexa
+E142,11,異形の星巣,4,異星喰らいゼノーヴァ,なし,75.0,3,なし,なし,単独なので専用の餌を呼ぶ,map20_xenova
+E142,11,異形の星巣,4,異星喰らいゼノーヴァ,虚線のネクサ,25.0,5,虚線のネクサ＝星間狙撃,なし,初期の同行者を固定,map20_xenova|map20_nexa
+E143,12,虚星の深奥,5,虚星虫アラクノ,なし,100.0,3,なし,なし,なし,map20_arachno
+E144,12,虚星の深奥,9,虚星核オルネシア,なし,100.0,3,なし,なし,なし,map20_ornesia
+E145,12,無涯の竜域,8,無属性竜エルナギス,なし,100.0,3,なし,なし,なし,map20_elnagis
