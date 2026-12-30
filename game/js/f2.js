@@ -60,7 +60,12 @@ export function installF2(data) {
     s.effect.optional_mastery=!!p.optional;
     if(p.core)s.coreOrder=p.core;
     if(s.id==='V2-ninja-A02')s.effect.levels=[{effect:{}}];
-    s.effect.levels=s.effect.levels.map((v,k)=>({...v,ap:p.up[k],mp:p.mp[k+1]}));
+    // F2のAP再設計で強化段階を集約した技能は、旧Lvの効果だけを選んで引き継ぐ。
+    // 元の刷新JSONは旧世代の検証・データとして変更しない。
+    const levels=p.levelSource ? p.levelSource.map(level=>s.effect.levels[level-2]) : s.effect.levels;
+    if(levels.length!==p.up.length || p.mp.length!==p.up.length+1 || levels.some(level=>!level))
+      throw new Error(`F2技能の強化段階が不正です：${s.id}`);
+    s.effect.levels=levels.map((v,k)=>({...v,ap:p.up[k],mp:p.mp[k+1]}));
     if(p.open){delete s.effect.require_weapon; delete s.effect.weapons;}
     if(p.detail)s.effect.description=p.detail;
     if(p.weakDamage)s.effect.rules={...s.effect.rules,weak_damage:p.weakDamage};
@@ -135,6 +140,8 @@ export function resolveF2(s,level){
   if(j==='V2-paladin-P05')r.f2Shield=.20;
   if(j==='V2-hero-P04')r.f2Rescue=true;
   if(j==='V2-cook-P02')r.f2Meal=.15;
+  // Lv2は初巡の速度ペナルティ改善、Lv3で延長ターンが2→3になる。
+  if(j==='V2-cook-P06'&&k===1)r.garden_passive={...r.garden_passive,mealTurns:2};
   if(j==='V2-jester-P02')r.f2Decoy=.05;
   if(j==='V2-astrologer-P01')r.f2Forecast=3;
   if(j==='V2-astrologer-P02')r.f2Star=.12;

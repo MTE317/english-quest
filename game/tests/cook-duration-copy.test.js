@@ -42,10 +42,14 @@ test('料理の延長表記は、Lv2～4で小数ではなく実際に延長さ�
    assert.match(describeSkillForUI(data,effectiveSkill(data,m,data.skills.get(extend))),new RegExp('通常'+actual+'行動'));
  }
 });
-test('長期戦への備えは単独では端数を切り捨て、他の持続補正と合わせた説明も残す',()=>{
- const {b,m,add,use}=fixture(),meal=add('A03',1),passive=add('P06',4);
- use(meal);
- assert.equal(b.allies[1].masterEffects[meal].remaining,7);
- const text=describeSkillForUI(data,effectiveSkill(data,m,data.skills.get(passive)));
- assert.match(text,/単独で2行動/);assert.match(text,/合算後に端数を切り捨て/);
+test('長期戦への備えの新Lv1～3は、料理の実際の持続時間と初巡速度ペナルティを正しく表示する',()=>{
+ for(const [lv,extension,penalty] of [[1,2,30],[2,2,24],[3,3,21]]){
+   const {b,m,add,use}=fixture(),meal=add('A03',1),passive=add('P06',lv);
+   use(meal);
+   assert.equal(b.allies[1].masterEffects[meal].remaining,5+extension);
+   const text=describeSkillForUI(data,effectiveSkill(data,m,data.skills.get(passive)));
+   assert.match(text,new RegExp('単独で'+extension+'行動'));
+   assert.match(text,new RegExp(penalty+'%下がる'));
+   assert.match(text,/合算後に端数を切り捨て/);
+ }
 });
