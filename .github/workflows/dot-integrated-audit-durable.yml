@@ -1,0 +1,147 @@
+name: Final integration audit measurements (isolated)
+on:
+  push:
+    branches: ['dot/integrated-audit-durable-run']
+    paths: ['.github/workflows/dot-integrated-audit-durable.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {name: stars-01-03, type: battles, stars: '1 2 3'}
+          - {name: stars-04-06, type: battles, stars: '4 5 6'}
+          - {name: stars-07-09, type: battles, stars: '7 8 9'}
+          - {name: stars-10-12, type: battles, stars: '10 11 12'}
+          - {name: jobs-06, type: jobs, stars: '6'}
+          - {name: natural-standard-90, type: campaign, accuracy: '.9', tag: b, profile: standard, effect: none, bounty: all, candidate: 'no'}
+          - {name: natural-standard-80, type: campaign, accuracy: '.8', tag: c, profile: standard, effect: none, bounty: all, candidate: 'no'}
+          - {name: natural-advanced-100, type: campaign, accuracy: '1', tag: a, profile: advanced, effect: standard, bounty: safe, candidate: 'yes'}
+    env:
+      RESULTS: ${{ runner.temp }}/audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin approved measurement baseline and optional isolated fix
+        shell: bash
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RESULTS"
+          git rev-parse HEAD > "$RESULTS/harness-commit.txt"
+          git rev-parse 'HEAD:data' 'HEAD:game/js' > "$RESULTS/baseline-trees.txt"
+          if [ "$CANDIDATE" = yes ]; then
+            base=5f431d1c5219b7d1bbbbd1a8bd46578279adc9ce
+            fix=a873b8c0b3cba1ecf5d863028b55fbd1d23ecea7
+            git fetch --no-tags --depth=1 origin "$base" "$fix"
+            test "$(git rev-parse HEAD:data)" = "$(git rev-parse "$base:data")"
+            test "$(git rev-parse HEAD:game/js)" = "$(git rev-parse "$base:game/js")"
+            git diff --name-only "$base" "$fix" -- game/js > "$RESULTS/candidate-production-paths.txt"
+            while IFS= read -r file; do
+              test -n "$file"
+              git diff --quiet "$base" HEAD -- "$file"
+              git checkout "$fix" -- "$file"
+            done < "$RESULTS/candidate-production-paths.txt"
+            git -c user.name="Audit runner" -c user.email="audit@example.invalid" commit -m "Isolated measurement of #1041 production paths"
+            test "$(git rev-parse HEAD:game/js)" = "$(git rev-parse "$fix:game/js")"
+            printf '%s\n' "$fix" > "$RESULTS/candidate-source.txt"
+          fi
+          git rev-parse HEAD > "$RESULTS/engine-commit.txt"
+          git rev-parse 'HEAD:data' 'HEAD:game/js' 'HEAD:game/verification' > "$RESULTS/engine-trees.txt"
+          node --version > "$RESULTS/node.txt"
+      - name: Matched representative battle engine measurements
+        if: matrix.type == 'battles' || matrix.type == 'jobs'
+        shell: bash
+        env:
+          STARS: ${{ matrix.stars }}
+          TYPE: ${{ matrix.type }}
+        run: |
+          set -euo pipefail
+          if [ "$TYPE" = jobs ]; then modes=jobs; else modes="matched gear roles"; fi
+          for mode in $modes; do
+            mkdir -p "$RESULTS/$mode"
+            export MODE="$mode" OUT="$RESULTS/$mode/battles.jsonl" KITS="$RESULTS/$mode/teams.jsonl"
+            export DRAWS=2 ACCURACIES=1,.9,.8 ROLE_SITES=2
+            if [ "$mode" = jobs ]; then export DRAWS=1; fi
+            timeout --signal=TERM 55m node game/verification/phase-bf/native-comparison.mjs $STARS 2>&1 | tee "$RESULTS/$mode/run.log"
+            echo complete > "$RESULTS/$mode/finished"
+          done
+      - name: Real acquisition campaign
+        if: matrix.type == 'campaign'
+        shell: bash
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+          TAG: ${{ matrix.tag }}
+          PROFILE: ${{ matrix.profile }}
+          EFFECTS: ${{ matrix.effect }}
+          BOUNTY_POLICY: ${{ matrix.bounty }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RESULTS/campaign"
+          export BASE_SHA="$(git rev-parse HEAD)" PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 MAX_TRIPS=220 STOP_TARGET=map20-main FOCUS=auto ROUTE_CAP=12
+          export CHECKPOINT="$RESULTS/campaign/checkpoint.json" ARENA_CHECKPOINT_DIR="$RESULTS/campaign/arena-checkpoints"
+          timeout --signal=TERM 145m node game/verification/magic-b7/campaign.mjs "$ACCURACY" "$TAG" > "$RESULTS/campaign/campaign.jsonl" 2> "$RESULTS/campaign/run.log"
+          echo complete > "$RESULTS/campaign/finished"
+      - name: Earned arena replay (not grant-fixture)
+        if: matrix.type == 'campaign' && always()
+        shell: bash
+        env:
+          ACCURACY: ${{ matrix.accuracy }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RESULTS/campaign/checkpoint.json" ]; then exit 0; fi
+          mkdir -p "$RESULTS/arena"
+          export BASE_SHA="$(git rev-parse HEAD)" ARENA_ACCURACIES="$ACCURACY" ARENA_TRIALS=1 ARENA_RETRIES=2
+          timeout --signal=TERM 25m node game/verification/night-audit-current/earned-arena.mjs "$RESULTS/campaign/checkpoint.json" > "$RESULTS/arena/battles.jsonl" 2> "$RESULTS/arena/run.log"
+          echo complete > "$RESULTS/arena/finished"
+      - name: Summarize measured rows and check anomalies
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections,glob,json,os,statistics,math
+          root=os.environ['RESULTS']
+          groups = {}
+          anomalies=[]
+          for p in sorted(glob.glob(root+'/**/battles.jsonl',recursive=True)):
+              data=[json.loads(l) for l in open(p) if l.strip()]
+              name=os.path.relpath(p,root)
+              cells=collections.defaultdict(list)
+              for r in data:
+                  if r.get('type','arena') != 'arena': continue
+                  if 'outcome' not in r: continue
+                  key=(r.get('star',r.get('rank')),r.get('mode'),r.get('role',r.get('kind')),r.get('accuracy'))
+                  cells[str(key)].append(r)
+                  if r.get('blocked',0) or r.get('outcome')=='timeout': anomalies.append([name,r.get('star'),r.get('mode'),r.get('role'),r.get('seed'),r.get('blocked'),r.get('outcome')])
+              rows=[]
+              for k,v in cells.items():
+                  n=len(v);w=sum(x['outcome']=='win' for x in v)
+                  p0=w/n;z=1.96;den=1+z*z/n;mid=(p0+z*z/(2*n))/den;half=z*math.sqrt(p0*(1-p0)/n+z*z/(4*n*n))/den
+                  avg=lambda f:round(statistics.mean(x.get(f) or 0 for x in v),2)
+                  rows.append(dict(key=k,n=n,w=w,ci=[round(max(0,mid-half),4),round(min(1,mid+half),4)],avgQ=avg('questions'),avgRounds=avg('rounds'),avgMP=avg('mpSpent'),avgIncoming=avg('incoming'),avgOutgoing=avg('outgoing'),avgKO=avg('knockouts'),avgEnemyActions=avg('enemyActions')))
+              groups[name]=rows
+              print(name,len(data),"rows; outcomes",dict(collections.Counter(r.get('outcome','unavailable') for r in data)))
+          for p in glob.glob(root+'/campaign/campaign.jsonl'):
+              a=[json.loads(l) for l in open(p) if l.strip()];tr=[x for x in a if x.get('type')=='trip']
+              if tr:
+                  x=tr[-1]
+                  groups['campaign']=dict(trips=len(tr),outcomes=dict(collections.Counter(t['outcome'] for t in tr)),maxAttempted=max(t['star'] for t in tr),finalBossStar=x.get('finalBossStar'),lv=x.get('lvs'),questions=sum(t.get('q',0) for t in tr),gold=x.get('gold'),gearReturned=sum(t.get('retainedGear',0) for t in tr),crafts=sum(t.get('spentTown',{}).get('magicCrafted',0) for t in tr),summary=any(r.get('type')=='summary' for r in a))
+                  print('campaign',groups['campaign'])
+          with open(root+'/summary.json','w') as f: json.dump(dict(groups=groups,anomalies=anomalies),f,ensure_ascii=False,indent=2)
+          print('anomalies',len(anomalies))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-audit-${{ matrix.name }}
+          path: ${{ env.RESULTS }}
+          retention-days: 30
+          if-no-files-found: error
