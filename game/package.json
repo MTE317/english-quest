@@ -4,6 +4,7 @@
   "type": "module",
   "description": "ビルドは不要。このファイルは node --test でテストを動かすためだけにある",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:public": "node --test tests/public-release.test.js tests/fixed-public-save-cutover.test.js tests/fixed-equipment-live-loader.test.js tests/fixed-gear-card.test.js tests/stone-view.test.js"
   }
 }

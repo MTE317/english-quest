@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
 import { FIXED_EQUIPMENT_SCHEMA } from '../js/fixed-equipment.js';
 import { fixedGearView } from '../js/ui/fixed-equipment-bridge.js';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../js/ui/fixed-gear-card.js';
@@ -9,7 +9,7 @@ import { fixedGearDefinition } from '../js/fixed-equipment-combat.js';
 import { createLootIcons } from '../js/ui/victory-view.js';
 import { fixedCatalogView, fixedStorageView } from '../js/ui/new-equipment-view.js';
 
-const data = await loadLiveData({fixedEquipmentPublicRelease:true});
+const data = await loadPublicGameData();
 const gear = (id, quality=1, uid=1) => ({id,uid,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
 class TestNode {
   constructor(text='') { this.text=text; this.attrs={}; this.children=[]; }
