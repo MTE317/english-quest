@@ -49,6 +49,25 @@ test('公開JSは現行HTMLから到達し、旧交換モジュール・旧訓�
   assert.doesNotMatch(css,/\.training-/);
 });
 
+test('公開HTMLとCSSから参照するスタイル・ローカル画像が存在する', async () => {
+  const sheets = new Set();
+  for (const name of (await readdir(gameRoot)).filter(name => name.endsWith('.html'))) {
+    const html = await readFile(resolve(gameRoot,name), 'utf8');
+    for (const match of html.matchAll(/<link[^>]*\brel=["']stylesheet["'][^>]*\bhref=["'](css\/[^"'?]+)(?:\?[^"']*)?["']/g)) {
+      const sheet = resolve(gameRoot,match[1]);
+      assert.ok(existsSync(sheet), name + ': ' + match[1]);
+      sheets.add(sheet);
+    }
+  }
+  assert.ok(sheets.has(resolve(gameRoot,'css/style.css')));
+  for (const path of sheets) {
+    const css = await readFile(path,'utf8');
+    for (const match of css.matchAll(/url\(\s*["']?(\.{1,2}\/[^"'\s)?]+)(?:\?[^"'\s)]*)?["']?\s*\)/g)) {
+      assert.ok(existsSync(resolve(dirname(path),match[1])), path + ': ' + match[1]);
+    }
+  }
+});
+
 test('世界依存表と上位装備を独立取得し、重い表の完了待ちをしない', async t => {
   const requested=[];
   const pairs=[['world_map20.json','world_enemy_redesign.json'],['star2_equipment_trial.json','upper_equipment.json']];

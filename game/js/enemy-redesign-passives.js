@@ -10,7 +10,6 @@ const live = e => e?.hp > 0 && !e.statuses?.petrify && !e.fled && !e.redesignRet
 const modifier = (e,k) => e.statuses?.[k];
 const canAct = e => live(e) && !['sleep','freeze','petrify','stun','paralysis','confusion','charm'].some(id => modifier(e,id));
 const clamp = (x,a,c) => Math.max(a,Math.min(c,x));
-const ids = e => e.redesignPassives?.map(p=>p.id) ?? [];
 const ratio = e => e.hp/e.maxHp;
 const used = (e,id) => e.redesignPassiveState?.used?.[id] ?? 0;
 const last = (e,id) => e.redesignPassiveState?.round?.[id] ?? -Infinity;

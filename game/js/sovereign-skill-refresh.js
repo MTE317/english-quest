@@ -3,7 +3,6 @@ export const sovereignRule=s=>s?.effect?.rules?.sovereign;
 export const sovereignTarget=s=>({self:'self',ally:'ally',party:'allies'}[sovereignRule(s)?.target]);
 export const sovereignValue=(passives,key)=>passives.reduce((n,p)=>n+(p.sovereign_passive?.[key]??0),0);
 export const sovereignMax=(passives,key)=>Math.max(0,...passives.map(p=>p.sovereign_passive?.[key]??0));
-export const sovereignPhysical=el=>['slash','pierce','blunt'].includes(el);
 export const sovereignMagic=s=>s?.kind==='attack' && s.effect?.base==='mag'
   && !s.effect?.rules?.proxy_attack && !s.effect?.tags?.some(t=>['followup','reaction','trap'].includes(t));
 export const sovereignWeapon=s=>!s||s.kind==='attack'&&s.effect?.base==='weapon'
