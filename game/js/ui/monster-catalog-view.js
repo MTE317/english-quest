@@ -24,6 +24,28 @@ import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actio
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
+// Row order in monster-types.png differs from the monster type master.
+const typeSprites = [
+  'amorphous', 'beast', 'humanoid', 'bird', 'insect', 'spirit',
+  'plant', 'undead', 'ghost', 'golem', 'giant', 'aquatic',
+  'demon', 'machine', 'fairy', 'dragon', 'aberration', 'divine_beast',
+];
+
+function typeIcons(data, types) {
+  if (!types.length) return null;
+  return el('span', { class:'catalog-types', 'aria-hidden':'true' }, types.map(id => {
+    const index = typeSprites.indexOf(id);
+    if (index < 0) return null;
+    return el('span', { class:'catalog-type', 'data-monster-type':id,
+      title:data.monsterTypes.get(id)?.name ?? id,
+      style:`background-position:${(index % 6) * 20}% ${Math.floor(index / 6) * 50}%` });
+  }));
+}
+
+function catalogTitle(data, monster, known) {
+  return el('h2', {class:'catalog-monster-title'}, monster.name, known.types && typeIcons(data, monster.types));
+}
+
 function catalogPortrait(monster, size = 48) {
   const portrait = el('span', { class: 'shop-item-icon monster-catalog-icon', 'aria-hidden': 'true' });
   const src = monster ? monsterSpriteUrl(monster.id) : undefined;
@@ -95,7 +117,7 @@ function rareDetail(data,game,monster,dungeonId) {
       el('h4',{},'討伐報酬'),known.drops?[prize,fixedEquipmentRun(game)?null:stoneProfileView(data,id,true)]:locked('drops'))];
   });
   return [
-    el('header',{},catalogPortrait(monster,64),el('div',{},el('h2',{},monster.name),
+    el('header',{},catalogPortrait(monster,64),el('div',{},catalogTitle(data,monster,known),
       note(known.types?'希少種・'+(data.monsterTypes.get(monster.type)?.name??monster.type):'希少種'))),
     el('div',{class:'catalog-detail-body'},
       section('遭遇記録',pairs([['遭遇',book.rareEncounters?.[id]??0],['討伐',count],['逃走',book.rareEscapes?.[id]??0]]),
@@ -205,7 +227,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   }
   draw(sites[0]);
   return [
-    el('header',{},catalogPortrait(monster,64),el('div',{},el('h2',{},monster.name),
+    el('header',{},catalogPortrait(monster,64),el('div',{},catalogTitle(data,monster,known),
       el('p',{class:'small muted'},'討伐 '+count+'体'+(showKind&&monster.isBoss?'・ボス':'')))),
     el('div',{class:'catalog-progress'},el('progress',{max:5,value:Math.min(5,count),'aria-label':'討伐による図鑑解放進捗'}),
       el('span',{},'討伐解放 '+Math.min(5,count)+'/5')),
@@ -267,10 +289,15 @@ export function monsterCatalogView(data, game, state) {
     buttons.clear();
     render(grid,window.map(monster=>{
       const seen=encountered.has(monster.id);
+      const count=game.catalog?.defeats?.[monster.id]??0;
+      const types=seen && monsterUnlocks(monster,count).types ? monster.types : [];
+      const typeLabel=types.map(id=>'・'+(data.monsterTypes.get(id)?.name??id)).join('');
+      const portrait=catalogPortrait(seen?monster:null);
       const button=el('button',{type:'button',class:'shop-slot',disabled:!seen,
         'aria-pressed':String(selected?.id===monster.id),
-        'aria-label':seen?`${monster.name}・討伐${game.catalog?.defeats?.[monster.id]??0}体`:'未発見のモンスター',
-        onclick:()=>select(monster)},catalogPortrait(seen?monster:null),
+        'aria-label':seen?`${monster.name}・討伐${count}体${typeLabel}`:'未発見のモンスター',
+        onclick:()=>select(monster)},types.length
+          ? el('span',{class:'catalog-portrait-row'},portrait,typeIcons(data,types)) : portrait,
         el('span',{class:'shop-slot-name'},seen?monster.name:'未発見'));
       buttons.set(monster.id,button);
       return button;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { enemySpriteUrl, monsterSpriteUrl } from '../js/ui/enemy-sprite.js';
@@ -61,4 +61,26 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
   images[0].listeners.error();
   assert.equal(portrait.textContent, '？');
   assert.equal(portrait.children.length, 0);
+
+  const types = list => list.map(n=>n.attrs['data-monster-type']).filter(Boolean);
+  assert.deepEqual(types(nodes), []); // Seen, not yet defeated.
+  const atlas = readFileSync(new URL('../art/items/monster-types.png', import.meta.url));
+  assert.deepEqual([atlas.readUInt32BE(16),atlas.readUInt32BE(20)], [192,96]);
+  const monsters = catalogMonsters(data);
+  const sample = new Set([...data.monsterTypes.keys()].map(id=>monsters.find(m=>m.types.includes(id))));
+  sample.add(monsters.find(m=>m.types.length===2));
+  sample.add(monsters.find(m=>m.isRare));
+  const positions = new Set();
+  for (const m of sample) {
+    const book = {monsters:[m.id], defeats:{[m.id]:1}};
+    const all = descendants(monsterCatalogView(data, {catalog:book}, {}));
+    assert.deepEqual(types(all), [...m.types,...m.types], m.name);
+    const button = all.find(n=>n.attrs['aria-pressed']==='true' && n.tag==='button');
+    for (const n of all.filter(n=>n.attrs['data-monster-type'])) {
+      assert.ok(button.attrs['aria-label'].includes(n.attrs.title));
+      positions.add(n.attrs.style);
+      if (n.attrs['data-monster-type']==='giant') assert.equal(n.attrs.style,'background-position:80% 50%');
+    }
+  }
+  assert.equal(positions.size,18);
 });

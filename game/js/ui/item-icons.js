@@ -107,14 +107,16 @@ export const MATERIAL_SPRITES = Object.freeze([
 ]);
 export const MATERIAL_ATLAS_ROWS = Math.ceil(MATERIAL_SPRITES.length / MATERIAL_ATLAS_COLUMNS);
 const materialAtlas = new URL('../../art/items/material-icons.png?v=material-detail-1', import.meta.url);
+const coreAtlas = new URL('../../art/items/magic-cores.png', import.meta.url);
+const coreSprites = ['ms_core_low', 'ms_core_mid', 'ms_core_high'];
 export function spriteIcon(key, className = 'equipment-icon') {
-  const materialIndex = MATERIAL_SPRITES.indexOf(key);
-  const isMaterial = materialIndex >= 0;
-  const index = isMaterial ? materialIndex : ITEM_SPRITES.indexOf(key);
+  const [sheet, keys, columns, rows] = coreSprites.includes(key)
+    ? [coreAtlas, coreSprites, 3, 1]
+    : MATERIAL_SPRITES.includes(key)
+      ? [materialAtlas, MATERIAL_SPRITES, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS]
+      : [atlas, ITEM_SPRITES, 8, 6];
+  const index = keys.indexOf(key);
   if (index < 0) return null;
-  const sheet = isMaterial ? materialAtlas : atlas;
-  const columns = isMaterial ? MATERIAL_ATLAS_COLUMNS : 8;
-  const rows = isMaterial ? MATERIAL_ATLAS_ROWS : 6;
   return el('span', {
     class: className + ' item-pixel-icon',
     'data-item-icon': key,
@@ -137,7 +139,7 @@ export const itemIcon = item => spriteIcon(itemIconKey(item));
 export function materialIconKey(material, fallbackId = '') {
   const id = typeof material === 'string' ? material : material?.id ?? fallbackId;
   if (id === 'enchant_powder') return 'powder';
-  if (MATERIAL_SPRITES.includes(id)) return id;
+  if (coreSprites.includes(id) || MATERIAL_SPRITES.includes(id)) return id;
   const imprint = id.replace(/_(low|mid|high)$/, '');
   if (id.startsWith('imprint_stone_') && MATERIAL_SPRITES.includes(imprint)) return imprint;
   if (id.startsWith('ms_core_') || id.startsWith('ms_catalyst_')) return 'equipment-magic-stone';
