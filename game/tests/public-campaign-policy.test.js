@@ -56,7 +56,8 @@ test('公開版の追加効果だけを既存素材・残金で見積り、出�
  const before=session.game.gold;
  startRun(d,session,{dungeonId:node.id,stoneId:'00',seed:1,worldStoneId:d.worldRoutes.startStone,
    adventureSelection:result.chosen,adventureQuote:result.quote,equipmentFocus:focus});
- assert.deepEqual(session.run.equipmentFocus,focus);
+ assert.equal(session.run.equipmentFocus,undefined);
+ assert.equal(session.run.fixedEquipmentDropSite.focus,undefined);
  assert.equal(session.game.gold,before-result.quote.gold-d.worldRoutes.expeditionFee);
  assert.equal(session.game.storage.materials[required.id]??0,0);
  assert.equal(session.game.storage.materials[bounty.id]??0,0);

@@ -1,5 +1,5 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=enemy-redesign-runtime-3';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=exploration-icons-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=enemy-redesign-runtime-3';

@@ -207,6 +207,7 @@ button.adventure-v4-row:not(:disabled):hover {background:#1d3150;border-color:#7
 .adventure-v4-icon[data-tone='search'] {background:#3d2e4d}
 .adventure-v4-icon[data-tone='combat'] {background:#203c55}
 .adventure-v4-icon .item-pixel-icon {zoom:.875}
+.adventure-exploration-icon {display:block;width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
 .adventure-v4-meta {display:grid;justify-items:end;gap:3px;white-space:nowrap}
 .adventure-v4-state {
   padding:2px 5px;border-radius:4px;background:#23364f;color:#d7e4f6;

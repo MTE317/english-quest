@@ -287,6 +287,30 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   assert.equal(await page.getByLabel('装備の種類',{exact:true}).count(),0);
   assert.equal(await page.getByLabel('装備の詳細',{exact:true}).count(),0);
   assert.equal(await page.getByText('装備ドロップの絞り込み',{exact:true}).count(),0);
+  // Render the same production departure and field panels using a non-persisted selection.
+  await page.evaluate(async ({key})=>{
+    const {loadGameData}=await import('./js/gamedata.js?v=enemy-redesign-runtime-3');
+    const {departureAdventureV4,fieldAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=exploration-icons-1');
+    const data=await loadGameData({includeFixedEquipmentCatalog:true});
+    const game=JSON.parse(localStorage.getItem(key)).game;
+    const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+    const entries=[{key:'monster'},{key:'discovery'}];
+    const run={dungeonId:node.id,adventureSiteV4:node.id,adventureEffectsV4:entries,
+      adventureLockedSlotsV4:['combat','combat2'],incense:{}};
+    const session={game,run,readOnly:false};
+    const departure=departureAdventureV4(data,session,node,{adventureSelection:entries},()=>{});
+    const field=fieldAdventureV4(data,session,()=>{});
+    document.querySelector('#view').replaceChildren(departure.panel,field.panel);
+  },{key});
+  for(const [effect,file] of [['monster','monster-search'],['discovery','dungeon-search']]){
+    const icons=page.locator(`#view img[data-exploration-icon="${effect}"]`);
+    assert.equal(await icons.count(),2);
+    for(const icon of await icons.all()){
+      await icon.evaluate(img=>img.decode());
+      assert.ok(await icon.evaluate((img,file)=>img.naturalWidth===32&&img.naturalHeight===32&&
+        img.width===32&&img.height===32&&img.src.endsWith('/'+file+'.png'),file));
+    }
+  }
   await overflow();
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');
