@@ -77,12 +77,14 @@ test('a weapon change cannot silently return an incompatible item',()=>{
   assert.deepEqual(game,before);
 });
 
-test('exact final gear validation blocks tampering, excessive level, locked slots, duplicate series, foreign instances',()=>{
+test('final gear validation permits higher stars and blocks tampering, locked slots, duplicate series and foreign instances',()=>{
   const {game,m}=setup();
   const candidate=grant(game,m.equip.weapon.id,3);
-  const high=grant(game,c.atStar(12).find(x=>x.category==='weapon').id);
+  const high=grant(game,c.atStar(12).find(x=>x.series===c.get(m.equip.weapon.id).series).id);
   const base=proposal(game,m,{mode:'equipment'});
-  assert.throws(()=>previewRecommendedLoadout(data,game,{...base,equipment:{...ids(m),weapon:high.uid}}),/必要Lv/);
+  const {draft}=previewRecommendedLoadout(data,game,{...base,equipment:{...ids(m),weapon:high.uid}});
+  assert.equal(draft.party[0].equip.weapon.uid,high.uid);
+  assert.notEqual(m.equip.weapon.uid,high.uid);
   assert.throws(()=>previewRecommendedLoadout(data,game,{...base,equipment:{...ids(m),weapon:game.party[1].equip.weapon.uid}}),/所持品/);
   assert.throws(()=>previewRecommendedLoadout(data,game,{...base,equipment:{...ids(m),weapon:0}}),/所持品/);
   m.equipmentLocks={weapon:true};
