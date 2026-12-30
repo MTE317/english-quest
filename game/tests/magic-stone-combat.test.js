@@ -135,3 +135,30 @@ test('封動 snapshots the individual target once, retains a successful break th
     assert.equal(bonus(snapshot()),.27);
   }
 });
+
+test('一致強化は固有成分だけに上限を適用し、変換分と武器由来分を除く',()=>{
+  const fields={elements:['slash','fire'],fixedElements:['fire']};
+  const component={el:'fire',enemyTypes:['beast'],base:'weapon',kind:'phys'};
+  const extra=(r,plan)=>plan.shares.get('fire')*stoneComponentBonus(r,plan,component);
+  for(const [rank,bonus] of [['low',.05],['mid',.11],['high',.17]]){
+    const item=stone('gem_blade_elem_fire_'+rank),r=root('V2-berserker-A06',item);
+    const plan=convert(r,fields);
+    approx(extra(r,plan),.5*bonus);
+    approx(plan.shares.get('fire'),.5+.5*item.value/100);
+    const other=convert(r,{elements:['slash','ice'],fixedElements:['ice']});
+    approx(extra(r,other),0);
+    for(const flag of ['temporary','legacyElement','offhand'])
+      assert.equal(convert(r,{...fields,[flag]:true}).matching,null);
+    const overlap=convert(r,{elements:['fire'],fixedElements:['fire'],elementShares:new Map([['fire',1]])});
+    assert.equal(overlap.converted,false);
+    approx(stoneComponentBonus(r,overlap,component),.5*bonus);
+  }
+  const three=root('V2-spellblade-A09',fire);
+  approx(extra(three,convert(three,{elements:['slash','fire','ice','thunder'],
+    fixedElements:['fire','ice','thunder'],basicShares:new Map([['slash',.5],['fire',1/6],['ice',1/6],['thunder',1/6]])})),.17/6);
+  // Deliberate over-budget pair to exercise the component cap independently.
+  const capped=root('V2-berserker-A06',fire,stone('gem_blade_race_beast_high'));
+  approx(extra(capped,convert(capped,fields)),.5*.35+.3*.27);
+  const magic=root('V2-black_mage-A01',fire);
+  approx(stoneComponentBonus(magic,convert(magic,{base:'mag',kind:'mag',elements:['fire']}),component),.17);
+});
