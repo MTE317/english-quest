@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../js/game-state.js';
+import { GameSession } from '../js/save.js';
+import { startRun, seededRng } from '../js/dungeon.js';
+import { makeEnemy } from '../js/battle.js';
+import { rollBattleLoot } from '../js/loot.js';
+import { MemoryStorage } from './helpers.js';
+
+const data = await loadPublicGameData();
+const oldFields = {
+  dropLineupGeneration: 1, namedDropGeneration: 1, mndAffixGeneration: 1,
+  onHitAffixGeneration: 1, ordinaryRarityWeights: [...data.balance.loot_refresh.rarityFirst.ordinaryWeights],
+};
+
+function depart() {
+  const session = new GameSession({storage:new MemoryStorage()});
+  assert.ok(session.startNew(createNewGame(data, defaultPartySpecs(data))));
+  startRun(data, session, {dungeonId:'map1_grassland', worldStoneId:data.worldRoutes.startStone, seed:117});
+  return session;
+}
+
+function settle(session, enemies, oldSave = false) {
+  const game = structuredClone(session.game), run = structuredClone(session.run);
+  // 旧抽選条件に依存すれば、結果がたまたま同じでも失敗させる。
+  if (!oldSave) for (const key of Object.keys(oldFields)) {
+    Object.defineProperty(run, key, {get() { throw Error('旧装備条件への参照 ' + key); }});
+  }
+  const next = game.nextUid;
+  const loot = rollBattleLoot(data, game, run.dungeonId, 1, enemies, seededRng(run), {
+    ruleSnapshot:run, equipmentRng:seededRng(run,'fixedEquipmentRng'), magicRng:seededRng(run,'magicStoneRewardRng'),
+  });
+  assert.equal(game.nextUid, next + loot.gear.length);
+  return {loot, rng:run.rng, equipment:run.fixedEquipmentRng, magic:run.magicStoneRewardRng, next:game.nextUid};
+}
+
+test('固定装備の新規遠征は旧抽選値を保存しない。既存遠征に値が残っても報酬・乱数・UIDは一致する', () => {
+  const session = depart();
+  for (const key of Object.keys(oldFields)) assert.ok(!Object.hasOwn(session.run,key),key);
+  assert.equal(session.run.affixDesignVersion,4);
+  assert.equal(session.run.dropRarityGeneration,1);
+  assert.equal(session.run.adventureStonesV3,true);
+  const defeated = {...makeEnemy(data,'slime',{lv:1}), hp:0};
+  const expected = settle(session, [defeated]);
+  Object.assign(session.run, oldFields);
+  assert.ok(session.save());
+  const loaded = new GameSession({storage:session.storage});
+  assert.equal(loaded.loadStatus,'ok');
+  normalizeSessionGame(data,loaded);
+  assert.deepEqual(settle(loaded,[defeated],true), expected);
+});
+
+test('撃破と石化で装備・素材の精算は同一。逃走・未撃破は装備対象外で希少種の追加装備は撃破時のみ', () => {
+  const session = depart();
+  const enemy = {...makeEnemy(data,'slime',{lv:1}), hp:0};
+  const win = settle(session,[enemy]);
+  assert.ok(win.loot.gear.length > 0);
+  assert.deepEqual(settle(session,[{...enemy,hp:1,statuses:{petrify:1}}]),win);
+  for (const patch of [{fled:true},{hp:1},{fled:true,hp:1,statuses:{petrify:1}}]) {
+    const result = settle(session,[{...enemy,...patch}]);
+    assert.deepEqual(result.loot.gear,[]);
+    assert.equal(result.equipment,session.run.fixedEquipmentRng);
+  }
+  const rare = {...enemy,rare:{reward:'equipment'}};
+  assert.equal(settle(session,[enemy,rare]).loot.gear.length,win.loot.gear.length+3);
+  assert.deepEqual(settle(session,[enemy,{...rare,fled:true}]).loot.gear,win.loot.gear);
+});
