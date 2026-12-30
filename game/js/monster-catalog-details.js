@@ -49,7 +49,7 @@ export function catalogEnemyProfiles(data, monster, site) {
     if (!fixed && !enemy.boss && !enemy.bounty) {
       enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
     }
-    const run={...rules,dungeonId:site.id,floor};
+    const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,dungeonId:site.id,floor};
     applyEnemyTacticsForRun(run,[enemy]);
     applyScopedBossBasicAttacks(run,[enemy]);
     const skills=enemy.skillProfile?.skills??[];

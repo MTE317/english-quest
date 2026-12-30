@@ -38,6 +38,7 @@ export function installEncounterStatPreview(data, config) {
 export function pinEnemyStatPreview(data,run) {
   // 装備差は敵能力版と独立。旧遠征には出発当時の★1〜3のルールを残す。
   if (data.encounterStatPreview?.combat) run.gearGapVersion = 1;
+  if (data.currentBattleOnly && data.fixedEquipmentPublicRelease) run.enemyProfileRevision=1;
   const active=data.encounterStatPreview?.active;
   if (active && Object.keys(active).length) run.enemyStatRevisions={...active};
 }
@@ -65,7 +66,7 @@ export function pinEnemyStatsForSite(data, run, node) {
 }
 
 export function encounterStatsForRun(data, run) {
-  data = { ...data, gearGapVersion: run?.gearGapVersion };
+  data = { ...data, gearGapVersion: run?.gearGapVersion, enemyProfileRevision:run?.enemyProfileRevision };
   if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined, encounterCombatByStar:undefined} : data;
   const tables=new Map(), combat=new Map();
   const selected = {...run.enemyStatRevisions};

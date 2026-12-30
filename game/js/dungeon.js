@@ -1,3 +1,4 @@
+import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
@@ -185,6 +186,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   run.floor = 1;
   run.battleIndex = 0;
   run.route = data.dungeonFloors.filter(row => row.dungeonId === node.id).map(row => ({ ...row }));
+  if(run.enemyProfileRevision===1) run.route.forEach(applyFormationChanges);
   run.state = 'ready';
   run.cleared = false;
   run.bossDefeated = false;
@@ -309,6 +311,7 @@ export function applyScopedBossBasicAttacks(run,enemies) {
       enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:active.targets}:s);
     }
   }
+  if(run.enemyProfileRevision===1) limitGateAttacks(run,enemies);
   return approach;
 }
 
