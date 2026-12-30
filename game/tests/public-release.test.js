@@ -46,7 +46,7 @@ test('公開版のデータで固定装備・魔石・全地域・冒険用の�
       for (const { id } of option) assert.ok(data.materials.has(id), id);
     }
   }
-  assert.equal(paths, 847);
+  assert.equal(paths, 738);
   assert.deepEqual(catalog.activeLearningTypes, ['words']);
   assert.equal(catalog.lexicon.words.length, 1600);
   assert.equal(catalog.phrases.length, 0);

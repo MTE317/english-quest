@@ -48,7 +48,7 @@ test('全★20宝珠の価格・個数・不足時の拒否・3枠決済',()=>{
    const [k,target]=family.split(':'),key={off:'offense',ward:'element_guard',status:'status_guard',bounty:'bounty'}[k];
    if(key==='bounty'&&!ctx.hasBounty)continue;
    const entry={key,...(target?{target}:{})},cost=jewelPayment(star,key,target);
-   assert.equal(cost.count,C.jewelCosts[star-1]+(key==='bounty'?1:0));
+   assert.equal(cost.count,key==='bounty'?3:C.jewelCosts[star-1]);
    assert.throws(()=>quoteAdventureEffectsV4(g,ctx,[entry]),/宝珠/);
    g.storage.materials[cost.id]=cost.count;const q=quoteAdventureEffectsV4(g,ctx,[entry]);
    assert.deepEqual(q.materials,{[cost.id]:cost.count});assert.equal(q.gold,cost.gold);

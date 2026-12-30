@@ -6,7 +6,7 @@
   "expeditionFee": 0,
   "seasonalWeightMultiplier": 3,
   "maxHealersPerBattle": 1,
-  "bountyChance": 0.08,
+  "bountyChance": 0.15,
   "regions": {
     "1": { "name": "リュミナ平原", "stone": "リュミナの転移石" },
     "2": { "name": "ヴェルデン地方", "stone": "ヴェルデンの転移石" },

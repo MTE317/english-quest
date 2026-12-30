@@ -33,6 +33,7 @@ export function adventureContextV4(data,game,siteId) {
   const pool=fixed?[]:dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
   return {star:node.rank,siteId,pool,fixedEquipment:fixed,stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasMonster:materialAActive(data)&&hasExplorationMonsters(data,game,siteId), hasDiscovery:materialAActive(data)&&hasDiscoveryBoost(data,game,node),
+    bountyTargets:fixed&&node.bounties?.length>1?node.bounties.map(b=>b.id):[],
     hasBounty:!node.bounties||node.bounties.length>0};
 }
 export function adventureBand(star) {
@@ -103,7 +104,7 @@ function normalizedSelection(selection,context) {
     if(materialEconomyA&&key==='monster')need(hasMonster,'この地点には未遭遇・未討伐の対象がいません。');
     const target=entry.target&&typeof entry.target==='object'?{category:entry.target.category,
       ...(entry.target.kind===undefined?{}:{kind:entry.target.kind}),...(entry.target.part===undefined?{}:{part:entry.target.part})}:entry.target;
-    if(['rarity','bounty','monster','discovery','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
+    if(['rarity','monster','discovery','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
     const exclusive=['search','precise'].includes(key)?'search':(['element_guard','status_guard'].includes(key)?key+':'+target:key);
     need(!unique.has(exclusive),'同じ冒険追加効果を重複して選択できません。');unique.add(exclusive);
     let options=[],mana=1,crystal=0;
@@ -113,7 +114,11 @@ function normalizedSelection(selection,context) {
       options=design.targets[target].essences;
     }else if(key==='rarity'){need(cleared,'レアリティ上昇は踏破済みの地点で使用できます。');mana=0;crystal=STAR_LUCK_COSTS[band];}
     else{
-      if(key==='bounty')need(hasBounty,'この地点には対象の賞金首がいません。');
+      if(key==='bounty'){
+        need(hasBounty,'この地点には対象の賞金首がいません。');
+        need(target===undefined||(context.fixedEquipment&&context.bountyTargets?.includes(target)),
+          'この地点では指定した賞金首を選べません。');
+      }
       if(key==='offense')need(['physical','magic','weakness'].includes(target),'攻勢の対象が不正です。');
       if(key==='status_guard')need(own(design.statusGroups,target),'状態異常結界の対象が不正です。');
       if(key==='element_guard')need(own(design.otherEffects.element_guard,target),'属性結界の対象が不正です。');

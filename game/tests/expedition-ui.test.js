@@ -200,20 +200,20 @@ test('遭遇の異なる2種類も併用でき、賞金首の使用済み枠も�
   assert.equal(s.run.incense.combat3.key,'eres:fire');
 });
 
-test('賞金首の香は全等級＋70pt、通常8%は不変、全対象地点で78%・補正上限80%',()=>{
+test('賞金首の香は全等級＋70pt、通常15%、全対象地点で上限80%',()=>{
   const game={party:[]};
   const nodes=data.worldRoutes.nodes.filter(n=>n.bounties?.length);
   assert.ok(nodes.length>0);
-  assert.equal(data.worldRoutes.bountyChance,.08);
+  assert.equal(data.worldRoutes.bountyChance,.15);
   for(const node of nodes){
     const grade=node.rank<=2?1:node.rank<=4?2:node.rank<=8?3:4;
     const value=data.items.get('bounty_lure_g'+grade).value;
     assert.equal(value,70);
-    assert.equal(bountyProbability(data,game,node.id,false,false,data.worldRoutes.bountyChance),.08);
-    assert.ok(Math.abs(bountyProbability(data,game,node.id,false,value,data.worldRoutes.bountyChance)-.78)<1e-12);
+    assert.equal(bountyProbability(data,game,node.id,false,false,data.worldRoutes.bountyChance),.15);
+    assert.ok(Math.abs(bountyProbability(data,game,node.id,false,value,data.worldRoutes.bountyChance)-.8)<1e-12);
     assert.equal(bountyProbability(data,game,node.id,false,100,data.worldRoutes.bountyChance),.8);
     // 100 equally spaced draws, independent of the placement draw.
-    for(const [lure,expected] of [[false,8],[value,78]]){
+    for(const [lure,expected] of [[false,15],[value,80]]){
       let offers=0;
       for(let i=0;i<100;i++){
         let first=true;
@@ -236,7 +236,7 @@ test('出発時に賞金首の香の値を実抽選に使用し、消費・遭�
   assert.equal(s.run.alchemySlots.combat.used,true);
   assert.equal(s.game.items.bounty_lure_g1,undefined);
   assert.equal(s.run.bounty.lure,70);
-  assert.ok(s.run.bounty.chance>=.78-1e-12&&s.run.bounty.chance<=.8);
+  assert.equal(s.run.bounty.chance,.8);
   const resumed=new GameSession({storage});
   assert.deepEqual(resumed.run.bounty,s.run.bounty);
   assert.equal(resumed.run.alchemySlots.combat.used,true);

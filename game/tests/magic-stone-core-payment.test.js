@@ -149,7 +149,7 @@ test('all 738 actual recipe IDs and every option: exact, each one short, 1G shor
     assert.equal(q2.maxCraftable,2);assert.equal(q2.affordable,true);
     const d2=planMagicStoneCommand(batch,context,command(batch,query(row.itemId,index,2),q2.quoteToken));
     assert.deepEqual(d2.result.uids,['ms:1','ms:2']);assert.deepEqual(d2.nextGame.storage.materials,{});
-    // Main and alternate recipes also work when higher-band raw cores are
+    // The recipe also works when higher-band raw cores are
     // provided entirely from lower-tier holdings, with a remaining fragment.
     const core=option.find(m=>m.id===mid||m.id===high);
     if(core){
@@ -162,5 +162,5 @@ test('all 738 actual recipe IDs and every option: exact, each one short, 1G shor
       assert.deepEqual(convertedResult.nextGame.storage.materials,{[low]:1});
     }
   }
-  console.log('B1 actual recipes/option paths/material shortage paths/lower-only paths:',738,options,missing,lowerOnly);
+  assert.deepEqual({options,missing,lowerOnly},{options:738,missing:2889,lowerOnly:492});
 });

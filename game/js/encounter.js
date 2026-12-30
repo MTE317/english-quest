@@ -38,10 +38,13 @@ export function planBounty(data,game,dungeonId,rng,options={}) {
   if(data.currentBattleOnly)throw Error('現行の賞金首はワールド地点から抽選します。');
   return legacyPlanBounty(data,game,dungeonId,rng,options,bountyProbability);
 }
-export function planWorldBounty(data,game,node,rng,{lure=false,presented=[]}={}) {
+export function planWorldBounty(data,game,node,rng,{lure=false,presented=[],target}={}) {
   if(!data.currentBattleOnly)return legacyPlanWorldBounty(data,game,node,rng,{lure,presented},bountyProbability);
   if(!Array.isArray(node.bounties))throw Error('賞金首の配置が不正です：'+node.id);
-  const options=node.bounties.filter(b=>!presented.includes(b.id));
+  // 探索の対象指定で候補だけを絞る。出現判定と再提示の制限は通常どおり。
+  if(target!==undefined&&(!lure||node.bounties.length<2||!node.bounties.some(b=>b.id===target)))
+    throw Error('賞金首探索の対象が不正です。');
+  const options=node.bounties.filter(b=>!presented.includes(b.id)&&(target===undefined||b.id===target));
   if(!options.length||rng()>=bountyProbability(data,game,node.id,false,lure,data.worldRoutes.bountyChance))return null;
   const option=options.length===1?options[0]:options[Math.floor(rng()*options.length)];
   return {...structuredClone(option),monsterId:option.id,floor:option.floors[Math.floor(rng()*option.floors.length)],battle:0,optional:true};

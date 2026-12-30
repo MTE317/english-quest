@@ -3060,7 +3060,7 @@ export const MATERIAL_A_CONFIG = {
     4,
     4
   ],
-  "bountyJewelExtra": 1,
+  "bountyJewelCost": 3,
   "jewelFeeByStar": [
     110,
     220,
@@ -3192,8 +3192,8 @@ export const MATERIAL_A_CONFIG = {
     "gap5+": 0.25
   },
   "raritySimulation": {
-    "baseBountyChance": 0.08,
-    "bountyLureChance": 0.78,
+    "baseBountyChance": 0.15,
+    "bountyLureChance": 0.80,
     "rareChance": 0.08
   },
   "stoneCosts": [

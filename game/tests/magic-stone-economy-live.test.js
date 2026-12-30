@@ -21,39 +21,30 @@ test('all 738 approved recipe items, 186 live unique sources, all source materia
  assert.equal(MAGIC_STONE_RECIPES.length,738);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,186);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
+ const uniqueMap=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(m=>[m.id,m]));
+ const uses=new Map(), distinct=new Set();
  for(const item of magicStoneCatalog.listItems()){
-  const row=data.magicStoneRecipesV1.get(item.itemId),rank=item.cost,bands=['low','mid','high'].slice(0,rank);
+  const row=data.magicStoneRecipesV1.get(item.itemId),rank=item.cost;
   assert.equal(row.gold,[1500,20000,100000][rank-1]);
-  const uniqueMap=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(m=>[m.id,m]));
-  const coreId='ms_core_'+item.rank,imprintId='ms_imprint_'+item.effectId,catalystId='ms_catalyst_'+item.group;
-  const materialFor=(option,id)=>option.find(m=>m.id===id)?.qty??0;
-  const primary=row.options[0],primaryUnique=primary.filter(m=>uniqueMap.has(m.id));
-  assert.equal(primaryUnique.length,rank);
-  assert.ok(primaryUnique.every(m=>uniqueMap.get(m.id).role!=='bounty'),item.itemId);
-  for(const [optionIndex,opt] of row.options.entries()){
-   assert.equal(materialFor(opt,coreId),[5,15,25][rank-1]);
-   assert.equal(materialFor(opt,imprintId),rank);
-   assert.equal(materialFor(opt,catalystId),item.group==='all'?0:rank);
-   const unique=opt.filter(m=>uniqueMap.has(m.id));
-   assert.equal(unique.length,rank);
-   assert.deepEqual(unique.map(m=>uniqueMap.get(m.id).tier).sort(),[...bands].sort());
-   assert.ok(unique.every(m=>m.qty===1));
-   assert.equal(opt.length,rank+2+(item.group==='all'?0:1));
-   const bounty=unique.filter(m=>uniqueMap.get(m.id).role==='bounty');
-   assert.ok(bounty.length<=1&&(!bounty.length||rank>=2));
-   if(optionIndex>0){
-    if(!bounty.length){
-     assert.equal(rank,3);
-     const early=uniqueMap.get(unique[2].id);
-     assert.equal(early.minStar,['race_beast','phys_slash','phys_blunt'].includes(item.effectId)?10:9);
-     assert.deepEqual(unique.slice(0,2),primaryUnique.slice(0,2));
-    }
-    const primaryIds=new Set(primaryUnique.map(m=>m.id));
-    assert.equal(unique.filter(m=>!primaryIds.has(m.id)).length,1, item.itemId);
-   }
-   for(const m of opt){assert.ok(data.materials.has(m.id));assert.throws(()=>stackSellPrice(data,'material',m.id),/売却できません/);}
-  }
+  assert.equal(row.options.length,1);
+  const [opt]=row.options;
+  const unique=opt.filter(m=>uniqueMap.has(m.id));
+  assert.equal(unique.length,1);
+  const source=uniqueMap.get(unique[0].id);
+  assert.equal(source.tier,item.rank,item.itemId);
+  assert.deepEqual(opt,[
+   {id:'ms_core_'+item.rank,qty:[5,15,25][rank-1]},
+   {id:'ms_imprint_'+item.effectId,qty:rank},
+   ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:Math.min(rank,2)}]),
+   {id:source.id,qty:1}
+  ]);
+  uses.set(source.id,(uses.get(source.id)??0)+1);
+  distinct.add(item.effectId+':'+source.id);
+  for(const m of opt){assert.ok(data.materials.has(m.id));assert.throws(()=>stackSellPrice(data,'material',m.id),/売却できません/);}
  }
+ assert.equal(uses.size,186);
+ assert.equal(distinct.size,738);
+ for(const u of uniqueMap.values())if(u.role==='bounty')assert.equal(uses.get(u.id),1,u.id);
  // #969's 20-row overlay is conditional on missing live encounters.
  for(const [site,id] of [['map4_scorching_ascent','eq3_flame_demon'],['map4_meltcrystal_cavern','eq3_coolant_slime']]){
    const node=data.worldRoutes.nodes.find(n=>n.id===site);let seen=false;
@@ -66,7 +57,7 @@ test('all 123 sites grant fixed clear imprints and correct first/repeat core amo
   const ids=magicSiteImprints(node.id);assert.ok(ids.length>=5&&ids.length<=6,node.id);
   for(const first of [true,false]){
    const rewards=rollClearMaterialA(node.id,node.rank,first,()=>0,undefined,.25,{fixedEquipment:true});
-   assert.equal(rewards[magicCoreId(node.rank)],first?1:[1,4,9][Math.floor((node.rank-1)/4)]);
+   assert.equal(rewards[magicCoreId(node.rank)],first?Math.ceil(node.rank/4):[1,4,9][Math.floor((node.rank-1)/4)]);
    assert.equal(rewards[ids[0]],first?2:1);
    assert.ok(Object.keys(rewards).every(id=>data.materials.has(id)&&!isRetiredFixedMaterial(id)));
   }
