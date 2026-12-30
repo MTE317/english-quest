@@ -8,10 +8,11 @@ import { catalog,jobGrades } from '../js/f2-data.js';
 
 const data=await loadLiveData();
 const additions=[...data.skills.values()].filter(s=>catalog[s.id].extra);
-test('50職と既存850件を維持して32件と属性補完3件を追加',()=>{
+test('50職と既存850件を維持して32件・属性補完3件・STEP4の10件を追加',()=>{
   assert.equal(Object.keys(jobGrades).length,50);
-  assert.equal(data.skills.size,885);
+  assert.equal(data.skills.size,895);
   assert.equal(additions.filter(s=>s.id.endsWith('90')).length,32);
+  assert.equal(additions.filter(s=>catalog[s.id].authored).length,10);
   assert.deepEqual(additions.filter(s=>s.id.endsWith('91')).map(s=>s.name).sort(),['天雷の針','氷葬','祓いの光輪'].sort());
   for(const s of data.skills.values()){
     const p=catalog[s.id];
@@ -53,7 +54,7 @@ function scenario(base){
   }
   return {g,b,a,m,s,act,cast};
 }
-for(const skill of additions.filter(s=>s.kind!=='passive'))test(skill.name+'を選択して発動',()=>{
+for(const skill of additions.filter(s=>s.kind!=='passive'&&!catalog[s.id].authored))test(skill.name+'を選択して発動',()=>{
   const {g,b,a,m,s,cast}=scenario(skill);
   const option=actionOptions(data,g,b,0).skills.find(x=>(x.skill??x).id===s.id)??actionOptions(data,g,b,0).skills[0];
   assert.ok(option&&!option.reason,s.id+' '+option?.reason);
@@ -82,10 +83,10 @@ test('同じ仲間を二度選んだ双葉の癒しはMPを使わず拒否',()=>
   assert.equal(m.mp,500);
 });
 
-test('攻撃231件に命中補正があり、属性補完3件と個別調整を戦闘値に反映',()=>{
-  assert.equal(Object.values(catalog).filter(p=>p.hit).length,231);
+test('攻撃240件に命中補正があり、属性補完3件と個別調整を戦闘値に反映',()=>{
+  assert.equal(Object.values(catalog).filter(p=>p.hit).length,240);
   for(const [id,power,hit,mp]of [
-    ['black_mage-A91',2.55,12,32],['witch-A91',2.7,-10,13],['shrine_maiden-A91',1.35,0,13],
+    ['black_mage-A91',2.55,12,24],['witch-A91',2.7,-10,13],['shrine_maiden-A91',1.35,0,13],
     ['gunner-A09',1.845,-4,6],['berserker-A01',2.85,-15,12],['overlord-A09',3.45,-5,26],
     ['black_mage-A04',1.65,0,18],['summoner-A02',3.663,-10,21],
   ]){

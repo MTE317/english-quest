@@ -54,7 +54,7 @@ test('全職の強化前後に変化を表示し、実際のAP支出・戦闘MP�
     assert.equal(upgradePreview(data,m,s),null);
     assert.deepEqual(s,source);
   }
-  assert.equal(count,2897);
+  assert.equal(count,2937);
 });
 
 test('Lv1比と付与率は別に表示。消費MPはキャラLvと装着中のパッシブを反映', () => {
@@ -177,7 +177,7 @@ test('延長パッシブはLv2から最大MPを増やし、Lv3の強化ととも
 
 test('全50職の詳細は本人の発動時の性能だけを表示し、未習得・習得済みともに保存情報を変更しない', () => {
   assert.equal(new Set(skills.map(s => s.job)).size, 50);
-  assert.equal(skills.length, 885);
+  assert.equal(skills.length, 895);
   const initial = fresh().party[0];
   for (const s of skills) {
     let previous;
@@ -287,7 +287,8 @@ test('一覧と詳細を分け、巡・行動・治療範囲・HP条件を別々
   assert.equal(conditions('shrine_maiden-U01').継続回復の回数, '3回');
   assert.equal(conditions('jester-U01').障壁の持続, '3行動');
   assert.deepEqual(read('white_mage-A10').cures, ['呪い', '魔力漏出', '死の宣告']);
-  assert.match(read('hunter-A03').extra.join(''), /刺突部分だけが30%/);
+  assert.doesNotMatch(read('hunter-A03').extra.join(''), /刺突部分だけが30%|ダメージ.*30%/);
+  assert.match(read('hunter-A04').extra.join(''), /30%強くなる/);
   assert.equal(conditions('puppeteer-A03').防御型の持続, '3行動');
   assert.match(read('puppeteer-A03').extra.join(''), /最大耐久の15%/);
   assert.match(read('puppeteer-A05').extra.join(''), /1回だけ20%軽減.*満タン/);

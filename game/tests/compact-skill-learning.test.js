@@ -20,7 +20,7 @@ test('経験職だけを表示し、現職を先頭にして重複と不明な�
   assert.ok(learningCatalog(data, m, '*').skills.every(s => ['warrior', 'knight'].includes(s.job)));
   assert.equal(learningState(m).kind, 'actions');
   m.visitedJobs = data.jobs.map(j => j.id);
-  assert.equal(learningCatalog(data, m, '*').skills.length, 885);
+  assert.equal(learningCatalog(data, m, '*').skills.length, 895);
 });
 
 test('同じ一覧のまま未習得の必要AP、次の強化AP、MAXへ切り替わる', () => {

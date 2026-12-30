@@ -32,6 +32,16 @@ function installExpandedSkills(data) {
     if (!p.extra) continue;
     const [,job,code]=id.split('-');
     if (!jobs.has(job)) continue;
+    if(p.authored){
+      if(data.skills.has(id))throw Error('追加技能IDの重複: '+id);
+      const {kind,elements,effect:authored,levels}=p.authored;
+      const effect={master:true,retuned:true,additional:true,prerequisites:[],description:p.detail,
+        ...structuredClone(authored),levels:levels.map(effect=>({effect:structuredClone(effect)}))};
+      if(p.power)effect.m=p.power[0];
+      data.skills.set(id,{id,job,kind,isFinal:false,elements:[...elements],skillRefreshVersion:jobs.get(job),
+        effect,path:'通常技能',stage:2});
+      continue;
+    }
     const kind=code.startsWith('P')?'passive':p.power?'attack':supportKinds[job];
     const elements=kind==='attack'?attackElements[job]??[]:[];
     const device=['puppeteer','machinist'].includes(job);
@@ -74,6 +84,13 @@ export function installF2(data) {
       sea_party_weapon:{...s.effect.rules.sea_party_weapon,rate:p.partyWeapon,onKill:p.killWeapon},
     };
     if(p.fixed)s.elements=p.fixed;
+    if(s.id==='V2-pirate-A04'){
+      s.kind='debuff';
+      delete s.effect.st;delete s.effect.status_turns;
+      s.effect.rules={...s.effect.rules,attack_after:{rate:.70,debuff:{def:.15},turns:2}};
+    }
+    if(s.id==='V2-hunter-A07'){s.effect.st=['stun',.30];s.effect.status_turns=1;}
+    if(s.id==='V2-necromancer-A06'){s.effect.st=['weaken',.75];s.effect.status_turns=3;}
     if(s.id==='V2-bard-A08')s.elements=['earth'];
   }
 }
@@ -100,6 +117,22 @@ export function resolveF2(s,level){
     r.next_damage={...scope,rate:rates[k],voluntaryOnly:true};
   }
   if(p.arcanaPrep)r.arcana_prep={kind:p.arcanaPrep.kind,m:p.arcanaPrep.multipliers[k]};
+  if(j==='V2-hunter-A07'){e.st=['stun',.30];e.status_turns=1;}
+  if(j==='V2-necromancer-A06'){e.st=['weaken',.75];e.status_turns=3;}
+  if(j==='V2-hunter-P03'){
+    delete r.condition_damage;
+    r.bow_skill_mp_save=[.10,.11,.12,.13,.15][k];
+  }
+  if(j==='V2-bounty_hunter-A08')r.skill_multiplier_when={...r.skill_multiplier_when,when:'bounty_mark'};
+  if(j==='V2-bounty_hunter-P05')delete r.condition_damage;
+  if(j==='V2-assassin-P04'||j==='V2-assassin-P06'){
+    r.condition_damage=[{when:'target_status',statuses:j==='V2-assassin-P04'?['bleed']:['poison','toxic'],
+      rate:[.20,.22,.24,.26,.30][k]}];
+  }
+  if(j==='V2-druid-A09'){
+    r.garden={...r.garden};delete r.garden.beastFear;
+    r.attack_after={rate:.70,debuff:{mag:[.10,.11,.12,.13,.15][k]},turns:2,requiresBeast:true};
+  }
   if(j==='V2-warrior-A07')r.attack_after={rate:.7,debuff:{def:.1},turns:2};
   if(j==='V2-monk-A08')r.cure_prevention={statuses:['fear','sleep','confusion','charm'],rate:.2,turns:2};
   if(j==='V2-thief-P09')r.condition_damage=r.condition_damage.map(v=>({...v,when:'target_acted'}));
@@ -169,7 +202,7 @@ export function resolveF2(s,level){
     delete e.accuracy;
     e.hitPoints=p.hit;
   }
-  if(p.extra){
+  if(p.extra&&!p.authored){
     r.expansion=curves[s.job]?.[k]??true;
     if(j==='V2-assassin-A90')r.sleepPower=[1.4,1.54,1.68,1.82,2.10][k];
     if(j==='V2-sword_saint-A90')r.thirdPower=[2.8,3.08,3.36,3.64,4.20][k];
@@ -203,7 +236,7 @@ export function weaponProfile(p,wt,extra,affixes,ally,hands){
 export const proficiency=(p,weapon)=>!p?.fav?.length||p.fav.includes('全種')||p.fav.includes(weapon??'素手')?1:.9;
 export function arrowBonus(enemy,round,el){
   const link=enemy.f2Arrow;
-  return link&&link.until>=round&&(link.all||el==='pierce')?.3:0;
+  return link?.all && link.until>=round ? .3 : 0;
 }
 
 // 装備候補と実際の戦闘で同じ得意武器判定を使う。

@@ -500,16 +500,20 @@ export function battleStats(data, game, b, i, excludeSeriesCrit = false) {
   const st = computeStats(data, m, battleCombatGeneration(data, b), excludeSeriesCrit);
   const a = b.allies[i];
   const down = Boolean(a.statuses.statdown);
-  for (const k of [...playerAbilityKeys(data, b), ...(a.alchemyEffects?.luk ? ['luk'] : [])]) {
+  const baseLuck=st.luk;
+  for (const k of new Set([...playerAbilityKeys(data, b), 'luk'])) {
     const buff = alchemyEffect(a,k) + bval(b.partyBuffs, k) + bval(a.buffs, k) + masterBuff(data, game, b, i, k)
       + (k==='mag'?a.legendForm?.mag??0:0)
       + (k === 'res' && b.round <= 3 ? partyPassive(data, game, b, 'start_res') : 0);
-    const debuff = bval(a.buffs, 'down:' + k) + masterBuff(data, game, b, i, 'down:' + k) + (down ? OLD_DOWN_RATE : 0)
+    const debuff = bval(a.buffs, 'down:' + k) + masterBuff(data, game, b, i, 'down:' + k) + (down && k!=='luk' ? OLD_DOWN_RATE : 0)
       + (k === 'str' && has(a, 'dot_strdown', data) ? BURN_STR_DOWN.ally : 0)
       + (k==='spd' && a.statuses.bind ? BIND_SPD_DOWN.ally : 0);
     st[k] *= statModifier(data, buff, debuff);
   }
-  st.crit = Math.min(f(data, 'crit_cap'), st.crit + alchemyEffect(a,'crt') + bval(a.buffs, 'crt') + masterBuff(data, game, b, i, 'crt') + masterCritBonus(data, game, b, i));
+  // Luck-dependent derived values use the same curve as the character sheet.
+  const luckDenominator=20+6*m.lv;
+  st.statusResist=Math.max(0,Math.min(f(data,'status_resist_cap'),st.statusResist+Math.min(.2,.10*st.luk/luckDenominator)-Math.min(.2,.10*baseLuck/luckDenominator)));
+  st.crit = Math.max(0,Math.min(f(data, 'crit_cap'), st.crit + .15*(st.luk-baseLuck)/luckDenominator + alchemyEffect(a,'crt') + bval(a.buffs, 'crt') + masterBuff(data, game, b, i, 'crt') + masterCritBonus(data, game, b, i)));
   st.evasion = Math.min(f(data, 'evasion_cap'), st.evasion + alchemyEffect(a,'eva') + bval(b.partyBuffs, 'eva') + bval(a.buffs, 'eva') + masterBuff(data, game, b, i, 'eva') + masterEvasionBonus(data, game, b, i) + natureEvasion(data,game,b,i));
   return st;
 }
@@ -2357,7 +2361,6 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const f2Analyzed=industryAnalyzed(data,game,enemy);
   let penetration=0,bonusCrit=0;
   if(j==='V2-warrior-A07'&&guarded)penetration=.15;
-  if(j==='V2-thief-A07'&&enemy.statuses.bind)bonusCrit=.10;
   if(j==='V2-black_mage-A03'&&unacted)cm*=1.25;
   if(j==='V2-bard-A08'&&b.allies.some(x=>Object.values(x.masterEffects).some(y=>y.song&&y.source===i&&y.remaining>0)))cm*=1.2;
   if(j==='V2-berserker-A07'&&guarded)cm*=1.25;
@@ -2369,12 +2372,12 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if(j==='V2-executioner-A04'&&enemy.hp<=enemy.maxHp*.5)cm*=1.35;
   if(j==='V2-executioner-A05'&&enemy.statuses.bleed)parts.dark=1.3;
   if(j==='V2-ninja-A04'&&a.clones?.length)cm*=1.25;
-  if(j==='V2-assassin-A02'&&enemy.statuses.poison)cm*=1.40;
+  if(j==='V2-assassin-A02'&&(enemy.statuses.poison||enemy.statuses.toxic))cm*=1.40;
   if (unacted && skill?.effect.rules?.unactedCritBonus) bonusCrit = skill.effect.rules.unactedCritBonus;
   if(j==='V2-assassin-A06'&&enemy.statuses.bleed)penetration=.20;
   if(j==='V2-dragoon-A03'&&guarded)parts.thunder=1.3;
   if(j==='V2-dragoon-A05'&&enemy.types?.includes('dragon'))cm*=1.12;
-  if ((j==='V2-elementalist-A04' && b.field?.element==='wind') || (j==='V2-elementalist-A05' && b.field?.element==='earth') || (j==='V2-elementalist-A06' && b.field?.element==='water')) cm*=1.15;
+  if ((['V2-elementalist-A04','V2-elementalist-A92'].includes(j) && b.field?.element==='wind') || (j==='V2-elementalist-A05' && b.field?.element==='earth') || (j==='V2-elementalist-A06' && b.field?.element==='water')) cm*=1.15;
   if (a.familiar?.uses > 0 && skill?.effect.rules?.familiarMultiplier) cm *= skill.effect.rules.familiarMultiplier;
   if(j==='V2-hexer-A02'&&marked)parts.dark=1.2;
   if(j==='V2-druid-A02'&&b.allies.some(hasRegen))cm*=1.3;
@@ -3398,7 +3401,7 @@ function applyAttackStatuses(data, game, b, actor, target, effect, cm, intrinsic
     const success = inflictByActor(data, game, b, actor, target, [status[0], status[1] * multiplier], cm,
       !effect.ultimate && !effect.tags?.some(tag=>['reaction','trap','followup'].includes(tag)),intrinsic);
     const id = data.statusByName.get(status[0])?.id ?? status[0];
-    if(success&&((effect.f2==='V2-hunter-A03'&&id==='bind')||(effect.f2==='V2-hunter-A04'&&id==='sleep')))
+    if(success&&effect.f2==='V2-hunter-A04'&&id==='sleep')
       b.enemies[target].f2Arrow={until:b.round+1,all:id==='sleep'};
     if (success && effect.status_turns && b.enemies[target].statuses[id]) {
       if(effect.f2==='V2-hexer-A09')b.enemies[target].statuses[id].soulExpiry=true;
@@ -3827,8 +3830,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if(s.effect.rules?.horizon?.forecast)a.f2Booked=true;
   const e = {...s.effect};
   if(no==='V2-dragoon-A07'&&gearDef(data,m.equip.weapon)?.kind==='spear')e.turns++;
-  if(no==='V2-pirate-A04'&&b.round<=1)e.st=['fear',Math.min(1,e.st[1]+.20)];
-  if(no==='V2-necromancer-A06'&&a.soul>0)e.st=['bind',Math.min(1,e.st[1]+.20)];
+  if(no==='V2-pirate-A04'&&b.round<=1)e.rules={...e.rules,attack_after:{...e.rules.attack_after,rate:.90}};
+  if(no==='V2-necromancer-A06'&&a.soul>0)e.st=['weaken',.90];
   if(no==='V2-necromancer-A08'||no==='V2-overlord-A04')e.buff={cut:e.buff.cut+(no==='V2-necromancer-A08'?.05*Math.min(3,a.soul??0):b.round<=1?.15:0)};
   if(no==='V2-dancer-A02'&&a.supportDanceGroup&&a.supportDanceGroup!=='attack')e.rules={...e.rules,support_refresh:{...e.rules.support_refresh,nextDamage:e.rules.support_refresh.nextDamage+.15}};
   if(no==='V2-dancer-A04'&&a.supportDanceGroup==='attack')e.m*=1.35;
@@ -4119,7 +4122,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'debuff': {
       if(e.rules?.arcana_poison_amp) break;
       if (e.rules?.attack_after) {
-        const targets = e.tgt === 'all' ? livingEnemies(b) : [target];
+        const targets = e.select_targets && action.targets ? action.targets.slice(0,e.target_limit)
+          : e.tgt === 'all' ? livingEnemies(b).slice(0,e.target_limit??b.enemies.length) : [target];
         for (const t of targets) applyMasterAttackAfter(data, game, b, i, t, s, cm, { landed: true, damage: 1 });
         break;
       }
@@ -4426,7 +4430,9 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
     applyAttackStatuses(data,game,b,actor,target,{st:['fear',fear.rate],status_turns:fear.turns},cm);
   }
   let after = rules.attack_after;
+  if(after?.requiresBeast&&!gardenBeast(b.allies[actor]))after=undefined;
   const n=f2(skill),who=b.allies[actor];
+  if(n==='V2-pirate-A04'&&b.round<=1)after={...after,rate:.90};
   if(n==='V2-pirate-A05'&&b.round<=1)after={...after,rate:1};
   if(n==='V2-knight-A07'&&who.masterCover)after={...after,rate:after.rate+.10};
   if(n==='V2-monk-A06'&&who.f2Weapon&&who.f2Weapon!==skill.id&&who.lastWeaponTarget===target)after={...after,debuff:{...after.debuff,spd:.10}};
@@ -4494,8 +4500,8 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       if (order.type==='exploit') apply('tacticsExploit',value);
       if (order.type==='decisive') apply('tacticsDecisive',value);
       if (order.type==='ultimate') apply('tacticsUltimate',value);
-      if (['partyDamage','partyGuard','dex'].includes(order.type))
-        grantMasterEffect(b,t,skill.id,{values:{[{partyDamage:'support_dmg',partyGuard:'cut',dex:'dex'}[order.type]]:value},
+      if (['partyDamage','partyGuard','dex','mag'].includes(order.type))
+        grantMasterEffect(b,t,skill.id,{values:{[{partyDamage:'support_dmg',partyGuard:'cut',dex:'dex',mag:'mag'}[order.type]]:value},
           remaining:order.turns,source:actor});
     }
   }
@@ -4970,7 +4976,7 @@ function arcanaSkillPower(data,game,b,i,skill,action,spentMp){
   if(rules.arcana_trinity){
     if(action.element==='fire')return skillWithSelectedElement({...skill,effect},'fire');
     return {...skill,kind:action.element==='earth'?'party_buff':'heal_all',effect:{...effect,m:2.5,
-      rules:{...rules,...(action.element==='earth'?{arcana_barrier:{m:1.8,turns:3,all:true}}:{})}}};
+      rules:{...rules,...(action.element==='earth'?{arcana_barrier:{m:2.1,turns:3,all:true}}:{})}}};
   }
   if(rules.refresh_familiar_command){
     if(--ally.familiar.uses===0)delete ally.familiar;

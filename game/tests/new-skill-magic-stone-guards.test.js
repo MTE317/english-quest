@@ -5,11 +5,12 @@ import {fileURLToPath} from 'node:url';
 import {loadPublicGameData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {maxHp,maxMp,gearDef} from '../js/character.js';
-import {changeJob,jobWeightPlan,learnAndEquipSkill} from '../js/growth.js';
-import {createBattle,makeEnemy,setPending,resolvePending,skillMp} from '../js/battle.js';
+import {changeJob,jobWeightPlan,learnAndEquipSkill,effectiveSkill} from '../js/growth.js';
+import {createBattle,makeEnemy,setPending,resolvePending,skillMp,battleStats} from '../js/battle.js';
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot} from '../js/magic-stone-state.js';
 import {magicStoneCatalog as stones} from '../js/magic-stone-catalog.js';
-import {GUARD_ROWS,GUARD_EFFECTS} from '../js/magic-stone-skill-guard-data-v885.js';
+import {GUARD_ROWS,GUARD_EFFECTS} from '../js/magic-stone-skill-guard-data-v895.js';
+import {GUARD_ROWS as PREVIOUS_GUARD_ROWS} from '../js/magic-stone-skill-guard-data-v885.js';
 import {GUARD_ROWS as CACHED_GUARD_ROWS,GUARD_EFFECTS as CACHED_GUARD_EFFECTS} from '../js/magic-stone-skill-guard-data.js';
 import {magicStoneGuard} from '../js/magic-stone-skill-guards.js';
 
@@ -45,10 +46,10 @@ function act(f,action={}){
   assert.equal(b.magicStoneRoot,undefined);
   return b.enemies.map(e=>100000-e.hp);
 }
-test('guard table covers all 885 actual current skills and NORMAL, 66 effect columns; new rows fail closed for indirect/passive effects',()=>{
-  assert.equal(data.skills.size,885);
+test('guard table covers all 895 actual current skills and NORMAL, 66 effect columns; new rows fail closed for indirect/passive effects',()=>{
+  assert.equal(data.skills.size,895);
   assert.equal(GUARD_EFFECTS.length,66);
-  assert.equal(Object.keys(GUARD_ROWS).length,886);
+  assert.equal(Object.keys(GUARD_ROWS).length,896);
   assert.deepEqual(new Set(Object.keys(GUARD_ROWS)),new Set(['NORMAL',...data.skills.keys()]));
   for(const s of data.skills.values())if(s.kind==='passive')for(const ef of GUARD_EFFECTS)assert.equal(magicStoneGuard(s.id,ef),'P',s.id+':'+ef);
   const script=fileURLToPath(new URL('../../tools/generate_magic_stone_foundation_v1.py',import.meta.url));
@@ -120,5 +121,102 @@ test('paired intrinsic seal/silence use the authored status stone without a dire
 test('previous cached guard URL retains the exact 851-row table; current URL extends it',()=>{
   assert.equal(Object.keys(CACHED_GUARD_ROWS).length,851);
   assert.deepEqual(CACHED_GUARD_EFFECTS,GUARD_EFFECTS);
-  for(const [id,row] of Object.entries(CACHED_GUARD_ROWS))assert.equal(GUARD_ROWS[id],row,id);
+  for(const [id,row] of Object.entries(CACHED_GUARD_ROWS))assert.equal(PREVIOUS_GUARD_ROWS[id],row,id);
+  for(const [id,row] of Object.entries(PREVIOUS_GUARD_ROWS))if(!['V2-pirate-A04','V2-druid-A09'].includes(id))assert.equal(GUARD_ROWS[id],row,id);
+});
+
+test('STEP4の追加10技は各Lvで習得・MP・威力・命中・属性が合意値になる',()=>{
+  const expected=[
+    ['elementalist-A92','wind',2.65,-5,16],['summoner-A92','water',2.55,0,16],
+    ['onmyoji-A92','light',2.70,-10,14],['black_mage-A92','thunder',2.70,-10,14],
+    ['warrior-A92','slash',1.80,12,7],['druid-A92','water',1.65,10,10],
+    ['monk-A92','blunt',2.10,0,12],['alchemist-A92','water,ice',1.80,0,11],
+    ['alchemist-A93','wind,thunder',1.80,10,10],['strategist-A92','',undefined,undefined,9],
+  ];
+  const m=createNewGame(data,defaultPartySpecs(data)).party[0];
+  for(const [suffix,els,power,hit,mp] of expected){
+    const s=data.skills.get('V2-'+suffix);
+    assert.equal(s.apToLearn,50,s.id);assert.equal(s.cost,2,s.id);
+    assert.deepEqual(s.effect.levels.map(x=>x.ap),[20,30,40,60],s.id);
+    assert.equal(s.effect.optional_mastery,true,s.id);
+    const lv=effectiveSkill(data,m,s,{level:5});
+    assert.equal(lv.mp,mp,s.id);assert.equal(lv.elements.join(','),els,s.id);
+    if(power!==undefined){assert.equal(lv.effect.m,power,s.id);assert.deepEqual(lv.effect.hitPoints,[hit],s.id);}
+  }
+  const r=(id,level=5)=>effectiveSkill(data,m,data.skills.get('V2-'+id),{level}).effect;
+  assert.deepEqual(r('druid-A92').st,['weaken',.5]);
+  assert.deepEqual(r('druid-A92',1).st,['weaken',.3]);
+  assert.equal(r('druid-A92').status_turns,3);
+  assert.deepEqual(r('necromancer-A06').st,['weaken',.75]);
+  assert.deepEqual(r('hunter-A07').st,['stun',.30]);
+  assert.equal(r('hunter-P03').rules.bow_skill_mp_save,.15);
+  assert.equal(r('hunter-P03').rules.condition_damage,undefined);
+  assert.equal(r('bounty_hunter-P05').rules.condition_damage,undefined);
+  assert.equal(r('bounty_hunter-A08').rules.skill_multiplier_when.when,'bounty_mark');
+  assert.deepEqual(r('alchemist-A92').rules.attack_after.debuff,{mag:.15});
+  assert.equal(r('strategist-A92').rules.tactics_order.rate,.45);
+  assert.equal(magicStoneGuard('V2-druid-A92','proc_weaken'),'T0');
+  assert.equal(magicStoneGuard('V2-alchemist-A92','elem_water'),'M');
+  assert.equal(magicStoneGuard('V2-alchemist-A92','elem_ice'),'M');
+});
+
+test('STEP4新規攻撃は戦闘で単体に届き、術力号令は対象の魔力を上げる',()=>{
+  for(const id of ['elementalist-A92','summoner-A92','onmyoji-A92','black_mage-A92','warrior-A92',
+    'druid-A92','monk-A92','alchemist-A92','alchemist-A93']){
+    let landed=0;
+    for(const seed of [110,111,112]){
+      const f=fixture('V2-'+id,{seed});
+      const d=act(f);
+      if(d[0]>0)landed++;
+      assert.equal(d[1],0,id);
+    }
+    assert(landed>0,id);
+  }
+  const f=fixture('V2-strategist-A92');
+  act(f);
+  assert(f.b.allies[0].masterEffects[f.id].values.mag>=.30);
+  assert.equal(f.b.allies[1].masterEffects[f.id],undefined);
+});
+test('氷砕撃は凍結中の敵に追加威力を得て凍結を解除する',()=>{
+  let landed=0;
+  for(const seed of [110,111,112]){
+    const a=fixture('V2-monk-A92',{seed}),b=fixture(a.id,{seed});
+    b.b.enemies[0].statuses.freeze={turns:2};
+    const normal=act(a)[0],frozen=act(b)[0];
+    if(normal>0&&frozen>0){
+      assert(frozen>normal);
+      assert.equal(b.b.enemies[0].statuses.freeze,undefined);
+      landed++;
+    }
+  }
+  assert(landed>0);
+});
+
+test('再配置した魔力漏出と防御低下は選択対象だけに作用する',()=>{
+  let leaks=0,down=0;
+  for(const seed of [110,111,112,113,114,115]){
+    const ghost=fixture('V2-necromancer-A06',{seed});
+    ghost.b.allies[ghost.actor].soul=1;
+    act(ghost);
+    if(ghost.b.enemies[0].statuses.weaken){leaks++;assert.equal(ghost.b.enemies[0].statuses.weaken.turns,3);}
+    assert.equal(ghost.b.enemies[0].statuses.bind,undefined);
+    const shot=fixture('V2-pirate-A04',{seed,count:5});
+    act(shot,{targets:[0,1,2,3]});
+    for(const enemy of shot.b.enemies.slice(0,4)){
+      const debuff=enemy.masterDebuffs?.[shot.id+':def'];
+      if(debuff)down++;
+      assert.equal(enemy.statuses.fear,undefined);
+    }
+    assert.equal(shot.b.enemies[4].masterDebuffs?.[shot.id+':def'],undefined);
+  }
+  assert(leaks>0);assert(down>0);
+});
+test('幸運の札の運上昇を実際の会心率と異常耐性にも反映する',()=>{
+  const f=fixture('V2-gambler-A09');
+  const before=battleStats(data,f.game,f.b,f.actor);
+  act(f,{target:f.actor});
+  const after=battleStats(data,f.game,f.b,f.actor);
+  assert(after.luk>before.luk);
+  assert(after.crit>before.crit);
+  assert(after.statusResist>before.statusResist);
 });

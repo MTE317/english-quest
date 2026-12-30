@@ -23,7 +23,7 @@ const units = {
 const orderLabels = {
   damage: '次の攻撃強化', guard: '次の被ダメージ軽減', speed: '次巡の素早さ上昇',
   exploit: '弱体時の攻撃強化', partyDamage: '全員の攻撃強化', partyGuard: '全員の被ダメージ軽減',
-  ultimate: '全員の攻撃・回復の強化', decisive: '攻撃・回復の強化', dex: '器用さ上昇',
+  ultimate: '全員の攻撃・回復の強化', decisive: '攻撃・回復の強化', dex: '器用さ上昇', mag: '魔力上昇',
 };
 export const expansionLabels={
   knight:'反撃後の軽減率',thief:'次の仲間の命中補正',white_mage:'合計回復倍率',bard:'次の歌のMP軽減率',
@@ -32,6 +32,7 @@ export const expansionLabels={
   apothecary:'毒の前倒し割合',saint:'蘇生時のHP割合',overlord:'障壁の最大HP比',
 };
 function labelFor(key, skill) {
+  if(key==='bow_skill_mp_save')return '弓装備時の武器技MP軽減率';
   if(key==='expansion')return expansionLabels[skill.job];
   if(key==='substitute.save')return '回避後のMP軽減率';
   if(key==='thirdPower')return '反復三段階の威力';
