@@ -13,18 +13,19 @@ import {activeEnemyConceptRevision} from '../js/enemy-concepts.js';
 import {pinEnemyActionCounts} from '../js/enemy-action-order.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {redesignChoices} from '../js/enemy-actions-v2.js';
-import {stoneProcAttempt,stoneComponentBonus} from '../js/magic-stone-combat.js';
+import {magicStoneGuard} from '../js/magic-stone-skill-guards.js';
+import {stoneProcAttempt,stoneComponentBonus,takeMatchingProcRate,combineStoneStatusRate} from '../js/magic-stone-combat.js';
 
 const d=await loadLiveData({includeFixedEquipmentCatalog:true});
 const spell='V2-white_mage-A01',song='V2-bard-A01';
-function fixture(actor,items=[],seed=200,progress=1) {
+function fixture(actor,items=[],seed=200,progress=1,count=1) {
   const game=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true}),member=game.party[actor];
   if(progress>1){const n=d.worldRoutes.nodes.find(n=>n.rank===progress&&d.worldDiscovery.kindByKey[n.key]==='main');game.worldJourney.seen.push(n.key);const stone=d.worldRoutes.stones.find(x=>(x.region??1)===(n.region??1));if(!game.worldJourney.stones.includes(stone.id))game.worldJourney.stones.push(stone.id);}
   member.lv=25; member.hp=maxHp(d,member);member.mp=maxMp(d,member);
   game.magicStoneV1={...emptyMagicStoneState(),nextUid:items.length+1,
     instances:items.map((itemId,i)=>({uid:'ms:'+(i+1),itemId,ownerMemberId:member.id,slotIndex:i}))};
   const enemy=Object.assign(makeEnemy(d,'goblin',{lv:1}),{hp:100000,maxHp:100000,def:0,res:0,evasion:0,statusAffinity:{}});
-  const b=createBattle(d,game,{enemies:[enemy],seed,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(game)});
+  const b=createBattle(d,game,{enemies:Array.from({length:count},()=>structuredClone(enemy)),seed,expeditionStoneSnapshot:expeditionMagicStoneSnapshot(game)});
   assert.equal(Boolean(b.magicStoneLoadouts),Boolean(items.length));
   return {game,member,b,actor};
 }
@@ -267,4 +268,80 @@ test('沈黙時の単体物理攻撃は対象の29体にのみ追加。通常時
     assert.deepEqual([skill.name,skill.magic,skill.targets,skill.power,skill.mp,skill.ailments,skill.status],
       ['体当たり',false,1,.75,0,undefined,undefined],m.id);
   }
+});
+
+function procBattle(skill,itemId){
+  const enemies=['a','b'].map(magicStoneTargetId=>({magicStoneTargetId,hp:100,statuses:{}}));
+  return {voluntaryActor:0,enemies,magicStoneRoot:{
+    actor:0,originSkillId:skill.id,cm:1,ultimate:false,primaryTargetId:'b',
+    stonesSnapshot:[{itemId}],positiveDirectHits:enemies.map(e=>({targetStableId:e.magicStoneTargetId,damage:1})),
+    intrinsicRolls:[],startStatusesByTarget:{a:[],b:[]},procAttempted:false
+  }};
+}
+
+test('技能固有の一致は主対象の初回のみ。全技能の対象と3等級を照合',()=>{
+  let matching=0,mixed=0,both=0;
+  for(const skill of d.skills.values()){
+    const element=magicStoneGuard(skill.id,'elem_fire')==='C50';
+    if(element)mixed++;
+    const id=skill.effect.st?.[0];
+    if(!id||!['T','T0'].includes(magicStoneGuard(skill.id,'proc_'+id)))continue;
+    matching++;
+    if(element)both++;
+    for(const rank of ['low','mid','high']){
+      const itemId='gem_blade_proc_'+id+'_'+rank,b=procBattle(skill,itemId);
+      assert.equal(takeMatchingProcRate(b,0,skill,0,id),0);
+      assert.equal(takeMatchingProcRate(b,0,skill,1,id),magicStoneCatalog.item(itemId).value/100,skill.id);
+      assert.equal(takeMatchingProcRate(b,0,skill,1,id),0);
+      assert.equal(stoneProcAttempt(b,skill),null);
+    }
+  }
+  assert.deepEqual([mixed,matching,both],[38,30,5]);
+});
+
+test('一致判定は元の技能補正の後、敵の補正の前。対象外の追加付与を奪わない',()=>{
+  const skill=d.skills.get('V2-black_mage-A04');
+  const fresh=()=>procBattle(skill,'gem_focus_proc_burn_high');
+  const apply=b=>takeMatchingProcRate(b,0,skill,1,'burn');
+  for(const change of [
+    b=>b.voluntaryActor=1,b=>b.magicStoneRoot.cm=.5,b=>b.magicStoneRoot.ultimate=true,
+    b=>b.enemies[1].hp=0,b=>b.enemies[1].retired=true,b=>b.enemies[1].statuses.burn={},
+    b=>b.magicStoneRoot.startStatusesByTarget.b.push('burn'),
+    b=>b.magicStoneRoot.positiveDirectHits.pop(),
+    b=>b.magicStoneRoot.intrinsicRolls.push({targetStableId:'b',statusId:'burn'})
+  ]){const b=fresh();change(b);assert.equal(apply(b),0);}
+  const other=procBattle(skill,'gem_focus_proc_freeze_high');
+  assert.equal(apply(other),0);
+  assert.equal(stoneProcAttempt(other,skill).id,'freeze');
+  const beast=d.skills.get('V2-druid-A09');
+  assert.equal(takeMatchingProcRate(procBattle(beast,'gem_blade_proc_fear_high'),0,beast,1,'fear'),0);
+  const m=apply(fresh());
+  const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);
+  close(combineStoneStatusRate(.4,m),.88);
+  close(combineStoneStatusRate(.4*1.13,m),.8904);
+  close(combineStoneStatusRate(.4*1.13*1.25,m),.913);
+  close(combineStoneStatusRate(1.10,m),1.10);
+  const enemy={statusAffinity:{freeze:'〇'},boss:true,statusHits:{}};
+  const rate=combineStoneStatusRate(.25,.55);
+  close(rate,.6625);
+  close(enemyStatusChance(d,enemy,1,'freeze',rate,true),.6625*.45);
+  enemy.statusHits.freeze=1;
+  close(enemyStatusChance(d,enemy,1,'freeze',rate,true),.6625*.45*.5);
+  enemy.controlGuardUntil=1;
+  close(enemyStatusChance(d,enemy,1,'freeze',rate,true),0);
+});
+
+test('焔の渦＋火傷は主対象の成功率だけが上がり、乱数消費と副対象は不変',()=>{
+  let improved=0;
+  for(let seed=1;seed<=48;seed++){
+    const plain=fixture(5,[],seed,3,2),matched=fixture(5,['gem_focus_proc_burn_mid'],seed,3,2);
+    for(const f of [plain,matched])act(f,'V2-black_mage-A04',0);
+    const burned=(f,i)=>Boolean(f.b.enemies[i].statuses.burn);
+    assert.equal(plain.b.rng,matched.b.rng);
+    assert.equal(burned(plain,1),burned(matched,1));
+    if(burned(plain,0))assert.ok(burned(matched,0));
+    else if(burned(matched,0))improved++;
+    assert.ok((matched.b.enemies[0].statusHits.burn??0)<=1);
+  }
+  assert.ok(improved>0);
 });

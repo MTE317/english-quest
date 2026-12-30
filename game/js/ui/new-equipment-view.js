@@ -1,7 +1,7 @@
 import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
+import { stoneEffectText } from './stone-effect-text.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
-import { stoneProcText } from './stone-proc-text.js';
 import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -128,9 +128,10 @@ export function magicStoneCatalogView(data,session,state){
     const context=magicStoneContext(data,session.game);
     const items=magicStoneCatalog.listItems().filter(i=>(!state.group||i.group===state.group)&&(!state.rank||i.rank===state.rank));
     const recipeSection=i=>{
+      const [description,extra]=stoneEffectText(i);
       const recipe=context.recipes?.get(i.itemId),details=el('details',{class:'ms-recipe'},el('summary',{},
         magicStoneIcon(i),el('span',{},i.name+' ／ '+i.value+' '+i.unit)),note('消費容量 '+i.cost),
-        i.exclusive==='proc'&&note(stoneProcText(i.target)));
+        note(description),extra&&note(extra));
       let opened=false;
       details.addEventListener('toggle',()=>{
         if(!details.open||opened)return;

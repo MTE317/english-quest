@@ -82,3 +82,11 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
     }
   }
 });
+
+test('魔石の説明は元の属性の強化と対象技の一致判定を区別する',()=>{
+  const game=start(),rows=recipeRows(game,magicStoneContext(data,game),{});
+  const detail=id=>stoneEffectText(rows.find(({x})=>x.itemId===id).x)[1];
+  assert.match(detail('gem_blade_elem_fire_high'),/元から持つ同属性.*17%.*変換分は強化対象外/);
+  assert.match(detail('gem_focus_proc_burn_high'),/主対象.*失敗率の80%/);
+  assert.doesNotMatch(detail('gem_blade_proc_doom_high'),/失敗率/);
+});

@@ -1,5 +1,5 @@
 import { FOCUS_LABELS,focusSubtype } from '../fixed-equipment-focus.js';
-import { sweepingProcText } from './stone-proc-text.js';
+import { sweepingProcText } from './stone-effect-text.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { armorIcon } from './equipment-icons.js?v=material-detail-1';
 import { weaponIcon } from './weapon-icons.js?v=material-detail-1';
