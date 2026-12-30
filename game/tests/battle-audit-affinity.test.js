@@ -43,7 +43,7 @@ test('magic stone preview uses converted affinity and hides unknown converted at
   assert.deepEqual({g:c.g,b:c.b},before);
   learnMonsterElements(c.g,c.enemy,['fire']);
   const knownBefore=structuredClone({g:c.g,b:c.b});
-  assert.equal(c.preview(),'resist','slash immune plus 12% fire at 2x yields 0.24');
+  assert.equal(c.preview(),'resist','slash immune plus 20% fire at 2x yields 0.40');
   assert.deepEqual({g:c.g,b:c.b},knownBefore);
   const hit=c.hit();
   assert.ok(hit.damage>0);

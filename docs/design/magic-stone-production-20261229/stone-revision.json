@@ -76,6 +76,16 @@
       18
     ]
   },
+  "weaponConversion": [
+    20,
+    40,
+    60
+  ],
+  "fixedPhysicalConversion": [
+    13,
+    27,
+    40
+  ],
   "fixedMagicBonus": [
     5,
     11,

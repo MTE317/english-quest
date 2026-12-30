@@ -27,6 +27,8 @@ def outputs(root):
         if effect['id'] in revision['values']:
             effect['values'] = revision['values'][effect['id']]
         if effect.get('exclusive') == 'element':
+            effect['values'] = revision['weaponConversion']
+            effect['fixed_physical'] = revision['fixedPhysicalConversion']
             effect['fixed_magic_bonus'] = revision['fixedMagicBonus']
         if effect['id'] == 'pursuit_lock':
             effect['effect'] = revision['lockEffect']

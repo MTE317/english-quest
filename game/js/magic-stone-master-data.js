@@ -93,18 +93,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "fire",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -120,18 +120,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "ice",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -147,18 +147,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "wind",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -174,18 +174,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "earth",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -201,18 +201,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "thunder",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -228,18 +228,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "water",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -255,18 +255,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "light",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,
@@ -282,18 +282,18 @@ export const MAGIC_STONE_MASTER = {
       "category": "魔法属性",
       "effect": "武器由来属性の変換割合",
       "values": [
-        12,
-        25,
-        40
+        20,
+        40,
+        60
       ],
       "unit": "%",
       "unlock_star": 1,
       "group_specific": true,
       "target": "dark",
       "fixed_physical": [
-        8,
-        17,
-        27
+        13,
+        27,
+        40
       ],
       "fixed_magic_bonus": [
         5,

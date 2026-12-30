@@ -13,7 +13,7 @@ test('fixed weapon actual selected normal: same seeded roll, real element resist
   assert.ok(sword);
   function run({seed,items=[],snapshot=true,weak=[],immune=[],def=0,res=0,enchant=false}){
     const g=createNewGame(d,defaultPartySpecs(d)),m=g.party[0];
-    m.lv=25;m.equipmentSchema=FIXED_EQUIPMENT_SCHEMA;
+    m.lv=40;m.equipmentSchema=FIXED_EQUIPMENT_SCHEMA;
     m.equip={weapon:makeFixedEquipmentGear(c,g,sword.id,0)};
     m.loadout={actions:[],passives:[]};m.learned=[];m.persist=[];
     m.hp=maxHp(d,m);m.mp=maxMp(d,m);
@@ -28,6 +28,15 @@ test('fixed weapon actual selected normal: same seeded roll, real element resist
     assert.ok(!result.blocked,result.blocked);
     assert.equal(b.magicStoneRoot,undefined);
     return {damage:100000-b.enemies[0].hp,rng:b.rng,mp:m.mp};
+  }
+  // Same defense and seed: the converted part replaces slash even when fire is immune.
+  const seed=110, plainHit=run({seed}).damage;
+  assert.ok(plainHit>0);
+  for(const [rank,share] of [['low',.20],['mid',.40],['high',.60]]){
+    const items=['gem_blade_elem_fire_'+rank];
+    assert.equal(run({seed,items}).damage,plainHit);
+    assert.ok(Math.abs(run({seed,items,immune:['fire']}).damage-plainHit*(1-share))<=1);
+    assert.ok(Math.abs(run({seed,items,weak:['fire']}).damage-plainHit*(1+.5*share))<=1);
   }
   const attack='gem_all_atk_normal_low',element='gem_blade_elem_fire_low';
   let plain=0,boosted=0,weakPlain=0,weakStone=0,immunePlain=0,immuneStone=0;
