@@ -1,3 +1,4 @@
+import { magicStoneIcon } from './magic-stone-icon.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { magicStoneCatalog as catalog, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { validateMagicStoneLoadout } from '../magic-stone-state.js';
@@ -6,13 +7,11 @@ import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=magic-stone-b6-1';
 import { magicMaterialLabel, revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=stone-grid-1';
+import { confirmStoneOperation } from './new-equipment-view.js?v=stone-art-1';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };
 const effects = catalog.listEffects();
-const hues = [10,197,153,33,53,218,47,268];
-const tint = new Map(effects.map((f,i)=>[f.id,hues[i] ?? (i*71+18)%360]));
 const rankName = x => ranks.find(r=>r.id===x.rank).name;
 const effect = x => catalog.effect(x.effectId);
 const note = text => el('small',{class:'muted'},text);
@@ -25,9 +24,6 @@ function select(label,options,current,change) {
 }
 function check(label,checked,change) {
   return el('label',{class:'stone-check'},el('input',{type:'checkbox',checked,onchange:e=>change(e.target.checked)}),label);
-}
-function crystal(x) {
-  return el('span',{class:'stone-crystal','aria-hidden':'true',style:'--h:'+tint.get(x.effectId)});
 }
 
 export function stoneEffectText(x) {
@@ -48,7 +44,7 @@ export function stoneEffectText(x) {
 }
 function overview(x) {
   const [main,sub]=stoneEffectText(x);
-  return el('div',{class:'stone-overview'},crystal(x),el('div',{},
+  return el('div',{class:'stone-overview'},magicStoneIcon(x),el('div',{},
     note(rankName(x)+'　'+groups[x.group]+'　消費容量 '+x.cost),
     el('h4',{},effect(x).name+'の魔石'),el('div',{},main),sub&&note(sub)));
 }
@@ -75,7 +71,7 @@ function grid(entries,state,draw,onPick) {
     const label=owner?owner.name+'装備中':status;
     const group=x.group==='all'||owner?'':groups[x.group].slice(0,2)+' ';
     tiles.append(btn([
-      el('span',{class:'stone-rank '+x.rank},rankName(x)[0]),crystal(x),
+      el('span',{class:'stone-rank '+x.rank},rankName(x)[0]),magicStoneIcon(x),
       el('span',{class:'stone-count'},owner?(ok?'⇄':'－'):'×'+count),
       el('strong',{},effect(x).name),el('small',{class:owner?'stone-owner':ok?'stone-ok':'muted'},group+label)
     ],()=>pick(row),false,{class:'stone-tile'+(ok?'':' unavailable'),'data-key':row.key,
@@ -284,7 +280,7 @@ export function stoneEquipment(data,session,actual,state,refresh) {
         el('div',{class:'stone-meter'},Array.from({length:member.capacity},(_,i)=>el('i',{class:i<member.usedKnownCapacity?'used':''}))),
         member.usedKnownCapacity>member.capacity&&note('容量を超えています。魔石を解除してください。'),
         line(el('b',{},'装着中'),note('選択して解除')),
-        el('div',{class:'stone-slots'},slots.map((s,i)=>btn(s?(s.definition?[crystal(s.definition),effect(s.definition).name]:'不明'):'＋',()=>{
+        el('div',{class:'stone-slots'},slots.map((s,i)=>btn(s?(s.definition?[magicStoneIcon(s.definition),effect(s.definition).name]:'不明'):'＋',()=>{
           state.slot=s&&state.slot!==i?i:null;state.empty=s?null:i;
           if(!s){state.only=true;state.key=null;state.page=0;}
           draw();

@@ -1,3 +1,4 @@
+import { magicStoneIcon } from './magic-stone-icon.js';
 import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -83,8 +84,8 @@ export function fixedStorageView(data,game,state,onProtect){
     const retired=materials.filter(([id])=>!data.materials.has(id)&&/^(ms_imprint_|ms_unique_)/.test(id));
     const stones=new Map();
     for(const item of readMagicStoneState(game).instances.filter(stone=>stone.ownerMemberId===null)){
-      const label=magicStoneCatalog.item(item.itemId)?.name??'未対応の魔石（装着不可）';
-      stones.set(label,(stones.get(label)??0)+1);
+      const definition=magicStoneCatalog.item(item.itemId);
+      stones.set(definition,(stones.get(definition)??0)+1);
     }
     render(root,
       ...gearPage(draw,gear,state,g=>gearTile(data,g,{inspect:()=>({
@@ -92,7 +93,8 @@ export function fixedStorageView(data,game,state,onProtect){
       })})),
       el('h3',{},'素材'),materials.filter(([id])=>!retired.some(([old])=>old===id)).map(([id,n])=>el('div',{class:'ms-owned-row'},materialIcon(data.materials.get(id),id),note((data.materials.get(id)?.name??'未対応の素材')+' ×'+n))),
       retired.length?el('div',{class:'ms-owned-row'},spriteIcon('material'),note('旧素材（新レシピ対象外・売却不可） '+retired.length+'種 ／ 合計 '+retired.reduce((sum,[,n])=>sum+n,0)+'個。所持数は保持しています。')):null,
-      el('h3',{},'所持魔石'),[...stones].map(([name,n])=>el('div',{class:'ms-owned-row'},spriteIcon('equipment-magic-stone'),note(name+' ×'+n))),
+      el('h3',{},'所持魔石'),[...stones].map(([definition,n])=>el('div',{class:'ms-owned-row'},
+        magicStoneIcon(definition),note((definition?.name??'未対応の魔石（装着不可）')+' ×'+n))),
       el('h3',{},'道具'),Object.entries(game.items??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.items.get(id)?.name??id)+' ×'+n)));};
   draw();return root;
 }
@@ -121,7 +123,7 @@ export function magicStoneCatalogView(data,session,state){
     const items=magicStoneCatalog.listItems().filter(i=>(!state.group||i.group===state.group)&&(!state.rank||i.rank===state.rank));
     const recipeSection=i=>{
       const recipe=context.recipes?.get(i.itemId),details=el('details',{class:'ms-recipe'},el('summary',{},
-        spriteIcon('equipment-magic-stone'),el('span',{},i.name+' ／ '+i.value+' '+i.unit)),note('消費容量 '+i.cost),
+        magicStoneIcon(i),el('span',{},i.name+' ／ '+i.value+' '+i.unit)),note('消費容量 '+i.cost),
         i.exclusive==='proc'&&note('正答した通常攻撃・対象の直接攻撃で追加付与。主対象に1行動1回まで。表示は耐性・ボス補正前。'+
           ({taunt:'単体攻撃を自分に引き付ける。',curse:'HP回復を防ぐ。',doom:'3巡で戦闘不能。ボスには無効。'}[i.target]??'')));
       let opened=false;
