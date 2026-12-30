@@ -4,12 +4,12 @@ import { magicStoneIcon } from './magic-stone-icon.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { magicStoneCatalog as catalog, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { validateMagicStoneLoadout } from '../magic-stone-state.js';
-import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-1';
+import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-2';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
-import { readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-1';
-import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-1';
+import { readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-2';
+import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-2';
 import { materialIcon } from './item-icons.js?v=unique-materials-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=enemy-redesign-runtime-1';
+import { confirmStoneOperation } from './new-equipment-view.js?v=enemy-redesign-runtime-2';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };

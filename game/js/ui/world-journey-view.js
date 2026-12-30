@@ -1,7 +1,7 @@
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=enemy-redesign-runtime-1';
+import { regionName, worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=enemy-redesign-runtime-2';
 import { discoveryStatus } from '../world-discovery.js?v=exploration-3';
 
 function svgElement(name, attrs, text) {

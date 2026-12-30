@@ -1,5 +1,5 @@
-import { gearDef, equipFromStorage, unequip } from './character.js?v=enemy-redesign-runtime-1';
-import { changeJobAndRecommend } from './growth.js?v=enemy-redesign-runtime-1';
+import { gearDef, equipFromStorage, unequip } from './character.js?v=enemy-redesign-runtime-2';
+import { changeJobAndRecommend } from './growth.js?v=enemy-redesign-runtime-2';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneProgressStar, MAGIC_STONE_TOWN_TX } from './magic-stone-state.js';
 import { planMagicStoneCommand, previewMagicStoneChange, quoteMagicStoneCraft } from './magic-stone-transactions.js';

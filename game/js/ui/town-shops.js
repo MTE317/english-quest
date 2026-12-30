@@ -1,14 +1,14 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedDisposalView } from './new-equipment-view.js?v=enemy-redesign-runtime-1';
+import { fixedDisposalView } from './new-equipment-view.js?v=enemy-redesign-runtime-2';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=unique-materials-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=enemy-redesign-runtime-1';
-import { LOOT_FORMULAS } from '../loot.js?v=enemy-redesign-runtime-1';
-import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=enemy-redesign-runtime-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=enemy-redesign-runtime-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=enemy-redesign-runtime-2';
+import { LOOT_FORMULAS } from '../loot.js?v=enemy-redesign-runtime-2';
+import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=enemy-redesign-runtime-2';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=enemy-redesign-runtime-2';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=gear12-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { goldText, shopView } from './shop-view.js?v=step9-debug-cleanup-1';
@@ -22,7 +22,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=enemy-redesign-runtime-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=enemy-redesign-runtime-2';
 import { equipmentPercentDisplay } from '../equipment-effects.js?v=rarity-release-1';
 
 const statLabels = {

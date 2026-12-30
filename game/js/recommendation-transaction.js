@@ -1,11 +1,11 @@
 // Preview and revalidate an equipment-only change in one ordinary town save.
-import {SLOTS,canEquip,gearDef,equipmentRequiredLevel,maxHp,maxMp} from './character.js?v=enemy-redesign-runtime-1';
+import {SLOTS,canEquip,gearDef,equipmentRequiredLevel,maxHp,maxMp} from './character.js?v=enemy-redesign-runtime-2';
 import {equipmentWeight} from './equipment-weight.js?v=gear12-1';
 import {fixedEquipmentRun} from './fixed-equipment-acquisition.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {assertOrdinaryMagicStoneMutation} from './magic-stone-state.js';
 import {magicStoneCatalog} from './magic-stone-catalog.js';
-import {recoverTownParty} from './town-recovery.js?v=enemy-redesign-runtime-1';
+import {recoverTownParty} from './town-recovery.js?v=enemy-redesign-runtime-2';
 
 const fail=message=>{throw new Error(message);};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

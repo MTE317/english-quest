@@ -1,3 +1,4 @@
+import {pinEnemyBehaviorRelease} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-2';
 // Encounter base stats by destination star, enabled through balance.json.
 // Keep archived revisions immutable and available to saves already using them.
 const statKeys = ['level','hp','str','mag','def','res','spd','mp'];
@@ -42,6 +43,7 @@ export function pinEnemyStatPreview(data,run) {
     run.enemyProfileRevision=1;
     // 技・反応の版は基礎能力の版とは独立。進行中の遠征は旧版を維持する。
     run.enemyBehaviorRevision=1;
+    pinEnemyBehaviorRelease(run);
   }
   const active=data.encounterStatPreview?.active;
   if (active && Object.keys(active).length) run.enemyStatRevisions={...active};

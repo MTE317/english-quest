@@ -1,7 +1,7 @@
 // Equipment recommendation only: deterministic neutral-enemy approximation.
 // Never simulates or modifies combat, learned skills, inventory, or quest state.
-import { computeStats, equipmentAttackPreview, commonWeaponSupport, attackSpellPower } from './character.js?v=enemy-redesign-runtime-1';
-import { effectiveSkill, jobSkills, isLearned, memberMods } from './growth.js?v=enemy-redesign-runtime-1';
+import { computeStats, equipmentAttackPreview, commonWeaponSupport, attackSpellPower } from './character.js?v=enemy-redesign-runtime-2';
+import { effectiveSkill, jobSkills, isLearned, memberMods } from './growth.js?v=enemy-redesign-runtime-2';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { rolePriorities } from './recommendation-roles.js';
@@ -9,7 +9,7 @@ import { fixedLoadout, fixedResistance, isFixedPersonalDirect, fixedDirectDamage
 import { attackReference, referenceEquipment, normalizeAttackElements, defenseFactor, isPhysicalElement } from './combat-formula.js';
 import { equipmentTargetStar } from './destination-star.js?v=gear-only-1';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
-import { attackProfile, skillMp } from './battle.js?v=enemy-redesign-runtime-1';
+import { attackProfile, skillMp } from './battle.js?v=enemy-redesign-runtime-2';
 import { design, proficiency } from './f2.js';
 
 const FORMULA = {mode:'split', equipmentElements:'C50'};

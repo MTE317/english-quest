@@ -1,8 +1,8 @@
 // 季節廃止後の地図に追加。旧45地点の素材・制作・過去の遠征用マスターは再構成しない。
-import { installWorldData } from './world-journey.js?v=enemy-redesign-runtime-1';
+import { installWorldData } from './world-journey.js?v=enemy-redesign-runtime-2';
 import { registerNamedDrops } from './drop-refresh-named.js?v=gear12-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
-import { levelBand } from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
+import { levelBand } from './encounter-stat-preview.js?v=enemy-redesign-runtime-2';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 
 function addProfiles(data,id,role,profiles,essenceFamily) {

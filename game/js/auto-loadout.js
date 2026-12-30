@@ -1,14 +1,14 @@
 /** Fixed equipment recommendation. Search is a preview only: all source items,
  * resources, members, and save receipts remain untouched. */
-import { SLOTS, gearDef, slotAcceptsGear, equipmentRequiredLevel, canUseSlot } from './character.js?v=enemy-redesign-runtime-1';
+import { SLOTS, gearDef, slotAcceptsGear, equipmentRequiredLevel, canUseSlot } from './character.js?v=enemy-redesign-runtime-2';
 import { isFixedEquipmentGear, fixedEquipmentPerformance } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { equipmentWeight, definitionWeight } from './equipment-weight.js?v=gear12-1';
-import { skillWeaponBlock } from './growth.js?v=enemy-redesign-runtime-1';
+import { skillWeaponBlock } from './growth.js?v=enemy-redesign-runtime-2';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { equippedMagicStones } from './magic-stone-state.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { makeAutoEvaluator } from './recommendation-evaluator.js?v=enemy-redesign-runtime-1';
+import { makeAutoEvaluator } from './recommendation-evaluator.js?v=enemy-redesign-runtime-2';
 
 const keyUid = x => x?.uid ?? null;
 const compareUid = (a,b) => String(a?.uid??'').localeCompare(String(b?.uid??''),'en',{numeric:true});
