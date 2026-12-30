@@ -367,7 +367,8 @@ test(`第${region}地域の賞金首は指定階でのみ登場し、再読込�
     const node=worldNode(data,key), option=node.bounties[0];
     const prize=Math.round(.75*data.balance.world_economy.referenceGoldByStar[(option.rewardStar??node.rank)-1]/5)*5;
     assert.equal(option.rewardGold,prize);assert.equal(data.rewardProfiles[option.id].gold,prize);
-    assert.equal(planWorldBounty(data,fresh(),node,()=>.08),null);
+    assert.equal(planWorldBounty(data,fresh(),node,()=>.149999).id,option.id);
+    assert.equal(planWorldBounty(data,fresh(),node,()=>.15),null);
     assert.equal(planWorldBounty(data,fresh(),node,()=>.22,{lure:15}).id,option.id);
     for (const floor of floors) {
       const offer=makeWorldBountyOffer(data,node.id,floorRow(data,node.id,floor),option,null,()=>.95);
