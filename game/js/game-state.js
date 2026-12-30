@@ -281,6 +281,16 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     }
   }
   recordStoredMaterials(game);
+  if (fixedEquipmentRun(game)) {
+    // 初期配布と既存セーブの未登録分を補う。遠征中の戦利品は帰還時にだけ登録する。
+    const catalog = game.catalog ??= {};
+    const known = new Set(catalog.gear ?? []);
+    for (const member of game.party) {
+      for (const gear of Object.values(member.equip ?? {})) if (gear) known.add(gear.id);
+    }
+    for (const gear of game.storage.gear ?? []) known.add(gear.id);
+    catalog.gear = [...known];
+  }
   game.items = game.items ?? {};
   // 旧セーブは以前の初期解放ジョブを維持する。新規セーブは神殿Lvで開く。
   if (!arenaJobsActive(data) && game.templeUnlockVersion !== 1) {
