@@ -1,0 +1,310 @@
+[
+  {
+    "file": "measurements.jsonl",
+    "seed": 2289356960,
+    "variant": "standard",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 4201,
+      "spent": 2000,
+      "bought": {
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 2289356960,
+    "variant": "extra-mp",
+    "outcome": "clear",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 2289356960,
+    "variant": "extra-mp-guard",
+    "outcome": "clear",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3804168278,
+    "variant": "standard",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 4201,
+      "spent": 2000,
+      "bought": {
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3804168278,
+    "variant": "extra-mp",
+    "outcome": "clear",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3804168278,
+    "variant": "extra-mp-guard",
+    "outcome": "clear",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3787390659,
+    "variant": "standard",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 4201,
+      "spent": 2000,
+      "bought": {
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3787390659,
+    "variant": "extra-mp",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "measurements.jsonl",
+    "seed": 3787390659,
+    "variant": "extra-mp-guard",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "gear-probe.jsonl",
+    "seed": 3804168278,
+    "variant": "standard",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 4201,
+      "spent": 2000,
+      "bought": {
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 1,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  },
+  {
+    "file": "reserve-probe.jsonl",
+    "seed": 3787390659,
+    "variant": "reserved-mp",
+    "outcome": "lose",
+    "bossReached": true,
+    "battles": 4,
+    "bought": {
+      "budget": 6302,
+      "spent": 5000,
+      "bought": {
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      },
+      "items": {
+        "antidote": 2,
+        "wake_herb": 1,
+        "numb_remedy": 1,
+        "return_feather": 1,
+        "potion": 4,
+        "ether": 6,
+        "revive_salts": 2,
+        "throat_drop": 1
+      }
+    }
+  }
+]
