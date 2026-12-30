@@ -22,8 +22,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 52755554492
-          name: integrated-audit-natural-advanced-100
+          run-id: 52763102322
+          name: integrated-audit-advanced-continuation
           path: /tmp/eq-first-220
       - name: Reproduce the exact original local engine commit and preserve earned checkpoint
         shell: bash
@@ -57,13 +57,13 @@ jobs:
           python3 - <<'PY'
           import json
           c=json.load(open('/tmp/eq-integrated-continuation/campaign/checkpoint.json'))
-          assert c['trip']==220 and c['baselineSHA']=='3e90d415e5d382b32784f69c3cf283758e2d3a95'
+          assert c['trip']==500 and c['baselineSHA']=='3e90d415e5d382b32784f69c3cf283758e2d3a95'
           PY
-      - name: Continue earned progress from trip 221 to 500 or finish
+      - name: Continue earned progress from trip 501 to 800 or finish
         shell: bash
         run: |
           set -euo pipefail
-          export BASE_SHA="$(git rev-parse HEAD)" PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 MAX_TRIPS=500 STOP_TARGET=map20-main FOCUS=auto ROUTE_CAP=12 PROFILE=advanced EFFECTS=standard BOUNTY_POLICY=safe
+          export BASE_SHA="$(git rev-parse HEAD)" PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 MAX_TRIPS=800 STOP_TARGET=map20-main FOCUS=auto ROUTE_CAP=12 PROFILE=advanced EFFECTS=standard BOUNTY_POLICY=safe
           export CHECKPOINT="$RESULTS/campaign/checkpoint.json" ARENA_CHECKPOINT_DIR="$RESULTS/campaign/arena-checkpoints"
           timeout --signal=TERM 135m node game/verification/magic-b7/campaign.mjs 1 a > "$RESULTS/campaign/campaign-continuation.jsonl" 2> "$RESULTS/campaign/run.log"
           echo complete > "$RESULTS/campaign/finished"
