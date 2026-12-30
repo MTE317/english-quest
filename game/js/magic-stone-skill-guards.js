@@ -1,8 +1,8 @@
-import { GUARD_CODES, GUARD_EFFECTS, GUARD_ROWS } from './magic-stone-skill-guard-data.js';
+import { GUARD_CODES, GUARD_EFFECTS, GUARD_ROWS } from './magic-stone-skill-guard-data-v885.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 const index=new Map(GUARD_EFFECTS.map((id,i)=>[id,i]));
 if(index.size!==magicStoneCatalog.listEffects().length || GUARD_EFFECTS.some(id=>!magicStoneCatalog.effect(id)) ||
-  Object.keys(GUARD_ROWS).length!==851 || !Object.hasOwn(GUARD_ROWS,'NORMAL') ||
+  Object.keys(GUARD_ROWS).length!==886 || !Object.hasOwn(GUARD_ROWS,'NORMAL') ||
   Object.values(GUARD_ROWS).some(row=>row.length!==index.size || [...row].some(code=>!Object.hasOwn(GUARD_CODES,code))))
   throw new Error('魔石技能判定表が不正です。');
 

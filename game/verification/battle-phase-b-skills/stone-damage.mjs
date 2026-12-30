@@ -9,7 +9,7 @@ import {createBattle,makeEnemy,resolvePending,setPending,collectBattleHits} from
 import {emptyMagicStoneState,expeditionMagicStoneSnapshot,magicStoneProgressStar,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
 import {magicStoneCatalog as c} from '../../js/magic-stone-catalog.js';
 import {magicStoneGuard} from '../../js/magic-stone-skill-guards.js';
-import {GUARD_EFFECTS,GUARD_ROWS} from '../../js/magic-stone-skill-guard-data.js';
+import {GUARD_EFFECTS,GUARD_ROWS} from '../../js/magic-stone-skill-guard-data-v885.js';
 import {knownMagicStoneRaces} from '../../js/magic-stone-town.js';
 const d=await loadLiveData({fixedEquipmentPublicRelease:true});
 assert.deepEqual(new Set(Object.keys(GUARD_ROWS)),new Set(['NORMAL',...d.skills.keys()]));

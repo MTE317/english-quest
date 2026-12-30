@@ -50,7 +50,7 @@ export function startMagicStoneRoot(b,member,actor,skill,cm,primaryTarget,{norma
     intrinsicRolls:[],positiveDirectHits:[],procAttempted:false,resourceTxId:rootId,packetCount:0};
 }
 
-// Explicit call-site permission plus root ownership and static 850-skill row.
+// Explicit call-site permission plus root ownership and static 885-skill row.
 // A normal-shaped reaction, trap or proxy never qualifies by shape alone.
 export function magicStoneDirectRoot(b,member,actor,skill,{primary=false,reaction=false,selectedNormal=false}={}){
   const root=b.magicStoneRoot;
