@@ -1,0 +1,30 @@
+[
+  {
+    "accuracy": 0.9,
+    "seed": "a",
+    "trips": 2,
+    "complete": false,
+    "cutoff": "trip_limit",
+    "finalBossStar": 0,
+    "levels": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "gold": 7550,
+    "ap": 360,
+    "apRetained": 360,
+    "apSpent": 240,
+    "apRolledBack": 0,
+    "xp": 954,
+    "questions": 72,
+    "correct": 67,
+    "battles": 6,
+    "drops": 5,
+    "crafted": 0,
+    "craftCost": 0
+  }
+]
