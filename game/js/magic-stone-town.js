@@ -1,18 +1,12 @@
 import { gearDef, equipFromStorage, unequip } from './character.js?v=perf-step8-1';
 import { changeJobAndRecommend } from './growth.js?v=perf-step8-1';
-import { guildHabitatInfos } from './guild-habitat.js?v=town-step5-1';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneProgressStar, MAGIC_STONE_TOWN_TX } from './magic-stone-state.js';
 import { planMagicStoneCommand, previewMagicStoneChange, quoteMagicStoneCraft } from './magic-stone-transactions.js';
 
 export function knownMagicStoneRaces(data,game) {
+  // 生息地情報の encounteredId もこの遭遇履歴の部分集合。購入情報からは追加しない。
   const ids=new Set(game.catalog?.monsters??[]);
-  // Use the existing purchased-info public projection only. Current habitat UI
-  // masks unencountered IDs; never peek at hidden monster/race data to unlock.
-  if(data.worldRoutes&&data.monsters&&game.worldJourney) {
-    for(const info of guildHabitatInfos(data,game).values())
-      for(const slot of info.slots??[])if(slot.encounteredId)ids.add(slot.encounteredId);
-  }
   return new Set([...ids].flatMap(id=>data.monsters?.get(id)?.types??[]));
 }
 export function magicStoneContext(data,game) {

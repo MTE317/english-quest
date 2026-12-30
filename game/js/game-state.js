@@ -445,6 +445,7 @@ export function normalizeSessionGame(data, session) {
     }
     if (data.fixedEquipmentPublicRelease) {
       session.store.validateProgress = (game, run) => assertPublicSave(data, game, run);
+      session.magicStoneWeaponKind = weapon => gearDef(data,weapon).kind;
     }
   }
   if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
@@ -467,7 +468,7 @@ export function normalizeSessionGame(data, session) {
       const pending = structuredClone(session.state);
       normalizeGame(data, pending.game, pending.run);
       if(!pending.run && !session.readOnly && data.fixedEquipmentPublicRelease) {
-        returnRetiredLures(pending.game,gear=>gearDef(data,gear)?.kind);
+        returnRetiredLures(pending.game,session.magicStoneWeaponKind);
       }
       session.state = pending;
       return session.game;
