@@ -300,17 +300,17 @@ export class GameSession {
 
   // 工房・装着・転職の取引処理は町から必要になったときに読み込む。
   async quoteMagicStoneCraft(data, command) {
-    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js');
+    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-1');
     return quoteTownMagicStoneCraft(this, data, command);
   }
 
   async previewMagicStoneChange(data, command) {
-    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js');
+    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-1');
     return previewTownMagicStoneChange(this, data, command);
   }
 
   async executeMagicStoneCommand(data, command) {
-    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js');
+    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-1');
     return executeTownMagicStoneCommand(this, data, command);
   }
 
@@ -480,7 +480,7 @@ export class GameSession {
         monsters: clone(game.catalog.monsters ?? []), affinities: clone(game.catalog.affinities ?? {}),
         defeats: clone(game.catalog.defeats ?? {}), sightings: clone(game.catalog.sightings ?? {}),
       };
-      for (const key of ['encounterSites', 'rareEncounters', 'rareEscapes', 'observedActions', 'recipeProgress']) {
+      for (const key of ['encounterSites', 'rareEncounters', 'rareEscapes', 'observedActions', 'observedPassives', 'recipeProgress']) {
         if (game.catalog[key] != null) town.catalog[key] = clone(game.catalog[key]);
       }
     }

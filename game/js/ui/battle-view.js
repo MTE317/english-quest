@@ -1,6 +1,6 @@
 import { monsterNameParts } from './monster-type-icons.js';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
-import { openSkillDetails } from './skill-details.js?v=perf-step8-1';
+import { openSkillDetails } from './skill-details.js?v=enemy-redesign-runtime-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -9,7 +9,7 @@ import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { usesSkillRefresh } from '../skill-refresh.js';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=battle-entrance-art-1';
+import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { prepareEntranceCssArt } from './battle-entrance-visuals.js?v=battle-entrance-layout-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
@@ -17,25 +17,26 @@ import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=perf-step8-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=perf-step8-1';
-import { maxHp, maxMp } from '../character.js?v=perf-step8-1';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-redesign-runtime-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=enemy-redesign-runtime-1';
+import { maxHp, maxMp } from '../character.js?v=enemy-redesign-runtime-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
-import { monsterKnowledge } from '../monster-knowledge.js?v=observed-actions-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=perf-step8-1';
-import { affinityView } from './enemy-affinity-view.js?v=perf-step8-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-redesign-runtime-1';
+import { visibleEnemyMechanics, pendingEnemyMechanic, enemyAppearanceLabel, enemyFieldLayout } from './enemy-redesign-view.js?v=enemy-redesign-runtime-1';
+import { affinityView } from './enemy-affinity-view.js?v=enemy-redesign-runtime-1';
 import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';
 import { afterDungeonEntrance } from './dungeon-entrance.js?v=battle-entrance-art-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
-import { ultimateGauge } from './skill-presentation.js?v=perf-step8-1';
-import { skillIcon } from './skill-icons.js?v=perf-step8-1';
+import { ultimateGauge } from './skill-presentation.js?v=enemy-redesign-runtime-1';
+import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=perf-step8-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=enemy-redesign-runtime-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';
-import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-tactics-map5-1';
+import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-redesign-runtime-1';
 
 const TARGET_PROMPT = {
   enemy: null,
@@ -508,7 +509,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         style: `--battle-action-order: ${order}`,
         onanimationend: () => label.remove(),
       }, name);
-      enemies.children[index].append(label);
+      enemies.children[index]?.append(label);
       return label;
     });
   }
@@ -616,7 +617,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function inspectEnemy(enemy) {
-    const detail=battleEnemyDetail(data,g,enemy);
+    const detail=battleEnemyDetail(data,g,enemy,b.round);
     const locked=key=>`未解放（${detail.count}/${detail.thresholds[key]}）`;
     const lockText=key=>el('span',{class:'enemy-detail-locked'},locked(key));
     const section=(title,...children)=>el('section',{class:'enemy-detail-section'},el('h4',{},title),children);
@@ -624,6 +625,19 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       el('span',{class:'enemy-detail-action-name'},action.name,action.basic?el('small',{},'通常攻撃'):null),
       el('span',{class:'enemy-detail-action-attribute'},[action.kind,action.type,action.attribute==='—'?'':action.attribute,action.target].filter(Boolean).join('・'),
         action.effect||action.statuses.length?el('small',{},[action.effect,action.statuses.length?action.statuses.join('・')+'付与':''].filter(Boolean).join('・')):null)));
+    const visibleStateRows=detail.mechanisms.map(state=>el('li',{},
+      el('strong',{},state.label),
+      el('small',{},[state.description,state.remaining!=null?'残り'+state.remaining+'巡':'',
+        state.count!=null?'回数：'+state.count:''].filter(Boolean).join('・'))));
+    if(detail.specialPending)visibleStateRows.unshift(el('li',{},
+      el('strong',{},detail.specialPending.label),
+      el('small',{},[
+        detail.specialPending.targetNames.length?'対象：'+detail.specialPending.targetNames.join('・'):'',
+        detail.specialPending.round!=null?'第'+detail.specialPending.round+'巡':''
+      ].filter(Boolean).join('・'))));
+    if(detail.appearance&&!detail.mechanisms.some(state=>state.label===detail.appearance))visibleStateRows.unshift(el('li',{},el('strong',{},detail.appearance)));
+    const passiveRows=detail.passives.map(p=>el('li',{},el('strong',{},p.name),
+      p.description?el('small',{},p.description):null));
     const hiddenResource=(label,key)=>el('div',{class:'enemy-detail-resource-locked'},el('span',{},label),lockText(key));
     render(encyclopedia,el('div',{class:'battle-encyclopedia-body enemy-detail-body'},
       el('header',{class:'enemy-detail-header'},battleEnemyArt(run.dungeonId,enemy),
@@ -635,6 +649,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       section('属性相性',affinityView(data,detail.groups,detail.allAffinities,'element'),
         detail.allAffinities?null:lockText('affinities')),
       section('状態異常相性',detail.statuses?affinityView(data,detail.statusGroups,true,'status'):lockText('statuses')),
+      visibleStateRows.length?section('現在の特殊状態',el('ul',{class:'enemy-detail-mechanics-list'},visibleStateRows)):null,
+      passiveRows.length?section('確認した特殊能力',el('ul',{class:'enemy-detail-mechanics-list'},passiveRows)):null,
       section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
         el('div',{class:'enemy-detail-locked'},actionRows.length?'未確認の技は非表示':'？？？（技を確認すると解放）')),
       el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
@@ -682,14 +698,19 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       ?? (selectedKind === 'enemies' ? b.enemies.map((_, index) => index)
         : selectedKind === 'enemy' ? [action.target] : []);
     const affinities = skillAffinityTargets(data, g, b, actor, previewAction, previewIndices);
-    const displayOrders = enemyDisplayOrders(b.enemies);
+    const layout = enemyFieldLayout(b.enemies,enemyDisplayOrders);
+    const displayOrders = layout.orders;
+    enemies.setAttribute('data-count',layout.count);
+    enemies.classList.toggle('single-row',layout.count<=5);
     const fixed = run.route?.find(row=>row.floor===run.floor)?.worldFixedEncounter;
     const midbossId = fixed ? (fixed.label==='中ボス' ? fixed.boss : null)
       : data.worldRoutes?.nodes.find(node => node.id === run.dungeonId && node.bossKind === '中ボス')?.bossId;
     renderCards(enemies, b.enemies.map((enemy, index) => {
+      if (displayOrders[index]<0) return el('button',{class:'battle-enemy redesign-retired',type:'button',
+        hidden:true,disabled:true,'aria-hidden':'true',tabindex:'-1'});
       const targetable = kind === 'enemy' && indices.includes(index);
       const chosen = selectedKind === 'enemy' && action.target === index;
-      const visible = monsterBattleVisibility(data,g,enemy);
+      const visible = enemy.redesignDerived ? battleEnemyDetail(data,g,enemy,b.round) : monsterBattleVisibility(data,g,enemy);
       const label = enemy.name + (enemy.rare ? (enemy.fled?'、逃走済み':'、希少種') : '') + (enemy.boss ? '、ボス' : '') + (enemy.eliteId ? '、エリート' : '')
         + (visible.hp ? '、HP ' + enemy.hp + '/' + enemy.maxHp : '')
         + (visible.mp && enemy.maxMp != null ? '、MP ' + enemy.mp + '/' + enemy.maxMp : '');
@@ -699,6 +720,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         || (b.turn?.side === 'enemy' && b.turn.i === index);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn))
         ? intent.cue : '';
+      const specials=visibleEnemyMechanics(enemy,b.round).map(s=>s.label);
+      const specialPending=pendingEnemyMechanic(enemy);
+      const appearance=enemyAppearanceLabel(enemy);
+      const urgent=specials.filter(label=>/反射|吸収|障壁|護衛/.test(label));
+      const specialLabels=[...new Set([...urgent,appearance,...specials].filter(Boolean))];
+      const compactSpecial=specialLabels.length>1?specialLabels[0]+' ＋'+(specialLabels.length-1):specialLabels[0];
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy, { fallbackOnly: entranceArtFallbacks.has(index) });
@@ -706,7 +733,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.rare?' rare-species':''}${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
-        'aria-label': [label, intentCue, affinityLabel, targetable ? '対象に選ぶ' : '図鑑を開く'].filter(Boolean).join('、'),
+        'aria-label': [label, intentCue, specialPending?.label, ...specialLabels, affinityLabel, targetable ? '対象に選ぶ' : '図鑑を開く'].filter(Boolean).join('、'),
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
@@ -719,6 +746,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
         intentCue ? el('span', { class: 'battle-intent' }, intentCue) : null,
+        specialPending?el('span',{class:'battle-intent redesign-special-cue'},specialPending.label):null,
+        compactSpecial?el('span',{class:'battle-special-state',title:specialLabels.join('・')},compactSpecial):null,
         conditions(battleConditionLabels(data, enemy, b)),
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
@@ -982,7 +1011,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const skill = action.type === 'skill' ? effectiveSkill(data, member, data.skills.get(action.skillId)) : null;
     const defaultKind = targetKind(data, action, member, b);
     const enemyIndices = b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []);
-    const displayOrders = enemyDisplayOrders(b.enemies);
+    const displayOrders = enemyFieldLayout(b.enemies,enemyDisplayOrders).orders;
     const inDisplayOrder = indices => [...indices].sort((a, b) => displayOrders[a] - displayOrders[b]);
     const selectTargets = skill?.effect.select_targets;
     const magicPrimary=skill && !skill.isFinal && skill.kind==='attack' && skill.effect.base==='mag'

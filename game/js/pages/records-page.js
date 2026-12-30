@@ -1,5 +1,5 @@
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { GameSession } from '../save.js?v=step9-debug-cleanup-1';
+import { GameSession } from '../save.js?v=enemy-redesign-runtime-1';
 import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';

@@ -1,27 +1,27 @@
 import { monsterNameParts } from './monster-type-icons.js';
-import { hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-1';
 import { catalystSources, CATALYST_CHANCE } from '../fixed-equipment-economy.js';
 import { currentMonsterRole } from '../enemy-placement-role.js';
 import { magicUniqueSource, magicSiteImprints } from '../magic-stone-economy.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedSiteLootView } from './fixed-loot-view.js?v=magic-stone-b6-1';
+import { fixedSiteLootView } from './fixed-loot-view.js?v=enemy-redesign-runtime-1';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=unique-materials-1';
 import { makeRare } from '../rare-species.js';
-import { rareRewards, crystalRows } from '../rare-rewards.js?v=perf-step8-1';
+import { rareRewards, crystalRows } from '../rare-rewards.js?v=enemy-redesign-runtime-1';
 import { essenceConversionTarget } from '../essences.js?v=gear12-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
-import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=perf-step8-1';
+import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-redesign-runtime-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=perf-step8-1';
-import { affinityView } from './enemy-affinity-view.js?v=perf-step8-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
+import { expeditionBattleAp } from '../battle.js?v=enemy-redesign-runtime-1';
+import { affinityView } from './enemy-affinity-view.js?v=enemy-redesign-runtime-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
-import { observedMonsterActions } from '../monster-knowledge.js?v=observed-actions-1';
+import { observedMonsterActions, observedMonsterPassives } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
@@ -62,6 +62,13 @@ const section=(label,...children)=>el('section',{class:'catalog-section'},el('h3
 const note=value=>el('p',{class:'small muted catalog-note'},value);
 const rate=value=>value==null?'—':(Math.round(value*1000)/10)+'%';
 const pairs=items=>el('dl',{class:'catalog-pairs'},items.map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value))));
+function observedPassiveSection(game,monster) {
+  const passives=observedMonsterPassives(game,monster);
+  if(!passives.length)return null;
+  return section('確認した特殊能力',el('ul',{class:'catalog-action-list'},passives.map(p=>
+    el('li',{},el('strong',{},p.name),p.description?el('small',{},p.description):null))),
+    note('戦闘で実際に確認した効果のみを表示します。'));
+}
 const dropRows=items=>items.length?el('ul',{class:'catalog-drop-list'},items.map(({name,detail,chance,id})=>
   el('li',{},el('span',{},id?materialIcon(id):null,name,detail?el('small',{class:'muted'},detail):null),el('strong',{},rate(chance))))):note('なし');
 function actionRows(data,skills) {
@@ -108,6 +115,7 @@ function rareDetail(data,game,monster,dungeonId) {
       visits,
       section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
         note('未確認の技は表示されません。')),
+      observedPassiveSection(game,monster),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')))
   ];
@@ -189,6 +197,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('基礎能力',basic,note('通常個体の基礎値。強敵補正・戦闘中の変化を除く。')),
       section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
         note('未確認の技は表示されません。')),
+      observedPassiveSection(game,monster),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
       monster.arenaOnly ? section('討伐報酬', note(monster.arenaKind==='champion'?'初回勝利報酬のみ（再戦報酬なし）':'初回勝利によるジョブ解放のみ')) : section('討伐報酬',

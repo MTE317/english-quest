@@ -1,3 +1,5 @@
+import {specialRewardEnemies} from './enemy-redesign-special.js?v=enemy-redesign-runtime-1';
+import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-1';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
@@ -8,35 +10,35 @@ import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.
 import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
 import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
-import { dropRefreshRole } from './drop-refresh.js?v=perf-step8-1';
+import { dropRefreshRole } from './drop-refresh.js?v=enemy-redesign-runtime-1';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
 import { pinEnemyActionCounts } from './enemy-action-order.js';
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, encounterForAlchemyRun, departureIncenseExclusive, alchemyApplies, combatIncenseEffect, incenseExclusive, COMBAT_INCENSE_SLOTS } from './alchemy-v2.js?v=step9-save-1';
 import { starStoneId } from './workshop-materials.js?v=step9-debug-cleanup-1';
-import {pinEnemyStatPreview, pinEnemyStatsForSite} from './encounter-stat-preview.js?v=frostoria-2';
-import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=current-battle-2';
-import {horizonAllowance} from './horizon-skill-refresh.js?v=perf-step8-1';
+import {pinEnemyStatPreview, pinEnemyStatsForSite} from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
+import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=enemy-redesign-runtime-1';
+import {horizonAllowance} from './horizon-skill-refresh.js?v=enemy-redesign-runtime-1';
 import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
-import { recoverTownParty } from './town-recovery.js?v=perf-step8-1';
+import { recoverTownParty } from './town-recovery.js?v=enemy-redesign-runtime-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { AFFIX_DESIGN_V4, affixV4Active, AFFIX_V4_GROUP_NAMES } from './affix-design-v4.js';
 import { adventureContextV4, quoteAdventureEffectsV4, commitAdventurePaymentV4, retainAdventurePaymentV4,
   adventureEffectV4, isAdventureCombatV4, adventureCombatEntryV4, adventureCombatBuffsV4,
-  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=perf-step8-1';
+  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=enemy-redesign-runtime-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=step9-save-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=perf-step8-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=enemy-redesign-runtime-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
 import { usesMap1Loot } from './map1-crafting.js?v=step9-debug-cleanup-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=gear12-1';
 import { activeRewardProfile } from './monster-rewards.js?v=step9-debug-cleanup-1';
-import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=d-route-1';
+import { stoneArrival, worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=enemy-redesign-runtime-1';
 import { discoverAfterClear } from './world-discovery.js?v=exploration-3';
-import { explorationBonus } from './guild-habitat-rewards.js?v=perf-step8-1';
+import { explorationBonus } from './guild-habitat-rewards.js?v=enemy-redesign-runtime-1';
 import { gainAp } from './ap.js?v=step9-save-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -46,18 +48,18 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（現行は発見結果と帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=perf-step8-1';
-import { recordMonsterDefeats } from './monster-knowledge.js?v=observed-actions-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-redesign-runtime-1';
+import { recordMonsterDefeats } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { formationKey } from './encounter-shared.js?v=exploration-3';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=perf-step8-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=perf-step8-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=perf-step8-1';
-import { calendarOf } from './town.js?v=perf-step8-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=enemy-redesign-runtime-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=enemy-redesign-runtime-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=enemy-redesign-runtime-1';
+import { calendarOf } from './town.js?v=enemy-redesign-runtime-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=perf-step8-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=perf-step8-1';
+import { memberMods } from './growth.js?v=enemy-redesign-runtime-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=enemy-redesign-runtime-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 
@@ -687,6 +689,7 @@ function prepareNextBattle(data, run, game) {
   if (scheduled?.optional && !run.bountyEncounter) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
     applyEnemyTacticsForRun(run, option.enemies);
+    applyEnemyBehaviors(run,option.enemies,data.dungeons.get(run.dungeonId).rank);
     run.bountyEncounter={...option,instanceId:`${run.enteredAt}:${run.worldVisit}:${run.floor}:${scheduled.id}`,state:'offered'};
     run.bounty.state='offered';
     (run.presentedBounties ??= []).push(scheduled.id);
@@ -704,7 +707,10 @@ function prepareNextBattle(data, run, game) {
     monsterLure: (adventureEffectV4(run,run.dungeonId,'monster')||(!current&&alchemyApplies(encounterForAlchemyRun(run,'monster'),data.dungeons.get(run.dungeonId)?.rank)))?game:null,
   });
   delete run.retryFormation;
-  if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
+  if (!bountyFight && !retryBoss) {
+    applyEnemyTacticsForRun(run, enemies);
+    applyEnemyBehaviors(run,enemies,data.dungeons.get(run.dungeonId).rank);
+  }
   const approach=applyScopedBossBasicAttacks(run,enemies);
   if (usesDropRefreshRewards(data, run.dungeonId)) {
     const material = materialAActive(data)?null:manaMaterialId(data.dungeons.get(run.dungeonId).rank);
@@ -941,7 +947,8 @@ export function afterBattle(data, session, updateTown) {
   if (b.result === 'lose') {
     const wiped = returnAfterDefeat(recipeData, session, town => {
       if(!publicDiscoveryExpedition(recipeData))migrateRecipeProgress(recipeData, town);
-      recordMonsterDefeats(town, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
+      const defeated=specialRewardEnemies(b,{mode:'defeats',won:false});
+      recordMonsterDefeats(town,b.encounterKind==='bounty'?defeated.filter(e=>!e.bounty):defeated);
       updateTown?.(town);
     });
     return { result: 'lose', wiped, growth: [], loot: null };
@@ -957,16 +964,17 @@ export function afterBattle(data, session, updateTown) {
     delete run.guildPoints;
     delete run.rankUps;
     if (b.result === 'win') {
-      recordMonsterDefeats(g, b.enemies, {won:true});
+      const defeated=specialRewardEnemies(b,{mode:'defeats',won:true});
+      recordMonsterDefeats(g, defeated, {won:true});
       if (!publicDiscoveryExpedition(recipeData) && run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
-        recordRecipeVictory(recipeData, g, b.enemies);
+        recordRecipeVictory(recipeData, g, defeated);
       const r = battleRewards(data, g, b, {
         dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId,
         dungeonXpRates: run.overlevelDungeonXpRates ?? null,
         levelBasedXp: !run.training && run.levelBasedXp === true,
         campaignXpBalance: run.campaignXpBalance === true,
       });
-      if (run.worldVersion === 2 && !run.training) recordExpeditionBossXpWins(recipeData, g, run.dungeonId, b.enemies);
+      if (run.worldVersion === 2 && !run.training) recordExpeditionBossXpWins(recipeData, g, run.dungeonId, defeated);
       const practice = b.learningRewards;
       if (practice?.answers) {
         const scale = practice.total / practice.answers;
@@ -991,10 +999,10 @@ export function afterBattle(data, session, updateTown) {
       if(fixedEquipmentRun(run)&&run.magicStoneRewardRng===undefined)
         run.magicStoneRewardRng=Math.imul((run.rng>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
       const magicRng=fixedEquipmentRun(run)?seededRng(run,'magicStoneRewardRng'):undefined;
-      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng'),magicRng}:{} ) });
+      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, defeated, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0, ruleSnapshot:run, ...(fixedEquipmentRun(run)?{equipmentRng:seededRng(run,'fixedEquipmentRng'),magicRng}:{} ) });
       const star=data.dungeons.get(run.dungeonId).rank;
       // One bonus roll per expedition, only if the bounty itself was defeated.
-      if(fixedEquipmentRun(run)&&rollMagicBountyCore(run,b.enemies,magicRng,seededRng(run))){
+      if(fixedEquipmentRun(run)&&rollMagicBountyCore(run,defeated,magicRng,seededRng(run))){
         const id=magicCoreId(star), row=loot.materials.find(m=>m.id===id);
         if(row)row.count++;else loot.materials.push({id,count:1});
       }

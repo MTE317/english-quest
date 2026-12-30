@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=d-route-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=enemy-redesign-runtime-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
 import { rareHabitatId } from './rare-species.js';
 

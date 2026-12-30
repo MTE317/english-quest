@@ -3,10 +3,10 @@ import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
 import { materialAActive, guildMaterialA, GUILD_MILESTONES } from './material-economy-a.js';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=perf-step8-1';
+import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
-import { guildHabitatInfos, habitatPaidPrice } from './guild-habitat.js?v=town-step5-1';
+import { guildHabitatInfos, habitatPaidPrice } from './guild-habitat.js?v=enemy-redesign-runtime-1';
 import { catalogMonster, monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { RARITY_CRYSTAL_IDS, PROMOTION_CRYSTAL_ID, TRANSFER_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 

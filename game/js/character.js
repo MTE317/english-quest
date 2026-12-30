@@ -1,4 +1,4 @@
-import { recommendAutoLoadout } from './auto-loadout.js?v=gear-only-1';
+import { recommendAutoLoadout } from './auto-loadout.js?v=enemy-redesign-runtime-1';
 import { equipmentTargetStar } from './destination-star.js?v=gear-only-1';
 import {isFixedEquipmentGear,fixedEquipmentPerformance} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {usesFixedEquipment,fixedLoadout,fixedResistance,fixedHpMpBonus,fixedPenalty,fixedWeaponAbility,fixedCommonWeaponPower,fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,fixedScytheSpellEligible} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
@@ -20,7 +20,7 @@ import { shieldRecommendationBonus, skillEquipmentBlock } from './skill-equipmen
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=perf-step8-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=enemy-redesign-runtime-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;

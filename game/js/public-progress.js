@@ -3,7 +3,7 @@ import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, fixedSi
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
-import { computeStats, offhandWeapon } from './character.js?v=perf-step8-1';
+import { computeStats, offhandWeapon } from './character.js?v=enemy-redesign-runtime-1';
 import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1';
 

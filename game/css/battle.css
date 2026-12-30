@@ -936,3 +936,19 @@ body:has(.battle-screen) { background: #10171e; }
 
 .battle-stage .rare-species .battle-enemy-marks { color:#ffe591; font-size:.7rem; font-weight:bold; }
 .battle-stage .rare-species:not(.down) .battle-enemy-sprite { filter:drop-shadow(0 0 4px #ffcc59ac); }
+
+/* 敵の特殊状態：表示中のみ。退場枠はDOM順を保持しながら視覚的に除外する。 */
+.battle-enemy.redesign-retired { display:none !important; }
+.battle-special-state {
+  display:block; min-width:0; padding:2px 3px; border-radius:4px;
+  color:#a9deee; border:1px solid #55888e; background:#102c37e8;
+  font-size:.67rem; line-height:1.3; overflow-wrap:anywhere; text-align:center;
+}
+.battle-intent.redesign-special-cue { overflow-wrap:anywhere; }
+.enemy-detail-mechanics-list { display:grid; list-style:none; margin:0; padding:0; }
+.enemy-detail-mechanics-list li { min-width:0; padding:7px 0; overflow-wrap:anywhere; font-size:.84rem; }
+.enemy-detail-mechanics-list li + li { border-top:1px solid var(--battle-line); }
+.enemy-detail-mechanics-list small { display:block; margin-top:3px; color:var(--battle-dim); font-size:.75rem; line-height:1.4; }
+.battle-enemy-icon.redesign-fusion { display:flex; align-items:center; justify-content:center; }
+.battle-enemy-icon.redesign-fusion > .battle-enemy-sprite { width:min(48%,48px)!important; min-width:0; object-fit:contain; }
+.battle-enemy-icon.redesign-small-form > .battle-enemy-sprite { width:min(100%,36px); }
