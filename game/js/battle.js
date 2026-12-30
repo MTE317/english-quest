@@ -836,10 +836,10 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
   amount*=fixedIncomingDamageMultiplier(equippedSpecials(data,m),source?.side==='enemy'&&source?.direct===true);
   let dmg = Math.max(1, Math.round(amount));
   if (source?.side === 'enemy') {
-    const shields=Object.values(self.masterEffects).filter(v=>v.shield>0&&v.f2Analyzed&&attacker&&industryAnalyzed(data,game,attacker));
-    for(const v of shields)v.shield*=1.3/.85;
-    dmg = absorbMasterShields(b, i, dmg, source, absorbed => log(b, `${m.name}の防護が${absorbed}のダメージを防いだ`));
-    for(const v of shields)v.shield=Math.round(v.shield*.85/1.3);
+    const analyzed = attacker && Object.values(self.masterEffects).some(v=>v.shield>0 && v.f2Analyzed)
+      && industryAnalyzed(data,game,attacker);
+    dmg = absorbMasterShields(b, i, dmg, source,
+      absorbed => log(b, `${m.name}の防護が${absorbed}のダメージを防いだ`), analyzed);
     if (dmg <= 0) return;
     if (b.allies[i].gaugeHitClock !== (b.enemyActionClock ?? 0)) {
       gainUltimate(data, m, ultimateRules(data).gain_hit ?? 5);
@@ -943,13 +943,25 @@ function koAlly(game, b, i) {
   log(b, `${m.name}は倒れた`);
 }
 export const battleMaxHp=(data,game,b,i)=>gardenMaxHp(maxHp(data,game.party[i]),b.allies[i]);
-function healAlly(data, game, b, i, amount, overhealRate = 0, shieldCaster = null) {
+function healAlly(data, game, b, i, amount, overhealRate = 0, shieldActor = null) {
   const m = game.party[i];
   if (m.hp <= 0) return 0;
   if (has(b.allies[i], 'noheal', data)) { log(b, `${m.name}は呪いで回復できない`); return 0; }
   amount *= 1 + Math.max(0, bval(b.allies[i].buffs, 'receive_heal'));
   const before = m.hp;
   const maximum = battleMaxHp(data,game,b,i);
+  // 聖杖の心得は回復が許可された技能に限り、全補正後の回復量から不足HPを引く。
+  const shieldCaster = shieldActor == null ? null : game.party[shieldActor];
+  const surplus = Math.max(0, before + amount - maximum);
+  if (shieldCaster && surplus > 0) {
+    const conversion = ruleNumber(data, shieldCaster, 'f2Overheal');
+    if (conversion) {
+      const key = 'staff:' + shieldActor;
+      const shield = receivedShieldAmount(data, game, b, i, key, surplus * conversion,
+        {cap: maxHp(data, m) * .10, round: Math.round});
+      if (shield) grantMasterEffect(b, i, key, {shield, remaining:2, source:shieldActor});
+    }
+  }
   m.hp = Math.min(maximum, Math.round(m.hp + amount));
   if (overhealRate > 0) {
     const excess = Math.max(0, Math.round(amount) - (m.hp - before));
@@ -3337,20 +3349,8 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const p=passiveRules(data,caster),low=recipient.hp<=maxHp(data,recipient)*.30;
   const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
     +(low?sovereignValue(p,'healLow'):0);
-  // An overheal barrier is a secondary result of a legal healing action, not
-  // a direct protection skill. Use the live HP ceiling so temporary extra HP
-  // is healed first rather than counted a second time as surplus.
-  const excess=recipient.hp>0&&!has(b.allies[target],'noheal',data)
-    ? Math.max(0,amount+recipient.hp-battleMaxHp(data,game,b,target)) : 0;
-  const conversion = excess && ruleNumber(data, caster, 'f2Overheal');
-  if (conversion) {
-    const key = 'staff:' + actor;
-    const shield = receivedShieldAmount(data, game, b, target, key, excess * conversion,
-      {cap: maxHp(data, recipient) * .10, round: Math.round});
-    if (shield) grantMasterEffect(b, target, key, {shield, remaining:2, source:actor});
-  }
   const received=low?sovereignEffects(b.allies[target],'sovereignHealReceived'):0;
-  const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, caster);
+  const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, actor);
   if (healed > 0) for (const passive of passives) {
     if (passive.on_target_healing) {
       const { cut, turns } = passive.on_target_healing;
