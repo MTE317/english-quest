@@ -78,15 +78,15 @@ test('summoning uses one slot, no recursive reward, original death removes summo
  u.hp=0;settleEnemySpecials(b);assert.equal(add.hp,0);assert.equal(specialRewardEnemies(b).length,1);
 });
 test('predation reserves one immutable target, interrupt consumes plan, no target replacement',()=>{
- const u=placement('map11_gloria','E095'),friend=e('friend'),other=e('other'),b=battle(u,friend,other);
+ const u=placement('map11_gloria','E095'),friend=e('map11_verdi'),other=e('map11_granne'),b=battle(u,friend,other);
  initEnemySpecial(b);advance(b);doSpecial(b,0);assert.equal(u.redesignSpecialPending.target,1);
  friend.hp=0;settleEnemySpecials(b);assert.equal(u.redesignSpecialPending.target,1);advance(b);doSpecial(b,0);assert.equal(specialActionChoice(b,0),null);
  assert.equal(other.hp,1000);assert.equal(specialRewardEnemies(b).length,3);
 });
 test('predation successful original victim gives no defeat nor duplicate basic rewards',()=>{
- const u=placement('map11_gloria','E095'),friend=e('friend'),b=battle(u,friend);
+ const u=placement('map11_gloria','E095'),friend=e('map11_verdi'),b=battle(u,friend);
  initEnemySpecial(b);advance(b);doSpecial(b,0);advance(b);doSpecial(b,0);
- assert.equal(friend.redesignRetirementReason,'predation');assert.equal(specialRewardEnemies(b).find(x=>x.monsterId==='friend').redesignCaptured,true);
+ assert.equal(friend.redesignRetirementReason,'predation');assert.equal(specialRewardEnemies(b).find(x=>x.monsterId==='map11_verdi').redesignCaptured,true);
  assert.equal(specialRewardEnemies(b,{mode:'basic'}).length,2);assert.equal(specialAttackPower(u),1.3);
 });
 const specialAttackPower=u=>specialSkillVariant({enemies:[u]},0,{basic:true,power:1,targets:1}).power;
@@ -137,4 +137,24 @@ test('G04 only R2, blocked never retries; R2 expiry deterministic across save',(
    assert.equal(!!u.redesignReflect,!blocked);delete u.statuses.bind;
    const restored=JSON.parse(JSON.stringify(b));advance(restored);assert.equal(restored.enemies[0].redesignReflect,undefined);
  }
+});
+
+test('K126 horn counts one dark damaging logical action, breaks only after the second action settles',()=>{
+ const u=placement('map16_regna','E126',{redesignPassives:[{id:'K126'}],
+   immune:['thunder'],resist:['thunder'],weak:['dark'],strongWeak:['thunder']});
+ const b=battle(u);initEnemySpecial(b);
+ specialOnHpLoss(b,0,{elements:['dark'],actionId:1});
+ specialOnHpLoss(b,0,{elements:['dark'],actionId:1});
+ settleEnemySpecials(b,{actionId:1});
+ assert.equal(u.redesignSpecial.hornHits,1);
+ assert.equal(specialDamageAffinity(u,'thunder',true,0),1);
+ specialOnHpLoss(b,0,{elements:['dark'],actionId:2});
+ assert.equal(u.redesignSpecial.hornHits,2);
+ assert.ok(u.redesignReflect,'same action still reflects');
+ settleEnemySpecials(b,{actionId:2});
+ assert.equal(u.redesignReflect,undefined);
+ assert.equal(u.redesignSpecial.reflectionBrokenRound,b.round);
+ for(const key of ['immune','resist','weak','strongWeak'])assert.ok(!u[key].includes('thunder'));
+ assert.equal(specialSkillAvailable(b,0,{basic:false,name:'連鎖雷'}),false);
+ advance(b);assert.equal(specialSkillAvailable(b,0,{basic:false,name:'連鎖雷'}),true);
 });

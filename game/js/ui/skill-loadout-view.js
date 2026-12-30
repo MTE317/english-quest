@@ -1,13 +1,13 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { actionSkills, ultimateSkills, capacity, usedCapacity, effectiveSkill, learnedSkillLevel,
-  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-2';
+  skillMaxLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
 import { refreshSkillAvailable } from '../skill-refresh.js';
-import { skillMp } from '../battle.js?v=enemy-redesign-runtime-2';
+import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
-import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=enemy-redesign-runtime-2';
-import { skillCategory, skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-2';
-import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-2';
+import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=enemy-redesign-runtime-3';
+import { skillCategory, skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
+import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const cost = s => s.isFinal ? 1 : s.cost;

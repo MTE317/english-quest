@@ -300,17 +300,17 @@ export class GameSession {
 
   // 工房・装着・転職の取引処理は町から必要になったときに読み込む。
   async quoteMagicStoneCraft(data, command) {
-    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-2');
+    const { quoteTownMagicStoneCraft } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-3');
     return quoteTownMagicStoneCraft(this, data, command);
   }
 
   async previewMagicStoneChange(data, command) {
-    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-2');
+    const { previewTownMagicStoneChange } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-3');
     return previewTownMagicStoneChange(this, data, command);
   }
 
   async executeMagicStoneCommand(data, command) {
-    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-2');
+    const { executeTownMagicStoneCommand } = await import('./magic-stone-town.js?v=enemy-redesign-runtime-3');
     return executeTownMagicStoneCommand(this, data, command);
   }
 

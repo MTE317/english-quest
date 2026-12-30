@@ -1,11 +1,11 @@
-import {individualExtraReleaseReady,applyIndividualExtra} from './enemy-redesign-individual-extra.js?v=enemy-redesign-runtime-2';
+import {individualExtraReleaseReady,applyIndividualExtra} from './enemy-redesign-individual-extra.js?v=enemy-redesign-runtime-3';
 // 出発時に保存された版を使う。基礎能力・命中回避・編成の既存補正は変更しない。
 import {applyOrdinaryProfile} from './enemy-ordinary-v2.js?v=enemy-redesign-runtime-1';
-import {applySpecialPlacement,specialDesignPlacementIds,specialReleaseReady} from './enemy-redesign-special.js?v=enemy-redesign-runtime-2';
-import {bossPlacementFor,bossReleaseReady,individualReleaseReady,applyBossRedesign,applyIndividualRedesign} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-2';
+import {applySpecialPlacement,specialDesignPlacementIds,specialReleaseReady} from './enemy-redesign-special.js?v=enemy-redesign-runtime-3';
+import {bossPlacementFor,bossReleaseReady,individualReleaseReady,applyBossRedesign,applyIndividualRedesign} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-3';
 import {individualPlacements} from './enemy-redesign-boss-data.js?v=enemy-redesign-runtime-2';
 import {reassessEnemyProfile} from './status-balance.js';
-import {assignBossPassives,assignOrdinaryPassives} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-2';
+import {assignBossPassives,assignOrdinaryPassives} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-3';
 
 // Freeze release membership at departure. Future PRs may add new placement
 // IDs without changing behavior in an already-departed expedition.

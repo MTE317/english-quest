@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadPublicGameData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {learnSkill,equipSkill} from '../js/growth.js';
 import {makeEnemy,createBattle,nextTurn,setPending,resolvePending} from '../js/battle.js';
 import {ordinaryPassiveAssignments} from '../js/enemy-redesign-passive-data.js';
 import {applyEnemyBehaviors} from '../js/enemy-redesign-runtime.js';
@@ -152,4 +153,17 @@ test('開始Rの経年劣化D05・覚醒D06・指定Rのみ追加枠D07',()=>{
   const actions=[];nextTurn(data,f.game,f.b,{onEnemyAction:(i,name)=>actions.push([i,name])});
   assert.equal(f.b.round,2);
   assert.ok(f.b.queue.some(u=>u.side==='enemy'&&u.redesignExtra)||actions.length>(enemy.actionCount??1),JSON.stringify(f.b.queue));
+});
+test('複数対象の実戦では同種反応は指定した主対象から1回だけ',()=>{
+  const first=byPassive('B01'),chosen=byPassive('B01'),f=begin(first,chosen);
+  const {b,game}=f,actor=game.party.findIndex(m=>m.job==='warrior');
+  assert.ok(actor>=0);
+  const member=game.party[actor],id='V2-warrior-A02';member.ap=9999;member.mp=9999;
+  learnSkill(data,member,id);equipSkill(data,member,id);
+  b.turn={side:'ally',i:actor};b.queue=[{side:'ally',i:(actor+1)%game.party.length}];
+  setPending(b,{type:'skill',skillId:id,target:1,targets:[1,0]},{});
+  const r=resolvePending(data,game,b,true);assert.equal(r.blocked,undefined);
+  assert.ok(first.hp<200&&chosen.hp<200);
+  assert.equal(chosen.redesignPassiveState.used.B01,1);
+  assert.equal(first.redesignPassiveState.used.B01,undefined);
 });

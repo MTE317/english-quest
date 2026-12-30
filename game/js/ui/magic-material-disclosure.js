@@ -1,8 +1,8 @@
-import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-2';
+import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { magicUniqueSource } from '../magic-stone-economy.js';
 import { catalogMonster, monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { knownHabitatSites } from '../monster-catalog-details.js?v=enemy-redesign-runtime-2';
+import { knownHabitatSites } from '../monster-catalog-details.js?v=enemy-redesign-runtime-3';
 const uniqueById=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.id,row]));
 export function revealedUniqueMaterialSites(data,game,id){
   const row=uniqueById.get(id);

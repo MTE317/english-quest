@@ -1,8 +1,8 @@
-import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-2';
-import { GameSession } from '../save.js?v=enemy-redesign-runtime-2';
-import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-2';
+import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
+import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';
+import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-3';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=enemy-redesign-runtime-2';
+import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=enemy-redesign-runtime-3';
 
 const view = document.getElementById('view');
 const session = new GameSession();

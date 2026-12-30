@@ -1,7 +1,7 @@
 import { FIXED_EQUIPMENT_SCHEMA, mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js';
 import { equipmentWeight } from './equipment-weight.js?v=gear12-1';
-import { maxHp,maxMp } from './character.js?v=enemy-redesign-runtime-2';
+import { maxHp,maxMp } from './character.js?v=enemy-redesign-runtime-3';
 
 export const startingShield = data => data.fixedEquipmentCatalog.get('shield_s1');
 
