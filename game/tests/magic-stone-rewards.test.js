@@ -32,13 +32,13 @@ test('rare imprint bonus adds exactly three independent local picks only on defe
  }
  assert.equal(sites,21);
 });
-test('B-1 core first clear exactly 1 without draw, repeat boundary, ten-clear expectation',()=>{
+test('B-1 core first clear by grade without draw, repeat boundary, ten-clear expectation',()=>{
  for(let star=1;star<=12;star++){
   const [chance,quantity]=MAGIC_CORE_REPEAT_RATES[(star-1)>>2];
-  assert.equal(rollMagicClearCores(star,true,()=>assert.fail('first clear cannot draw')),1);
+  assert.equal(rollMagicClearCores(star,true,()=>assert.fail('first clear cannot draw')),Math.ceil(star/4));
   assert.equal(rollMagicClearCores(star,false,()=>chance-1e-6),quantity);
   assert.equal(rollMagicClearCores(star,false,()=>chance),0);
-  assert.ok(Math.abs(10*chance*quantity-[5,16,27][(star-1)>>2])<1e-8);
+  assert.ok(Math.abs(10*chance*quantity-[5,18,36][(star-1)>>2])<1e-8);
  }
 });
 test('B-2 all 123 sites offer 5–6 unique candidates, 660 slots, each ID ten sites and no retired ID',()=>{
@@ -52,7 +52,7 @@ test('B-2 all 123 sites offer 5–6 unique candidates, 660 slots, each ID ten si
   const first=rollClearMaterialA(n.id,n.rank,true,no,undefined,.25,opts(seq([0,.999999])));
   const repeatFail=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,.999999])));
   const repeatWin=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,0])));
-  assert.equal(first[magicCoreId(n.rank)],1);
+  assert.equal(first[magicCoreId(n.rank)],Math.ceil(n.rank/4));
   assert.equal(repeatFail[magicCoreId(n.rank)],undefined);
   assert.equal(repeatWin[magicCoreId(n.rank)],[1,4,9][(n.rank-1)>>2]);
   assert.equal(first[ids[0]],1);assert.equal(first[ids.at(-1)],1);

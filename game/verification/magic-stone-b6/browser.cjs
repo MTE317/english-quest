@@ -28,16 +28,16 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
      const item=magicStoneCatalog.item('gem_all_phys_slash_high');
      const recipe=data.magicStoneRecipesV1.get(item.itemId);
-     if(recipe.options.length<2)throw Error('代替経路のある実レシピが必要です。');
-     for(const m of recipe.options[1])game.storage.materials[m.id]=m.qty*2;
-     if(recipe.options[1].find(m=>m.id==='ms_core_high')?.qty!==25)throw Error('上級原石必要数が不一致');
+     if(recipe.options.length!==1)throw Error('1品に対し制作経路は1つです。');
+     for(const m of recipe.options[0])game.storage.materials[m.id]=m.qty*2;
+     if(recipe.options[0].find(m=>m.id==='ms_core_high')?.qty!==25)throw Error('上級原石必要数が不一致');
      game.storage.materials.ms_imprint_warrior=7; // retained old-generation material, never convertible
      game.storage.materials.ms_core_low=14;game.storage.materials.ms_core_mid=1;game.storage.materials.ms_core_high=49;
      game.gold=recipe.gold*2+500;game.party[1].lv=40;game.party[2].lv=120;
      for(const [i,itemId] of lowIds.entries())game.magicStoneV1.instances.push({uid:'ms:'+(i+1),itemId,ownerMemberId:null,slotIndex:null});
      game.magicStoneV1.nextUid=lowIds.length+1;
-     const unknown=recipe.options[0].find(m=>m.id.startsWith('ms_unique_')&&!(game.storage.materials[m.id]>0));
-     if(!unknown)throw Error('主代替素材差がありません。');
+     const unknown=data.magicStoneRecipesV1.get('gem_all_phys_blunt_high').options[0].find(m=>m.id.startsWith('ms_unique_')&&!(game.storage.materials[m.id]>0));
+     if(!unknown)throw Error('打撃の魔石の未確認素材が必要です。');
      const materials=[...data.materials.values()].filter(m=>/^(ms_imprint_|ms_unique_|ms_core_|ms_catalyst_)/.test(m.id));
      const icons={imprints:materials.filter(m=>m.id.startsWith('ms_imprint_')).length,unique:materials.filter(m=>m.id.startsWith('ms_unique_')).length,
        complete:materials.every(m=>{const icon=materialIcon(m);return icon?.getAttribute('data-item-icon')&&icon.style.backgroundImage.includes('.png');})};
@@ -62,13 +62,13 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    const detail=page.locator('.stone-detail');
    await page.locator('[data-item="gem_all_phys_slash_high"]').click();
    assert.match(await detail.innerText(),/斬撃の魔石/);
-   assert.equal(await detail.getByLabel('制作経路').locator('option').count(),3);
-   await detail.getByLabel('制作経路').selectOption('0');
+   assert.equal(await detail.getByLabel('制作経路').count(),0);
+   await page.locator('[data-item="gem_all_phys_blunt_high"]').click();
    assert.match(await detail.innerText(),/未確認の固有素材/);
    assert.ok(!(await detail.innerText()).includes(fixture.unknown));
    await page.getByLabel('制作可能のみ').check();
    await page.locator('[data-item="gem_all_phys_slash_high"]').click();
-   assert.equal(await detail.getByLabel('制作経路').inputValue(),'1');
+   assert.equal(await detail.getByLabel('制作経路').count(),0);
    await detail.getByRole('button',{name:'MAX'}).click();
    assert.match(await detail.innerText(),/最大 2 個/);
    assert.match(await detail.innerText(),/換算後（現物 49）/);

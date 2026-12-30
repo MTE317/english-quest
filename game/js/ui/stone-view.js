@@ -81,20 +81,20 @@ export function recipeRows(game,context,state) {
     if(state.category&&effect(x).category!==state.category)continue;
     const recipe=context.recipes?.get(x.itemId);
     if(!recipe)continue;
-    const paths=recipe.options.map((_,recipeIndex)=>quoteMagicStoneCraft(game,context,{itemId:x.itemId,recipeIndex,qty:1}).maxCraftable);
-    const ok=paths.some(n=>n>0);
+    const {maxCraftable}=quoteMagicStoneCraft(game,context,{itemId:x.itemId,recipeIndex:0,qty:1});
+    const ok=maxCraftable>0;
     if(state.only&&!ok)continue;
-    rows.push({x,key:x.itemId,paths,ok,status:ok?'制作可':game.gold<recipe.gold?'G不足':'素材不足'});
+    rows.push({x,key:x.itemId,maxCraftable,ok,status:ok?'制作可':game.gold<recipe.gold?'G不足':'素材不足'});
   }
   return rows;
 }
 
 function recipeDetail(data,session,context,entry,editable,refresh) {
-  const {x,paths}=entry, game=session.game;
-  let recipeIndex=Math.max(0,paths.findIndex(n=>n>0)),qty=1;
+  const {x}=entry, game=session.game;
+  let qty=1;
   const body=el('div',{class:'stone-recipe'});
   function draw(){
-    const fields={itemId:x.itemId,recipeIndex,qty};
+    const fields={itemId:x.itemId,recipeIndex:0,qty};
     const q=quoteMagicStoneCraft(game,context,fields);
     const max=q.maxCraftable;
     const setQty=n=>{qty=n;draw();};
@@ -112,8 +112,7 @@ function recipeDetail(data,session,context,entry,editable,refresh) {
         quote.payments.map(m=>magicMaterialLabel(data,game,m.id)+' ×'+m.qty).join('\n'),
         ()=>refresh(x.itemId,qty),undefined,q.quoteToken);
     }
-    render(body,paths.length>1&&select('制作経路',paths.map((n,i)=>[i,(i?'代替材料 '+i:'主材料')+'（最大 '+n+'個）']),
-      recipeIndex,v=>{recipeIndex=Number(v);setQty(1);}),
+    render(body,
       el('div',{class:'stone-costs'},
         el('div',{},line(el('b',{},'必要素材'),note('所持 / 必要')),el('ul',{},materials),conversion),
         el('div',{},line(el('div',{},el('b',{},'制作数'),note('最大 '+max+' 個')),

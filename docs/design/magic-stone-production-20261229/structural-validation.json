@@ -1,6 +1,5 @@
 {
-  "basis": "b264c0f45ad07fbcf770f4a0c3f8dc019eba07f0",
-  "candidate_placement_basis": "3953d3ef7339dc696876213a68b2aa550e0901d2",
+  "basis": "1b51a53dfc8d5052d60a3fb29b3dadfd76f4654e",
   "sites": 123,
   "imprintSlots": 660,
   "uniqueMaterials": 186,
@@ -17,44 +16,11 @@
     "high": 81
   },
   "recipes": 738,
-  "primarySlots": 1476,
-  "primaryUniqueUsed": 141,
-  "alternativeBountyUsed": 45,
-  "earlyHighCount": 27,
-  "alternativeCount": 82,
-  "acceptedImprintSwaps": 28,
-  "sameSiteOverlapBefore": {
-    "low": 60,
-    "mid": 152,
-    "high": 168
-  },
-  "sameSiteOverlapAfter": {
-    "low": 85,
-    "mid": 161,
-    "high": 181
-  },
-  "firstStarCountsBefore": {
-    "low": {
-      "1": 36,
-      "2": 105,
-      "3": 46,
-      "4": 38,
-      "5": 20
-    },
-    "mid": {
-      "5": 64,
-      "6": 61,
-      "7": 60,
-      "8": 60
-    },
-    "high": {
-      "9": 60,
-      "10": 65,
-      "11": 50,
-      "12": 70
-    }
-  },
-  "firstStarCountsAfter": {
+  "uniqueSlots": 738,
+  "uniqueUsed": 186,
+  "sameSiteByFirstStar": 282,
+  "alternativeCount": 0,
+  "firstStarCounts": {
     "low": {
       "1": 37,
       "2": 105,
@@ -74,49 +40,5 @@
       "11": 39,
       "12": 54
     }
-  },
-  "lowGroupFirstStarAfter": {
-    "blade": {
-      "1": 5,
-      "2": 21,
-      "3": 8,
-      "4": 7,
-      "5": 4
-    },
-    "assault": {
-      "1": 5,
-      "2": 21,
-      "3": 8,
-      "4": 7,
-      "5": 4
-    },
-    "reach": {
-      "1": 6,
-      "2": 20,
-      "3": 8,
-      "4": 7,
-      "5": 4
-    },
-    "ranged": {
-      "1": 6,
-      "2": 20,
-      "3": 8,
-      "4": 7,
-      "5": 4
-    },
-    "focus": {
-      "1": 6,
-      "2": 20,
-      "3": 8,
-      "4": 7,
-      "5": 4
-    },
-    "all": {
-      "1": 9,
-      "2": 3,
-      "3": 6,
-      "4": 3
-    }
-  },
-  "caveat": "同地点の候補重複・初出★の構造検証のみ。確率ドロップ・G・触媒・解放経路・実周回数は実戦検証が必要。"
+  }
 }

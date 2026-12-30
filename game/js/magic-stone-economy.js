@@ -24,10 +24,11 @@ export function pickMagicSiteImprint(siteId,rng){
   if(!ids.length)throw Error('地点の刻印石候補がありません。');
   return ids[Math.floor(rng()*ids.length)];
 }
-export const MAGIC_CORE_REPEAT_RATES=Object.freeze([[.5,1],[.4,4],[.3,9]].map(Object.freeze));
-// The first clear always awards exactly one core, without a repeat draw.
+export const MAGIC_CORE_REPEAT_RATES=Object.freeze([[.5,1],[.45,4],[.4,9]].map(Object.freeze));
+// 初踏破は等級ごとの確定報酬のみ。再踏破の乱数は消費しない。
+export const firstMagicCoreCount=star=>Math.ceil(star/4);
 export function rollMagicClearCores(star,first,rng){
-  if(first)return 1;
+  if(first)return firstMagicCoreCount(star);
   const [chance,count]=MAGIC_CORE_REPEAT_RATES[Math.floor((star-1)/4)];
   return rng()<chance?count:0;
 }

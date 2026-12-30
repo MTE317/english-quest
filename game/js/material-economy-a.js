@@ -12,7 +12,7 @@ export const jewelFamily = (key,target) => key==='offense'?'off:'+target:key==='
 export function jewelPayment(star,key,target){
   const family=jewelFamily(key,target);
   if(!Object.hasOwn(jewels,family))throw Error('宝珠の指定が不正です。');
-  return {id:jewelId(family),count:C.jewelCosts[star-1]+(key==='bounty'?C.bountyJewelExtra:0),gold:(key==='bounty'?C.bountyJewelFeeByStar:C.jewelFeeByStar)[star-1]};
+  return {id:jewelId(family),count:key==='bounty'?C.bountyJewelCost:C.jewelCosts[star-1],gold:(key==='bounty'?C.bountyJewelFeeByStar:C.jewelFeeByStar)[star-1]};
 }
 export function jewelMultiplier(data,game,star){
   const highest=Math.max(0,...data.worldRoutes.nodes.filter(n=>!n.pending&&data.worldDiscovery?.kindByKey[n.key]==='main'&&(game.cleared?.[n.id]??0)>0).map(n=>n.rank));

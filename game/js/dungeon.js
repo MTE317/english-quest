@@ -211,7 +211,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   if(newLure)bountyIncense.used=true;
   const lure=v4Lure?70:newLure?bountyIncense.value:Boolean(node.bounties ? bountyLure : run.bountyLure);
   const planSeed=run.rng;
-  const bounty=planWorldBounty(data,game,node,seededRng(run),{lure,presented:run.presentedBounties});
+  const bounty=planWorldBounty(data,game,node,seededRng(run),{lure,presented:run.presentedBounties,target:v4Lure?.target});
   if (bounty) run.bounty=bounty.optional ? {...bounty,visit:run.worldVisit,escortRuleVersion:'local-section-season-v1',
     chance:bountyProbability(data,game,node.id,false,lure,data.worldRoutes.bountyChance),lure,seed:planSeed,state:'planned'} : bounty;
   const map = ensureWorldJourney(data, game);

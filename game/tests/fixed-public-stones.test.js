@@ -9,7 +9,8 @@ import { startRun, startNextBattle } from '../js/dungeon.js';
 import { makeWorldBountyOffer, planWorldBounty } from '../js/encounter.js';
 import { dropRefreshRole } from '../js/drop-refresh.js';
 import { rollBattleMaterialA, rollClearMaterialA } from '../js/material-economy-a.js';
-import { magicSiteImprints } from '../js/magic-stone-economy.js';
+import { magicSiteImprints, magicUniqueSource } from '../js/magic-stone-economy.js';
+import { adventureContextV4, quoteAdventureEffectsV4 } from '../js/adventure-effects-v4.js';
 import { unequip } from '../js/character.js';
 import { createTownStoneBridge } from '../js/ui/magic-stone-bridge.js';
 import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
@@ -180,4 +181,62 @@ test('全レシピの素材が公開地点の踏破報酬か出現可能な敵�
     for (const option of data.magicStoneRecipesV1.get(item.itemId).options)
       for (const m of option) assert.ok(available.has(m.id),item.itemId+' '+m.id);
   }
+});
+
+test('賞金首探索は複数候補の地点で指定できる。見積時の対象・宝珠消費・出現計画を保存する',()=>{
+  const node=data.worldRoutes.nodes.find(n=>n.bounties?.length===2);
+  const stone=data.worldRoutes.stones.find(st=>st.region===node.region);
+  const game=fresh(), [a,b]=node.bounties;
+  game.worldJourney.stones.push(stone.id);
+  game.worldJourney.seen.push(node.key);
+  game.gold=100000;
+  game.storage.materials.adventure_jewel_bounty=3;
+  const selection=target=>[{key:'bounty',target}];
+  const ctx=adventureContextV4(data,game,node.id);
+  assert.throws(()=>quoteAdventureEffectsV4(game,ctx,selection('unavailable')),/賞金首/);
+  const single=data.worldRoutes.nodes.find(n=>n.bounties?.length===1);
+  assert.throws(()=>quoteAdventureEffectsV4(game,adventureContextV4(data,game,single.id),
+    selection(single.bounties[0].id)),/賞金首/);
+  const storage=seed(game),session=load(storage);
+  const quote=quoteAdventureEffectsV4(game,ctx,selection(b.id));
+  assert.deepEqual(quote.materials,{adventure_jewel_bounty:3});
+  const depart=target=>startRun(data,session,{worldStoneId:stone.id,dungeonId:node.id,seed:1000,
+    adventureSelection:selection(target),adventureQuote:quote});
+  const before=storage.getItem(SAVE_KEY);
+  assert.throws(()=>depart(a.id),/消費内容/);
+  assert.equal(storage.getItem(SAVE_KEY),before);
+  depart(b.id);
+  const restored=load(storage);
+  assert.equal(restored.run.bounty.chance,.8);
+  assert.equal(restored.run.bounty.monsterId,b.id);
+  assert.equal(restored.run.adventureEffectsV4[0].target,b.id);
+  assert.equal(restored.game.storage.materials.adventure_jewel_bounty,undefined);
+  assert.equal(restored.game.gold,game.gold-quote.gold-data.worldRoutes.expeditionFee);
+  for(const {id} of node.bounties){
+    const opts={lure:70,target:id};
+    assert.equal(planWorldBounty(data,game,node,()=>.7999,opts).monsterId,id);
+    assert.equal(planWorldBounty(data,game,node,()=>.8,opts),null);
+    assert.equal(planWorldBounty(data,game,node,()=>0,{...opts,presented:[id]}),null);
+    assert.throws(()=>planWorldBounty(data,game,node,()=>0,{target:id}),/賞金首/);
+  }
+  const rolls=[.1499,.99,0];
+  assert.equal(planWorldBounty(data,game,node,()=>rolls.shift()).monsterId,b.id);
+  assert.equal(planWorldBounty(data,game,node,()=>.15),null);
+});
+
+test('賞金首45体の討伐素材は必ず1個。通常敵と強敵の個別調整は区分別の分布も照合する',()=>{
+  const counts={};
+  for(const monster of data.monsters.values()){
+    const source=magicUniqueSource(monster.id);
+    if(!source)continue;
+    const key=source.role+'-'+Math.round(source.chance*100);
+    counts[key]=(counts[key]??0)+1;
+    if(source.role!=='bounty')continue;
+    const enemy={id:monster.id,role:'bounty',hp:0,types:monster.types};
+    const site=source.sites[0],star=data.dungeons.get(site).rank;
+    const reward=rollBattleMaterialA(site,star,[enemy,enemy],()=>.999999,{fixedEquipment:true});
+    assert.equal(reward[source.id],1,monster.id);
+  }
+  assert.deepEqual(counts,{'normal-20':20,'normal-25':5,'normal-30':12,'normal-35':2,'normal-40':1,'normal-55':1,
+    'strong-35':2,'strong-45':1,'midboss-40':26,'boss-50':71,'bounty-100':45});
 });

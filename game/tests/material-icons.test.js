@@ -211,3 +211,21 @@ test('automatic crystal choices display actual payable grade or all alternatives
   const view=departureAdventureV4(data,{game},node,state,()=>{});
   assert.deepEqual(icons(view.panel),['star-luck-crystal',...Array.from({length:3},(_,i)=>luckStone(i))]);
 });
+
+test('出発画面は等級別の初踏破個数と指定した賞金首を表示し、未遭遇名を伏せる',async t=>{
+  dom(t);
+  const live=await loadLiveData({fixedEquipmentPublicRelease:true});
+  const game=createNewGame(live,defaultPartySpecs(live));
+  game.gold=100000;game.storage.materials.adventure_jewel_bounty=3;
+  for(const star of [1,5,9]){
+    const node=live.worldRoutes.nodes.find(n=>!n.pending&&n.rank===star);
+    const {panel}=departureAdventureV4(live,{game},node,{},()=>{});
+    assert.ok(panel.text.includes('原石'+Math.ceil(star/4)+'個・刻印石2個'));
+  }
+  const node=live.worldRoutes.nodes.find(n=>n.bounties?.length===2),target=node.bounties[1].id;
+  const draw=()=>departureAdventureV4(live,{game},node,{adventureSelection:[{key:'bounty',target}]},()=>{});
+  assert.ok(draw().panel.text.includes('未遭遇の賞金首 2'));
+  game.catalog.monsters=[target];
+  assert.ok(draw().panel.text.includes(live.monsters.get(target).name));
+  assert.equal(draw().quote.slots[0].target,target);
+});
