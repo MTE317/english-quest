@@ -43,7 +43,7 @@ function typeIcons(data, types) {
 }
 
 function catalogTitle(data, monster, known) {
-  return el('h2', {class:'catalog-monster-title'}, monster.name, known.types && typeIcons(data, monster.types));
+  return el('h2', {class:'catalog-monster-title'}, el('span', {}, monster.name), known.types && typeIcons(data, monster.types));
 }
 
 function catalogPortrait(monster, size = 48) {
@@ -296,8 +296,7 @@ export function monsterCatalogView(data, game, state) {
       const button=el('button',{type:'button',class:'shop-slot',disabled:!seen,
         'aria-pressed':String(selected?.id===monster.id),
         'aria-label':seen?`${monster.name}・討伐${count}体${typeLabel}`:'未発見のモンスター',
-        onclick:()=>select(monster)},types.length
-          ? el('span',{class:'catalog-portrait-row'},portrait,typeIcons(data,types)) : portrait,
+        onclick:()=>select(monster)},portrait,
         el('span',{class:'shop-slot-name'},seen?monster.name:'未発見'));
       buttons.set(monster.id,button);
       return button;
