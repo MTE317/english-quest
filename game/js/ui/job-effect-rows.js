@@ -1,5 +1,5 @@
 import { danceFinish, starChart, companionHp, machine, puppetGuard, ghostPower } from '../job-effect-values.js';
-import { skillEffectMetrics } from './skill-upgrade.js?v=perf-step8-1';
+import { skillEffectMetrics } from './skill-upgrade.js?v=enemy-redesign-runtime-1';
 
 // 共通の威力、消費、状態異常、能力補正などは skillDetails が表示する。
 const shared = new Set([

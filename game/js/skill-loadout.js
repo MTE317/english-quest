@@ -1,6 +1,6 @@
-import { ensureLoadout, equipSkill } from './growth.js?v=perf-step8-1';
-import { reconcileOffhand, gearDef } from './character.js?v=perf-step8-1';
-import { recoverTownParty } from './town-recovery.js?v=perf-step8-1';
+import { ensureLoadout, equipSkill } from './growth.js?v=enemy-redesign-runtime-1';
+import { reconcileOffhand, gearDef } from './character.js?v=enemy-redesign-runtime-1';
+import { recoverTownParty } from './town-recovery.js?v=enemy-redesign-runtime-1';
 
 // 戦闘の actionSkills / ultimateSkills が読む配列だけを並び替える。
 export function moveSkill(data, member, kind, id, step) {

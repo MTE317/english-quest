@@ -1,8 +1,8 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { DUNGEON_LOOT_CATEGORIES } from '../dungeon-loot-profile.js';
-import { guildHabitatOffers } from '../guild-habitat.js?v=town-step5-1';
-import { regionName, worldNode } from '../world-journey.js?v=d-route-1';
-import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=perf-step8-1';
+import { guildHabitatOffers } from '../guild-habitat.js?v=enemy-redesign-runtime-1';
+import { regionName, worldNode } from '../world-journey.js?v=enemy-redesign-runtime-1';
+import { dropRefreshSiteInfo, showSiteDropRates, lootCategoryIcon, lootThemeChip } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-1';
 
 const ALL = 'all';
 const fmtRate = n => (Math.round(n*1000)/10)+'%';

@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyElementResistances } from '../element-resistance.js?v=ally-symbols-2';
-import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=ally-symbols-2';
+import { allyElementResistances } from '../element-resistance.js?v=enemy-redesign-runtime-1';
+import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=enemy-redesign-runtime-1';
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 
 import { resistanceValue } from '../ally-resistance.js?v=ally-symbols-2';

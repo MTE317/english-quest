@@ -1,4 +1,5 @@
 export function encounterMonsters(game, enemies) {
+  enemies = enemies.filter(enemy=>!enemy.redesignDerived);
   const catalog = (game.catalog ??= {});
   catalog.gear ??= [];
   catalog.monsters = [...new Set([...(catalog.monsters ?? []), ...enemies.map((enemy) => enemy.monsterId).filter(Boolean)])];
@@ -31,9 +32,9 @@ export function recordMonsterDefeats(game, enemies, {won=false}={}) {
 
 export function learnMonsterElements(game, enemy, elements, scanned = false) {
   if (!enemy.monsterId || (!scanned && !elements.length)) return;
-  if (!game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game, [enemy]);
-  const discoveries = (game.catalog.affinities ??= {});
-  const entry = (discoveries[enemy.monsterId] ??= { elements: [], scanned: false });
+  if (!enemy.redesignDerived && !game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game, [enemy]);
+  const entry = enemy.redesignDerived ? (enemy.redesignObservedAffinities??={elements:[],scanned:false})
+    : ((game.catalog.affinities??={})[enemy.monsterId]??={elements:[],scanned:false});
   entry.elements = [...new Set([...entry.elements, ...elements.filter((id) => id)])];
   entry.scanned ||= scanned;
 }
@@ -41,21 +42,28 @@ export function learnMonsterElements(game, enemy, elements, scanned = false) {
 /** 調査でHPを図鑑に記録する。通常攻撃での属性判明とは分ける。 */
 export function learnMonsterHp(game, enemy) {
   if (!enemy.monsterId) return;
-  encounterMonsters(game, [enemy]);
-  const discoveries = (game.catalog.affinities ??= {});
-  const entry = (discoveries[enemy.monsterId] ??= { elements: [], scanned: false });
-  entry.hp = true;
+  if(!enemy.redesignDerived)encounterMonsters(game,[enemy]);
+  const entry=enemy.redesignDerived?(enemy.redesignObservedAffinities??={elements:[],scanned:false})
+    :((game.catalog.affinities??={})[enemy.monsterId]??={elements:[],scanned:false});
+  entry.hp=true;
 }
 
 export function learnMonsterStates(game, enemy) {
   if(!enemy.monsterId)return;
-  encounterMonsters(game,[enemy]);
-  const entries=(game.catalog.affinities??={});
-  const found=(entries[enemy.monsterId]??={elements:[],scanned:false});
+  if(!enemy.redesignDerived)encounterMonsters(game,[enemy]);
+  const found=enemy.redesignDerived?(enemy.redesignObservedAffinities??={elements:[],scanned:false})
+    :((game.catalog.affinities??={})[enemy.monsterId]??={elements:[],scanned:false});
   found.statuses=true;
 }
+// 派生体は元画像のIDを共有しても、別個体の観測を本体の図鑑へ混ぜない。
+// 遠征内の実測情報は戦闘セーブ（派生体自身）に保持する。
+export function enemyAffinityDiscovery(game, enemy) {
+  if(!enemy)return undefined;
+  return enemy.redesignDerived ? enemy.redesignObservedAffinities : game?.catalog?.affinities?.[enemy.monsterId ?? enemy.id];
+}
+
 function affinityDiscovery(game, enemy) {
-  const entry = game?.catalog?.affinities?.[enemy.monsterId ?? enemy.id];
+  const entry = enemyAffinityDiscovery(game,enemy);
   return { known: new Set(entry?.elements), scanned: Boolean(entry?.scanned || enemy.revealed) };
 }
 
@@ -95,7 +103,7 @@ export function hitEffectiveness(multiplier) {
 /** 実行した行動の公開情報だけを保存する。技の抽選条件や倍率は記録しない。 */
 export function learnMonsterAction(game, enemy, skill) {
   if (!enemy.monsterId || !skill?.name) return;
-  if (!game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game, [enemy]);
+  if (!enemy.redesignDerived && !game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game, [enemy]);
   const attack = ['attack', 'charge'].includes(skill.kind);
   const action = {
     name: skill.name, kind: skill.kind, basic: Boolean(skill.basic),
@@ -105,12 +113,27 @@ export function learnMonsterAction(game, enemy, skill) {
     ailments: [...new Set([...(skill.ailments ?? []).map(a => a.id), skill.status].filter(Boolean))]
       .sort().map(id => ({ id })),
   };
-  const actions = ((game.catalog.observedActions ??= {})[enemy.monsterId] ??= []);
+  const actions=enemy.redesignDerived?(enemy.redesignObservedActions??=[]):((game.catalog.observedActions??={})[enemy.monsterId]??=[]);
   const key = JSON.stringify(action);
   if (!actions.some(known => JSON.stringify(known) === key)) actions.push(action);
 }
 
 /** 討伐数・技マスターではなく、実際の観測記録を参照する。 */
 export function observedMonsterActions(game, monster) {
-  return game.catalog?.observedActions?.[monster.monsterId ?? monster.id] ?? [];
+  return (monster.redesignDerived?monster.redesignObservedActions:game.catalog?.observedActions?.[monster.monsterId??monster.id])??[];
+}
+
+// 効果が実際に発動した時だけ記録する。未発動の能力一覧や発動条件は保存しない。
+// 同じ名前で別の効果が観測された場合は、説明も含めて区別する。
+export function learnMonsterPassive(game, enemy, passive) {
+  if (!enemy.monsterId || typeof passive?.name !== 'string' || !passive.name.trim()) return;
+  if (!enemy.redesignDerived && !game.catalog?.monsters?.includes(enemy.monsterId)) encounterMonsters(game,[enemy]);
+  const entry={name:passive.name,description:typeof passive.description === 'string' ? passive.description : ''};
+  const observed=enemy.redesignDerived?(enemy.redesignObservedPassives??=[]):((game.catalog.observedPassives??={})[enemy.monsterId]??=[]);
+  if(!observed.some(p=>p.name===entry.name&&p.description===entry.description))observed.push(entry);
+}
+
+export function observedMonsterPassives(game, monster) {
+  const observed=monster.redesignDerived?monster.redesignObservedPassives:game.catalog?.observedPassives?.[monster.monsterId??monster.id];
+  return Array.isArray(observed)?observed.filter(p=>p&&typeof p.name==='string'&&p.name.trim()):[];
 }

@@ -1,6 +1,6 @@
 import { stoneV3Active, luckStone, STONE_V3 } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckCrystalId } from './adventure-effects-v4.js?v=perf-step8-1';
+import { starLuckCrystalId } from './adventure-effects-v4.js?v=enemy-redesign-runtime-1';
 import { QUALITY_CRYSTALS, TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID } from './rarity-items.js?v=affix-transfer-1';
 
 const materials = [...Object.keys(QUALITY_CRYSTALS), TRANSFER_CRYSTAL_ID, PROMOTION_CRYSTAL_ID];

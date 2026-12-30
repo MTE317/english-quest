@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { battleEnemyArt, prepareEntranceEnemyArt } from '../js/ui/enemy-sprite.js';
 
 function cards(...images) {
-  return { children: images.map(image => ({ querySelector: selector => {
+  return { children: images.map(image => ({ querySelectorAll: selector => {
     assert.equal(selector, '.battle-enemy-sprite');
-    return image;
+    return image == null ? [] : Array.isArray(image) ? image : [image];
   } })) };
 }
 
@@ -53,4 +53,14 @@ test('時間切れした敵の再描画は画像への再リクエストをせ�
   assert.equal(fallback.textContent, '🟢');
   assert.equal(fallback.children.length, 0);
   assert.equal(battleEnemyArt('region1_a', { monsterId: 'slime', icon: '🟢' }).children[0].tag, 'img');
+});
+
+test('合体後の2枚は片方だけ成功しても完了扱いにしない', async () => {
+  const wrapper={textContent:''};
+  const success={parentElement:wrapper,decode:()=>Promise.resolve()};
+  const broken={parentElement:wrapper,decode:()=>Promise.reject(new Error('broken second image'))};
+  const fallbacks=new Set();
+  await prepareEntranceEnemyArt(cards([success,broken]),[{icon:'🐉'}],fallbacks,30);
+  assert.deepEqual([...fallbacks],[0]);
+  assert.equal(wrapper.textContent,'🐉');
 });

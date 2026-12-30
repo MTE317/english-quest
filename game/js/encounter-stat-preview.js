@@ -38,7 +38,11 @@ export function installEncounterStatPreview(data, config) {
 export function pinEnemyStatPreview(data,run) {
   // 装備差は敵能力版と独立。旧遠征には出発当時の★1〜3のルールを残す。
   if (data.encounterStatPreview?.combat) run.gearGapVersion = 1;
-  if (data.currentBattleOnly && data.fixedEquipmentPublicRelease) run.enemyProfileRevision=1;
+  if (data.currentBattleOnly && data.fixedEquipmentPublicRelease) {
+    run.enemyProfileRevision=1;
+    // 技・反応の版は基礎能力の版とは独立。進行中の遠征は旧版を維持する。
+    run.enemyBehaviorRevision=1;
+  }
   const active=data.encounterStatPreview?.active;
   if (active && Object.keys(active).length) run.enemyStatRevisions={...active};
 }

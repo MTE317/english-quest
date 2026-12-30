@@ -1,6 +1,6 @@
 import { fixedBossIds } from './world-fixed-bosses.js';
 import {enemyActionDataForRun} from './enemy-action-order.js';
-import {encounterStatsForRun} from './encounter-stat-preview.js?v=frostoria-2';
+import {encounterStatsForRun} from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
 
 function validBossGroup(data, node, battle) {
   const bosses = fixedBossIds(battle);

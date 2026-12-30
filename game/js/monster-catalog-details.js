@@ -1,9 +1,10 @@
-import { fieldEnemyHpRate } from './encounter.js?v=perf-step8-1';
-import { knownMonsterAffinities } from './monster-knowledge.js?v=observed-actions-1';
-import { makeEnemy, enemyStatusTier } from './battle.js?v=perf-step8-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=perf-step8-1';
+import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-1';
+import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-1';
+import { knownMonsterAffinities } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-redesign-runtime-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=enemy-redesign-runtime-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=frostoria-2';
+import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
 
 // Existing saves only know monster IDs, not the site of each encounter.
 // Do not present discovered locations as historical encounters.
@@ -49,8 +50,9 @@ export function catalogEnemyProfiles(data, monster, site) {
     if (!fixed && !enemy.boss && !enemy.bounty) {
       enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
     }
-    const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,dungeonId:site.id,floor};
+    const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,enemyBehaviorRevision:pin.enemyBehaviorRevision,dungeonId:site.id,floor};
     applyEnemyTacticsForRun(run,[enemy]);
+    applyEnemyBehaviors(run,[enemy],site.star);
     applyScopedBossBasicAttacks(run,[enemy]);
     const skills=enemy.skillProfile?.skills??[];
     const key=JSON.stringify(skills);
@@ -61,7 +63,7 @@ export function catalogEnemyProfiles(data, monster, site) {
   return profiles;
 }
 
-const kinds={attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走'};
+const kinds={attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走',reflect:'反射',special:'特殊行動',cleanse:'状態異常解除'};
 const targets={all:'全体',self:'自身',otherEnemy:'敵側の味方1体',ally:'敵側の味方1体',enemySide:'敵側1体'};
 export function catalogAction(data, skill) {
   const attack=['attack','charge'].includes(skill.kind);

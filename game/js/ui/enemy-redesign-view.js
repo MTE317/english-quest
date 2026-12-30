@@ -1,0 +1,53 @@
+// 戦闘側が実際に発動・公開した情報のみを表示する。
+// パッシブの割当表・特殊行動マスターを参照して先読みしない。
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const labels = {phase:'形態変化',phase2:'形態変化',food:'召喚体',split:'分裂',summon:'召喚体',reinforcement:'増援',fusion:'合体'};
+
+export function visibleEnemyMechanics(enemy, round) {
+  if (enemy.hp <= 0 || enemy.redesignRetired || !Array.isArray(enemy.redesignVisibleStates)) return [];
+  return enemy.redesignVisibleStates.flatMap(state => {
+    if (!state || !nonempty(state.label) ||
+        Number.isFinite(round) && Number.isFinite(state.expiresRound) && state.expiresRound < round) return [];
+    return [{label:state.label,
+      description:nonempty(state.description) ? state.description : '',
+      remaining:Number.isFinite(round) && Number.isFinite(state.expiresRound)
+        ? Math.max(1, state.expiresRound-round+1) : null,
+      count:Number.isFinite(state.count) && state.count >= 0 ? state.count : null}];
+  });
+}
+
+export function pendingEnemyMechanic(enemy) {
+  const pending=enemy.redesignSpecialPending;
+  if (enemy.hp <= 0 || enemy.redesignRetired || !pending || !nonempty(pending.label)) return null;
+  return {
+    label:pending.label,
+    targetNames:Array.isArray(pending.targetNames) ? pending.targetNames.filter(nonempty) : [],
+    round:Number.isInteger(pending.round) && pending.round >= 1 ? pending.round : null,
+  };
+}
+
+export function enemyAppearanceLabel(enemy) {
+  const appearance=enemy.redesignAppearance;
+  if (enemy.hp <= 0 || enemy.redesignRetired || !appearance) return '';
+  if (nonempty(appearance.name)) return appearance.name;
+  if (['split','summon','reinforcement','food'].includes(appearance.kind) && nonempty(enemy.name)) return enemy.name;
+  return labels[appearance.kind] ?? '';
+}
+
+// 同一DOMインデックスが行動・ダメージ演出の対象になるので、退場カードだけ非表示にし、
+// 分裂・増援時には表示中の敵数でレイアウトを更新する（敵配列を詰め直さない）。
+export function enemyFieldLayout(enemies, orderVisible) {
+  let visible=enemies.flatMap((enemy,index)=>enemy.redesignRetired?[]:[index]);
+  // 死亡体も通常は薄く残して表示する。ただし新規個体の追加で見た目の
+  // 枠が8を超える時だけ古い死亡体を隠す。生存中・石化中の敵は隠さない。
+  if(visible.length>8){
+    let remove=visible.length-8;
+    visible=visible.filter(index=>{
+      if(remove>0&&enemies[index].hp<=0){remove--;return false;}
+      return true;
+    });
+  }
+  const orders=orderVisible(visible.map(index=>enemies[index]));
+  const byIndex=new Map(visible.map((index,i)=>[index,orders[i]]));
+  return {count:visible.length,orders:enemies.map((_,index)=>byIndex.get(index)??-1)};
+}

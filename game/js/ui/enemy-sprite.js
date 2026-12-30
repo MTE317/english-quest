@@ -813,15 +813,29 @@ const nativeSize = { job_trial_v2_1: 72, job_trial_v2_2: 72, job_trial_v2_3: 72,
 
 export function battleEnemyArt(dungeonId, enemy, { fallbackOnly = false } = {}) {
   const icon = enemy.icon ?? '';
-  const wrapper = el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' });
-  const src = fallbackOnly ? undefined : enemySpriteUrl(dungeonId, enemy.monsterId);
-  const champion = /^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(enemy.monsterId);
-  const size = champion ? 72 : nativeSize[enemy.monsterId] ?? 48;
-  if (!src) wrapper.textContent = icon;
-  else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', 'data-art-size': champion || /^map[0-9]+_/.test(dungeonId) ? size : undefined, alt: '', width: size, height: size, decoding: 'async',
-    onerror: () => { wrapper.textContent = icon; }, src,
-  }));
+  const appearance = enemy.redesignAppearance;
+  const fusionIds = appearance?.kind === 'fusion' && Array.isArray(appearance.spriteIds)
+    ? appearance.spriteIds.slice(0,2).filter(id=>typeof id==='string'&&monsterSpriteUrl(id)) : [];
+  const fusion = fusionIds.length === 2;
+  const small = ['split','summon','reinforcement','food'].includes(appearance?.kind);
+  const wrapper = el('span', { class: 'battle-enemy-icon'+(fusion?' redesign-fusion':small?' redesign-small-form':''), 'aria-hidden': 'true' });
+  // 新規絵を用意するまでは実際に登録済みの画像だけを暫定使用する。
+  // マスターの画像IDと報酬・図鑑・攻撃対象IDは独立させる。
+  const artId=appearance?.spriteId&&monsterSpriteUrl(appearance.spriteId)?appearance.spriteId:enemy.monsterId;
+  const ids=fusion?fusionIds:[artId];
+  const images=fallbackOnly?[]:ids.flatMap(id=>{
+    const src=appearance?monsterSpriteUrl(id)??enemySpriteUrl(dungeonId,id):enemySpriteUrl(dungeonId,id);
+    if(!src)return [];
+    const champion=/^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(id);
+    const size=small?48:champion||fusion?72:nativeSize[id]??48;
+    return [el('img',{
+      class:'battle-enemy-sprite','data-art-size':champion||/^map[0-9]+_/.test(dungeonId)?size:undefined,
+      alt:'',width:size,height:size,decoding:'async',
+      onerror:()=>{wrapper.textContent=icon;},src,
+    })];
+  });
+  if(!images.length)wrapper.textContent=icon;
+  else for(const image of images)wrapper.append(image);
   return wrapper;
 }
 
@@ -830,14 +844,14 @@ export function battleEnemyArt(dungeonId, enemy, { fallbackOnly = false } = {}) 
 export async function prepareEntranceEnemyArt(root, enemies, fallbackIndices, timeoutMs = 1200) {
   const pending = new Map();
   for (const [index, card] of Array.from(root.children).entries()) {
-    const image = card.querySelector('.battle-enemy-sprite');
-    if (image) pending.set(index, { image, wrapper: image.parentElement });
+    const images = Array.from(card.querySelectorAll('.battle-enemy-sprite'));
+    if (images.length) pending.set(index, { images, wrapper: images[0].parentElement });
   }
   if (!pending.size) return;
 
-  const decoded = Promise.all(Array.from(pending, async ([index, { image }]) => {
+  const decoded = Promise.all(Array.from(pending, async ([index, { images }]) => {
     try {
-      await image.decode();
+      await Promise.all(images.map(image=>image.decode()));
       pending.delete(index);
     } catch {
       // 既存のエラー時表示を残すため、失敗した画像はフォールバック対象にする。
