@@ -20,7 +20,7 @@ import {
 } from '../dungeon.js?v=perf-step8-1';
 import { backpackSummary } from '../loot.js?v=perf-step8-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=perf-step8-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-entrance-layout-1';
+import { createBattleView } from '../ui/battle-view.js?v=monster-types-1';
 import { rewardBreakdown } from '../ui/reward-summary.js';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=equipment-names-magic-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=perf-step8-1';

@@ -1,3 +1,5 @@
+import { monsterNameParts } from '../js/ui/monster-type-icons.js';
+import { battleEnemyDetail } from '../js/ui/battle-enemy-detail.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -64,6 +66,13 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
 
   const types = list => list.map(n=>n.attrs['data-monster-type']).filter(Boolean);
   assert.deepEqual(types(nodes), []); // Seen, not yet defeated.
+  const enemy = {...data.monsters.get('slime'), monsterId:'slime', types:['amorphous','beast']};
+  for (const count of [0,1]) {
+    const detail = battleEnemyDetail(data, {catalog:{defeats:{slime:count}}}, enemy);
+    const parts = monsterNameParts(data, enemy, detail).filter(Boolean);
+    assert.equal(parts[0].textContent, enemy.name);
+    assert.deepEqual(types(parts.flatMap(descendants)), count ? enemy.types : []);
+  }
   const atlas = readFileSync(new URL('../art/items/monster-types.png', import.meta.url));
   assert.deepEqual([atlas.readUInt32BE(16),atlas.readUInt32BE(20)], [192,96]);
   const monsters = catalogMonsters(data);

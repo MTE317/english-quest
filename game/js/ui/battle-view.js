@@ -1,3 +1,4 @@
+import { monsterNameParts } from './monster-type-icons.js';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
 import { openSkillDetails } from './skill-details.js?v=perf-step8-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
@@ -626,7 +627,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const hiddenResource=(label,key)=>el('div',{class:'enemy-detail-resource-locked'},el('span',{},label),lockText(key));
     render(encyclopedia,el('div',{class:'battle-encyclopedia-body enemy-detail-body'},
       el('header',{class:'enemy-detail-header'},battleEnemyArt(run.dungeonId,enemy),
-        el('h3',{id:'battle-monster-name'},enemy.name),
+        el('h3',{id:'battle-monster-name',class:'catalog-monster-title'},monsterNameParts(data,enemy,detail)),
         el('div',{class:'enemy-detail-type'},detail.types?(enemy.types??[]).map(id=>data.monsterTypes.get(id)?.name??id).join('・'):lockText('types'))),
       el('div',{class:'enemy-detail-resources'},
         detail.hp?resource('HP',enemy.hp,enemy.maxHp,'hp'):hiddenResource('HP','hp'),
