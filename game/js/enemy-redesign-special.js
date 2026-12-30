@@ -58,6 +58,18 @@ const ordinaryReflect = {
  map19_zelva:{reflect:['slash','pierce']},map17_iltia:{reflect:['water']},map20_garev:{absorb:['dark']},
 };
 const pass = (enemy,id) => enemy.redesignPassives?.some(p=>(typeof p==='string'?p:p.id)===id);
+function seen(e,id){
+ if(e.redesignDerived||!pass(e,id))return;
+ const list=e.redesignPassiveSeen??=[];
+ if(!list.includes(id))list.push(id);
+}
+// Pure damage classification is also used by legal-action previews. Only the
+// real hit resolution calls this marker, never an estimate or command preview.
+export function markSpecialDamageSeen(enemy,{reflected=0,absorbed=0,nullified=0}={}){
+ if(reflected>0)for(const id of ['G02','G03','G04','K126'])seen(enemy,id);
+ if(absorbed>0)seen(enemy,'G01');
+ if(nullified>0)seen(enemy,'K92');
+}
 
 export function applySpecialPlacement(enemy, placementId) {
  const id=enemy.monsterId;
@@ -157,9 +169,9 @@ function phase(b,e,{log}) {
  if(s.phase2)Object.assign(e,clone(s.phase2));
  if(s.reflector?.later)reflect(e,s.reflector.later);
  if(s.reflector?.front)reflect(e,null);
- if(s.placementId==='E047')e.immune=(e.immune??[]).filter(k=>k!=='thunder');
+ if(s.placementId==='E047')for(const key of ['immune','resist','weak','strongWeak'])e[key]=(e[key]??[]).filter(k=>k!=='thunder');
  if(s.placementId==='E045')e.weak=[...new Set([...(e.weak??[]),'slash'])];
- if(s.placementId==='E061'){s.memoryElement=s.lastDirectElement??'none';s.memoryCount=2;}
+ if(s.placementId==='E061'&&!pass(e,'K61')){s.memoryElement=s.lastDirectElement??'none';s.memoryCount=2;}
  if(s.placementId==='E132')e.weak=[...new Set([...(e.weak??[]),'fire'])];
  e.redesignAppearance={kind:'phase2'};
  visible(e,'phase','形態変化','戦い方が変わった');
@@ -174,8 +186,8 @@ export function specialOnHpLoss(b,index,{elements=[],actionId,log=()=>{}}={}) {
  if(!s||e.redesignRetired)return {};
  if(elements.length)s.lastDirectElement=elements[0];
  if(e.redesignReflect?.breakBy&&elements.includes(e.redesignReflect.breakBy)) {
-   reflect(e,null);e.redesignReflectionDisabled=true;e.immune=(e.immune??[]).filter(k=>k!=='thunder');
-   log(e.name+'の反射が消えた');
+   reflect(e,null);e.redesignReflectionDisabled=true;for(const key of ['immune','resist','weak','strongWeak'])e[key]=(e[key]??[]).filter(k=>k!=='thunder');
+   seen(e,'K126');log(e.name+'の反射が消えた');
  }
  if(e.hp<=0 && s.kind==='gauge'&&s.phase!==2&&!e.statuses?.petrify){
    phase(b,e,{log});e.hp=e.maxHp=s.nextHp;
@@ -183,7 +195,7 @@ export function specialOnHpLoss(b,index,{elements=[],actionId,log=()=>{}}={}) {
    return {transition:true};
  }
  if(e.hp<=0 && s.revive&&!s.revived&&!['gauge','split','fusion'].includes(s.kind)&&!e.statuses?.petrify){
-   s.revived=true;e.hp=Math.max(1,pct(e.maxHp,20));e.redesignGaugeLockedAction=actionId;
+   s.revived=true;seen(e,'F04');e.hp=Math.max(1,pct(e.maxHp,20));e.redesignGaugeLockedAction=actionId;
    clearSlots(b,index);clearSpecialPose(e);visible(e,'revive','復活','復活済み');
    log(e.name+'が復活した');return {revived:true};
  }
@@ -217,6 +229,9 @@ export function settleEnemySpecials(b,{log=()=>{},actionId}={}) {
    const s=e.redesignSpecial;
    if(e.redesignSummoner!=null&&!active(b.enemies[e.redesignSummoner])&&occupied(e))retire(b,i,'summonerLost');
    if(!s||e.redesignRetired)continue;
+   if(s.kind==='fusion'&&!s.finished&&(!active(e)||!e.redesignSpecialPending&&!b.enemies.some(x=>x.monsterId===s.partner&&active(x)))) {
+     s.finished=true;s.finishedRound=b.round;delete e.redesignSpecialPending;
+   }
    if(s.parryAction!=null&&s.parryAction===actionId){s.parrySpent=true;delete s.parryAction;}
    if(e.hp<=0){specialOnHpLoss(b,i,{actionId,log});continue;}
    if(e.statuses?.petrify)continue;
@@ -257,7 +272,7 @@ export function specialActionChoice(b,index){
    && canUse(e,s.magic)&&e.mp>=3&&canAdd(b) && !(s.placementId==='E070'&&(e.skillUses?.[e.skillProfile?.skills?.find(sk=>sk.name==='眠りの微風')?.id]??0)>=3)) return action('召喚',s.magic,3,'summon');
  if(s.kind==='fusion'&&!s.finished&&b.round>=2&&canUse(e,false)) {
    const j=b.enemies.findIndex(x=>x.monsterId===s.partner&&x.redesignSpecialInitial);
-   if(j<0||!active(b.enemies[j])){s.finished=true;return null;}
+   if(j<0||!active(b.enemies[j])){s.finished=true;s.finishedRound=b.round;return null;}
    if(!e.redesignSpecialPending)return action('合体の予告',false,0,'fusionWarn');
    if(e.redesignSpecialPending.round<=b.round)return action('合体',false,0,'fusion');
  }
@@ -274,13 +289,18 @@ function mergeStatus(a,c){
  const out=clone(a??{});
  for(const [id,status] of Object.entries(c??{})){
    const old=out[id];
+   if(Array.isArray(status)){
+     if(!Array.isArray(old)||Math.abs(status[0]??0)>Math.abs(old[0]??0)||
+       Math.abs(status[0]??0)===Math.abs(old[0]??0)&&(status[1]??0)>(old[1]??0))out[id]=clone(status);
+     continue;
+   }
    if(!old||(id==='taunt'?( !old||(status.appliedAt??status.clock??0)>=(old.appliedAt??old.clock??0)):((status.n??1)>(old.n??1)||(status.n??1)===(old.n??1)&&(status.turns??0)>(old.turns??0))))out[id]=clone(status);
  }
  return out;
 }
 function fusion(b,index,{log}){
  const e=b.enemies[index],s=e.redesignSpecial,j=e.redesignSpecialPending.target,p=b.enemies[j];
- s.finished=true;delete e.redesignSpecialPending;
+ s.finished=true;s.finishedRound=b.round;delete e.redesignSpecialPending;
  if(!canUse(e,false)||!canUse(p,false)){log(e.name+'の合体は中断された');return;}
  const hp=e.hp+p.hp,max=e.maxHp+p.maxHp,mp=(e.mp??0)+(p.mp??0),maxMp=(e.maxMp??0)+(p.maxMp??0);
  const originals=[...e.redesignSpecialOriginals,...p.redesignSpecialOriginals];
@@ -299,7 +319,7 @@ function spawnAdd(b,index,preset,{food=false}={}){
  const attack=effect==='soldier'?profile([basic('soldier_slash','亡兵の斬撃','slash',.65,false)]):undefined;
  return spawn(b,index,{name,weakness,profile:attack,noAction:!attack&&!['sleep','bless','shield'].includes(effect),effect},{hp:Math.max(1,pct(e.maxHp,hpRate)),derived:food?'food':'summon'});
 }
-export function performEnemySpecial(b,index,skill,{log=()=>{},applyStatus=()=>{}}={}){
+export function performEnemySpecial(b,index,skill,{log=()=>{},applyStatus=()=>{},onPredationMark=()=>{}}={}){
  const e=b.enemies[index],s=e.redesignSpecial,op=skill.op;
  if(!b.enemySpecialState||!active(e))return false;
  if(op==='support'){
@@ -326,6 +346,7 @@ export function performEnemySpecial(b,index,skill,{log=()=>{},applyStatus=()=>{}
  if(op==='fusionWarn'||op==='predationWarn'){
    const target=op==='fusionWarn'?b.enemies.findIndex(x=>x.monsterId===s.partner&&x.redesignSpecialInitial):s.foodIndex;
    e.redesignSpecialPending={kind:op==='fusionWarn'?'fusion':'predation',target,round:b.round+1,label:skill.name,targetNames:[b.enemies[target]?.name]};
+   if(op==='predationWarn')onPredationMark(target);
    log(e.name+'は'+b.enemies[target]?.name+'へ'+skill.name);return true;
  }
  if(op==='fusion'){fusion(b,index,{log});return true;}
@@ -355,12 +376,12 @@ export function cancelEnemySpecialPending(b,index,{log=()=>{}}={}){
 }
 export function specialAttackModifiers(enemy,skill){
  const p=enemy?.redesignSpecial?.predationBoost;
- if(!p?.count||!skill?.basic||skill.targets!==1)return skill;
+ if(!p?.count||!skill||skill.targets!==1||(!skill.basic&&!(enemy.redesignSpecial?.placementId==='E095'&&skill.name==='捕食の牙')))return skill;
  return {...skill,power:skill.power*(1+(p.rate??0)),targets:p.targets??skill.targets};
 }
 export function spendSpecialAttackModifier(enemy,skill){
  const p=enemy?.redesignSpecial?.predationBoost;
- if(p?.count&&skill?.basic){p.count--;}
+ if(p?.count&&(skill?.basic||enemy.redesignSpecial?.placementId==='E095'&&skill?.name==='捕食の牙')){p.count--;}
 }
 
 export function specialBeforeEnemyTurn(b,index){
@@ -373,7 +394,7 @@ export function specialRoundStart(b,{log=()=>{}}={}){
    if(e.redesignReflect?.through<b.round)reflect(e,null);
    const s=e.redesignSpecial, r=s?.reflector;
    if(r?.r2&&b.round===2&&!blocked(e)&&(!r.notBound||!e.statuses?.bind)){
-      reflect(e,{magic:r.magic,through:2});log(e.name+'は反射状態になった');
+      reflect(e,{magic:r.magic,through:2});seen(e,'G04');log(e.name+'は反射状態になった');
    }
    if((e.redesignSummonEffect==='cover'||['sleep','bless','shield'].includes(e.redesignSummonEffect))&&b.round>e.redesignSpecialBornRound+1&&active(e))retire(b,index,'expired');
  }
@@ -458,22 +479,22 @@ const priority={priority:1,weight:1};
 const chargeOnce={kind:'charge',maxUses:1};
 const formationProfiles={
  E050:[
-  [p('炉心の臂鎚',{targets:3,power:.817}),p('炉心暴走',chargeOnce),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
+  [p('炉心の臂鎚',{targets:3,power:.817}),p('炉心暴走',{...chargeOnce,mp:4,when:{fromRound:2},outputCost:undefined,priority:2}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
   [p('炉心の臂鎚',{targets:1,power:.817}),p('炉心暴走・決戦',{...priority,when:{},targets:1,power:.75})]],
  E086:[
   [p('鏡膜打ち'),p('鏡膜の波'),p('偽りの姿',{maxUses:1,ailments:[{id:'confusion',rate:.28}]})],
   [p('鏡膜打ち',{power:1.04}),p('鏡膜の波',{cooldown:1})]],
  E045:[
-  [p('光弾',{targets:1,power:.944}),p('天蓋の星嵐',chargeOnce),p('薙ぎ払い光弾',{targets:2,power:.65}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
+  [p('光弾',{targets:1,power:.944}),p('天蓋の星嵐',{...chargeOnce,mp:4,when:{fromRound:2},outputCost:undefined,priority:2}),p('薙ぎ払い光弾',{targets:2,power:.65}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
   [p('光弾',{targets:1,power:.944}),p('天蓋の星嵐・決戦',{...priority,when:{},targets:1,power:1})]],
  E047:[
-  [p('原鱗の牙',{targets:2,power:.708}),p('原竜の天変',chargeOnce),p('薙ぎ払い打撃',{targets:2,power:.65}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
+  [p('原鱗の牙',{targets:2,power:.708}),p('原竜の天変',{...chargeOnce,mp:4,when:{fromRound:2},outputCost:undefined,priority:2}),p('薙ぎ払い打撃',{targets:2,power:.65}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
   [p('原鱗の牙',{targets:1,power:1})]],
  E048:[
-  [p('炉喰いの頭突き'),p('薙ぎ払い斬撃'),p('炉喰いの大炎',chargeOnce)],
+  [p('炉喰いの頭突き'),p('薙ぎ払い斬撃',{maxUses:1}),p('炉喰いの大炎',chargeOnce)],
   [p('炉喰いの頭突き'),p('打撃の重撃',{...priority,cooldown:1})]],
  E061:[
-  [p('魔弾',{targets:1,power:.85}),p('零界の終焉',chargeOnce),p('薙ぎ払い魔弾',{targets:2,power:.69}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
+  [p('魔弾',{targets:1,power:.85}),p('零界の終焉',{...chargeOnce,mp:4,when:{fromRound:2},outputCost:undefined,priority:2}),p('薙ぎ払い魔弾',{targets:2,power:.69}),p('決戦の構え',{...priority,maxUses:1,when:{selfHpAtMost:55}})],
   [p('魔弾',{targets:1,power:.85}),p('零界の終焉・決戦',{...priority,when:{selfHpAtMost:40}})]],
  E072:[
   [p('皇槍'),p('穿ち角'),p('千針天衝',chargeOnce)],
@@ -564,23 +585,46 @@ function configureSpecialProfiles(enemy){
 }
 
 const phaseSequences={E048:['打撃の重撃','炉喰いの頭突き'],E084:['深潮の奔流','逆巻く潮'],
- E096:['水の花弁','開花の奔流'],E121:['紅蓮の咆哮','火竜の豪雨']};
+ E096:['開花の奔流','水の花弁'],E121:['紅蓮の咆哮','火竜の豪雨']};
 function livingAdd(b,effect,owner){
  return b.enemies.findIndex(e=>active(e)&&e.redesignSummoner===owner&&e.redesignSummonEffect===effect);
 }
 export function specialSkillAvailable(b,index,skill){
  const e=b.enemies[index],s=e?.redesignSpecial;
+ if(e?.redesignBossPlacement==='E106'&&!e.redesignDerived){
+   const main=b.enemies.find(q=>q.redesignSpecial?.kind==='fusion');
+   const plan=main?.redesignSpecial;
+   if(skill.kind==='charge'){
+     if(!plan?.finished||b.round<=(plan.finishedRound??b.round)||plan.fallbackUsed||e!==main&&active(main)&&canUse(main,false))return false;
+   }
+   if(main?.redesignSpecialPending&&skill.name==='逆時の盾')return false;
+ }
  if(!s){if(e?.redesignDerived==='fusion'&&skill.kind==='charge'&&b.round<e.redesignSpecialBornRound+2)return false;if(e?.redesignBossPlacement==='E106'&&skill.kind==='charge'){const main=b.enemies.find(q=>q.redesignSpecial?.kind==='fusion');if(main&&!main.redesignSpecial.finished)return false;}return true;}
  const id=s.placementId, n=skill.name, used=e.skillUses?.[skill.id]??0;
+ const last=s.lastSummonRound??0;
  if(skill.kind==='reflect'&&e.redesignReflectionDisabled)return false;
+ if(id==='E119'&&n==='炉心過負荷') {
+   const shield=e.skillProfile?.skills.find(sk=>sk.name==='電磁障壁');
+   if(shield&&e.mp>=shield.mp&&(e.skillReadyRound?.[shield.id]??0)<=b.round
+     && e.hp/e.maxHp<=.8&&!e.buffs?.barrier?.[0]&&
+     ((e.skillUses?.[shield.id]??0)===0||((e.skillUses?.[shield.id]??0)===1&&last>0&&b.round>last&&livingAdd(b,'battery',index)>=0)))return false;
+ }
+ if(['E050','E045','E047','E061'].includes(id)&&s.phase!==2&&skill.kind==='charge'){
+   const stance=e.skillProfile?.skills.find(sk=>sk.name==='決戦の構え');
+   if(stance&&e.mp>=stance.mp&&(e.skillUses?.[stance.id]??0)===0&&e.hp/e.maxHp<=.55)return false;
+ }
+ if(id==='E142'&&s.predationBoost?.count>0&&!skill.basic)return false;
  const sequence=phaseSequences[id];
  if(s.phase===2&&sequence&&!skill.basic&&n!==sequence[(s.sequenceCursor??0)%sequence.length])return false;
  if(s.phase===2&&sequence&&skill.basic&&sequence[(s.sequenceCursor??0)%sequence.length]===skill.name)return true;
- const last=s.lastSummonRound??0;
- if(id==='E106'&&skill.kind==='charge'&&!s.finished)return false;
  if(id==='E088'&&e.redesignReflect&&!skill.basic)return false;
  if(id==='E127'&&e.redesignReflect&&!skill.basic)return false;
- if(id==='E070'&&n==='眠りの微風'&&last>0&&b.round<=last+1)return false;
+ if(id==='E070'&&n==='眠りの微風'&&((last>0&&b.round<=last+1)||(!last&&used>=2)||s.lastPetalRound===b.round))return false;
+ if(id==='E070'&&n==='花びらの刃'&&s.lastSleepRound===b.round)return false;
+ if(id==='E048'&&s.phase!==2&&n==='薙ぎ払い斬撃'&&!s.flameResolved)return false;
+ if(id==='E096'&&s.phase===2&&!skill.basic&&s.lastRearWaterRound===b.round)return false;
+ if(id==='E097'&&s.phase!==2&&['圧水撃','熱水の波'].includes(n)&&s.lastFrontWaterRound===b.round)return false;
+ if(id==='E119'&&n==='炉心過負荷'&&s.barrierCastRound===b.round)return false;
  if(id==='E090'&&n==='王樹の光芒'&&last>0&&b.round===last+1)return false;
  if(id==='E075'&&n==='猛毒の王冠'&&last>0&&b.round===last+1)return false;
  if(['E075','E114','E119'].includes(id)&&skill.kind==='charge'&&last===b.round)return false;
@@ -598,6 +642,14 @@ export function specialSkillAvailable(b,index,skill){
 }
 export function specialSkillVariant(b,index,skill){
  const e=b.enemies[index],s=e?.redesignSpecial;
+ if(e?.redesignBossPlacement==='E106'&&!e.redesignDerived){
+   const main=b.enemies.find(q=>q.redesignSpecial?.kind==='fusion');
+   const plan=main?.redesignSpecial;
+   if(skill.kind==='charge'){
+     if(!plan?.finished||b.round<=(plan.finishedRound??b.round)||plan.fallbackUsed||e!==main&&active(main)&&canUse(main,false))return false;
+   }
+   if(main?.redesignSpecialPending&&skill.name==='逆時の盾')return false;
+ }
  if(!s){if(e?.redesignDerived==='fusion'&&skill.basic&&(b.round-e.redesignSpecialBornRound)%2===0)return {...skill,name:'逆時の拳'};return skill;}
  const sequence=phaseSequences[s.placementId];
  if(s.phase===2&&sequence&&!skill.basic&&skill.name===sequence[(s.sequenceCursor??0)%sequence.length])skill={...skill,priority:1};
@@ -607,10 +659,27 @@ export function specialSkillVariant(b,index,skill){
  if(s.placementId==='E061'&&s.phase===2&&s.memoryCount>0&&skill.basic&&skill.magic)return {...skill,element:s.memoryElement};
  return specialAttackModifiers(e,skill);
 }
+export function specialChargeResolved(b,index,skill){
+ const s=b.enemies[index]?.redesignSpecial;
+ if(s?.placementId==='E048'&&skill.name==='炉喰いの大炎')s.flameResolved=true;
+ if(s?.placementId==='E145'&&skill.name==='無涯の星蝕')s.lastChargeRound=b.round;
+}
 export function specialSkillPerformed(b,index,skill,{log=()=>{}}={}){
  const e=b.enemies[index],s=e?.redesignSpecial;
+ if(e?.redesignBossPlacement==='E106'&&skill.kind==='charge'&&!e.redesignDerived){
+   const plan=b.enemies.find(q=>q.redesignSpecial?.kind==='fusion')?.redesignSpecial;
+   if(plan)plan.fallbackUsed=true;
+ }
  if(!s)return;
- if(s.phase===2&&phaseSequences[s.placementId])s.sequenceCursor=(s.sequenceCursor??0)+1;
+ if(s.placementId==='E070'){
+   if(skill.name==='眠りの微風')s.lastSleepRound=b.round;
+   if(skill.name==='花びらの刃')s.lastPetalRound=b.round;
+ }
+ if(s.placementId==='E096'&&s.phase===2&&!skill.basic)s.lastRearWaterRound=b.round;
+ if(s.placementId==='E097'&&s.phase!==2&&['圧水撃','熱水の波'].includes(skill.name))s.lastFrontWaterRound=b.round;
+ if(s.placementId==='E119'&&skill.name==='電磁障壁')s.barrierCastRound=b.round;
+ const sequence=phaseSequences[s.placementId];
+ if(s.phase===2&&sequence&&skill.name===sequence[(s.sequenceCursor??0)%sequence.length])s.sequenceCursor=(s.sequenceCursor??0)+1;
  if(s.placementId==='E059'&&skill.basic&&skill.targets===3)s.lastRodRound=b.round;
  if(s.placementId==='E061'&&s.phase===2&&skill.basic&&skill.magic&&s.memoryCount>0)s.memoryCount--;
  if(['E131','E119'].includes(s.placementId)&&['源樹の樹皮','電磁障壁'].includes(skill.name)&&(e.skillUses?.[skill.id]??0)>1){
@@ -635,3 +704,14 @@ export function endSpecialCover(b,actionId){
  retire(b,old.coverer,'expired');
  delete b.enemySpecialState.specialCover;
 }
+
+// A release requires the special mechanics check AND the independent boss
+// ordinary-action readiness check. The authored placement set itself is not
+// a release flag.
+export const specialDesignPlacementIds=new Set([...Object.keys(shared),...Object.keys(gauges),
+  ...Object.keys(splits),...Object.keys(summon),...Object.keys(predation),'E106']);
+export const specialReleaseReady=new Set([
+ 'E050','E070','E086','E045','E047','E048','E059','E087','E061','E072','E073','E084',
+ 'E095','E106','E067','E090','E112','E119','E075','E096','E097','E103','E114','E120',
+ 'E121','E133','E142','E130','E131','E132','E137','E144','E145',
+]);

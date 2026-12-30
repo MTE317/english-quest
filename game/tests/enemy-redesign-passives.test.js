@@ -231,3 +231,15 @@ test('旧敵にはパッシブ処理が作用しない',()=>{
   passiveBeforeRound(b);passiveEndRound(b);passiveEndAction(b,g());
   assert.equal(JSON.stringify(b),snapshot);
 });
+
+test('E133 専用指揮官の強化先は本人が召喚した兵のみ、初期同行者・別召喚者を除く',()=>{
+  const commander=e(['E03'],{redesignBossPlacement:'E133'});
+  const initial=e([]);
+  const soldier=e([],{redesignDerived:true,redesignSummonEffect:'soldier',redesignSummoner:0});
+  const other=e([],{redesignDerived:true,redesignSummonEffect:'soldier',redesignSummoner:1});
+  const b=battle(commander,initial,soldier,other);
+  assert.equal(passiveStat(b,commander,'str').buff,0);
+  assert.equal(passiveStat(b,initial,'str').buff,0);
+  assert.equal(passiveStat(b,soldier,'str').buff,.10);
+  assert.equal(passiveStat(b,other,'str').buff,0);
+});

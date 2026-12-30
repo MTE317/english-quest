@@ -18,7 +18,7 @@ function begin(site='map1_grassland',floor=1,old=false) {
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:117});
   assert.equal(session.run.enemyProfileRevision,1);
   session.updateRun(run=>{
-    if(old) delete run.enemyProfileRevision;
+    if(old) {delete run.enemyProfileRevision;delete run.enemyBehaviorRevision;delete run.enemyBossRevision;}
     run.dungeonId=site;
     run.floor=floor;
     run.route=structuredClone(data.dungeonFloors.filter(r=>r.dungeonId===site));
@@ -78,15 +78,20 @@ for(const [site,id,targets] of [
   ['map4_firmament_altar','map4_canopy_orion',2],
   ['map5_ancient_city_heart','map5_core_vertig',2],
 ]) test(id+' は地点補正後に最大2人。再戦・図鑑にも適用し、旧遠征はそのまま',()=>{
-  const session=begin(site,3), prior=begin(site,3,true);
+  const session=begin(site,3), prior=begin(site,3,true),profileOnly=begin(site,3);
+  // First enemy revision (before the placement-specific behavior rollout).
+  profileOnly.updateRun(run=>{delete run.enemyBossRevision;});
   const battle=startNextBattle(data,session);
   const skills=b=>b.enemies.find(e=>e.monsterId===id).skillProfile.skills.filter(s=>s.kind==='attack');
   const current=skills(battle),old=skills(startNextBattle(data,prior));
-  assert.deepEqual(current.map(s=>s.targets),[targets,2]);
-  assert.deepEqual(current,old.map(s=>({...s,targets:Math.min(s.targets,2)})));
+  const firstRevision=skills(startNextBattle(data,profileOnly));
+  assert.deepEqual(firstRevision.map(s=>s.targets),[targets,2]);
+  assert.deepEqual(firstRevision,old.map(s=>({...s,targets:Math.min(s.targets,2)})));
+  assert.equal(current.find(s=>s.basic).targets,targets);
+  assert.ok(current.every(s=>Number.isInteger(s.targets)&&s.targets<=2));
   assert.equal(old[1].targets,3);
   const book=catalogEnemyProfiles(data,data.monsters.get(id),{id:site,star:data.dungeons.get(site).rank,floors:[3]});
-  assert.deepEqual(book[0].skills.filter(s=>s.kind==='attack').map(s=>s.targets),[targets,2]);
+  assert.deepEqual(book[0].skills.filter(s=>s.kind==='attack').map(s=>s.targets),current.map(s=>s.targets));
   session.run.battle.result='fled';
   afterBattle(data,session);
   assert.deepEqual(skills(startNextBattle(data,session)),current);

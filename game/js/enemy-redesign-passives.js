@@ -115,7 +115,9 @@ export function passiveStat(b,e,key) {
   if(activeEffect(b,e,'C09')&&key==='def')bad(.15);
   if(own(e,'E01')&&key==='str')good(.08*sameTypeCount(b,e));
   if(own(e,'E02')&&isDefenseStat(key))good(.06*sameTypeCount(b,e));
-  if(isAttackStat(key)&&b.enemies.some(x=>x!==e&&live(x)&&own(x,'E03')&&(!e.redesignSummon||x.redesignPlacement==='E133')))good(.10);
+  if(isAttackStat(key)&&b.enemies.some((x,index)=>x!==e&&live(x)&&own(x,'E03')&&
+    (x.redesignBossPlacement==='E133' ? e.redesignSummoner===index&&e.redesignSummonEffect==='soldier' :
+      !e.redesignDerived&&e.redesignSummoner==null)))good(.10);
   if(own(e,'E04')&&isAttackStat(key))good(.10*Math.min(2,e.redesignPassiveState?.avenged?.length??0));
   if(activeEffect(b,e,'E08')&&isDefenseStat(key))bad(.20);
   if(activeEffect(b,e,'F01')&&isAttackStat(key))good(.15);
@@ -171,6 +173,24 @@ export function passiveEnemyPriority(b,e,skill){
   if(own(e,'K115')&&s.marginReady&&skill.name==='万象の終章')return 1;
   return undefined;
 }
+// A prepared passive may own the next legal slot. It must not bypass MP,
+// status and selected target checks: only choose from validated candidates.
+export function passiveForcedChoice(b,e,options) {
+  if(!e?.redesignPassives?.length)return null;
+  const s=state(e);
+  const find=(predicate)=>{const found=options.find(o=>predicate(o.skill));return found?[found]:null;};
+  if(own(e,'K61')&&s.memoShots>0)return find(skill=>skill.basic&&skill.magic);
+  if(own(e,'K62')&&s.empoweredRound===b.round&&!s.empoweredSpent)return find(skill=>skill.basic&&skill.magic);
+  if(own(e,'K35')&&s.pressure===2&&!s.pressureCanceled&&!s.pressureUsed)return find(skill=>skill.name==='暗海の圧潰');
+  if(own(e,'K42')&&s.lamps===2&&!s.lightRainDone)return find(skill=>skill.name==='星泉の光雨');
+  if(own(e,'K41')&&s.chargeDueRound===b.round)return find(skill=>skill.name==='雷角の震天');
+  if(own(e,'K115')&&s.marginReady)return find(skill=>skill.name==='万象の終章');
+  if(own(e,'K128')&&!s.dashDone&&(s.dashReady||b.round>=3))return find(skill=>skill.name==='暁天の突進');
+  return null;
+}
+export function passiveEnemyActionBlocked(b,e) {
+  if(own(e,'K62')&&state(e).empoweredRound===b.round)state(e).empoweredSpent=true;
+}
 export function passiveEnemySkillAllowed(b,e,skill,targets) {
   if(!e?.redesignPassives?.length)return true;
   const s=state(e);
@@ -184,7 +204,9 @@ export function passiveEnemySkillAllowed(b,e,skill,targets) {
   if(own(e,'K60')&&skill.name==='決戦の構え')return !activeEffect(b,e,'K60');
   if(own(e,'K60')&&skill.name==='封骸の破壊拳')return (used(e,'K60')>0&&!activeEffect(b,e,'K60'))||ratio(e)<.5;
   if(own(e,'K61')&&s.memoShots>0&&/決戦/.test(skill.name))return false;
+  if(own(e,'K128')&&skill.name==='暁天の突進'&&!s.dashDone)return Boolean(s.dashReady||b.round>=3);
   if(own(e,'K128')&&skill.name==='日輪の裁き')return Boolean(s.dashDone);
+  if(own(e,'K128')&&skill.name==='光の蹄'&&e.redesignCharge)return false;
   if(own(e,'K115')&&skill.name==='万象の終章')return Boolean(s.marginReady);
   return true;
 }
@@ -194,7 +216,7 @@ export function passiveEnemySkillVariant(b,e,skill,{resolving=false}={}) {
   if(own(e,'K35')&&resolving&&skill.name==='暗海の圧潰'&&s.pressureCanceled)
     return e.skillProfile?.skills.find(x=>x.basic)??skill;
   if(own(e,'K42')&&resolving&&skill.name==='星泉の光雨'&&s.lamps===0)return {...skill,targets:1};
-  if(own(e,'K61')&&s.memoShots>0&&skill.basic&&skill.magic)return {...skill,element:s.memoElement??'none'};
+  if(own(e,'K61')&&s.memoShots>0&&skill.basic&&skill.magic)return {...skill,element:s.memoElement??'none',targets:1,power:.85};
   if(own(e,'K62')&&skill.name==='虚無の零衝')return {...skill,kind:'passiveWait',targets:'self'};
   if(own(e,'K115')&&skill.name==='万象の終章')return {...skill,kind:'passiveWait',targets:'self'};
   return skill;
@@ -215,7 +237,7 @@ export function passiveSlotSkill(b,e,skill,{extra=false,slot}={}){
     if(base)return {...base,targets:1,passiveExtra:true};
   }
   if(own(e,'K62')&&state(e).emptyRound===b.round&&slot===2){
-    return {...(e.skillProfile?.skills.find(x=>x.basic)??skill),name:'虚無の零衝',kind:'passiveWait',targets:'self',mp:0};
+    return {id:e.monsterId+'_K62_wait',name:'虚無の零衝',kind:'passiveWait',targets:'self',mp:0,cooldown:0,basic:false,magic:false,type:'physical',weight:0};
   }
   return skill;
 }

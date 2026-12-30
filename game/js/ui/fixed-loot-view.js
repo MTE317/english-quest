@@ -5,7 +5,7 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { materialASite, jewelId } from '../material-economy-a.js';
 import { dungeonProfileV4 } from '../affix-design-v4.js';
 import { FIXED_DROP_CATEGORIES,FIXED_SITE_MULTIPLIERS } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
-import { guildHabitatOffers } from '../guild-habitat.js?v=enemy-redesign-runtime-1';
+import { guildHabitatOffers } from '../guild-habitat.js?v=enemy-redesign-runtime-2';
 const label={weapon:'武器',armor:'防具',shield:'盾',cloak:'マント',accessory:'アクセサリー'};
 const note=text=>el('p',{class:'small muted'},text);
 export function fixedSiteLootView(data,id){

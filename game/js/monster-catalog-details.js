@@ -1,10 +1,10 @@
-import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-1';
-import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-1';
+import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-2';
+import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-2';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
-import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-redesign-runtime-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=enemy-redesign-runtime-1';
+import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-redesign-runtime-2';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=enemy-redesign-runtime-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
-import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
+import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-2';
 
 // Existing saves only know monster IDs, not the site of each encounter.
 // Do not present discovered locations as historical encounters.
@@ -50,10 +50,11 @@ export function catalogEnemyProfiles(data, monster, site) {
     if (!fixed && !enemy.boss && !enemy.bounty) {
       enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
     }
-    const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,enemyBehaviorRevision:pin.enemyBehaviorRevision,dungeonId:site.id,floor};
-    applyEnemyTacticsForRun(run,[enemy]);
-    applyEnemyBehaviors(run,[enemy],site.star);
-    applyScopedBossBasicAttacks(run,[enemy]);
+    const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,enemyBehaviorRevision:pin.enemyBehaviorRevision,enemyBossRevision:pin.enemyBossRevision,enemyBossReleaseIds:pin.enemyBossReleaseIds,enemyIndividualReleaseIds:pin.enemyIndividualReleaseIds,dungeonId:site.id,floor};
+    const roster=fixed?.enemies?.length&&!enemy.bounty?fixed.enemies.map(id=>id===monster.id?enemy:makeEnemy(live,id,{dungeonId:site.id,boss:(fixed.bosses??[fixed.boss]).includes(id)})):[enemy];
+    applyEnemyTacticsForRun(run,roster);
+    applyEnemyBehaviors(run,roster,site.star);
+    applyScopedBossBasicAttacks(run,roster);
     const skills=enemy.skillProfile?.skills??[];
     const key=JSON.stringify(skills);
     const old=profiles.find(p=>p.key===key);

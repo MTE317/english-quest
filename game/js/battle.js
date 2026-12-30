@@ -1,11 +1,16 @@
+import {individualExtraPolicy,beginIndividualExtraOpportunity,recordIndividualExtraPlayerSkill,
+  recordIndividualExtraPlayerHit,individualExtraStatBonus,recordIndividualExtraStatus,
+  recordIndividualExtraEnemySkill,recordIndividualExtraEnemyHit,recordIndividualExtraPredationMark} from './enemy-redesign-individual-extra.js?v=enemy-redesign-runtime-2';
+import {bossChoicePolicy,individualChoicePolicy,recordBossChoice,recordRedesignEnemyHit,recordRedesignPlayerHit,
+ finishBossChoice,bossIncomingDefenseRate,bossRecordDirectPlayerHit,finishBossPlayerAction,invalidateBossOpportunity,bossChargeResolutionSkill,bossRecordEnemyTargets,bossRecordAllyRecovery,bossChargeResolutionTargets} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-2';
 import {initEnemySpecial,specialCanQueue,specialRoundStart,specialBeforeEnemyTurn,specialBeforeHit,specialOnHpLoss,settleEnemySpecials,
   specialActionChoice,performEnemySpecial,cancelEnemySpecialPending,specialAttackModifiers,spendSpecialAttackModifier,
   specialDamageAffinity,classifyEnemyDamage,settleEnemyAbsorption,accumulateEnemyReflection,flushEnemyReflection,
-  ensureSpecialAttackPath,specialStealable,specialRewardEnemies,specialSkillAvailable,specialSkillVariant,specialSkillPerformed,specialCoverFor,endSpecialCover,markSpecialParry} from './enemy-redesign-special.js?v=enemy-redesign-runtime-1';
+  ensureSpecialAttackPath,specialStealable,specialRewardEnemies,specialSkillAvailable,specialSkillVariant,specialSkillPerformed,specialCoverFor,endSpecialCover,markSpecialParry,markSpecialDamageSeen,specialChargeResolved} from './enemy-redesign-special.js?v=enemy-redesign-runtime-2';
 import {initEnemyPassives,passiveStat,passiveBeforeRound,passiveBeforeEnemyAction,passiveAttackMultiplier,
   passiveEnemyAttackHit,passiveDamageFactor,passiveLimitLethal,passiveTrackHit,passiveEndAction,
   passiveBeforeStatusChance,passiveStatusAttempted,passiveStatusApplied,passiveStatusEnded,
-  passiveCoverTarget,passiveCoverFactor,passiveCovered,passiveEnemyPriority,passiveAfterEnemySkill,passiveEnemyEvaded,passiveExtraSlot,passiveEnemySkillAllowed,passiveEnemySkillVariant,passiveEnemyTarget,passiveEndRound} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-1';
+  passiveCoverTarget,passiveCoverFactor,passiveCovered,passiveEnemyPriority,passiveAfterEnemySkill,passiveEnemyEvaded,passiveExtraSlot,passiveEnemySkillAllowed,passiveForcedChoice,passiveEnemyActionBlocked,passiveEnemySkillVariant,passiveEnemyTarget,passiveEndRound,passiveActionCount,passiveSlotSkill} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-2';
 import {applyEnemyProfile} from './enemy-profile-v1.js';
 import { enemyAccuracy } from './enemy-accuracy-v6.js';
 import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
@@ -15,9 +20,9 @@ import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
-import { rareRewards } from './rare-rewards.js?v=enemy-redesign-runtime-1';
+import { rareRewards } from './rare-rewards.js?v=enemy-redesign-runtime-2';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
-import {dropRefreshRole} from './drop-refresh.js?v=enemy-redesign-runtime-1';
+import {dropRefreshRole} from './drop-refresh.js?v=enemy-redesign-runtime-2';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
@@ -25,7 +30,7 @@ import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuard, skillRoundThrough, roundState, putMasterDebuff, putRoundArray, expireRoundEntries, expireRoundArrays } from './player-support-rules.js?v=player-support-1';
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
-import { levelBand } from './encounter-stat-preview.js?v=enemy-redesign-runtime-1';
+import { levelBand } from './encounter-stat-preview.js?v=enemy-redesign-runtime-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects, offensiveIncenseMultiplier, OFFENSIVE_INCENSE } from './alchemy-v2.js?v=step9-save-1';
 import {
@@ -33,15 +38,15 @@ import {
   currentPureCure, cureRecipientBlock, skillCuresPetrify,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
-  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=enemy-redesign-runtime-1';
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=enemy-redesign-runtime-2';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-support-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
-  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=enemy-redesign-runtime-1';
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=enemy-redesign-runtime-2';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js?v=enemy-redesign-runtime-1';
+  supportTargetBlock } from './support-skill-refresh.js?v=enemy-redesign-runtime-2';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js?v=player-support-1';
@@ -50,7 +55,7 @@ import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock,
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=enemy-redesign-runtime-1';
+import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=enemy-redesign-runtime-2';
 import { affixV4Active, AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, rollSkillProcV4 } from './affix-design-v4.js';
 import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
@@ -69,19 +74,19 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=enemy-redesign-runtime-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=enemy-redesign-runtime-2';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=enemy-redesign-runtime-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=enemy-redesign-runtime-2';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=enemy-redesign-runtime-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=enemy-redesign-runtime-2';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=enemy-redesign-runtime-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=enemy-redesign-runtime-2';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=enemy-redesign-runtime-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=enemy-redesign-runtime-2';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=enemy-redesign-runtime-1';
-import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=enemy-redesign-runtime-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=enemy-redesign-runtime-2';
+import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=enemy-redesign-runtime-2';
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction, learnMonsterPassive, enemyAffinityDiscovery } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -95,7 +100,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=enemy-redesign-runtime-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=enemy-redesign-runtime-2';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -376,7 +381,7 @@ const carriesBetweenBattles = (data, id, state) => id !== 'stun' && id !== 'taun
  * @param seed 乱数の種（整数）
  */
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null, fixedPhoenixUsed = null, expeditionStoneSnapshot = null } = {}) {
-  for (const enemy of enemies) if(!enemy.skillProfile?.redesignOrdinary&&!enemy.redesignPlacement) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
+  for (const enemy of enemies) if(!enemy.skillProfile?.redesignOrdinary&&!enemy.redesignBossPlacement&&!enemy.redesignIndividual) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   const magicStoneLoadouts=expeditionStoneSnapshot?.members?.some(row=>row.stones?.length)
     ? magicStoneBattleLoadouts(game,expeditionStoneSnapshot,{groupFor:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null}) : null;
   if(magicStoneLoadouts)enemies.forEach((enemy,index)=>{enemy.magicStoneTargetId=`enemy:${index+1}`;});
@@ -461,6 +466,7 @@ function recordEvasion(b, allyIndex) {
 }
 
 function recordRecovery(b, side, i, amount, resource = 'HP') {
+  if(side==='ally'&&amount>0)bossRecordAllyRecovery(b,i,amount,resource);
   if (amount > 0 && recoveryCollectors.has(b)) {
     hitCollectors.get(b)?.push({ target: { side, i }, recovery: amount, resource });
   }
@@ -536,7 +542,7 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function redesignStatModifier(data,b,enemy,key,additionalDebuff=0) {
   const passive=passiveStat(b,enemy,key);
-  return statModifier(data, Math.max(bval(enemy.buffs??{},key),passive.buff??0),
+  return statModifier(data, Math.max(bval(enemy.buffs??{},key),passive.buff??0,individualExtraStatBonus(b,enemy,key)),
     Math.max(enemyStatDebuff(data,enemy,key)+additionalDebuff,passive.debuff??0),enemy.boss);
 }
 
@@ -579,6 +585,13 @@ function startRound(data, game, b) {
     const slots=b.queue.flatMap((u,n)=>u.side==='enemy'&&u.i===i?[n]:[]);
     if (slots.length) b.queue.splice(Math.min(b.queue.length, slots[0]+Math.max(1,Math.floor(b.queue.length/(slots.length+1)))),0,{side:'enemy',i,spd:e.spd,redesignExtra:true});
   }
+  for(const [i,e] of b.enemies.entries())if(e.redesignPassives?.length&&passiveActionCount(b,e)<enemyActionCount(e)) {
+    const slots=b.queue.flatMap((u,n)=>u.side==='enemy'&&u.i===i?[n]:[]);
+    if(slots.length>=2) {
+      b.queue[slots[1]].redesignPrep=true;
+      const removed=new Set(slots.slice(2));b.queue=b.queue.filter((_,n)=>!removed.has(n));
+    }
+  }
   if (b.round===1) delayOpeningEscape(b);
 }
 
@@ -615,7 +628,7 @@ function endRound(data, game, b, onEnemyAction) {
     if(!charge||charge.round>b.round)continue;
     delete enemy.redesignCharge;
     if(checkEnd(game,b))break;
-    if(!enemyCanAct(enemy)) {log(b, `${enemy.name}の構えが崩れた`);continue;}
+    if(!enemyCanAct(enemy)) {recordBossChoice(b,i,charge.skill,{charge:true});finishBossChoice(b,i,charge.skill,{performed:false,charge:true});log(b, `${enemy.name}の構えが崩れた`);continue;}
     enemyTurn(data,game,b,i,onEnemyAction,charge);
     endEnemyRedesignAction(data,game,b);
   }
@@ -708,7 +721,7 @@ export function nextTurn(data, game, b, { onEnemyAction } = {}) {
     const u = b.queue.shift();
     if (u.side === 'enemy') {
       if (enemyCanAct(b.enemies[u.i])) {
-        enemyTurn(data, game, b, u.i, onEnemyAction,null,u.redesignExtra===true);
+        enemyTurn(data, game, b, u.i, onEnemyAction,null,u.redesignExtra===true,u.redesignPrep===true);
         endEnemyRedesignAction(data,game,b);
       }
       continue;
@@ -757,7 +770,7 @@ function tickStatuses(data, b, unit, name) {
     if (st?.persists && !state.soulExpiry && !state.battleOnly || st?.kind === 'petrify' || st?.kind === 'doom') continue;
     if (--state.turns > 0 && st?.kind !== 'skip_once') continue;
     delete unit.statuses[id];
-    if (b.enemies.includes(unit)) passiveStatusEnded(b,unit,id,{natural:true});
+    if (b.enemies.includes(unit)) {passiveStatusEnded(b,unit,id,{natural:true});recordIndividualExtraStatus(unit,id,{ended:true});}
     if (st) log(b, name + 'の' + st.name + 'が治った');
   }
 }
@@ -2006,6 +2019,11 @@ export function resolvePending(data, game, b, correct) {
   delete b.voluntaryActor;
   if(horizonActor){delete b.horizonActionActor;horizonOpportunityDone(b,i);}
   const performed = a.advancedAction?.executed;
+  if(performed&&chosenSkill?.kind==='attack'&&b.enemies.some(e=>e.redesignIndividualExtra)){
+    const target=b.enemies[act.target]??b.enemies[0];
+    const profile=attackProfile(data,m,a,target,chosenSkill,false,undefined,readCombatFormula(b));
+    recordIndividualExtraPlayerSkill(b,i,{physicalSkill:profile.kind==='phys'});
+  }
   if (performed && chosenSkill && mysticSingleElement(chosenSkill) && !chosenSkill.isFinal) {
     const element = act.element ?? chosenSkill.effect.element;
     if (['light','dark'].includes(element) && a.mysticNext?.grantedClock !== b.actionClock) delete a.mysticNext;
@@ -2031,6 +2049,7 @@ export function resolvePending(data, game, b, correct) {
   finishFinalOpportunity(data,game,b,i,chosenSkill,performed);
   if (performed && correct && act.type !== 'flee' && !chosenSkill?.isFinal) gainUltimate(data, m, ultimateRules(data).gain_correct ?? 20);
   endEnemyRedesignAction(data,game,b);
+  finishBossPlayerAction(b);
   if (b.queue.length) checkEnd(game, b);
   else checkDefeat(game, b);
   return { cm };
@@ -2539,7 +2558,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const magicalPierce=modernAffixes && (split || kind==='mag')
     ? Math.min(.9,cappedEquipmentRate(data,m,'RES_PIERCE')+(j==='V2-black_mage-A02'?.10:j==='V2-archaeologist-A03'&&f2Analyzed?.30:0)) : 0;
-  const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce);
+  const exposure=magic=>enemy.redesignPassives?.some(p=>p.id==='K68')?1:bossIncomingDefenseRate(enemy,magic);
+  const defense = (kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce))*exposure(kind==='mag');
   const df = defense * redesignStatModifier(data,b,enemy,kind === 'phys' ? 'def' : 'res');
   const rate = el => {
     const v=elementMul(data,enemy,el);
@@ -2577,7 +2597,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const defenseKind = physical ? 'def' : 'res';
     const extra=hitIndex===1?firstPierce+(physical?firstPhysical:0):0;
     const penetration=Math.min(.9,(physical?pierce:magicalPierce)+extra);
-    const partDf = enemy[defenseKind] * (1-(stone?stonePenetration(stoneRoot,physical,penetration):penetration))
+    const partDf = enemy[defenseKind] * (physical?exposure(kind==='mag'):1) * (1-(stone?stonePenetration(stoneRoot,physical,penetration):penetration))
       * redesignStatModifier(data,b,enemy,defenseKind);
     const floorResist = skill?.effect.noresist && raw > 0 ? Math.max(1, raw) : raw;
     return (parts[el]??1)*floorResist * defenseFactor(partDf) * (weak ? (skill?.effect.wb ?? 1) * (1 + (mods.weak_all ?? 0))
@@ -2620,11 +2640,11 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0, unstonedTotal = 0;
-  const componentDamage=enemy.redesignReflect||enemy.redesignPassives?.length?new Map():null;
+  const componentDamage=enemy.redesignReflect||enemy.redesignPassives?.length||enemy.redesignBossPlacement||enemy.redesignIndividualExtra?new Map():null;
   const collectPart=(el,amount)=>{if(componentDamage)componentDamage.set(el,(componentDamage.get(el)??0)+amount);};
 
   let crits = 0;
-  let misses = 0;
+  let misses = 0, evadedAny=false;
 
   const spread = fixedStrike?.variance_pct;
   const stagecraftBuild=m.skillRefreshVersion>=12&&!reaction&&directStagecraftAttack(skill)?passiveRules(data,m):[];
@@ -2639,13 +2659,16 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const hitRate=usesFixedEquipment(m)?weaponAccuracy(enemy,kind==='phys'&&blind,fixedStrike?.hit_pp??0,accuracy+analyzed+aim-refreshPenalty):null;
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:
-      hitRate != null ? hitRate >= 1 || chance(b, hitRate) : accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
+    const bypass=j==='V2-gambler-A01'&&a.f2LostBet&&!blind;
+    const fixedRoll=!bypass&&hitRate!=null&&hitRate<1?rand(b):null;
+    const evaded=fixedRoll!=null&&fixedRoll>=hitRate&&fixedRoll<weaponAccuracy({...enemy,evasion:0},kind==='phys'&&blind,fixedStrike?.hit_pp??0,accuracy+analyzed+aim-refreshPenalty);
+    const hit = bypass?true:
+      hitRate != null ? hitRate >= 1 || fixedRoll<hitRate : accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
       ? chance(b, Math.max(0, Math.min(1, accuracyCap, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
         *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty)))
       : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
         && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
-    if (!hit) { misses += 1; if(enemy.redesignPassives?.length)passiveEnemyEvaded(b,enemy); continue; }
+    if (!hit) { misses += 1; if(evaded){evadedAny=true;if(enemy.redesignPassives?.length)passiveEnemyEvaded(b,enemy);} continue; }
     const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+bonusCrit+tactics.crit+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
       +(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)) ? a.winCrit.rate : 0)));
     if (crit) crits += 1;
@@ -2701,20 +2724,23 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
   legendaryAttackUsed(b,i);
-  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, attackMagic:kind==='mag', attackDirect:!triggered&&!masterTags(skill).includes('followup')&&!skill?.effect.rules?.companion_attack, ...(componentDamage?.size?{damageParts:[...componentDamage].map(([element,damage])=>({element,damage,magic:kind==='mag'}))}:{}), basicElements:basicShares?[...basicShares.keys()]:els, elements: resolvedEls,
+  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, evadedAny, landed: misses < hits.length, em, attackMagic:kind==='mag', attackDirect:!triggered&&!masterTags(skill).includes('followup')&&!skill?.effect.rules?.companion_attack, ...(componentDamage?.size?{damageParts:[...componentDamage].map(([element,damage])=>({element,damage,magic:kind==='mag'}))}:{}), basicElements:basicShares?[...basicShares.keys()]:els, elements: resolvedEls,
     ...(stoneRoot?{authoredElements:els,originalDamage:Math.round(unstonedTotal*outgoingPenalty),originalEm:affinityAverage(els,rate,elementShares),
       stonePacket:{rootId:stoneRoot.rootId,packetId:++b.magicStoneRoot.packetCount,targetStableId:enemy.magicStoneTargetId}}:{}), ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
-function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false, stonePacket = null, attackMagic=false, attackDirect=false, damageParts=null } = {}) {
+function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false, stonePacket = null, attackMagic=false, attackDirect=false, damageParts=null,evadedAny=false } = {}) {
   const enemy = b.enemies[e],actionId=b.enemySpecialState?.actionId;
-  if (!landed || enemy.hp <= 0 || !specialBeforeHit(b,e,actionId)) return;
+  if (!landed || enemy.hp <= 0 || !specialBeforeHit(b,e,actionId)) {
+    if(!landed&&attackDirect&&i!=null){recordRedesignPlayerHit(b,e,{element:elements[0],magic:attackMagic,damage:0,landed:false});recordIndividualExtraPlayerHit(b,e,{element:elements[0],magic:attackMagic,damage:0,landed:false,evaded:evadedAny});}
+    return;
+  }
   if((enemy.redesignReflect||enemy.redesignSpecial?.slashParry)&&attackDirect&&!playerReaction&&i!=null&&damage>0) {
     const raw=damageParts?.length?damageParts:normalizeAttackElements(elements).map(element=>({element,magic:attackMagic,damage:1}));
     const sum=raw.reduce((n,p)=>n+p.damage,0);
     if(sum>0) {
       const packet=raw.map(p=>({...p,damage:p.damage*damage/sum}));
-      const result=classifyEnemyDamage(enemy,packet);
+      const result=classifyEnemyDamage(enemy,packet);markSpecialDamageSeen(enemy,result);
       if(result.absorbed>0)settleEnemyAbsorption(b,e,result.absorbed,{log:message=>log(b,message)});
       if(result.reflected>0) {
         accumulateEnemyReflection(b,i,result.reflected,actionId);
@@ -2767,6 +2793,13 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   const previousHp=enemy.hp;
   enemy.hp = Math.max(0, enemy.hp - damage);
   const hpLost=previousHp-enemy.hp;
+  if(attackDirect&&!playerReaction&&i!=null){
+    const dominant=damageParts?.length?[...damageParts].sort((a,c)=>c.damage-a.damage)[0].element:elements[0];
+    const damagingElements=damageParts?.length?damageParts.filter(p=>p.damage>0).map(p=>p.element):elements;
+    recordRedesignPlayerHit(b,e,{element:dominant,magic:attackMagic,damage:hpLost,landed:true});
+    recordIndividualExtraPlayerHit(b,e,{element:dominant,elements:damagingElements,magic:attackMagic,damage:hpLost,landed:true,evaded:evadedAny});
+    bossRecordDirectPlayerHit(b,e,{element:dominant,elements:damagingElements,magic:attackMagic,damage:hpLost,landed:true,log:message=>log(b,message)});
+  }
   if (b.enemySpecialState&&hpLost>0)specialOnHpLoss(b,e,{elements:attackDirect&&!playerReaction?elements:[],actionId,log:message=>log(b,message)});
   if (enemy.redesignPassives?.length) passiveTrackHit(b,enemy,{actor:i,dealt:hpLost,magic:attackMagic,elements,components:damageParts?Object.fromEntries(damageParts.map(p=>[p.element,p.damage])):undefined,direct:attackDirect&&!playerReaction,covered:enemy.redesignCoveredAction===b.actionClock,coverTarget:enemy.redesignCoveredTarget,primary:primaryAction});
   if(primaryAction&&stonePacket&&b.magicStoneRoot?.rootId===stonePacket.rootId&&
@@ -2810,7 +2843,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
       state.preserved = true;
       preserved = id;
       log(b, `${enemy.name}の${status.name}を維持した`);
-    } else {delete enemy.statuses[id];passiveStatusEnded(b,enemy,id,{natural:false});}
+    } else {delete enemy.statuses[id];passiveStatusEnded(b,enemy,id,{natural:false});recordIndividualExtraStatus(enemy,id,{ended:true});}
   }
   log(b, `${prefix}${enemy.name}に ${damage}のダメージ`);
   if (enemy.hp <= 0) log(b, `${enemy.name}を倒した！`);
@@ -3493,7 +3526,7 @@ function applyLandedEnemyStatus(data,game,b,e,name,source={}) {
       ...(source.stoneDot?{stoneDot:source.stoneDot}:{}),
       ...(current?.preserved && {preserved:true}),
       ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
-    if(!current)passiveStatusApplied(b,enemy,st.id);
+    if(!current){passiveStatusApplied(b,enemy,st.id);recordIndividualExtraStatus(enemy,st.id);}
     if (source.lockSource) recordStoneLock(enemy,st.id,b.round);
     if (enemy.boss && control) enemy.controlGuardUntil = b.round + 1;
     if (st.kind === 'maxhp_down') {
@@ -5527,10 +5560,21 @@ function endEnemyRedesignAction(data,game,b) {
       if(!magic&&source.statuses?.blind&&chance(b,statusValueFor(data,'blind','enemy')))return;
       if(chance(b,effectiveEvasion(stats.evasion,magic?0:source.physicalHit??0,f(data,'evasion_cap'))))return;
       const el=options.element??(magic?'none':source.attackElement??'none');
-      const atk=source[magic?'mag':'str']*power*redesignStatModifier(data,b,source,magic?'mag':'str');
+      const armorStar=slot=>target.equip?.[slot]?gearDef(data,target.equip[slot])?.star:1;
+      const armorFactor=source.gearGapStar?armorStarFactor(source.gearGapStar,armorStar('body'),armorStar('head'),armorStar('arm')):1;
+      const burn=!magic&&source.statuses?.burn?BURN_STR_DOWN.enemy:0;
+      const atk=armorFactor*source[magic?'mag':'str']*power*redesignStatModifier(data,b,source,magic?'mag':'str',burn)*(source.statuses?.fear?.turns>0?.8:1);
+      const a=b.allies[actor];
+      const cut=bval(b.partyBuffs,'cut')+bval(a.buffs,'cut')+(magic?0:bval(a.buffs,'pcut'))
+        +(memberMods(data,target).damage_cut??0)+battleAffix(data,target,magic?'MAGIC_CUT':'PHYS_CUT')/100
+        +masterBuff(data,game,b,actor,'cut')+masterBuff(data,game,b,actor,magic?'mcut':'pcut')
+        +masterCutBonus(data,game,b,actor,magic,index,[el])+tacticsCut(b,actor,index,key=>ruleNumber(data,target,key))
+        +mysticCut(data,game,b,actor,magic,[el])+readGuardCut(b,actor,magic,[el])+civicIncomingCut(data,game,b,actor,index)
+        +natureIncomingCut(data,game,b,actor)+legendaryIncomingCut(data,game,b,actor,el)+finalIncomingCut(data,game,b,actor,[el]);
       const raw=evaluate(f(data,'enemy_damage'),{atk,df:magic?stats.res:stats.def,r:between(b,f(data,'enemy_rand'))});
-      const amount=Math.min(options.maxShare?maxHp(data,target)*options.maxShare:Infinity,raw*allyElementMultiplier(data,game,b,actor,el,magic)*(1-(activeCommandGuard(b,actor)?.cut??0)));
-      if(amount>0)damageAlly(data,game,b,actor,amount,source.name+'の反撃！ '+target.name+'に',{side:'enemy',i:index,direct:false,magic,element:el});
+      const factor=Math.max(f(data,'minimum_damage_share'),(1-Math.min(f(data,'damage_cut_cap'),cut))*allyElementMultiplier(data,game,b,actor,el,magic)*speciesDamageFactor(data,target,source));
+      const amount=Math.min(options.maxShare?maxHp(data,target)*options.maxShare:Infinity,raw*factor*(1-(activeCommandGuard(b,actor)?.cut??0)));
+      if(amount>0)damageAlly(data,game,b,actor,amount,source.name+'の反応！ '+target.name+'に',{side:'enemy',i:index,direct:true,magic,element:el});
     },
     statusPlayer:(actor,id,rate,enemy)=>enemyStatusOnAlly(data,game,b,idx(enemy),actor,{id,rate}),
     recoverEnemy:(enemy,amount)=>{
@@ -5550,12 +5594,13 @@ function recordSeenEnemyPassives(game,b){
   }
 }
 
-function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=false) {
+function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=false,redesignPrep=false) {
   const enemy = b.enemies[e];
   if (usesSkillRefresh(data, game)) enemy.lastOpportunityRound = b.round;
   if (enemy.statuses.fear) enemy.statuses.fear.turns = enemyStatusDuration('fear',enemy.boss,false,enemy.statuses.fear.turns);
   const announce = name => onEnemyAction?.(e, name);
   const observe = skill => {if(!enemy.redesignDerived)learnMonsterAction(game, enemy, skill);};
+  if(!charge)beginIndividualExtraOpportunity(b,e);
   if(enemy.redesignCharge&&!charge&&!enemy.skillProfile?.allowBasicWhileCharging)return;
   const multi = enemyActionCount(enemy) > 1||redesignExtra||b.queue.some(u=>u.side==='enemy'&&u.i===e&&u.redesignExtra);
   const first = !multi || enemy.multiActionEffects?.round !== b.round;
@@ -5564,10 +5609,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   if(first)specialBeforeEnemyTurn(b,e);
   if (first&&(!enemy.redesignCover?.remaining||enemy.redesignCover.expiresRound<b.round)) delete enemy.redesignCover;
   const redesigned=enemy.skillProfile?.version===2||Boolean(enemy.redesignSpecial||enemy.redesignSummonEffect);
-  const cancelCharge=()=>{if(charge)log(b, `${enemy.name}の構えが崩れた`);};
+  const cancelCharge=()=>{if(charge){recordBossChoice(b,e,charge.skill,{charge:true});log(b, `${enemy.name}の構えが崩れた`);}};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
+  let resolvedSkill=charge?.skill??null;
   const finish=(intent={})=>{
+    finishBossChoice(b,e,resolvedSkill,{performed:Boolean(intent.performed),charge:!!charge,log:message=>log(b,message)});
     // 次の枠まで持続効果を保つ。ため開始・解放時はその巡の最後の有効枠。
     const tickRound = !multi || Boolean(charge || enemy.redesignCharge)
       || !b.queue.some(unit => unit.side === 'enemy' && unit.i === e);
@@ -5633,7 +5680,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   const blocked = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
   const skip = bountyActionBlock(data, enemy, blocked, trapBlocked);
   if (enemy.hp <= 0 || skip) {
-    cancelCharge();cancelEnemySpecialPending(b,e,{log:message=>log(b,message)});
+    if(!charge)invalidateBossOpportunity(b,e);passiveEnemyActionBlocked(b,enemy);cancelCharge();cancelEnemySpecialPending(b,e,{log:message=>log(b,message)});
     if (skip?.id==='paralysis' && enemy.buffs?.coreOutput) {
       delete enemy.buffs.coreOutput;
       log(b,`${enemy.name}の炉心出力が0になった`);
@@ -5704,7 +5751,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     game.party.forEach((_, i) => { if (canAct(game, b, i) && (enemy.sureHit || !isAirborne(b,i))) forcedTargets.push({ side: 'ally', i }); });
   }
   if (forcedTargets?.length === 0) {
-    finish();
+    if(!charge)invalidateBossOpportunity(b,e);passiveEnemyActionBlocked(b,enemy);finish();
     return;
   }
   applyBleed();
@@ -5724,7 +5771,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     if (enemy.boss) enemy.controlGuardUntil = b.round + 1;
   }
   if (forced || enemy.hp <= 0) {
-    cancelCharge();cancelEnemySpecialPending(b,e,{log:message=>log(b,message)});
+    if(!charge)invalidateBossOpportunity(b,e);passiveEnemyActionBlocked(b,enemy);cancelCharge();cancelEnemySpecialPending(b,e,{log:message=>log(b,message)});
     finish({performed:enemy.hp>0,magic:forcedMagic,physical:!forcedMagic,physicalAttack:!forcedMagic});
     return;
   }
@@ -5742,8 +5789,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     * (unit.statuses.fear ? .8 : 1)));
   const specialSkill=!charge&&!redesignExtra?specialActionChoice(b,e):null;
   if(specialSkill) {
-    spendEnemySkill(enemy,specialSkill,b.round);announce(specialSkill.name);observe(specialSkill);
-    performEnemySpecial(b,e,specialSkill,{log:message=>log(b,message),applyStatus:(id,rate)=>{
+    recordBossChoice(b,e,specialSkill);spendEnemySkill(enemy,specialSkill,b.round);announce(specialSkill.name);observe(specialSkill);
+    performEnemySpecial(b,e,specialSkill,{log:message=>log(b,message),onPredationMark:target=>recordIndividualExtraPredationMark(b,target),applyStatus:(id,rate)=>{
       const candidates=eligibleV2.filter(t=>!b.allies[t].statuses[id]);
       if(candidates.length)enemyStatusOnAlly(data,game,b,e,pick(b,candidates),{id,rate});
     }});
@@ -5754,12 +5801,14 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   options=options.filter(x=>specialSkillAvailable(b,e,x.skill)&&passiveEnemySkillAllowed(b,enemy,x.skill))
     .map(x=>({...x,skill:specialSkillVariant(b,e,passiveEnemySkillVariant(b,enemy,x.skill))}));
   if(enemy.redesignPassives?.length)options=options.map(x=>({...x,skill:{...x.skill,priority:passiveEnemyPriority(b,enemy,x.skill)??x.skill.priority}}));
+  options=passiveForcedChoice(b,enemy,options)??bossChoicePolicy(b,e,options,{individualPolicy:(bb,ii,oo)=>individualExtraPolicy(bb,ii,oo,individualChoicePolicy)});
   const priority=options.filter(x=>x.skill.priority>0&&(!x.skill.priorityOnce||!enemy.redesignPrioritiesUsed?.[x.skill.id])).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
   const weightedOptions=options.filter(x=>x.skill.weight>0);
   const selected=priority??(weightedOptions.length?weighted(b,weightedOptions,x=>x.skill.weight):null);
   const choices = !redesigned&&!intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
   let skill = redesigned?(charge?.skill??selected?.skill):intent.skill ?? (choices.length ? weighted(b,choices,s=>s.weight) : null);
-  if(redesigned&&!skill){announce('待機');log(b,enemy.name+'は様子を見ている');finish();return;}
+  if(redesignPrep)skill=passiveSlotSkill(b,enemy,skill,{slot:2});
+  if(redesigned&&!skill){invalidateBossOpportunity(b,e);announce('待機');log(b,enemy.name+'は様子を見ている');finish();return;}
   function v2Targets(option){
     const count=skill.targets==='all'?eligibleV2.length:skill.targets;
     const pool=[...(option?.targets??eligibleV2)];
@@ -5777,10 +5826,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     }
     return targets;
   }
-  if(redesigned&&charge&&skill)skill=passiveEnemySkillVariant(b,enemy,skill,{resolving:true});
-  if(redesigned&&skill&&!charge){recordOrdinarySkill(enemy,skill,b.round);if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;}
+  if(redesigned&&charge&&skill)skill=bossChargeResolutionSkill(b,e,passiveEnemySkillVariant(b,enemy,skill,{resolving:true}),charge.targets,eligibleV2);
+  resolvedSkill=skill;
+  if(redesigned&&skill)recordBossChoice(b,e,skill,{charge:!!charge});
+  if(redesigned&&skill&&!charge){recordIndividualExtraEnemySkill(b,e,skill);recordOrdinarySkill(enemy,skill,b.round);if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;}
   if(redesigned&&skill.kind==='charge'&&!charge){
-    const targets=v2Targets(selected);
+    const targets=v2Targets(selected);bossRecordEnemyTargets(b,e,skill,targets);
     if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;
     if (skill.outputCost) {
       const remaining=enemy.buffs.coreOutput[0]-skill.outputCost;
@@ -5882,8 +5933,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   const lured=!intent.sweep&&!intent.targetFixed&&decoy?.hp>0&&eligible.includes(decoy.target)
     &&chance(b,Math.min(.90,enemyStatusChance(data,enemy,b.round,'taunt',lure.rate,true)))?decoy.target:null;
   if(lure)delete enemy.decoyLure;
-  const targets = redesigned?(charge?(skill.targets==='all'?eligibleV2:charge.targets.filter(i=>eligibleV2.includes(i)).slice(0,Number(skill.targets)||charge.targets.length)):v2Targets(selected)):intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
+  const targets = redesigned?(charge?(skill.targets==='all'?eligibleV2:bossChargeResolutionTargets(b,e,skill,charge.targets.filter(i=>eligibleV2.includes(i))).slice(0,Number(skill.targets)||charge.targets.length)):v2Targets(selected)):intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
   if(redesigned&&!charge&&targets.length===1&&lured!=null&&selected.targets.includes(lured))targets[0]=lured;
+  if(redesigned&&!charge)bossRecordEnemyTargets(b,e,skill,targets);
   const namedAttack = redesigned?skill.name:intent.sweep ? intent.label : skill?.name;
   if (!targets.length) {
     // ため技の予告や中断は記録しない。発動して届かなかった技は観測済み。
@@ -5952,11 +6004,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     const sureHit=Boolean(enemy.sureHit);
     const shadow=cloneDefense(b,t,{single:!intent.sweep,sureHit});
     if (shadow.substitute) {log(b,`${target.name}は影替わりで攻撃を防いだ`);continue;}
-    if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
+    if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); if(redesigned)recordIndividualExtraEnemyHit(b,e,skill,t,{landed:false,evaded:false});continue; }
     for(const [k,v] of Object.entries(ta.masterEffects))if(v.f2==='V2-assassin-A07')delete ta.masterEffects[k];
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, effectiveEvasion(ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e),
-        magic ? 0 : enemy.physicalHit ?? 0, f(data, 'evasion_cap')))) {
+        magic ? 0 : (enemy.physicalHit??0)+(skill?.physicalHitBonus??0), f(data, 'evasion_cap')))) {
       log(b, `${target.name}はひらりとかわした`);
+      if(redesigned){recordRedesignEnemyHit(b,e,skill,t,{landed:false,damage:0});recordIndividualExtraEnemyHit(b,e,skill,t,{landed:false,damage:0,evaded:true});}
       recordEvasion(b, t);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
       const activeEvadeCounter=tacticsEvadeCounter(b,t);
@@ -6029,7 +6082,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     const guardAppliedForAction = () => battleCombatGeneration(data,b)===DEX_COMBAT ? ta.swordGuardApplied : 0;
     let dmg, plainDmg, shieldParts;
     if (splitIncoming) {
-      const independent=Boolean(enemy.skillProfile?.redesignOrdinary||enemy.redesignPlacement);
+      const independent=Boolean(enemy.skillProfile?.redesignOrdinary||enemy.redesignBossPlacement||enemy.redesignIndividual);
       const cuts = new Map(normalizeAttackElements(incomingElements).map(el=>[el,defenseCut(independent?magic:!isPhysicalElement(el),[el])]));
       const factor = (el,physical,guardReduction) =>
         evaluate(f(data, 'enemy_damage'), { atk: 1, df: Math.max(0, independent?df:(physical ? ts.def : ts.res)), r: variance })
@@ -6077,6 +6130,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
       const amount=ruleNumber(data,target,'hit_weapon_next');
       if(amount>0)ta.hitWeaponNext=amount;
     }
+    if(redesigned)recordRedesignEnemyHit(b,e,skill,t,{landed:true,damage:Math.max(0,beforeHp-target.hp)});
     legendaryAfterDamage(data,game,b,t,beforeHp);
     if (masterCover && t !== original) {
       if(target.hp<beforeHp)onMasterCover(data,game,b,t,true);
@@ -6085,10 +6139,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
         legendaryOnCover(data,game,b,t,true);
     }
     for (const id of Object.keys(ta.statuses)) if (data.statusEffects.get(id)?.kind === 'skip_until_hit') delete ta.statuses[id];
-    if (target.hp <= 0) continue;
+    if (target.hp <= 0) {if(redesigned)recordIndividualExtraEnemyHit(b,e,skill,t,{landed:true,damage:Math.max(0,beforeHp-target.hp)});continue;}
     const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), battleAffix(data,target, 'COUNTER') / 100));
     // 反撃から追撃・吸収・追加状態異常は発生しない。
-    for(const ailment of attackStatuses) enemyStatusOnAlly(data,game,b,e,t,ailment,ts,redesigned);
+    const statusApplied=[];
+    for(const ailment of attackStatuses)if(enemyStatusOnAlly(data,game,b,e,t,ailment,ts,redesigned))statusApplied.push(ailment.id);
+    if(redesigned)recordIndividualExtraEnemyHit(b,e,skill,t,{landed:true,damage:Math.max(0,beforeHp-target.hp),statusApplied});
     if (redesigned && skill.targetDebuff && dmg>0) {
       const debuff=skill.targetDebuff;
       if(chance(b,allyStatusChance(data,game,b,t,'statdown',debuff.chance,ts))){
@@ -6141,6 +6197,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     }
   }
   if(redesigned&&skill.afterSelfDebuff){const d=skill.afterSelfDebuff;putBuff(enemy.debuffs,d.stat??'def',d.rate,d.turns??2);}
+  if(redesigned&&charge)specialChargeResolved(b,e,skill);
   if(redesigned){passiveEnemyAttackHit(b,enemy,skill,redesignDealt);passiveAfterEnemySkill(b,enemy,skill,{hitTargets:redesignHitTargets,dealt:redesignDealt,magic:actionMagic,resolving:!!charge});}
   // 全体・複数打撃の途中で治療を割り込ませない。構え→加護→装備の優先順。
   for (const react of stanceReactions) react();
