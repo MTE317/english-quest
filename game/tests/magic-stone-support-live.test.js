@@ -296,7 +296,7 @@ test('技能固有の一致は主対象の初回のみ。全技能の対象と3�
       assert.equal(stoneProcAttempt(b,skill),null);
     }
   }
-  assert.deepEqual([mixed,matching,both],[38,30,5]);
+  assert.deepEqual([mixed,matching,both],[38,31,5]);
 });
 
 test('一致判定は元の技能補正の後、敵の補正の前。対象外の追加付与を奪わない',()=>{

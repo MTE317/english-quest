@@ -48,8 +48,8 @@ test('承認30件の全段階のAP・MP・威力および実際のAP消費を保
   assert.equal(expected.length, 30);
   assert.equal(new Set(expected.map(r=>r[0])).size, 30);
   const skills = [...data.skills.values()];
-  assert.equal(skills.length, 885);
-  assert.equal(skills.reduce((sum,s)=>sum+s.apToLearn+s.effect.levels.reduce((a,l)=>a+l.ap,0),0),153760);
+  assert.equal(skills.length, 895);
+  assert.equal(skills.reduce((sum,s)=>sum+s.apToLearn+s.effect.levels.reduce((a,l)=>a+l.ap,0),0),155760);
   for (const [id,ap,up,mp,power] of expected) {
     const s=data.skills.get(id), member=fresh().party[0];
     assert.equal(s.apToLearn,ap,id);

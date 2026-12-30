@@ -355,6 +355,7 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
       rate += rule.mystic.rate;
     if (['puppeteer_A03','puppeteer_A05','puppeteer_A09'].includes(skill.id)) rate += rule.puppet_mp_save??0;
     if (skill.effect?.rules?.dance==='finish' && b && actor!=null) rate += (b.allies[actor].rhythm??0)*(rule.finish_mp_save??0);
+    if(rule.bow_skill_mp_save && weaponSkill(skill) && member.equip?.weapon && gearDef(data,member.equip.weapon).kind==='bow')rate+=rule.bow_skill_mp_save;
     for (const entry of rule.mp_save ?? []) if (matchesTag(skill, entry.tag)) {
       rate += entry.rate;
       if (entry.tag === 'tactics_order' && b && actor != null && !b.allies[actor].firstOrderUsed)

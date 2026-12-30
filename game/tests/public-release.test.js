@@ -26,7 +26,7 @@ test('公開版のデータで固定装備・魔石・全地域・冒険用の�
   assert.equal(data.currentSkillCatalogOnly, true);
   assert.equal(data.currentWorldOnly, true);
   assert.equal(data.jobs.length, 50);
-  assert.equal(data.skills.size, 885);
+  assert.equal(data.skills.size, 895);
   assert.equal(data.worldRoutes.stones.length, 20);
   assert.equal(data.worldRoutes.nodes.filter(node => !node.pending).length, 123);
 

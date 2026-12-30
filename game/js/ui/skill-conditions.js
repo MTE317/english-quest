@@ -36,6 +36,11 @@ const notes = {
   'saint-A90':'次巡の行動順を決める前に蘇生する。同じ対象への重複予約はできない。',
   'overlord-P90':'他の仲間3人以上の攻撃後に単体武器技を当てる。味方全体で1巡1回。',
   'shrine_maiden-A91':'対象は1〜4体。選んだ敵だけを攻撃する。',
+  'monk-A92':'凍結中の敵へのダメージを強化する。HPを削った後は通常どおり凍結解除。',
+  'druid-A09':'魔力低下は獣化中の命中・ダメージ時のみ。',
+  'hunter-P03':'弓を装備して使用する武器技が対象。',
+  'bounty_hunter-A08':'自分の追跡札の対象に威力上昇。',
+  'pirate-A04':'選んだ敵最大4体。初巡の弱体基本成功率は90%。',
   'dragoon-A02':'最大強化で合図待ちを選択可能。着地前の仲間の刺突で威力と防御無視率が上がる。',
   'warrior-A07': '防御力上昇中の敵には防御無視率がさらに15ポイント上がる。',
   'knight-A04': '物理攻撃に対して敵の1行動につき1回まで反撃する。通常攻撃を選んだときだけ発動する効果は対象外。',
@@ -44,10 +49,8 @@ const notes = {
   'monk-A05': '回避後の強化は次の武器技1回分。',
   'monk-P09': '自分で選んだ通常攻撃で主対象にダメージを与えたとき、同じ敵に1回追撃する。',
   'monk-P10': 'HPの支払いは連撃の回数にかかわらず1行動につき1回。',
-  'thief-A07': '束縛中の敵には会心率がさらに10ポイント上がる。',
   'thief-A09': '敵の強化を1つ、残り時間ごと奪う。',
   'hunter-A02': '敵1体の現在HP・最大HPと、まだ判明していない全属性の相性を調べる。',
-  'hunter-A03': '束縛成功後、次巡までに味方が与える最初の刺突を含む直接攻撃で、刺突部分だけが30%強くなる。1ヒット限り。',
   'hunter-A04': '睡眠成功後、次巡までに味方が与える次の直接攻撃の最初の1ヒットが30%強くなる。',
   'hunter-P02': '弱点を突いた属性部分だけを強化する。追加属性のみに弱点がある場合も同様。',
   'hunter-P08': '魔石で変換した属性だけが弱点の場合は追撃しない。',
@@ -95,7 +98,7 @@ const notes = {
   'apothecary-A10': '同じ毒・猛毒が続いている間は1回まで。',
   'gladiator-A02': '指名中の敵には威力が1.25倍。',
   'gladiator-A06': '指名中の敵からのダメージをさらに15%軽減する。',
-  'assassin-A02': 'すでに毒の敵には威力が1.4倍。',
+  'assassin-A02': '毒・猛毒中の敵には威力が1.4倍。',
   'assassin-A07': '効果中に受ける最初の直接攻撃1回だけに有効。',
   'strategist-A04': '攻撃を任せた味方の武器と属性を使う。',
   'strategist-P05': '仲間への効果は最も高いものだけが有効。',
@@ -125,7 +128,7 @@ const notes = {
   'ascetic-A04': '継続ダメージは50%軽減する。',
   'ascetic-A09': '自分にかかる毒は耐性を無視するが、治療できる。',
   'ascetic-P05': '自分のHPが50%以下のときに有効。',
-  'necromancer-A06': '魂が1個以上あれば基本付与率が20ポイント上がる。魂は消費しない。',
+  'necromancer-A06': '魂が1個以上あれば基本付与率90%。魂は消費しない。',
   'necromancer-P01': '獲得は1行動につき1回まで。魂の所持上限は3個。',
   'necromancer-P02': '魂は最大3個。闇属性部分の強化は最大15%。',
   'astrologer-A03': '自分の攻撃予兆が命中した巡は威力が1.4倍。',
@@ -254,7 +257,7 @@ export function skillConditions(data, skill, battle, { add, percent }) {
   if (stage?.decoyMove || stage?.decoyBurst || stage?.lure || stage?.repair === 'decoy')
     extra.push('囮を出している間だけ使える。');
   if (stage?.repair) extra.push('耐久が満タンのときは使えない。');
-  if (['elementalist-A04','elementalist-A05','elementalist-A06'].includes(key)) extra.push('場と同じ属性なら威力が15%上がる。');
+  if (['elementalist-A04','elementalist-A05','elementalist-A06','elementalist-A92'].includes(key)) extra.push('場と同じ属性なら威力が15%上がる。');
   if (r.enchant) extra.push('固定属性の技は上書きしない。');
   if (r.horizon?.forecast) extra.push(r.horizon.forecast.startsWith('attack')
     ? '次巡の開始時に発動する。同じスキルと対象の予約は1件まで。' : '同じスキルと対象の予約は1件まで。');

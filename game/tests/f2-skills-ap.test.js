@@ -17,7 +17,7 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 test('全50職の習得・強化APとスキル段階が一致する', () => {
   const skills = [...data.skills.values()].filter(s => s.id.startsWith('V2-'));
   assert.equal(new Set(skills.map(s => s.job)).size, 50);
-  assert.equal(skills.length, 885);
+  assert.equal(skills.length, 895);
   assert.equal(Object.keys(catalog).length, skills.length);
   for (const s of skills) {
     const plan = design(s);
@@ -99,21 +99,23 @@ function shot(suffix,seed,link) {
   return b.enemies[0];
 }
 
-test('足止めの矢と眠り矢は付与に成功した時だけ印を付け、次の刺突に一度だけ適用する', () => {
-  for (const [suffix,status] of [['A03','bind'],['A04','sleep']]) {
-    const outcomes = new Set();
-    for (let seed=1; seed<=20; seed++) {
-      const enemy = shot(suffix,seed*491);
-      assert.equal(Boolean(enemy.f2Arrow), Boolean(enemy.statuses[status]));
-      if (enemy.f2Arrow) assert.equal(enemy.f2Arrow.all, status==='sleep');
-      outcomes.add(Boolean(enemy.f2Arrow));
-    }
-    assert.equal(outcomes.size,2);
-    const base = 30000-shot('A01',1221).hp;
-    const boosted = shot('A01',1221,status);
-    assert.ok(base>0 && Math.abs(30000-boosted.hp-base*1.3)<2);
-    assert.ok(!boosted.f2Arrow);
+test('足止めの矢は連携印を付けず、眠り矢だけ成功時に一度の印を付ける', () => {
+  const outcomes = new Set();
+  for (let seed=1; seed<=20; seed++) {
+    const bound = shot('A03',seed*491);
+    assert.equal(bound.f2Arrow,undefined);
+    const asleep = shot('A04',seed*491);
+    assert.equal(Boolean(asleep.f2Arrow),Boolean(asleep.statuses.sleep));
+    if(asleep.f2Arrow)assert.equal(asleep.f2Arrow.all,true);
+    outcomes.add(Boolean(asleep.f2Arrow));
   }
+  assert.equal(outcomes.size,2);
+  const base = 30000-shot('A01',1221).hp;
+  assert.ok(base>0);
+  assert.equal(30000-shot('A01',1221,'bind').hp,base);
+  const boosted=shot('A01',1221,'sleep');
+  assert.ok(Math.abs(30000-boosted.hp-base*1.3)<2);
+  assert.ok(!boosted.f2Arrow);
 });
 
 test('全50職の奥義は修練条件を満たした後に150APで習得する', () => {
@@ -162,9 +164,9 @@ const cheapFirstStage = [
   'V2-apothecary-A03',
 ];
 
-test('B案改良版：全885技能の習得価格分布・強化段階・例外価格と総AP', () => {
+test('B案改良版：全895技能の習得価格分布・強化段階・例外価格と総AP', () => {
   const skills = [...data.skills.values()];
-  assert.equal(skills.length,885);
+  assert.equal(skills.length,895);
   const priceCounts={}, levelCounts={};
   let sum=0;
   for(const s of skills) {
@@ -179,9 +181,9 @@ test('B案改良版：全885技能の習得価格分布・強化段階・例外�
     else assert.notEqual(s.apToLearn,150,s.id);
     sum+=s.apToLearn+ap.reduce((a,b)=>a+b,0);
   }
-  assert.deepEqual(priceCounts,{10:100,20:150,30:24,50:376,70:137,80:32,100:16,150:50});
-  assert.deepEqual(levelCounts,{1:139,2:1,3:42,5:703});
-  assert.equal(sum,153760);
+  assert.deepEqual(priceCounts,{10:100,20:150,30:24,50:386,70:137,80:32,100:16,150:50});
+  assert.deepEqual(levelCounts,{1:139,2:1,3:42,5:713});
+  assert.equal(sum,155760);
 });
 
 test('22技能の効果・AP支出・MAX判定と旧Lvの正規化',()=>{

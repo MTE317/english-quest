@@ -80,6 +80,22 @@ def outputs(root):
         if '-P' in skill and any(decode[c] != 'P' for c in codes):
             raise ValueError(f'Passive grants direct stone permission: {skill}')
         rows[skill] = ''.join(codes)
+    v885_rows = dict(rows)  # Keep prior public URL and its 886 rows intact.
+    step4 = json.loads((docs.parent / 'job-skills/step4-stone-guards.json').read_text(encoding='utf-8'))
+    if len(step4['rows']) != 10 or set(step4['rows']) & set(rows):
+        raise ValueError('STEP4 must add ten distinct skills')
+    for skill, decision in step4['rows'].items():
+        if decision['template'] not in v885_rows or not decision.get('reason'):
+            raise ValueError(f'Unknown STEP4 guard template: {skill}')
+        codes = list(v885_rows[decision['template']])
+        for effect, mode in decision.get('overrides', {}).items():
+            codes[effects.index(effect)] = encode[mode]
+        rows[skill] = ''.join(codes)
+    for skill, changes in step4['overrides'].items():
+        codes = list(rows[skill])
+        for effect, mode in changes.items():
+            codes[effects.index(effect)] = encode[mode]
+        rows[skill] = ''.join(codes)
     # The historical B4 design stays intact; the approved B5 personal-level
     # capacity table supersedes its progression-star schedule at runtime.
     master['capacity'] = [{'min_level': level, 'capacity': capacity}
@@ -97,6 +113,12 @@ def outputs(root):
             + ',\n'.join('  '+json.dumps(k)+':'+json.dumps(v) for k,v in previous_rows.items()) + '\n};\n',
         js / 'magic-stone-skill-guard-data-v885.js':
             '// Generated from B-4 skill-guard.tsv + status-stones.json + stone-revision.json + new-skill-stone-guards.json; NORMAL is the separate normal attack row.\n'
+            + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
+            + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
+            + 'export const GUARD_ROWS = {\n'
+            + ',\n'.join('  '+json.dumps(k)+':'+json.dumps(v) for k,v in v885_rows.items()) + '\n};\n',
+        js / 'magic-stone-skill-guard-data-v895.js':
+            '// Generated from B-4 and job skill additions including step4-stone-guards.json; NORMAL is the separate normal attack row.\n'
             + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
             + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
             + 'export const GUARD_ROWS = {\n'

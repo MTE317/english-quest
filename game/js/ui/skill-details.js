@@ -95,11 +95,6 @@ export function skillDetails(data, member, skill, battle = null) {
     const adjusted = statusBaseRateFor(data, status.id, rate);
     const cap = statusRateCap(status.id, false);
     if (adjusted !== rate) add('状態異常補正後（耐性なし）', percent(Math.min(cap, adjusted)));
-    if (current.id === 'V2-pirate-A04') {
-      const first = Math.min(1, rate + .20);
-      add('初巡の基本付与率', percent(first));
-      add('初巡の補正後（耐性なし）', percent(Math.min(cap, statusBaseRateFor(data, status.id, first))));
-    }
     if (cap < 1) add('付与率上限（通常敵／ボス）', percent(cap) + '／' + percent(statusRateCap(status.id, true)));
     if (status.turns) {
       const turns = enemyStatusDuration(status.id, false, false, status.turns);
@@ -122,6 +117,10 @@ export function skillDetails(data, member, skill, battle = null) {
   for (const rule of r.condition_target_crit ?? []) change('条件成立時の会心率', rule.rate, 'pt');
   for (const rule of r.condition_cut ?? []) change('被ダメージ', -rule.rate);
   for (const rule of r.mp_save ?? []) change('対象スキルの消費MP', -rule.rate);
+  change('弓装備時の武器技消費MP', - (r.bow_skill_mp_save??0));
+  if(current.id==='V2-necromancer-A06')add('魂保持時の基本付与率',percent(.90));
+  if(current.id==='V2-pirate-A04')add('初巡の弱体基本成功率',percent(.90));
+  if(current.id==='V2-summoner-U01'){add('土の障壁倍率',multiplier(2.1));add('水の回復倍率',multiplier(2.5));}
   change('通常攻撃ダメージ', r.selected_normal_damage);
   change('初巡の素早さ', r.first_spd);
   change('弱点属性のダメージ', r.weak_attribute_damage);

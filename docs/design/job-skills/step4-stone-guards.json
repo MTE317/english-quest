@@ -1,0 +1,72 @@
+{
+  "scope": "STEP0–4: 10 additions; copied reviewed direct paths. Previous 886-row runtime remains immutable.",
+  "rows": {
+    "V2-elementalist-A92": {
+      "template": "V2-elementalist-A04",
+      "reason": "Direct fixed wind magic; matches wind and uses ordinary direct root."
+    },
+    "V2-summoner-A92": {
+      "template": "V2-summoner-A02",
+      "overrides": {
+        "elem_fire": "MX",
+        "elem_water": "M"
+      },
+      "reason": "Direct water summon; preparation affects power, not an extra packet."
+    },
+    "V2-onmyoji-A92": {
+      "template": "V2-onmyoji-A01",
+      "reason": "Direct fixed light magic."
+    },
+    "V2-black_mage-A92": {
+      "template": "V2-black_mage-A03",
+      "reason": "Direct fixed thunder magic."
+    },
+    "V2-warrior-A92": {
+      "template": "V2-warrior-A01",
+      "reason": "Direct fixed slash weapon skill."
+    },
+    "V2-druid-A92": {
+      "template": "V2-druid-A03",
+      "overrides": {
+        "proc_weaken": "T0",
+        "status_rate": "S"
+      },
+      "reason": "Direct fixed water magic with intrinsic magic leakage. Matching proc uses intrinsic gate."
+    },
+    "V2-monk-A92": {
+      "template": "V2-monk-A01",
+      "reason": "Direct fixed blunt weapon skill; frozen target modifies damage, no intrinsic proc."
+    },
+    "V2-alchemist-A92": {
+      "template": "V2-alchemist-A03",
+      "overrides": {
+        "elem_fire": "MX",
+        "elem_water": "M"
+      },
+      "reason": "Direct half water and ice magic; MAG down applies through common debuff pathway, not ailment."
+    },
+    "V2-alchemist-A93": {
+      "template": "V2-alchemist-A03",
+      "overrides": {
+        "elem_fire": "MX",
+        "elem_ice": "MX",
+        "elem_wind": "M",
+        "elem_thunder": "M"
+      },
+      "reason": "Direct half wind and thunder magic."
+    },
+    "V2-strategist-A92": {
+      "template": "V2-strategist-A10",
+      "reason": "Positive stat order uses direct active stat buff path."
+    }
+  },
+  "overrides": {
+    "V2-pirate-A04": {
+      "status_rate": "N"
+    },
+    "V2-druid-A09": {
+      "status_rate": "N",
+      "proc_fear": "T"
+    }
+  }
+}
