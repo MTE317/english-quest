@@ -1,3 +1,5 @@
+import { typicalEvasion } from './enemy-accuracy-v6.js';
+import { weaponAccuracy } from './weapon-combat-v6.js';
 import { design, proficiency } from './f2.js';
 import { attackReference, referenceEquipment } from './combat-formula.js';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
@@ -88,10 +90,23 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
       ? AFFIX_V4_STACK_LIMITS.ALL_STATUS_RES : AFFIX_V4_STACK_LIMITS[family]) : undefined;
     return Math.min(cap ?? data.affixV2?.registry.get(key)?.cap ?? 100, effects[key] ?? 0) / 100;
   };
+  const band = context.targetStar ?? Math.ceil(member.lv/10);
   const physical = 1 + rate('DEF_PIERCE')*.35 + rate('HIT')*.25
     + st.crit*(.5 + rate('CRIT_DMG'));
   const magic = 1 + rate('RES_PIERCE')*.35;
-  const normal = (preview.normal + preview.subNormal) * (weapon?.attackStat==='mag' ? magic : physical)
+  // Evaluate fixed weapons per hand against one target. Only normals use sweep damage.
+  const main = context.mainTraits;
+  const handPower = traits => {
+    if (!traits) return physical;
+    const hit = weaponAccuracy({evasion:typicalEvasion(band)}, false, traits.hit_pp);
+    const crit = st.crit + ((traits.crit_bonus_pp ?? 0) - (main.crit_bonus_pp ?? 0))/100;
+    return hit * (1 + Math.min(.85, Math.max(0, crit)) * .5);
+  };
+  const strike = handPower(main);
+  const normalBase = main
+    ? preview.normal * strike * ((main.normal_all_pct ?? 100)/100) + preview.subNormal * handPower(context.subTraits)
+    : (preview.normal + preview.subNormal) * (weapon?.attackStat==='mag' ? magic : physical);
+  const normal = normalBase
     * (1 + rate('NORMAL_DMG') + rate('EXTRA_HIT')*.6 + rate('NORMAL_ALL')*.5);
   let best = 0;
   const stats = {...st, hp:st.hp/10, weaponAbility:preview.weaponBase-st.attack};
@@ -102,7 +117,7 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
     const value = attackReference(ref,stats,{[type]:equipment}) + (companion?Math.floor(st.hp*.08):0);
     const bonus = base==='mag' ? rate('MAGIC_DMG')+profile.magicBonus
       : base==='weapon' && !qigong ? rate('WEAPON_SKILL_DMG')+profile.weaponBonus : 0;
-    best=Math.max(best,value*power*hits*(base==='mag' ? magic : physical)*(1+bonus));
+    best=Math.max(best,value*power*hits*(base==='mag' ? magic : base==='weapon' && !qigong ? strike : physical)*(1+bonus));
   }
   // Do not let many near-identical skills multiply the score. Keep a fallback
   // for a new job with no attacks set and little reason to spend MP yet.
@@ -110,7 +125,6 @@ export function roleScore(data, member, st, preview, context, effects, scythePow
   const attack = best ? .25*normal + .75*best : fallback;
   const heal = preview.heal * (healing || (role==='healer' ? 1 : 0));
   // 対象★が未指定のときは従来のLv推定・評価幅。指定時は戦闘係数を使う。
-  const band = context.targetStar ?? Math.ceil(member.lv/10);
   const star = slot => context.starForGear
     ? context.starForGear(member.equip[slot]) : data.equipment.get(member.equip[slot]?.id)?.star ?? 1;
   const weaponFactor = weaponStarFactor(band,star('weapon'));

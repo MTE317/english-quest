@@ -3,7 +3,7 @@
 export const FIXED_EQUIPMENT_SCHEMA = 'fixed-equipment-v1';
 export const FIXED_EQUIPMENT_SOURCE = 'c6b4f3d1578f9e6d2643215659733b62d998988ed8da63ed69763684fab3f7d7';
 export const FIXED_EQUIPMENT_COUNTS = Object.freeze({
-  weapon:260, armor:162, shield:60, cloak:129, accessory:233,
+  weapon:817, armor:162, shield:60, cloak:129, accessory:233,
 });
 export const FIXED_EQUIPMENT_FILES = Object.freeze(Object.keys(FIXED_EQUIPMENT_COUNTS)
   .map(category => `fixed_equipment_v1/${category}.json`));
@@ -42,6 +42,12 @@ export function validateEquipmentQuality(quality) {
 function validateNumberMap(value, allowed, min, max, id) {
   requireCondition(isObject(value) && Object.entries(value).every(([k,v]) => allowed.has(k) && fixedNumber(v,min,max)), id);
 }
+const weaponDefense = new Map([
+  ['守護剣','def'], ['盾刃の大剣','def'], ['封護の鎚','res'], ['護法杖','res'],
+  ['不屈の拳','hp'], ['城塞槍','hp'],
+]);
+const sweepingWeapons = new Map([['scythe','大刈鎌'],['whip','大蛇鞭'],['bow','散射弓'],['gun','散弾銃'],['fan','大鉄扇']]);
+
 function validateModel(row, category) {
   const id = row?.id ?? '?';
   requireCondition(isObject(row) && row.category === category && idPattern.test(id)
@@ -60,6 +66,14 @@ function validateModel(row, category) {
       && Math.abs(f.str_ref+f.dex_ref+f.mag_ref-(f.type==='gun'?0.8:1)) < 1e-8
       && typeof f.native_element === 'string' && f.native_element.split('|').every(e=>ELEMENTS.has(e))
       && fixedNumber(f.hit_pp,-100,100) && fixedNumber(f.crit_pp,-100,100), `${id}: 武器特性`);
+    if (row.series.includes('_v6_')) {
+      const sweep = sweepingWeapons.get(f.type) === f.series_name;
+      requireCondition(typeof f.series_name==='string' && f.series_name.length>0
+        && [0,5,20,40,60].includes(f.variance_pct)
+        && (sweep ? f.normal_all_pct===65 && f.hands===2 : f.normal_all_pct==null)
+        && (f.eva_pp==null || (f.type==='fan' && f.eva_pp===5))
+        && [0,8,12].includes(f.crit_bonus_pp??0) && (f.crit_bonus_pp??0)<=f.crit_pp, id+'：武器系列');
+    }
   } else {
     const legal = category === 'armor' ? ['head','body','arm'].includes(row.slot) && ARMOR.has(row.subtype) && row.subtype === f.group
       : category === 'shield' ? row.slot === 'shield' && SHIELDS.has(row.subtype) && row.subtype === f.group
@@ -80,7 +94,7 @@ function validateModel(row, category) {
     requireCondition(isObject(base) && Object.keys(base).length>0 && Object.entries(base).every(([k,v])=>ATTRS.has(k)&&Number.isSafeInteger(v)&&v>0)
       && sameKeys(base,values[0]), `${id}: 品質${q}能力値`);
     const keys=Object.keys(base);
-    const legal = category==='weapon' ? Object.hasOwn(base,'weapon') && keys.every(k=>['weapon','spell','scythe_spell','mnd','mp'].includes(k))
+    const legal = category==='weapon' ? Object.hasOwn(base,'weapon') && keys.every(k=>['weapon','spell','scythe_spell','mnd','mp',weaponDefense.get(f.series_name)].includes(k))
       : category==='armor'||category==='shield' ? keys.length===2 && Object.hasOwn(base,'def') && Object.hasOwn(base,'res')
       : category==='cloak' ? keys.length===1 && Object.hasOwn(base,'res')
       : keys.every(k=>['hp','mp','str','dex','mag','mnd','spd','luk'].includes(k));
@@ -111,7 +125,7 @@ export function buildFixedEquipmentCatalog(packs) {
       bySeries.get(row.series).push(row);
     }
   }
-  requireCondition(byId.size===844 && bySeries.size===100 && byStar.get(12)?.length===100,'総数/シリーズ/★12件数');
+  requireCondition(byId.size===1401 && bySeries.size===179 && byStar.get(12)?.length===179,'総数/シリーズ/★12件数');
   for(let star=1;star<=12;star++) {
     const list=byStar.get(star);
     requireCondition(list && Object.keys(FIXED_EQUIPMENT_COUNTS).every(c=>list.some(m=>m.category===c)),`★${star}: カテゴリ不足`);
@@ -183,7 +197,7 @@ export function fixedEquipmentPerformance(catalog, gear) {
   // Separate scythe-specific spell power from general spell power.
   const base=Object.fromEntries(Object.entries(row.qualityBase[q]).map(([k,v])=>[k==='scythe_spell'?'scytheSpell':k,v]));
   return Object.freeze({
-    id:row.id, name:row.name, star:row.star, requiredLevel:row.requiredLevel,
+    id:row.id, name:row.name, star:row.star, requiredLevel:1,
     quality:q, category:row.category, slot:row.slot, subtype:row.subtype,
     series:row.series, legacySourceId:row.legacySourceId, base:Object.freeze(base),
     fixed:row.fixed, canEnhance:false,
