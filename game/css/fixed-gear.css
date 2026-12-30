@@ -139,16 +139,12 @@ html:has(.fg-dialog[open]) { overflow:hidden; }
 .ms-recipe { margin:.4rem 0; min-width:0; }
 .ms-recipe summary { display:flex; align-items:center; gap:8px; cursor:pointer; padding:.4rem; overflow-wrap:anywhere; }
 .ms-recipe summary span:last-child { min-width:0; }
-.ms-recipe-detail { min-width:0; padding:.5rem; }
-.ms-recipe-detail label { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center; gap:8px; margin:.4rem 0; }
-.ms-recipe-detail label :is(input,select) { min-width:0; width:100%; }
 .ms-material-list { margin:0; padding:0; list-style:none; display:grid; gap:5px; }
 .ms-material-row,.ms-owned-row { display:flex; align-items:center; gap:8px; min-width:0; border-bottom:1px solid var(--line); padding:5px 0; }
 .ms-material-row > div,.ms-owned-row > div { flex:1; min-width:0; overflow-wrap:anywhere; }
 .ms-material-row :is(strong,span,small) { display:block; }
 .ms-material-row small { color:var(--muted); }
 .ms-owned-row .small { margin:4px 0; }
-.ms-quote h5 { margin:8px 0 4px; }
 
 .equipment-focus { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); margin-block:.65rem; }
 .equipment-focus > strong, .equipment-focus > small { grid-column:1/-1; }

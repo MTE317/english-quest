@@ -93,7 +93,7 @@
   box-shadow: inset 0 0 0 2px #091222;
 }
 .quest-ui .town-card strong { color: #fff0cf; font-size: .96rem; }
-.quest-ui .town-card-detail { margin-top: 5px; color: #b9cce0; font-size: .77rem; line-height: 1.5; }
+
 .quest-ui .facility-grid .town-card::after {
   right: 10px;
   width: 4px;
@@ -185,7 +185,7 @@
 .quest-ui .travel-nav a[aria-current] { background: #1d304b; box-shadow: inset 0 2px 0 #5e5b46; }
 .quest-ui .journal-link { min-height: 44px; }
 .quest-ui :is(.travel-nav, .journal-link) .pixel-icon { font-size: 0; }
-.quest-ui[data-page='party'] :is(.page-heading, .page-heading::after, .panel, .btn, button, .equipment-confirm, .skill-tree, .skill-detail, .skill-node, .select) { border-radius: 0; }
+.quest-ui[data-page='party'] :is(.page-heading, .page-heading::after, .panel, .btn, button, .select) { border-radius: 0; }
 
 @media (hover: hover) {
   .quest-ui :is(.facility-grid .town-card, .portrait-option, .recruit-roster button):hover {
@@ -207,7 +207,7 @@
   .quest-ui .town-card-icon { width: 32px; height: 40px; border: 0; background: none; box-shadow: none; }
   .quest-ui .facility-grid .town-card::after { display: none; }
   .quest-ui .town-card strong { font-size: .86rem; }
-  .quest-ui .town-card-detail { font-size: .72rem; }
+
   .quest-ui .district-switch button { padding: 7px 3px; font-size: .8rem; }
   .quest-ui .travel-nav { border-top: 2px solid #8f7c55; box-shadow: 0 -2px 0 #071323; }
   .quest-ui .travel-nav a { min-height: 66px; gap: 0; padding-block: 3px 4px; }
@@ -221,7 +221,7 @@
 @media (max-width: 350px) {
   .quest-ui .facility-grid .town-card { gap: 6px; padding: 10px 7px; }
   .quest-ui .town-card strong { font-size: .82rem; }
-  .quest-ui .town-card-detail { font-size: .69rem; }
+
   .quest-ui .recruit-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .quest-ui .recruit-roster strong { font-size: .85rem; }
   .quest-ui .recruit-roster small { font-size: .69rem; }

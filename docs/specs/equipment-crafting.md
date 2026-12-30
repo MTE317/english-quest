@@ -4,7 +4,7 @@
 
 [現行仕様索引](README.md) · [素材の入手](monster-materials.md) · [町の費用と施設解放](town-facilities-11.md)
 
-## 現行：装備取得・エンチャント・工房（V4＋素材経済A）
+## 装備取得・エンチャント・工房（V4＋素材経済Aの履歴）
 
 - 装備は完成品ドロップ。通常の共通枠もコモンで1付与、アンコモン1、レア2、エピック3、レジェンダリー4、アーティファクト5、オリジン6。初期支給品は例外で付与0枠。基礎性能と固定効果は銘柄に依存する。
 - V4の出発時指定：共通3枠で装備探索・刻印指定・星運の魔晶石によるレアリティ上昇を選択できる。装備・刻印・星運の専用素材1個とGを消費する。星運は踏破済み地点で使用可能。固有専用枠・希少種専用枠には指定を適用しない。[素材経済A](material-economy-a.md)・[冒険追加効果実装](../../game/js/adventure-effects-v4.js)参照。
@@ -56,7 +56,7 @@
 
 対象指定なしの全再付与と個別再付与には追加素材を任意で1個使う。[エッセンス](../essence-materials.md)は装備★に対応する新等級との差（−4〜+4）で候補の重みを1.2／1.5／2／3／4／5／6／7／8倍にする。魔素は付与の方向付けには使わない。旧素材の優先抽選は現行の入手ルートに含まれない。
 
-**正本**：[費用設定 `equipment_economy`](../../data/balance.json) · [付与入力の対応表](../../data/affix_material_preferences_v2.json) · [実行処理](../../game/js/workshop.js) · [旧倍率表](../../data/enchant_grades.csv)（互換用）。
+**正本**：[費用設定 `equipment_economy`](../../data/balance.json) · [付与入力の対応表](../../data/affix_material_preferences_v2.json) · [実行処理](../../game/js/workshop.js) · [旧倍率表](../../data/legacy/enchant_grades.csv)（互換用）。
 
 ## 希少素材によるエンチャント品質指定・装備昇格（当時の記録）
 
