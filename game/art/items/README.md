@@ -13,3 +13,7 @@ The transparent 320×288 RGBA atlas packs 89 native 32×32 cells (10 columns × 
 `material-icons-manifest.json` records each cell in row-major order, its approved ID, corresponding live IDs and raw RGBA SHA-256. Atlas pixel SHA-256: `4c2f0e6fefc1e3e340b5ae312d3b5de0608c8c258a7939ec9f783b749347e89c`. The image is 152,686 bytes. No recoloring, resampling or palette conversion was applied when packing.
 
 `MATERIAL_SPRITES` in `game/js/ui/item-icons.js` uses the same order. Actual materials resolve to their specific illustration, while unspecified category/grade previews keep generic art. Legacy fallbacks and the original 45 equipment/consumable cells remain unchanged. Material names, grades, balance, rewards, costs and save data are unaffected.
+
+## Enemy-specific crafting materials
+
+`unique-materials.png` packs the 49 approved B designs in a 7 × 7 transparent atlas with 64 px cells. The row-major list in `item-icons.js` matches the final noun after の in the material master. The 186 IDs share artwork across enemies. The common stylesheet adds one to three dots for grade and a white glint on high-grade 秘晶 and 魔晶 with a minimum source rank of ★11 or higher. These overlays yield 60 visual variants. Recipe views use `magicMaterialPresentation` so undisclosed ingredients keep the generic icon without marks.

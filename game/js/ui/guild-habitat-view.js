@@ -7,9 +7,9 @@ import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=town
 import { regionName, worldNode } from '../world-journey.js?v=d-route-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=battle-entrance-art-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=perf-step8-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=catalog-types-2';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=unique-materials-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=perf-step8-1';
-import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { materialIcon } from './item-icons.js?v=unique-materials-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;

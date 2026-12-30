@@ -2,7 +2,7 @@ import { materialASite,jewelId } from '../material-economy-a.js';
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
 import { catalystSources } from '../fixed-equipment-economy.js';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
-import { revealedUniqueMaterialSites } from './magic-material-disclosure.js';
+import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=unique-materials-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
@@ -10,7 +10,7 @@ import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup
 import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
 import { catalogSites,knownHabitatSites } from '../monster-catalog-details.js?v=perf-step8-1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=perf-step8-1';
-import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { materialIcon } from './item-icons.js?v=unique-materials-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=town-step5-1';
 
 const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};

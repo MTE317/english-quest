@@ -4,7 +4,7 @@ import { openSkillDetails } from './skill-details.js?v=perf-step8-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
-import { itemIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { itemIcon } from './item-icons.js?v=unique-materials-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { usesSkillRefresh } from '../skill-refresh.js';
 import { skillCuresPetrify } from '../skill-cure-targets.js';

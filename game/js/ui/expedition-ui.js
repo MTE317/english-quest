@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { maxHp, maxMp } from '../character.js?v=perf-step8-1';
 import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=perf-step8-1';
-import { itemIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { itemIcon } from './item-icons.js?v=unique-materials-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 
