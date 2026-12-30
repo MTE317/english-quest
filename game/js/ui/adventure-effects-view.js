@@ -69,12 +69,21 @@ function detail(ctx,e,showDuration=true){
     element_guard:'耐性 +30pt',status_guard:'耐性 +40pt'})[e.key];
   return showDuration && ADVENTURE_COMBAT_KEYS_V4.includes(e.key) ? (ctx.fixedEquipment?value+'・踏破まで':value+'・3戦') : value;
 }
+const explorationArt = Object.freeze({
+  monster: new URL('../../art/ui/monster-search.png', import.meta.url).href,
+  discovery: new URL('../../art/ui/dungeon-search.png', import.meta.url).href,
+});
+export function adventureExplorationIcon(key) {
+  if (!Object.hasOwn(explorationArt, key)) return null;
+  return el('img', { class: 'adventure-exploration-icon', 'data-exploration-icon': key,
+    src: explorationArt[key], width: 32, height: 32, alt: '', 'aria-hidden': 'true', draggable: 'false' });
+}
 function effectInfo(data, ctx, entry, state, action = '', paidStoneId) {
   const group = (ctx.fixedEquipment?fixedGroups:effectGroups).find(({ keys }) => keys.includes(entry?.key));
   const target = entry?.target === undefined ? '' : targetLabel(data, entry.key, entry.target, ctx);
   return [
     el('span', { class: 'adventure-v4-icon', 'data-tone': group?.tone, 'aria-hidden': 'true' },
-      entry ? (entry.key==='monster'?'🐾':entry.key==='discovery'?'🧭':spriteIcon(effectMaterialSprite(entry,paidStoneId))) : '+'),
+      entry ? (adventureExplorationIcon(entry.key) ?? spriteIcon(effectMaterialSprite(entry,paidStoneId))) : '+'),
     el('span', { class: 'adventure-v4-copy' },
       el('strong', {}, entry ? labels[entry.key] : '空き枠', target ? el('span', {class:'adventure-v4-target'}, ` ／ ${target}`) : null),
       entry && state?.tone !== 'inactive' ? el('small', {}, detail(ctx, entry, state?.tone !== 'active')) : null),
