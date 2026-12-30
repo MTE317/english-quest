@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [root,checkpoint]=process.argv.slice(2);
+const load=p=>import(pathToFileURL(resolve(root,p)).href);
+const {loadPublicGameData}=await load('game/verification/difficulty-design/live-data.mjs');
+const {worldEntries}=await load('game/js/world-journey.js');
+const {gearDef}=await load('game/js/character.js');
+const d=await loadPublicGameData(),c=JSON.parse(fs.readFileSync(checkpoint,'utf8')),g=c.game;
+const reachable=[...new Map(g.worldJourney.stones.flatMap(stone=>worldEntries(d,g,stone).map(n=>[n.id,n]))).values()];
+const avg=g.party.reduce((n,m)=>n+m.lv,0)/6;
+const maxClear=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
+const equipped=g.party.map(m=>gearDef(d,m.equip.weapon).star).sort((a,b)=>a-b);
+const rankCap=Math.max(1,Math.min(12,maxClear+1,Math.floor((avg+4)/10)+1,equipped[1]+1));
+const placedLevel=(node,id)=>d.encounterStatPreview?.revisions.get(node.rank+':'+d.encounterStatPreview.active[node.rank])?.get(id)?.level??d.monsters.get(id)?.fixedStats?.level??node.level;
+function maxLevel(n) {const fixed=Object.values(n.fixedBattles??{}).flatMap(x=>x.enemies),ids=n.sections.flatMap(x=>x.pool).concat(fixed),mean=ids.length?ids.reduce((s,id)=>s+placedLevel(n,id),0)/ids.length:n.level;return {mean,highest:Math.max(...ids.map(id=>placedLevel(n,id))),target:Math.max(mean,...fixed.map(id=>placedLevel(n,id))),boss:!!(n.bossId||Object.keys(n.fixedBattles??{}).length)}}
+const b=reachable.filter(n=>n.rank===rankCap).map(n=>({id:n.id,rank:n.rank,...maxLevel(n),cooldown:c.cooldowns[n.id]??0,failures:c.losses[n.id]??0}));
+const all9=reachable.filter(n=>n.rank===9).map(maxLevel);
+const result={trip:c.trip,avg,maxClear,equipped,rankCap,rank9MaxEnemyLv:Math.max(...all9.map(m=>m.highest)),rank10Accessible:b,ready:avg>=maxClear*10-2&&equipped[1]>=maxClear&&g.gold>=Math.max(8000,maxClear*2500),xpRule:d.balance.rewards.overlevel_penalty_per_level};
+console.log(JSON.stringify(result,null,2));
