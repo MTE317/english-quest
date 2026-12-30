@@ -1,0 +1,106 @@
+name: Continue earned advanced campaign (isolated)
+on:
+  push:
+    branches: ['dot/integrated-audit-durable-run']
+    paths: ['.github/workflows/dot-integrated-audit-continuation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      RESULTS: /tmp/eq-integrated-continuation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8dd77b53ba239c4fef76aa6737e604914ce94f3d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52755554492
+          name: integrated-audit-natural-advanced-100
+          path: /tmp/eq-first-220
+      - name: Reproduce the exact original local engine commit and preserve earned checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RESULTS/campaign"
+          base=5f431d1c5219b7d1bbbbd1a8bd46578279adc9ce
+          fix=a873b8c0b3cba1ecf5d863028b55fbd1d23ecea7
+          parent=8dd77b53ba239c4fef76aa6737e604914ce94f3d
+          expected=3e90d415e5d382b32784f69c3cf283758e2d3a95
+          test "$(cat /tmp/eq-first-220/engine-commit.txt)" = "$expected"
+          test "$(git rev-parse HEAD)" = "$parent"
+          git fetch --no-tags --depth=1 origin "$base" "$fix"
+          git diff --name-only "$base" "$fix" -- game/js > "$RESULTS/candidate-production-paths.txt"
+          cmp "$RESULTS/candidate-production-paths.txt" /tmp/eq-first-220/candidate-production-paths.txt
+          while IFS= read -r file; do git diff --quiet "$base" HEAD -- "$file"; git checkout "$fix" -- "$file"; done < "$RESULTS/candidate-production-paths.txt"
+          actual_tree=$(git write-tree)
+          test "$actual_tree" = d4329861d7c8d7999a1bae11bde6967021e8b9c7
+          # The previous ephemeral commit's complete metadata was recovered from its tree,
+          # parent, runner log timestamp and known identity; hash was independently verified.
+          actual=$(printf 'tree %s\nparent %s\nauthor Audit runner <audit@example.invalid> 1798636785 +0000\ncommitter Audit runner <audit@example.invalid> 1798636785 +0000\n\nIsolated measurement of #1041 production paths\n' "$actual_tree" "$parent" | git hash-object -w -t commit --stdin)
+          test "$actual" = "$expected"
+          git checkout --detach "$actual"
+          git rev-parse 'HEAD:data' 'HEAD:game/js' 'HEAD:game/verification' > "$RESULTS/engine-trees.txt"
+          cmp "$RESULTS/engine-trees.txt" /tmp/eq-first-220/engine-trees.txt
+          git rev-parse HEAD > "$RESULTS/engine-commit.txt"
+          cp /tmp/eq-first-220/campaign/checkpoint.json "$RESULTS/campaign/checkpoint.json"
+          cp -a /tmp/eq-first-220/campaign/arena-checkpoints "$RESULTS/campaign/arena-checkpoints"
+          sha256sum "$RESULTS/campaign/checkpoint.json" > "$RESULTS/source-checkpoint.sha256"
+          node --version > "$RESULTS/node.txt"
+          python3 - <<'PY'
+          import json
+          c=json.load(open('/tmp/eq-integrated-continuation/campaign/checkpoint.json'))
+          assert c['trip']==220 and c['baselineSHA']=='3e90d415e5d382b32784f69c3cf283758e2d3a95'
+          PY
+      - name: Continue earned progress from trip 221 to 500 or finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BASE_SHA="$(git rev-parse HEAD)" PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 MAX_TRIPS=500 STOP_TARGET=map20-main FOCUS=auto ROUTE_CAP=12 PROFILE=advanced EFFECTS=standard BOUNTY_POLICY=safe
+          export CHECKPOINT="$RESULTS/campaign/checkpoint.json" ARENA_CHECKPOINT_DIR="$RESULTS/campaign/arena-checkpoints"
+          timeout --signal=TERM 135m node game/verification/magic-b7/campaign.mjs 1 a > "$RESULTS/campaign/campaign-continuation.jsonl" 2> "$RESULTS/campaign/run.log"
+          echo complete > "$RESULTS/campaign/finished"
+      - name: Earned final arena sample
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RESULTS/campaign/checkpoint.json" ]; then exit 0; fi
+          mkdir -p "$RESULTS/arena"
+          export BASE_SHA="$(git rev-parse HEAD)" ARENA_ACCURACIES=1 ARENA_TRIALS=1 ARENA_RETRIES=2
+          timeout --signal=TERM 25m node game/verification/night-audit-current/earned-arena.mjs "$RESULTS/campaign/checkpoint.json" > "$RESULTS/arena/battles.jsonl" 2> "$RESULTS/arena/run.log"
+      - name: Summarize continuation separately
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,collections,os
+          root=os.environ['RESULTS']
+          p=root+'/campaign/campaign-continuation.jsonl'
+          if not os.path.exists(p): exit(0)
+          a=[json.loads(l) for l in open(p) if l.strip()]
+          t=[x for x in a if x.get('type')=='trip']
+          if not t: exit(0)
+          x=t[-1]
+          result=dict(firstTrip=t[0]['trip'],lastTrip=x['trip'],trips=len(t),outcomes=dict(collections.Counter(r['outcome'] for r in t)),maxAttempted=max(r['star'] for r in t),finalBossStar=x['finalBossStar'],lv=x['lvs'],questions=sum(r.get('q',0) for r in t),gold=x['gold'],gearReturned=sum(r.get('retainedGear',0) for r in t),crafts=sum(r.get('spentTown',{}).get('magicCrafted',0) for r in t),blocked=sum(b.get('blocked',0) for r in t for b in r['diagnostics']),summary=any(r.get('type')=='summary' for r in a))
+          print(result)
+          p=root+'/arena/battles.jsonl'
+          if os.path.exists(p):
+              b=[json.loads(l) for l in open(p) if l.strip()]
+              print('arena outcomes',dict(collections.Counter(r.get('outcome','unavailable') for r in b)))
+          json.dump(result,open(root+'/summary.json','w'),indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-audit-advanced-continuation
+          path: ${{ env.RESULTS }}
+          retention-days: 30
+          if-no-files-found: error
