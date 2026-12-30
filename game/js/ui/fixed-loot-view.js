@@ -1,4 +1,4 @@
-import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { materialIcon } from './item-icons.js?v=unique-materials-1';
 import { catalystSources } from '../fixed-equipment-economy.js';
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';

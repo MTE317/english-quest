@@ -2,13 +2,13 @@ import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
 import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
-import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
+import { magicMaterialPresentation } from './magic-material-disclosure.js?v=unique-materials-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=ally-grades-1';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=magic-stone-b6-1';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { readMagicStoneState } from '../magic-stone-state.js';
-import { materialIcon,spriteIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { materialIcon,spriteIcon } from './item-icons.js?v=unique-materials-1';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
@@ -116,10 +116,10 @@ export function fixedCatalogView(data,game,state){
   draw();return root;
 }
 function materialRow(data,game,id,text) {
-  const label=magicMaterialLabel(data,game,id);
-  return el('li',{class:'ms-material-row'},materialIcon(data.materials.get(id),id),
+  const {label,iconId,sites}=magicMaterialPresentation(data,game,id);
+  return el('li',{class:'ms-material-row'},materialIcon(iconId),
     el('div',{},el('strong',{},label),el('span',{},text),
-      revealedUniqueMaterialSites(data,game,id).map(site=>el('small',{},site.name+'・'+site.enemyName))));
+      sites.map(site=>el('small',{},site.name+'・'+site.enemyName))));
 }
 export function magicStoneCatalogView(data,session,state){
   const root=el('section',{class:'panel','aria-label':'魔石図鑑'});

@@ -5,9 +5,9 @@ import { validateMagicStoneLoadout } from '../magic-stone-state.js';
 import { magicStoneContext } from '../magic-stone-town.js';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=magic-stone-b6-1';
-import { magicMaterialLabel, revealedUniqueMaterialSites } from './magic-material-disclosure.js';
-import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=stone-art-1';
+import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=unique-materials-1';
+import { materialIcon } from './item-icons.js?v=unique-materials-1';
+import { confirmStoneOperation } from './new-equipment-view.js?v=unique-materials-1';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };
@@ -112,12 +112,14 @@ function recipeDetail(data,session,context,entry,editable,refresh) {
     const q=quoteMagicStoneCraft(game,context,fields);
     const max=q.maxCraftable;
     const setQty=n=>{qty=n;draw();};
-    const materials=q.materials.map(m=>el('li',{},
-      materialIcon(data.materials.get(m.id),m.id),
-      el('div',{class:'stone-material'},magicMaterialLabel(data,game,m.id),
-        m.owned!==m.ownedActual&&note('換算後（現物 '+m.ownedActual+'）'),
-        revealedUniqueMaterialSites(data,game,m.id).map(s=>note(s.name+'・'+s.enemyName))),
-      el('span',{class:m.missing?'error':'stone-ok'},m.missing?'あと'+m.missing+'　':'',m.owned+' / '+m.qty)));
+    const materials=q.materials.map(m=>{
+      const {label,iconId,sites}=magicMaterialPresentation(data,game,m.id);
+      return el('li',{},materialIcon(iconId),
+        el('div',{class:'stone-material'},label,
+          m.owned!==m.ownedActual&&note('換算後（現物 '+m.ownedActual+'）'),
+          sites.map(s=>note(s.name+'・'+s.enemyName))),
+        el('span',{class:m.missing?'error':'stone-ok'},m.missing?'あと'+m.missing+'　':'',m.owned+' / '+m.qty));
+    });
     const conversion=q.conversion?.converted>0&&note('下位原石を優先して自動変換。消費する原石　'+
       q.payments.filter(p=>p.id.startsWith('ms_core_')).map(p=>magicMaterialLabel(data,game,p.id)+' ×'+p.qty).join('、'));
     function craft(){

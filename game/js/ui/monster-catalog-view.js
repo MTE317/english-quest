@@ -6,7 +6,7 @@ import { magicUniqueSource, magicSiteImprints } from '../magic-stone-economy.js'
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedSiteLootView } from './fixed-loot-view.js?v=magic-stone-b6-1';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
-import { materialIcon } from './item-icons.js?v=magic-stone-b6-1';
+import { materialIcon } from './item-icons.js?v=unique-materials-1';
 import { makeRare } from '../rare-species.js';
 import { rareRewards, crystalRows } from '../rare-rewards.js?v=perf-step8-1';
 import { essenceConversionTarget } from '../essences.js?v=gear12-1';
@@ -200,7 +200,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       section('ドロップアイテム',fixedEquipmentRun(game)&&!monster.arenaOnly&&known.drops&&site?[hasGuildHabitat(game,site.id)?fixedSiteLootView(data,site.id):note('地点別の素材候補はギルドでダンジョン情報を購入すると確認できます。'),
           ...(monster.isRare?[]:catalystSources(monster.types)).map(id=>
             note(data.materials.get(id).name+'（'+pct(CATALYST_CHANCE[currentMonsterRole(data,monster.id)])+'・同系統は1戦1回）')),
-          ...(()=>{const unique=magicUniqueSource(monster.id,site.star);return unique&&(site.observed||hasGuildHabitat(game,site.id))&&unique.sites.includes(site.id)?[note('敵固有素材：'+unique.name+'（'+pct(unique.chance)+'）')]:[];})()]:monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+          ...(()=>{const unique=magicUniqueSource(monster.id,site.star);return unique&&(site.observed||hasGuildHabitat(game,site.id))&&unique.sites.includes(site.id)?[note([materialIcon(unique.id),'敵固有素材：'+unique.name+'（'+pct(unique.chance)+'）'])]:[];})()]:monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
       !fixedEquipmentRun(game)&&known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,

@@ -1,3 +1,4 @@
+import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
 // 45 individual 32×32px cells in a single transparent 256×192 PNG.
@@ -109,17 +110,45 @@ export const MATERIAL_ATLAS_ROWS = Math.ceil(MATERIAL_SPRITES.length / MATERIAL_
 const materialAtlas = new URL('../../art/items/material-icons.png?v=material-detail-1', import.meta.url);
 const coreAtlas = new URL('../../art/items/magic-cores.png', import.meta.url);
 const coreSprites = ['ms_core_low', 'ms_core_mid', 'ms_core_high'];
+
+// unique-materials.png の並び。敵の二つ名を除き、最後の「の」以降で絵を共有する。
+const uniqueAtlas = new URL('../../art/items/unique-materials.png', import.meta.url);
+const uniqueSprites = [
+  '討伐証', '証片', '秘晶', '魔晶', '霊核', '黙晶', '吹雪霊晶',
+  '禁書晶', '終灯晶', '魔蝕核', '毒菌核', '貫穿核', '融合水核', '中枢核',
+  '裏界核', '源樹核', '黒冠核', '虚星核', '毒牙', '原初牙', '異星顎',
+  '焦蝕角', '滅界角', '聖角', '永霜角', '聖羽', '氷冠羽', '天風逆鱗',
+  '雷竜逆鱗', '光竜逆鱗', '闇竜逆鱗', '炉心殻', '虚星殻', '暗黒膜', '束筋',
+  '古巨骨', '焔章', '氷章', '雷章', '氷刻紋', '不滅紋', '封印片',
+  '武王槌', '武王刃', '戦将刃', '墓刃片', '骸盾片', '猛菌冠', '光冠',
+];
+const uniqueIcons = new Map();
+for (const {id, name, tier, minStar} of MAGIC_STONE_UNIQUE_MATERIALS) {
+  const motif = name.slice(name.lastIndexOf('の') + 1);
+  const index = uniqueSprites.indexOf(motif);
+  if (index < 0) continue;
+  // 代替レシピで上級結晶が重なるため、入手先の最低★が11以上なら光条を追加する。
+  const shine = tier === 'high' && minStar >= 11 && (motif === '秘晶' || motif === '魔晶');
+  uniqueIcons.set(id, {index, tier, shine});
+}
+
+function spriteSheet(key) {
+  if (uniqueIcons.has(key)) return [uniqueAtlas, uniqueSprites, 7, 7];
+  if (coreSprites.includes(key)) return [coreAtlas, coreSprites, 3, 1];
+  if (MATERIAL_SPRITES.includes(key)) return [materialAtlas, MATERIAL_SPRITES, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS];
+  return [atlas, ITEM_SPRITES, 8, 6];
+}
+
 export function spriteIcon(key, className = 'equipment-icon') {
-  const [sheet, keys, columns, rows] = coreSprites.includes(key)
-    ? [coreAtlas, coreSprites, 3, 1]
-    : MATERIAL_SPRITES.includes(key)
-      ? [materialAtlas, MATERIAL_SPRITES, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS]
-      : [atlas, ITEM_SPRITES, 8, 6];
-  const index = keys.indexOf(key);
+  const unique = uniqueIcons.get(key);
+  const [sheet, keys, columns, rows] = spriteSheet(key);
+  const index = unique?.index ?? keys.indexOf(key);
   if (index < 0) return null;
   return el('span', {
     class: className + ' item-pixel-icon',
     'data-item-icon': key,
+    'data-material-tier': unique?.tier,
+    'data-material-shine': unique?.shine,
     'aria-hidden': 'true',
     style: 'display:inline-block;width:32px;height:32px;min-width:32px;flex:0 0 32px;vertical-align:middle;image-rendering:pixelated;background-image:url("' + sheet.href + '");background-repeat:no-repeat;background-size:' + (columns*32) + 'px ' + (rows*32) + 'px;background-position:' +
       (-32 * (index % columns)) + 'px ' + (-32 * Math.floor(index / columns)) + 'px;',
@@ -149,7 +178,7 @@ export function materialIconKey(material, fallbackId = '') {
     const candidate='imprint_stone_'+family.replace(/^elem_/,'element_').replace(/^phys_/,'element_');
     return MATERIAL_SPRITES.includes(candidate)?candidate:'imprint-stone';
   }
-  if (id.startsWith('ms_unique_')) return 'material';
+  if (id.startsWith('ms_unique_')) return uniqueIcons.has(id) ? id : 'material';
   if (id.startsWith('equipment_stone_')) return 'equipment-magic-stone';
   if (id.startsWith('imprint_stone_')) return 'imprint-stone';
   if (id.startsWith('adventure_jewel_')) return 'adventure-jewel';

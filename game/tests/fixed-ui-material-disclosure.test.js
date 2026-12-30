@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
-import {magicMaterialLabel,revealedUniqueMaterialSites} from '../js/ui/magic-material-disclosure.js';
+import {magicMaterialLabel,magicMaterialPresentation,revealedUniqueMaterialSites} from '../js/ui/magic-material-disclosure.js';
 import {materialCatalogRows} from '../js/ui/material-catalog-view.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 test('unique recipe labels and material sources respect both enemy drop knowledge and known eligible sites',()=>{
@@ -14,8 +14,10 @@ test('unique recipe labels and material sources respect both enemy drop knowledg
  assert.equal(revealedUniqueMaterialSites(data,game,row.id).length,0);
  game.catalog={monsters:[row.enemyId],defeats:{[row.enemyId]:5}};
  assert.equal(revealedUniqueMaterialSites(data,game,row.id).length,0);
+ assert.equal(magicMaterialPresentation(data,game,row.id).iconId,'material');
  game.catalog.encounterSites??={};game.catalog.encounterSites[row.enemyId]={[node.id]:[1]};
  assert.equal(magicMaterialLabel(data,game,row.id),row.name);
+ assert.equal(magicMaterialPresentation(data,game,row.id).iconId,row.id);
  assert.deepEqual(revealedUniqueMaterialSites(data,game,row.id).map(x=>x.id),[node.id]);
  assert.deepEqual(materialCatalogRows(data,game).find(x=>x.id===row.id).sources.map(x=>x.siteId),[node.id]);
  delete game.catalog.encounterSites[row.enemyId];game.catalog.defeats[row.enemyId]=0;

@@ -12,8 +12,13 @@ export function revealedUniqueMaterialSites(data,game,id){
   return catalogSites(data,game,monster).filter(site=>(site.observed||hasGuildHabitat(game,site.id))&&row.sites.includes(site.id)&&magicUniqueSource(row.enemyId,site.star)?.id===id)
     .map(site=>({...site,enemyId:monster.id,enemyName:monster.name}));
 }
+// 工房と魔石図鑑は、名称・絵柄・等級の公開条件をすべて共有する。
+export function magicMaterialPresentation(data,game,id){
+  const sites=revealedUniqueMaterialSites(data,game,id);
+  if(uniqueById.has(id)&&!game.discoveredMaterials?.[id]&&!(game.storage?.materials?.[id]>0)&&!sites.length)
+    return {label:'未確認の固有素材',iconId:'material',sites};
+  return {label:data.materials.get(id)?.name??'未確認の素材',iconId:id,sites};
+}
 export function magicMaterialLabel(data,game,id){
-  if(uniqueById.has(id)&&!game.discoveredMaterials?.[id]&&!(game.storage?.materials?.[id]>0)&&!revealedUniqueMaterialSites(data,game,id).length)
-    return '未確認の固有素材';
-  return data.materials.get(id)?.name??'未確認の素材';
+  return magicMaterialPresentation(data,game,id).label;
 }
