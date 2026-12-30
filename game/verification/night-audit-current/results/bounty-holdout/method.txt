@@ -1,0 +1,8 @@
+Source engine parent harness ea3e89948ac5b45af48af681d064202f95f1df11; unchanged engine tree; holdout policy-only commit 2b13a9e11786ba6edcafdffc2db86194716451f8.
+Baseline read-only: ../campaign/campaign-a-1.jsonl.
+Holdout command from eq-bounty-holdout:
+PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none FOCUS=auto BOUNTY_POLICY=skip PROFILE=standard MAX_TRIPS=100 STOP_TARGET=first-regional-3 ROUTE_CAP=12 CHECKPOINT=OUT/checkpoint-a-1.json ARENA_CHECKPOINT_DIR=OUT/arena-checkpoints-a-1 node game/verification/magic-b7/campaign.mjs 1 a
+ROUTE_CAP=12 preserves the prior natural campaign selection cap; stop early only at first regional ★3 or 100 trips. Changing this optional decision naturally changes earned resources and later route choices.
+No real player save; initial six-party unchanged; no other paid effects. Same seed tag and public RNG code. Separate outputs.
+Tests: node --test game/tests/public-campaign-policy.test.js (5/5), node --test --test-name-pattern='実行中の見送り' game/tests/world-map2-bounties.test.js (1/1).
+Fixed first 33 trip comparison is comparison-first33.json. Current progress comparison in comparison-current.json; comparison.py reads source logs, excludes partial JSON lines.

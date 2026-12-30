@@ -1,0 +1,190 @@
+{
+  "n": 100,
+  "firstDifference": 4,
+  "all": {
+    "n": 100,
+    "outcomes": {
+      "clear": 47,
+      "loss": 47,
+      "retreat": 6
+    },
+    "wipes": 47,
+    "battles": 345,
+    "wins": 298,
+    "questions": 3741,
+    "maxAttempted": 4,
+    "reached": 3,
+    "finalBossStar": 1,
+    "lv": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "gold": 7555,
+    "equippedWeapons": [
+      3,
+      4,
+      4,
+      3,
+      3,
+      4
+    ],
+    "apAwarded": 20928,
+    "apSpent": 20280,
+    "dropped": 393,
+    "retained": 259,
+    "battleOutcomesByRole": {
+      "normal:win": 288,
+      "midboss:loss": 8,
+      "normal:loss": 18,
+      "bounty:loss": 7,
+      "midboss:win": 6,
+      "boss:loss": 14,
+      "boss:win": 2,
+      "bounty:win": 2
+    },
+    "bountyChoices": null,
+    "returnMaterials": 274,
+    "starOutcomes": {
+      "1/clear": 16,
+      "1/loss": 9,
+      "2/loss": 16,
+      "2/clear": 20,
+      "2/retreat": 1,
+      "3/loss": 11,
+      "3/retreat": 2,
+      "3/clear": 11,
+      "4/loss": 11,
+      "4/retreat": 3
+    },
+    "battleOutcomesByStarRole": {
+      "1/normal/win": 62,
+      "1/midboss/loss": 4,
+      "1/normal/loss": 2,
+      "1/bounty/loss": 2,
+      "2/normal/win": 117,
+      "2/normal/loss": 7,
+      "1/midboss/win": 2,
+      "1/boss/loss": 1,
+      "1/boss/win": 2,
+      "2/midboss/win": 4,
+      "2/boss/loss": 6,
+      "2/bounty/loss": 2,
+      "3/normal/loss": 3,
+      "2/midboss/loss": 1,
+      "3/normal/win": 82,
+      "2/bounty/win": 2,
+      "3/boss/loss": 5,
+      "3/bounty/loss": 3,
+      "4/normal/loss": 6,
+      "4/normal/win": 27,
+      "4/midboss/loss": 3,
+      "4/boss/loss": 2
+    },
+    "firstAttempt": {
+      "1": 1,
+      "2": 12,
+      "3": 43
+    },
+    "firstClear": {
+      "1": 1,
+      "2": 30,
+      "3": 68
+    },
+    "endpoint": "prefix_100"
+  },
+  "skip": {
+    "n": 100,
+    "outcomes": {
+      "clear": 49,
+      "loss": 42,
+      "retreat": 9
+    },
+    "wipes": 42,
+    "battles": 322,
+    "wins": 280,
+    "questions": 3496,
+    "maxAttempted": 4,
+    "reached": 3,
+    "finalBossStar": 1,
+    "lv": [
+      29,
+      29,
+      29,
+      29,
+      29,
+      29
+    ],
+    "gold": 10745,
+    "equippedWeapons": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "apAwarded": 20452,
+    "apSpent": 20000,
+    "dropped": 395,
+    "retained": 278,
+    "battleOutcomesByRole": {
+      "normal:win": 269,
+      "midboss:loss": 10,
+      "normal:loss": 19,
+      "midboss:win": 4,
+      "boss:loss": 13,
+      "boss:win": 7
+    },
+    "bountyChoices": {
+      "skip": 7
+    },
+    "returnMaterials": 281,
+    "starOutcomes": {
+      "1/clear": 23,
+      "1/loss": 7,
+      "2/loss": 14,
+      "2/clear": 14,
+      "2/retreat": 2,
+      "3/loss": 8,
+      "3/retreat": 5,
+      "3/clear": 12,
+      "4/loss": 13,
+      "4/retreat": 2
+    },
+    "battleOutcomesByStarRole": {
+      "1/normal/win": 77,
+      "1/midboss/loss": 4,
+      "1/normal/loss": 2,
+      "2/normal/win": 94,
+      "2/normal/loss": 5,
+      "1/midboss/win": 2,
+      "1/boss/loss": 1,
+      "1/boss/win": 7,
+      "2/midboss/loss": 3,
+      "2/boss/loss": 6,
+      "3/normal/win": 79,
+      "3/normal/loss": 3,
+      "2/midboss/win": 2,
+      "3/boss/loss": 5,
+      "4/normal/loss": 9,
+      "4/normal/win": 19,
+      "4/midboss/loss": 3,
+      "4/boss/loss": 1
+    },
+    "firstAttempt": {
+      "1": 1,
+      "2": 11,
+      "3": 47
+    },
+    "firstClear": {
+      "1": 1,
+      "2": 36,
+      "3": 65
+    },
+    "endpoint": "trip_limit"
+  }
+}
