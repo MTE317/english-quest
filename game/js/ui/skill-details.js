@@ -1,4 +1,4 @@
-import { expansionLabels } from './skill-upgrade.js?v=perf-step8-1';
+import { expansionLabels } from './skill-upgrade.js?v=enemy-redesign-runtime-1';
 import { skillConditions } from './skill-conditions.js';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js?v=enemy-redesign-runtime-1';
