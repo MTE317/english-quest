@@ -193,7 +193,10 @@ test('K60 実際の血風付与で封帯が裂ける、出血そのものは残�
   assert.ok(f.enemy.statuses.bleed);
   assert.equal(passiveStat(f.b,f.enemy,'str').buff,.1);
   assert.equal(passiveStat(f.b,f.enemy,'def').debuff,.2);
-  f.b.round+=2;
+  f.enemy.hp=Math.floor(f.enemy.maxHp*.45);
+  f.b.round+=1;
+  enemyAct(f);assert.equal(f.enemy.redesignCharge,undefined);
+  f.b.round+=1;
   assert.equal(passiveStat(f.b,f.enemy,'def').debuff,0);
   enemyAct(f);assert.equal(f.enemy.redesignCharge?.skill.name,'封骸の破壊拳');
 });
@@ -312,4 +315,14 @@ test('K128 攻撃者の暗闇によるミスを回避成功として扱わない
   }
   assert.ok(missed>0);
   assert.ok(!f.enemy.redesignPassiveState.dashReady);
+});
+test('K115 余白の被ダメージ上昇は無属性直撃でも消費する',()=>{
+  const f=fixture('E115');
+  assert.ok(playerAttack(f)>0);assert.ok(playerAttack(f)>0);assert.ok(playerAttack(f)>0);
+  assert.equal(f.enemy.redesignPassiveState.marginReady,true);
+  enemyAct(f);
+  assert.equal(passiveDamageFactor(f.b,f.enemy,{element:'none'}),1.1);
+  assert.ok(playerAttack(f,{actor:0,id:'V2-monk-A03'})>0);
+  assert.equal(passiveDamageFactor(f.b,f.enemy,{element:'none'}),1);
+  assert.equal(passiveDamageFactor(f.b,f.enemy,{element:'slash'}),1);
 });

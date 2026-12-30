@@ -9,6 +9,7 @@ import {applyEnemyTacticsForRun} from '../js/enemy-tactics-rollout.js';
 import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks} from '../js/dungeon.js';
 import {pinEnemyStatPreview,pinEnemyStatsForSite,encounterStatsForRun} from '../js/encounter-stat-preview.js';
 import {pinEnemyActionCounts,enemyActionDataForRun} from '../js/enemy-action-order.js';
+import {applySpecialPlacement,specialActionChoice,initEnemySpecial} from '../js/enemy-redesign-special.js';
 import {bossPlacements,individualPlacements} from '../js/enemy-redesign-boss-data.js';
 import {applyBossRedesign,applyIndividualRedesign,bossPlacementFor,bossChoicePolicy,recordBossChoice,recordRedesignEnemyHit} from '../js/enemy-redesign-bosses.js';
 const d=await loadPublicGameData();
@@ -54,8 +55,15 @@ test('145設計配置が公開出現先・145配置延べ154主役に対応し�
   assert.equal(Object.keys(bossPlacements).length,145);
   assert.equal(Object.values(bossPlacements).reduce((a,p)=>a+p.actors.length,0),154);
   assert.ok(count>145);
-  // Document exact gaps rather than treat a partial roster as fulfilled.
-  if(missing.length)console.log('未実装の開幕技能: '+JSON.stringify(missing));
+  // These two opening actions are authored by the special module, not by the
+  // pre-special skill roster inspected above. Unexpected omissions fail.
+  for(const [id,names] of missing){
+    assert.ok(['E097','E127'].includes(id),id+':'+names.join(','));
+    const p=bossPlacements[id],{run,enemies}=livePlacement(id,p.floors[0]);
+    applyBossRedesign(run,enemies);const e=enemies.find(x=>x.redesignBossPlacement===id);applySpecialPlacement(e,id);
+    if(id==='E097')assert.ok(e.skillProfile.skills.some(s=>s.name==='水圧の腕'));
+    else {const b={round:1,enemies,queue:[]};initEnemySpecial(b);assert.equal(specialActionChoice(b,enemies.indexOf(e))?.name,'開門');}
+  }
 });
 
 test('全1,078設計編成・配置ID照合は位置順と敵IDを共有する',async()=>{

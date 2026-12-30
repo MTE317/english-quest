@@ -84,3 +84,21 @@ test('出発時に未対象だった配置は後続の公開リスト更新を�
   assert.equal(at(pinned).redesignBossPlacement,undefined);
   assert.deepEqual(at(pinned).skillProfile,at(old).skillProfile);
 });
+
+test('最終公開候補145配置・特殊33配置・個別71枠に公開漏れがない',async()=>{
+  const {individualPlacements}=await import('../js/enemy-redesign-boss-data.js');
+  const {individualReleaseReady}=await import('../js/enemy-redesign-bosses.js');
+  const {individualExtraReleaseReady}=await import('../js/enemy-redesign-individual-extra.js');
+  assert.deepEqual([...bossReleaseReady].sort(),Object.keys(bossPlacements).sort());
+  assert.equal(specialDesignPlacementIds.size,33);
+  assert.ok([...specialDesignPlacementIds].every(id=>bossReleaseReady.has(id)&&specialReleaseReady.has(id)));
+  const ordinary=new Set([...individualReleaseReady,...individualExtraReleaseReady]);
+  let direct=0,linked=0;
+  for(const [key,p] of Object.entries(individualPlacements)){
+    const [mid,star]=key.split('@');
+    const placements=Object.entries(bossPlacements).filter(([,x])=>x.star===+star&&x.actors.includes(mid));
+    if(placements.length){assert.ok(placements.every(([id])=>bossReleaseReady.has(id)),key);linked++;}
+    else{assert.ok(ordinary.has(p.id),key);direct++;}
+  }
+  assert.deepEqual({direct,linked},{direct:53,linked:18});
+});

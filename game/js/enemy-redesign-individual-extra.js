@@ -1,6 +1,6 @@
 // STEP4 supplementary individual conditions. Placement-specific boss actors
 // remain owned by the STEP5 policy. All state is a JSON-safe battle snapshot.
-import {bossActiveOrvasMark} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-2';
+import {bossActiveOrvasMark} from './enemy-redesign-bosses.js?v=enemy-redesign-runtime-3';
 const live=e=>e?.hp>0&&!e.statuses?.petrify&&!e.redesignRetired&&!e.fled;
 const state=e=>e.redesignIndividualExtraState??={};
 const idOf=e=>e?.redesignIndividual&&!e.redesignBossPlacement?e.redesignIndividual:null;

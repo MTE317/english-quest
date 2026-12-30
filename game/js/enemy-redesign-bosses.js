@@ -1,8 +1,12 @@
+import {extraDChoice,extraDReleaseReady,extraDCanReply} from './enemy-redesign-boss-extra-d.js?v=enemy-redesign-runtime-3';
+import {extraBPlacements,extraBChoice,applyExtraBProfile,extraBRecordChoice,extraBFinishChoice} from './enemy-redesign-boss-extra-b.js?v=enemy-redesign-runtime-3';
+import {applyExtraA,extraAChoice,extraARecordChoice,extraAFinishChoice,extraAReleaseReady} from './enemy-redesign-boss-extra-a.js?v=enemy-redesign-runtime-3';
+import {extraCReady,applyExtraC,extraCChoice,extraCRecord,extraCFinish,extraCEnemyHit,extraCPlayerHit,extraCCharge} from './enemy-redesign-boss-extra-c.js?v=enemy-redesign-runtime-3';
 // Placement-scoped enemy actions. Existing selected star stats and encounter weights are immutable.
 import {bossPlacements,bossPlacementBySiteFloor,individualPlacements} from './enemy-redesign-boss-data.js?v=enemy-redesign-runtime-2';
 // Release gating is deliberate: candidate data and per-case probes exist for all
 // placements; cases requiring more battle hooks remain off in public battles.
-export const bossReleaseReady=new Set(['E001','E003','E004','E005','E006','E012','E023','E027','E030','E032','E053','E057','E010','E013','E017','E018','E021','E022','E031','E033','E065','E079','E094','E102','E129','E140','E141','E014','E016','E024','E037','E040','E068','E002','E019','E020','E029','E039','E043','E044','E049','E054','E058','E082','E091','E104','E143','E081','E109','E086','E072','E067','E112','E103','E120','E130','E132','E137','E145','E087','E073']);
+export const bossReleaseReady=new Set([...extraAReleaseReady,...extraBPlacements,...extraCReady,...extraDReleaseReady,'E001','E003','E004','E005','E006','E012','E023','E027','E030','E032','E053','E057','E010','E013','E017','E018','E021','E022','E031','E033','E065','E079','E094','E102','E129','E140','E141','E014','E016','E024','E037','E040','E068','E002','E019','E020','E029','E039','E043','E044','E049','E054','E058','E082','E091','E104','E143','E081','E109','E086','E072','E067','E112','E103','E120','E130','E132','E137','E145','E087','E073','E045','E047','E048','E050','E059','E061','E070','E075','E084','E090','E096','E097','E114','E119','E121','E131','E133','E144','E095','E106','E142','E123','E124','E125','E128','E088','E092','E127','E136','E126','E138','E089','E099','E100','E101','E107','E111','E116','E117','E118','E064','E108','E113']);
 export const individualReleaseReady=new Set(['S01','S03','S04','S06','S07','S10','S16','S25','S41','S43','S45','S47','S59']);
 const living=u=>u?.hp>0&&!u.statuses?.petrify&&!u.retired;
 const activeFriends=(b,i)=>b.enemies.map((u,j)=>j!==i&&living(u)?j:null).filter(j=>j!==null);
@@ -149,7 +153,7 @@ export function applyBossRedesign(run,enemies) {
     }
     if(immediateEdits[id])immediate(e,...immediateEdits[id]);
     remove(e,removeEdits[id]??[]);
-    applyBossEdits(e,id);
+    applyBossEdits(e,id);applyExtraA(e,id);applyExtraBProfile(e);applyExtraC(e);
     if(['E020','E044','E058'].includes(id)) {
       e.limitSweepPerRound=true;
       for(const skill of e.skillProfile.skills)if(skill.kind==='attack'&&wide(skill)&&(skill.targets==='all'||skill.targets>2))skill.targets=2;
@@ -169,7 +173,7 @@ function applyBossEdits(e,id) {
     case 'E005':case 'E006':ch('花の祝福',{maxUses:1});break;
     case 'E012':ch('墓灯刈り・前兆',{maxUses:2});break;
     case 'E013':ch('空鎧の盾',{maxUses:1});break;
-    case 'E094':case 'E130':e.skillProfile.allowBasicWhileCharging=true;break;
+    case 'E094':case 'E130':case 'E097':e.skillProfile.allowBasicWhileCharging=true;break;
     case 'E018': ch('追い風',{mp:2,maxUses:2});remove(e,['風刃の拡散']);break;
     case 'E020':ch('樹皮の鎧',{maxUses:1});break;
     case 'E023':case 'E027':ch('血潮の追牙・前兆',{maxUses:2});break;
@@ -197,6 +201,7 @@ function applyBossEdits(e,id) {
     case 'E098':ch('巨像の護り',{maxUses:1});break;
     case 'E102':ch('太古の構え',{maxUses:1});break;
     case 'E110':ch('守護の障壁',{maxUses:1});break;
+    case 'E117':e.skillProfile.allowBasicWhileCharging=true;e.skillProfile.allowedWhileCharging=['岩盤の槍'];break;
     case 'E111':ch('重層結界',{kind:'barrier',targets:'self',rate:.1,turns:3,mp:5,maxUses:1,when:{unbuffedStat:'barrier'}});break;
     case 'E115': // K115 owns availability and the actual non-offensive result.
       ch('万象の終章',{kind:'passiveWait',targets:'self',mp:0,cooldown:0,weight:0,priority:1,maxUses:2,when:{}});break;
@@ -273,6 +278,7 @@ export function recordRedesignEnemyHit(b,index,skill,target,{landed=false,damage
   const e=b.enemies[index];
   if(!e?.redesignBossPlacement&&!e?.redesignIndividual)return;
   if(!skill?.name)return;
+  extraCEnemyHit(b,index,skill,{landed});
   const s=state(e);
   const prev=s.hits[skill.name];
   // Keep first successful target for single-target follow-up records.
@@ -282,6 +288,32 @@ export function recordRedesignEnemyHit(b,index,skill,target,{landed=false,damage
   if(['E039','E043'].includes(e.redesignBossPlacement)&&skill.name==='星爪'&&landed&&!s.tracking){
     s.tracking={target,round:b.round,initialAlive:activeFriends(b,index).length,used:false};
   }
+}
+// Actual successful application (not attempted rates); refreshing an ailment by
+// another enemy transfers its source, even if an existing duration is retained.
+export function recordBossEnemyStatus(b,index,skill,target,statusApplied=[]) {
+  const a=b.allies[target];
+  if(!a)return;
+  for(const id of statusApplied)(a.redesignBossStatusOrigin??={})[id]=index;
+  if(b.enemies[index]?.redesignBossPlacement==='E064'&&skill?.name==='竜息の氷縛'&&statusApplied.includes('freeze'))(state(b.enemies[index]).ownFreezeTargets??={})[target]=true;
+}
+/** Called at player/monster action boundaries before the next opportunity. */
+export function reconcileBossStatusEnds(b){
+  for(const [i,e] of b.enemies.entries()){
+    if(e.redesignBossPlacement!=='E064'||!e.redesignBossState?.ownFreezeTargets)continue;
+    const s=state(e);
+    for(const t of Object.keys(s.ownFreezeTargets)){
+      const a=b.allies[t];
+      if(a?.statuses?.freeze&&a.redesignBossStatusOrigin?.freeze===i)continue;
+      delete s.ownFreezeTargets[t];
+      (s.freezeTruceUntil??={})[t]=b.round+1;
+    }
+  }
+}
+/** The next packet belongs to this same attack and never starts an action. */
+export function bossChainTargets(b,index,skill,original,actual,eligible,targets,game){
+  if(b.enemies[index]?.redesignBossPlacement!=='E108'||skill?.name!=='雷竜の咆哮'||targets.length!==1)return [];
+  return eligible.filter(t=>t!==original&&t!==actual&&!targets.includes(t)&&game.party[t]?.hp>0);
 }
 export function recordRedesignPlayerHit(b,target,{element,magic,damage=0,landed=true}={}) {
   const e=b.enemies[target];
@@ -361,7 +393,7 @@ const excludeSameRound={
  E030:['沈鐘の氷葬','闇弾の拡散'],E032:['沈鐘の氷葬','闇弾の拡散'],
  E037:['黒晶地震','黒晶の重撃'],E040:['黒晶地震','黒晶の重撃'],E065:['氷岩落とし','凍嶺の風息'],
  E085:['万槍貫き','槍の雨'],E091:['千刃の剣舞','双剣の舞'],E096:['開花の奔流','水の花弁'],
- E097:['圧水撃','熱水の波'],E100:['天雷の裁き','雷峰の槍'],E105:['時の崩落','停止の波'],
+ E097:['圧水撃','熱水の波'],E100:['天雷の裁き','雷峰の槍'],E105:['時の崩落','停止の波'],E107:['凍刻の槍','氷雨'],
 };
 const basicAfterResolution=new Set(['E004','E010','E015','E022','E025','E026','E031','E068','E080','E107','E140','E141']);
 const hardControls=new Set(['sleep','confusion','freeze','stun','petrify']);
@@ -380,7 +412,10 @@ function familyLimit(b,index,options){
       if(!id||b.enemies.some(u=>u.redesignCharge)||(b.redesignBossLastResolution??-2)>=r-1)return [];
       if(id==='E002'&&(used(e,'井戸底の一撃')||used(e,'水脈の奔流')))return [];
       if(id==='E106'&&b.enemies.some(u=>Object.values(u.redesignBossState?.records??{}).some(x=>x.charge)))return [];
-      if(id==='E113'&&r<2+3*(e.redesignBossActor??0))return [];
+      if(id==='E113'){
+        const a=e.redesignBossActor??0;
+        if(r<2+3*a||b.enemies.some(u=>living(u)&&u.redesignBossPlacement===id&&u.redesignBossActor<a&&!used(u,['焔天の大書','氷河の大書','轟雷の大書'][u.redesignBossActor])))return [];
+      }
       if(id==='E089'&&(e.redesignBossActor??0)===1&&b.enemies.some(u=>living(u)&&u.redesignBossActor===0&&!used(u,'日輪の審判')))return [];
       if(id==='E139'&&(e.redesignBossActor??0)===1&&b.enemies.some(u=>living(u)&&u.redesignBossActor===0&&!used(u,'紅蓮の大太刀')))return [];
       return [o];
@@ -389,12 +424,14 @@ function familyLimit(b,index,options){
       if(!s.basic)return [];
       o={...o,skill:{...s,ailments:s.ailments.filter(a=>!hardControls.has(a.id))}};s=o.skill;
     }
-    if(strong(s)&&(resolving||(b.redesignBossStrongRounds?.[index]===r))){
+    if(strong(s)&&(resolving||(b.redesignBossStrongRounds?.[index]===r))&&!extraDCanReply(b,e,s)&&!(id==='E123'&&s.name==='衛兵の盾撃'&&state(e).lastResolvedRound===r&&!roundUsed(e,s.name,r))){
       const setup=({'E019':{'裂風の急降下':'裂風の爪突き'},'E049':{'歯輪の大切断':'歯輪の切刃'},'E054':{'歯輪の大切断':'歯輪の切刃'},'E091':{'千刃の剣舞':'幻鏡斬'}}[id]??{})[s.name];
       const hit=setup?state(e).hits[setup]:null;
-      if(resolving||!hit?.landed||hit.serial!==state(e).serial)return [];
+      const carva=id==='E116'&&s.name===(state(e).lastCarvaSwitch==='皇角の一刺し'?'灼熱の大突進':'皇角の一刺し');
+      const chargedSpear=id==='E117'&&s.name==='岩盤の槍'&&e.redesignCharge;
+      if(!chargedSpear&&(resolving||!carva&&(!hit?.landed||hit.serial!==state(e).serial)))return [];
     }
-    if(s.kind==='attack'&&wide(s)) {
+    if(s.kind==='attack'&&(wide(s)||id==='E108'&&s.name==='雷竜の咆哮')) {
       const capped=resolving||(s.targets==='all'&&t.all>=1)
         ||(id&&t.principalWide>=2)||(id&&e.redesignBossWideRound===r)
         ||((e.redesignBossStar===1||initial>=6)&&r===1&&t.wide>=1);
@@ -508,7 +545,17 @@ function bossSpecific(b,index,options){
       }
       options=omit(options,['城核障壁・大技']);break;
     case 'E063':if(b.allies.some(a=>a.statuses?.freeze))options=omit(options,['氷原の猛襲']);break;
-    case 'E064':if(b.allies.some(a=>a.statuses?.freeze))options=omit(options,['蒼氷の大咆哮']);break;
+    case 'E064':{
+      reconcileBossStatusEnds(b);
+      if(b.allies.some(a=>a.statuses?.freeze))options=omit(options,['蒼氷の大咆哮']);
+      if(s.lastResolvedRound===r)options=omit(options,['蒼氷の散弾']);
+      options=options.flatMap(o=>{
+        if(o.skill.name!=='竜息の氷縛')return [o];
+        const targets=o.targets?.filter(t=>!b.allies[t]?.statuses?.freeze&&(s.freezeTruceUntil?.[t]??0)<r)??[];
+        return targets.length?[{...o,targets}]:[];
+      });
+      break;
+    }
     case 'E065':if(!record(e,'白嶽の地鳴り').resolved)options=omit(options,['凍嶺の風息']);break;
     case 'E068':if(s.resolvedSerial!=null&&s.resolvedSerial===s.serial)return only(options,'武王の旋回打');break;
     case 'E071':if(b.allies.some(a=>a.statuses?.confusion))options=omit(options,['夢惑いの鱗粉','夢境の大嵐']);break;
@@ -526,10 +573,116 @@ function bossSpecific(b,index,options){
       if(r===1&&firstSlot(b,index)&&e.redesignBossInitialAllies?.length)return only(options,'大鋏の護り');
       if(e.redesignCover||(!used(e,'甲殻の構え')&&!used(e,'大鋏の護り')&&alive.length))options=omit(options,['外殻の大波']);break;
     case 'E094':if(roundUsed(e,'脈流砲',r))options=omit(options,['怒涛の逆流']);if(e.redesignCharge||s.lastResolvedRound===r)return only(options,'水槍');break;
-    case 'E100':if(lastRound(e,'雷雲')!==r-1)options=omit(options,['天雷の裁き']);break;
-    case 'E101':if(s.last==='疾風の急降下')return only(options,'雷爪');if(options.some(o=>o.skill.name==='疾風の急降下'))return only(omit(options,['風裂き']),'疾風の急降下');break;
+    case 'E089':
+      if(!alive.length){const wanted=e.redesignBossActor===0?'白日の光':'月の氷槍';return only(options.filter(o=>o.skill.basic||o.skill.name===wanted),wanted);}
+      if(e.redesignBossActor===0&&e.redesignCover)options=omit(options,['日輪の審判']);
+      break;
+    case 'E099':{
+      const jump=lastRound(e,'峡風の跳躍');
+      if(jump&&(r===jump||r===jump+1)||e.redesignCharge||s.lastResolvedRound===r)options=omit(options,['疾風の乱爪']);
+      if(jump&&r===jump+1&&!roundUsed(e,'風牙',r))return only(options,'風牙');
+      if(jump&&r===jump+1&&roundUsed(e,'風牙',r))return only(options,'渦巻く咆哮');
+      options=omit(options,['渦巻く咆哮']);break;
+    }
+    case 'E100':
+      if(used(e,'雷雲')&&lastRound(e,'雷雲')===r-1&&!roundUsed(e,'天雷の裁き',r))return only(omit(options,['雷峰の槍']),'天雷の裁き');
+      options=omit(options,['天雷の裁き']);break;
+    case 'E107':
+      if(s.last!=='氷の秒針')options=omit(options,['白銀の断時']);
+      break;
+    case 'E101':if(r===1&&firstSlot(b,index))return only(options,'雷爪');if(s.last==='疾風の急降下')return only(options,'雷爪');if(options.some(o=>o.skill.name==='疾風の急降下'))return only(omit(options,['風裂き']),'疾風の急降下');break;
     case 'E102':if(!e.buffs?.def||!used(e,'太古の構え')){options=omit(options,['峡谷崩し']);if(used(e,'太古の構え')&&!used(e,'峡谷崩し'))return only(options,'石槌の一撃');}break;
     case 'E104':if(s.followupRound===r)options=omit(options,['連続放電']);return targetedFollowup(b,e,options,'秒針の狙撃','電撃銃');
+    case 'E045':
+      if(e.redesignSpecial?.phase===2)return only(options,'天蓋の星嵐・決戦');
+      if(ratio<=55&&ratio>45&&options.some(o=>o.skill.name==='決戦の構え'))return only(options,'決戦の構え');
+      break;
+    case 'E047':
+      if(e.redesignSpecial?.phase===2)return only(options,'原鱗の牙');
+      if(s.lastResolvedRound===r)options=omit(options,['薙ぎ払い打撃']);
+      if(ratio<=55&&ratio>40&&options.some(o=>o.skill.name==='決戦の構え'))return only(options,'決戦の構え');
+      break;
+    case 'E048':
+      if(e.redesignSpecial?.phase===2){
+        if(s.last==='打撃の重撃'||roundUsed(e,'打撃の重撃',r))return only(options,'炉喰いの頭突き');
+        return only(options,'打撃の重撃');
+      }
+      if(!s.lastResolvedRound||r<s.lastResolvedRound)options=omit(options,['薙ぎ払い斬撃']);
+      break;
+    case 'E050':
+      if(e.redesignSpecial?.phase===2)return only(options,'炉心暴走・決戦');
+      if(ratio<=55&&ratio>40&&options.some(o=>o.skill.name==='決戦の構え'))return only(options,'決戦の構え');
+      break;
+    case 'E061':
+      if(e.redesignSpecial?.phase===2){
+        if(e.redesignSpecial.memoryCount>0)return only(options,'魔弾');
+        if(ratio<=40)return only(options,'零界の終焉・決戦');
+      }
+      if(ratio<=55&&ratio>50&&options.some(o=>o.skill.name==='決戦の構え'))return only(options,'決戦の構え');
+      break;
+    case 'E070':{
+      const last=e.redesignSpecial?.lastSummonRound??0;
+      if(last>0&&r>=last&&r<=last+1)return only(options,'風の扇');
+      break;
+    }
+    case 'E075':{
+      const last=e.redesignSpecial?.lastSummonRound??0;
+      if(last>0&&r===last+1)options=omit(options,['猛毒の王冠','樹海の鳴動']);
+      break;
+    }
+    case 'E084':
+      if(e.redesignSpecial?.phase===2){
+        if(used(e,'深潮の奔流')>=2||(e.skillUses?.[skillByName(e,'深潮の奔流')?.id]??0)>=2)return only(options,'逆巻く潮');
+        const wanted=['深潮の奔流','逆巻く潮'][(e.redesignSpecial.sequenceCursor??0)%2];
+        return options.some(o=>o.skill.name===wanted)?only(options,wanted):only(options,'水竜の息');
+      }
+      break;
+    case 'E090':{
+      const last=e.redesignSpecial?.lastSummonRound??0;
+      if(last&&r<=last+1)return only(options,'王の光');
+      if(last&&r>last+1&&e.buffs?.mag)return only(options,'王樹の光芒');
+      break;
+    }
+    case 'E096':
+      if(e.redesignSpecial?.phase===2){
+        const wanted=(e.skillUses?.[skillByName(e,'開花の奔流')?.id]??0)>=2?'水の花弁':['開花の奔流','水の花弁'][(e.redesignSpecial.sequenceCursor??0)%2];
+        return options.some(o=>o.skill.name===wanted)?only(options,wanted):only(options,'培養液');
+      }
+      break;
+    case 'E095':
+      if(s.last==='捕食'||e.redesignSpecial?.predationBoost?.count>0)return only(options.filter(o=>o.skill.basic||o.skill.name==='捕食の牙'),'捕食の牙');
+      break;
+    case 'E097':
+      if(e.redesignSpecial?.phase===2){
+        if(!used(e,'融合の業火')&&firstSlot(b,index)&&r>=2)return only(options,'融合の業火');
+        return only(options,'火炎の腕');
+      }
+      break;
+    case 'E114':{
+      const cover=b.enemies.find(u=>living(u)&&u.redesignSummoner===index&&u.redesignSummonEffect==='cover');
+      if(cover)options=omit(options,['抹消の雷砲']);
+      const last=e.redesignSpecial?.lastSummonRound??0;
+      if(last&&r>=last+1&&!cover&&!s.coverExitBasicDone&&!used(e,'抹消の雷砲'))return only(options,'電撃弾');
+      break;
+    }
+    case 'E121':
+      if(e.redesignSpecial?.phase===2){
+        if(s.lastResolvedRound===r)return only(options,'炎竜の息吹');
+        const wanted=['紅蓮の咆哮','火竜の豪雨'][(e.redesignSpecial.sequenceCursor??0)%2];
+        return options.some(o=>o.skill.name===wanted)?only(options,wanted):only(options,'炎竜の息吹');
+      }
+      break;
+    case 'E133':{
+      const last=e.redesignSpecial?.lastSummonRound??0;
+      if(last&&r===last+1)options=omit(options,['死兵の進撃']);
+      break;
+    }
+    case 'E142':
+      if(s.last==='捕食'||e.redesignSpecial?.predationBoost?.count>0)return only(options,'異星の牙');
+      break;
+    case 'E144':
+      if(s.lastResolvedRound===r)options=omit(options,['星核の放電']);
+      break;
     case 'E067':
       if(e.redesignSpecial?.phase===2)return only(options,'氷冠の急襲');
       break;
@@ -594,6 +747,50 @@ function bossSpecific(b,index,options){
         return only(options,'星海の吐息');
       }else return only(options,'無色の閃光');
       break;
+    case 'E088':
+      if(e.redesignReflect)return only(options,'闇の火');
+      break;
+    case 'E092':
+      if(e.redesignCharge||!record(e,'天地裂鏡斬').resolved)options=omit(options,['王の薙ぎ払い']);
+      break;
+    case 'E126':
+      if(e.redesignSpecial?.reflectionBrokenRound===r)return only(options,'雷角撃');
+      break;
+    case 'E127':
+      if([1,2,4].includes(r)||e.redesignReflect)return only(options,'裏界の拳');
+      {
+        const wanted=s.lastGateAttack==='門守の圧壊'?'虚空の波':'門守の圧壊';
+        return only(options.filter(o=>o.skill.basic||o.skill.name===wanted),wanted);
+      }
+    case 'E136':
+      if(s.fadingLight)options=options.map(o=>o.skill.kind==='attack'&&o.skill.targets===1&&o.skill.name!=='灯火の葬列'?
+        {...o,skill:{...o.skill,power:o.skill.power*1.25,redesignFadingLight:true}}:o);
+      break;
+    case 'E138':
+      if(e.redesignSpecial?.revivedRound!=null&&r<=e.redesignSpecial.revivedRound+1){
+        options=omit(options,['陣崩し']);
+        if(r===e.redesignSpecial.revivedRound+1&&firstSlot(b,index))return only(options,'不滅の刃');
+      }
+      break;
+    case 'E108':
+      if(roundUsed(e,'雷竜の咆哮',r))options=omit(options,['連鎖雷']);
+      if(roundUsed(e,'連鎖雷',r))options=omit(options,['雷竜の咆哮']);
+      break;
+    case 'E113':{
+      const a=e.redesignBossActor??0;
+      if(!alive.length){
+        const wanted=['炎章の槍','氷の槌','雷章の狙撃'][a];
+        return only(options.filter(o=>o.skill.basic||o.skill.name===wanted),wanted);
+      }
+      if(a===1){
+        const possible=b.enemies.map((u,j)=>({u,j})).filter(({u,j})=>j!==index&&living(u)&&u.redesignBossPlacement===id&&!used(u,['焔天の大書','氷河の大書','轟雷の大書'][u.redesignBossActor]));
+        const current=possible.find(({u})=>u.redesignCharge)??possible.sort((x,y)=>x.u.redesignBossActor-y.u.redesignBossActor)[0];
+        if(current)options=options.map(o=>o.skill.name==='氷章の庇護'?{...o,friend:current.j}:o);
+        else options=omit(options,['氷章の庇護']);
+      }
+      if(a===2&&(teamRecords(b,r).resolved||b.enemies.some(u=>u.redesignBossPlacement===id&&u.redesignCharge?.round===r)))options=omit(options,['雷章の狙撃']);
+      break;
+    }
     case 'E109':{
       const mark=s.orvasMark,charge=options.find(o=>o.skill.name==='時空断ち');
       if(mark?.phase==='marked'&&mark.round===r-1&&charge){
@@ -602,11 +799,44 @@ function bossSpecific(b,index,options){
       }
       return omit(options,['時空断ち']);
     }
-    case 'E111':if(!e.buffs?.barrier)options=omit(options,['結界の破片']);break;
-    case 'E116':if(s.last==='皇角の一刺し')return only(options,'灼熱の大突進');if(s.last==='灼熱の大突進')return only(options,'皇角の一刺し');options=omit(options,['灼熱の大突進']);break;
-    case 'E118':if(b.allies.some(a=>a.statuses?.burn))options=omit(options,['焼尽の焔']);break;
+    case 'E111':
+      if(!e.buffs?.barrier)options=omit(options,['結界の破片']);
+      if(s.barrierBrokenRound===r)return only(options,'結界の矢');
+      break;
+    case 'E116':{
+      const wanted=s.lastCarvaSwitch==='皇角の一刺し'?'灼熱の大突進':'皇角の一刺し';
+      if(options.some(o=>o.skill.name===wanted))return only(options,wanted);
+      const wait=options.filter(o=>o.skill.basic||o.skill.name==='鋼角乱舞'&&s.lastCarvaSwitchRound!==r);
+      return wait;
+    }
+    case 'E117':
+      if(e.redesignCharge)return only(options,'岩盤の槍');
+      if(s.last!=='岩盤の槍')options=omit(options,['大地の圧壊']);
+      break;
+    case 'E118':{
+      if(b.allies.some(a=>a.statuses?.burn))options=omit(options,['焼尽の焔']);
+      if(!s.lastResolvedRound||s.lastResolvedRound!==r){
+        const hot=options.find(o=>o.skill.name==='焦蝕の火種'&&o.targets?.some(t=>b.allies[t]?.statuses?.burn&&b.allies[t]?.redesignBossStatusOrigin?.burn===index));
+        if(hot&&s.burnBonusRound!==r)return [{...hot,targets:hot.targets.filter(t=>b.allies[t]?.statuses?.burn&&b.allies[t]?.redesignBossStatusOrigin?.burn===index),skill:{...hot.skill,power:hot.skill.power*1.2,redesignBurnBonus:true}}];
+      }
+      break;
+    }
     case 'E122':if(alive.length&&r<4)options=omit(options,['天地崩落']);break;
-    case 'E123':if(!e.buffs?.barrier)options=omit(options,['崩山の重圧']);break;
+    case 'E123':
+      if(!(e.buffs?.barrier?.[0]>0))options=omit(options,['崩山の重圧']);
+      if(s.lastResolvedRound===r&&!roundUsed(e,'衛兵の盾撃',r))return only(options,'衛兵の盾撃');
+      if(!s.lastResolvedRound)options=omit(options,['衛兵の盾撃']);
+      break;
+    case 'E124':
+      if(s.lastResolvedRound===r)options=omit(options,['石段崩し']);
+      if(e.redesignPassiveState?.effects?.D04){
+        const lastWide=s.lastResolvedRound===r||s.lastAttackTargets===2;
+        const attacks=options.filter(o=>o.skill.kind==='attack'&&(lastWide?!wide(o.skill):wide(o.skill)));
+        const charges=options.filter(o=>o.skill.kind==='charge');
+        if(charges.length&&!lastWide)return charges;
+        if(attacks.length)return attacks;
+      }
+      break;
     case 'E135':if(alive.length)options=omit(options,['暗黒の天蓋']);break;
     case 'E140':if(s.lastSingleRound!==r-1)options=omit(options,['山割り']);break;
     case 'E141':if(lastRound(e,'戦王の鉄拳')!==r-1)options=omit(options,['永劫の大震撃']);break;
@@ -623,6 +853,7 @@ export function bossChoicePolicy(b,index,options,{individualPolicy=individualCho
   const e=b.enemies[index];
   if(!e.redesignBossBattle&&!e.redesignIndividual)return options;
   if(e.redesignBossBattle)options=familyLimit(b,index,options);
+  if(e.redesignBossBattle==='E009'&&!e.redesignBossPlacement)return extraCChoice(b,index,options)??options;
   if(!e.redesignBossPlacement){
     if(e.redesignBossBattle==='E002'&&e.monsterId==='cave_bat'&&!used(e,'洞鳴きの癒し')){
       const i=b.enemies.findIndex(u=>living(u)&&u.redesignBossPlacement==='E002');
@@ -632,6 +863,10 @@ export function bossChoicePolicy(b,index,options,{individualPolicy=individualCho
     }
     return e.redesignIndividual?individualPolicy(b,index,options):options;
   }
+  const extraD=extraDChoice(b,index,options);if(extraD!==null)return extraD;
+  const extraB=extraBChoice(b,index,options);if(extraB!==null)return extraB;
+  const extraA=extraAChoice(b,index,options);if(extraA!==null)return extraA;
+  const extraC=extraCChoice(b,index,options);if(extraC!==null)return extraC;
   options=bossSpecific(b,index,options);
   const s=state(e),r=b.round;
   // Opening arrows are normal action slots, not extra attacks. If a candidate is
@@ -651,9 +886,11 @@ export function bossChoicePolicy(b,index,options,{individualPolicy=individualCho
 }
 /** Record only at actual spend/resolution (once for a multi-target action). */
 export function recordBossChoice(b,index,skill,{charge=false}={}) {
+  extraBRecordChoice(b,index,skill,{charge});
   const e=b.enemies[index];
   if(!e?.redesignBossBattle&&!e?.redesignIndividual)return;
   const s=state(e),r=b.round;
+  extraCRecord(b,index,skill,{charge});
   if(charge){
     s.lastResolvedRound=r;s.resolvedSerial=s.serial;
     if(skill?.name)(s.records[skill.name]??={}).resolved=true;
@@ -663,13 +900,20 @@ export function recordBossChoice(b,index,skill,{charge=false}={}) {
   }
   if(!skill)return;
   const n=skill.name;
+  extraARecordChoice(b,index,skill,{charge});
   s.serial=(s.serial??0)+1;s.roundCount=s.round===r?(s.roundCount??0)+1:1;s.round=r;
   if(e.redesignBossPlacement==='E137'&&e.redesignSpecial?.phase===2)s.phase2FirstRound??=r;
+  if(e.redesignBossPlacement==='E114'&&n==='電撃弾'&&e.redesignSpecial?.lastSummonRound>0&&r>e.redesignSpecial.lastSummonRound&&!b.enemies.some(u=>living(u)&&u.redesignSummoner===index&&u.redesignSummonEffect==='cover'))s.coverExitBasicDone=true;
   if(skill.redesignFollowup)s.followupRound=r;
   if(s.tracking&&!s.tracking.used&&s.tracking.round<r)s.tracking.used=true;
   if(s.orvasMark?.phase==='marked'&&s.orvasMark.round+1<r)delete s.orvasMark;
   s.last=n;
-  if(skill.kind==='attack'&&skill.targets===1)s.lastSingleRound=r;
+  if(e.redesignBossPlacement==='E127'&&['門守の圧壊','虚空の波'].includes(n))s.lastGateAttack=n;
+  if(e.redesignBossPlacement==='E116'&&['皇角の一刺し','灼熱の大突進'].includes(n)){s.lastCarvaSwitch=n;s.lastCarvaSwitchRound=r;}
+  if(e.redesignBossPlacement==='E118'&&skill.redesignBurnBonus)s.burnBonusRound=r;
+  if(e.redesignBossPlacement==='E136'&&skill.redesignFadingLight)delete s.fadingLight;
+
+  if(skill.kind==='attack'){s.lastAttackTargets=wide(skill)?2:1;if(skill.targets===1)s.lastSingleRound=r;}
   if(e.redesignBossPlacement==='E031'&&skill.kind==='attack'&&skill.element==='light')s.lightAttackCount=(s.lightAttackCount??0)+1;
   if(e.redesignBossPlacement==='E020'&&n==='樹皮の鎧・大技'){delete e.buffs?.def;s.armorDecided=true;}
   if(e.redesignBossPlacement==='E044'&&n==='星門の障壁・大技'){delete e.buffs?.def;s.armorDecided=true;}
@@ -685,7 +929,7 @@ export function recordBossChoice(b,index,skill,{charge=false}={}) {
   if(!e.redesignBossBattle)return;
   b.redesignBossInitialActions??=b.enemies.reduce((sum,u)=>sum+(u.actionCount??1),0);
   const t=teamRecords(b,r);
-  if(skill.kind==='attack'&&wide(skill)){t.wide++;if(e.redesignBossPlacement){t.principalWide++;e.redesignBossWideRound=r;}if(skill.targets==='all')t.all++;}
+  if(skill.kind==='attack'&&(wide(skill)||e.redesignBossPlacement==='E108'&&skill.name==='雷竜の咆哮')){t.wide++;if(e.redesignBossPlacement){t.principalWide++;e.redesignBossWideRound=r;}if(skill.targets==='all')t.all++;}
   if(strong(skill))(b.redesignBossStrongRounds??={})[index]=r;
   if(category(skill)&&skill.ailments?.some(a=>hardControls.has(a.id)))t.control++;
   b.redesignBossRound=t;
@@ -698,10 +942,14 @@ const physicalExposure={
   E037:['黒晶の重撃',.20],E040:['黒晶の重撃',.20],E068:['砕氷の震天撃',.25],
 };
 export function finishBossChoice(b,index,skill,{performed=false,charge=false,log=()=>{}}={}) {
+  extraBFinishChoice(b,index,skill,{performed,charge});
   const enemy=b.enemies[index];
   if(!enemy?.redesignBossPlacement||!skill)return;
+  extraAFinishChoice(b,index,skill,{performed,charge});
+  extraCFinish(b,index,skill,{charge});
   if(enemy.redesignBossPlacement==='E109'&&charge&&skill.name==='時空断ち'&&enemy.redesignBossState?.orvasMark)delete enemy.redesignBossState.orvasMark;
   if(!performed)return;
+  if(enemy.redesignBossPlacement==='E136'&&skill.name==='消えゆく光')state(enemy).fadingLight=true;
   if(enemy.redesignBossPlacement==='E068'&&(enemy.redesignPassives??[]).some(p=>(typeof p==='string'?p:p.id)==='K68'))return;
   const exposure=physicalExposure[enemy.redesignBossPlacement];
   if(exposure&&skill.name===exposure[0]&&(skill.kind!=='charge'||charge)){
@@ -714,9 +962,12 @@ export function bossIncomingDefenseRate(enemy,magic) {
 export function bossRecordDirectPlayerHit(b,target,{element,elements=element?[element]:[],magic,damage=0,landed=true,log=()=>{}}={}) {
   const e=b.enemies[target];
   if(!e?.redesignBossPlacement||!landed)return;
+  extraCPlayerHit(b,target,{element,elements,damage,landed});
   const s=state(e);
   if(!magic&&s.defExposure)s.defExposureHit=true;
+  if(e.redesignBossPlacement==='E111'&&used(e,'重層結界')&&!e.buffs?.barrier&&!s.barrierBrokenRound)s.barrierBrokenRound=b.round;
   if(damage<=0)return;
+  if(e.redesignBossPlacement==='E136'&&elements.includes('light'))delete s.fadingLight;
   if(e.redesignBossPlacement==='E020'&&elements.includes('blunt')&&e.buffs?.def&&used(e,'樹皮の鎧')){
     delete e.buffs.def;s.armorBroken=true;log(e.name+'の装甲が崩れた');
   }
@@ -744,6 +995,7 @@ export function invalidateBossOpportunity(b,index) {
   if(s.tracking&&!s.tracking.used&&s.tracking.round<b.round)s.tracking.used=true;
 }
 export function bossChargeResolutionSkill(b,index,skill,targets,eligibleTargets=targets) {
+  skill=extraCCharge(b,index,skill);
   const e=b.enemies[index];
   if(e?.redesignBossPlacement==='E082'&&skill.name==='荒波一刀'&&!targets.some(t=>b.allies[t]?.statuses?.bleed)){
     const basic=e.skillProfile.skills.find(s=>s.name==='船刀斬り');
@@ -792,4 +1044,11 @@ export function bossChargeResolutionTargets(b,index,skill,targets) {
   if(!targets.includes(mark.target))return targets.slice(0,1);
   if(mark.healed||e.statuses?.blind)return [mark.target];
   return targets;
+}
+
+/** Explicit first-slot resolution required by E123; not a global charge timing change. */
+export function bossFirstSlotCharge(b,index) {
+  const e=b.enemies[index],charge=e?.redesignCharge;
+  if(e?.redesignBossPlacement!=='E123'||!charge||charge.round>b.round)return null;
+  return {charge,broken:!(e.buffs?.barrier?.[0]>0)};
 }

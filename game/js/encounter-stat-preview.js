@@ -1,4 +1,4 @@
-import {pinEnemyBehaviorRelease} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-2';
+import {pinEnemyBehaviorRelease} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 // Encounter base stats by destination star, enabled through balance.json.
 // Keep archived revisions immutable and available to saves already using them.
 const statKeys = ['level','hp','str','mag','def','res','spd','mp'];

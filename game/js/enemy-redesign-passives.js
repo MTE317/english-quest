@@ -1,3 +1,5 @@
+import {extraDObserveIsolation,extraDRecordReaction,extraDAdaptAllowed,extraDResonanceAllowed} from './enemy-redesign-boss-extra-d.js?v=enemy-redesign-runtime-3';
+import {extraAReactionAllowed} from './enemy-redesign-boss-extra-a.js?v=enemy-redesign-runtime-3';
 // Enemy-action redesign passive processing. Runtime state contains only JSON data;
 // the battle engine owns RNG, damage/status settlement, and action boundaries.
 import { passiveDefinitions, ordinaryPassiveAssignments, bossPassiveAssignments } from './enemy-redesign-passive-data.js?v=enemy-redesign-runtime-1';
@@ -77,6 +79,7 @@ function addBarrier(b,e,id,turns) {
 }
 export function initEnemyPassives(b) {
   if(!affected(b))return;
+  extraDObserveIsolation(b);
   // Initial actors remain identifiable even after derived actors are appended.
   for(const [i,e] of b.enemies.entries()){
     e.redesignPassiveInitial=true;e.redesignPassiveInitialIndex=i;
@@ -144,12 +147,12 @@ export function passiveAttackMultiplier(b,e,skill,{targetHp,targetMaxHp,extra=fa
     removeEffect(e,'C08');bonus=Math.max(bonus,.20);
   }
   const resonance=own(e,'E05');
-  if(resonance&&skill?.name===resonance.skillName&&!skill.effect?.powerIfHitTargetHasAny&&ready(e,'E05',b)&&
+  if(resonance&&extraDResonanceAllowed(b,e)&&skill?.name===resonance.skillName&&!skill.effect?.powerIfHitTargetHasAny&&ready(e,'E05',b)&&
      b.enemies.some(x=>x!==e&&x.monsterId===resonance.partnerId&&canAct(x))){
     spend(b,e,'E05',{display:false});bonus=Math.max(bonus,.20);
   }
   if(activeEffect(b,e,'E07')&&skill?.name===own(e,'E07')?.skillName&&single){
-    removeEffect(e,'E07');bonus=Math.max(bonus,.25);
+    extraDRecordReaction(b,e,'E07');removeEffect(e,'E07');bonus=Math.max(bonus,.25);
   }
   const k35=own(e,'K35'),s=state(e);
   if(k35&&skill?.name==='暗海の圧潰'&&s.pressureCanceled)return 1;
@@ -202,7 +205,7 @@ export function passiveEnemySkillAllowed(b,e,skill,targets) {
     (!targets||targets.includes(s.footprint.target));
   if(own(e,'K41')&&skill.name==='雷角の震天')return s.chargeDueRound===b.round;
   if(own(e,'K60')&&skill.name==='決戦の構え')return !activeEffect(b,e,'K60');
-  if(own(e,'K60')&&skill.name==='封骸の破壊拳')return (used(e,'K60')>0&&!activeEffect(b,e,'K60'))||ratio(e)<.5;
+  if(own(e,'K60')&&skill.name==='封骸の破壊拳')return used(e,'K60')>0?!activeEffect(b,e,'K60'):ratio(e)<.5;
   if(own(e,'K61')&&s.memoShots>0&&/決戦/.test(skill.name))return false;
   if(own(e,'K128')&&skill.name==='暁天の突進'&&!s.dashDone)return Boolean(s.dashReady||b.round>=3);
   if(own(e,'K128')&&skill.name==='日輪の裁き')return Boolean(s.dashDone);
@@ -289,7 +292,7 @@ export function passiveDamageFactor(b,e,{magic=false,element,elements=[],compone
   if(own(e,'A04')&&!used(e,'A04')&&ratio(e)>.70&&!magic)cut=Math.max(cut,.15);
   if(own(e,'A05')&&(e.mp??0)>=e.maxMp*.5&&magic)cut=Math.max(cut,.15);
   if(activeEffect(b,e,'D02'))cut=Math.max(cut,.20);
-  const adap=activeEffect(b,e,'B08');
+  const adap=extraDAdaptAllowed(b,e)?activeEffect(b,e,'B08'):null;
   const margin=activeEffect(b,e,'K115');
   const els=element?[element]:elements;
   const total=components?Object.values(components).reduce((a,v)=>a+Math.max(0,v),0):0;
@@ -307,6 +310,7 @@ export function passiveLimitLethal(b,e,damage,{direct=true}={}) {
   return s.endureAction===clock?Math.max(0,e.hp-1):damage;
 }
 export function passiveBeforeRound(b) {
+  extraDObserveIsolation(b);
   if(!affected(b))return;
   for(const e of b.enemies){
     if(!live(e)||!e.redesignPassiveState)continue;
@@ -399,12 +403,12 @@ export function passiveEnemyAttackHit(b,e,skill,dealt,{recoverEnemy=(x,n)=>x.hp+
   const n=Math.min(Math.round(dealt*.12),Math.round(e.maxHp*.03),e.maxHp-e.hp);
   if(n>0){const before=e.hp;recoverEnemy(e,n);if(e.hp>before)spend(b,e,'C04',{display:false});}
 }
-export function passiveTrackHit(b,e,{actor,dealt=0,magic=false,elements=[],components,direct=true,covered=false,coverTarget,landed=true,primary=true}={}){
+export function passiveTrackHit(b,e,{actor,dealt=0,magic=false,elements=[],components,direct=true,covered=false,coverTarget,landed=true,primary=true,mainTarget=false}={}){
   if(!affected(b)||!landed)return;
   if(covered&&dealt>0)passiveCovered(b,e,{target:coverTarget});
   if(!direct||actor==null)return;
   b.enemyPassiveHits??=[];
-  b.enemyPassiveHits.push({index:b.enemies.indexOf(e),actor,dealt,magic,elements:[...elements],...(components?{components:{...components}}:{}),primary});
+  b.enemyPassiveHits.push({index:b.enemies.indexOf(e),actor,dealt,magic,elements:[...elements],...(components?{components:{...components}}:{}),primary,mainTarget});
 }
 // Deferred reactions operate on actual HP losses and apply at most one
 // returning attack/ailment per player action. The engine supplies ordinary
@@ -447,7 +451,7 @@ function threshold(b,e,hits){
   if(own(e,'B07')&&!used(e,'B07')&&dealt>=e.maxHp*.25)addBarrier(b,e,'B07',2);
   const prior=activeEffect(b,e,'B08');
   if(prior&&elements.has(prior.element))removeEffect(e,'B08');
-  if(own(e,'B08')&&top&&ready(e,'B08',b)){spend(b,e,'B08');effect(b,e,'B08',{element:top},2);}
+  if(own(e,'B08')&&extraDAdaptAllowed(b,e)&&top&&ready(e,'B08',b)){spend(b,e,'B08');effect(b,e,'B08',{element:top},2);}
   if(own(e,'K35')&&dealt>0&&elements.has('light')){
     s.lightHitRound=b.round;
     if(e.redesignCharge?.skill?.name==='暗海の圧潰'){s.pressure=0;s.pressureCanceled=true;}
@@ -462,10 +466,11 @@ function threshold(b,e,hits){
     if(own(e,'K50'))removeEffect(e,'K50');
     if(own(e,'K68'))removeEffect(e,'K68');
   }
-  if(own(e,'K115')&&directPrimary.dealt>0&&directPrimary.topWithNone!=='none'&&directPrimary.top){
-    const top=directPrimary.top;
+  if(own(e,'K115')&&directPrimary.dealt>0){
     const prev=activeEffect(b,e,'K115');
     if(prev?.exposed){removeEffect(e,'K115');delete s.lastMargin;return;}
+    if(directPrimary.topWithNone==='none'||!directPrimary.top)return;
+    const top=directPrimary.top;
     if(prev?.element===top){removeEffect(e,'K115');s.marginReady=true;mark(b,e,'K115');return;}
     if(prev||s.marginReady||used(e,'K115')>=2)return;
     if(s.lastMargin===top&&ready(e,'K115',b)){
@@ -483,7 +488,7 @@ function responseCandidates(b,game,e,hits) {
   const physical=hits.filter(h=>!h.magic).reduce((n,h)=>n+h.dealt,0);
   const magical=hits.filter(h=>h.magic).reduce((n,h)=>n+h.dealt,0);
   if(physical>0){
-    for(const [id,[status,rate,interval]] of Object.entries(statusReaction))if(own(e,id)&&ready(e,id,b,interval)&&!game.allyStatuses?.[actor]?.[status]&&
+    for(const [id,[status,rate,interval]] of Object.entries(statusReaction))if(own(e,id)&&extraAReactionAllowed(e,id)&&ready(e,id,b,interval)&&!game.allyStatuses?.[actor]?.[status]&&
       !b.allies?.[actor]?.statuses?.[status]&&!(status==='poison'&&b.allies?.[actor]?.statuses?.toxic))
       out.push({actor,e,id,priority:1,status,rate});
     if(own(e,'B01')&&ready(e,'B01',b))out.push({actor,e,id:'B01',priority:2,damage:physical*.10});
@@ -492,7 +497,7 @@ function responseCandidates(b,game,e,hits) {
     if(physical>0&&own(e,'B05')&&ready(e,'B05',b)&&!modifier(e,'seal'))out.push({actor,e,id:'B05',priority:2,magic:false,power:.55});
     if(magical>0&&own(e,'B06')&&ready(e,'B06',b)&&!modifier(e,'silence'))out.push({actor,e,id:'B06',priority:2,magic:true,power:.50});
   }
-  return out;
+  return out.map(option=>({...option,mainTarget:hits.some(h=>h.mainTarget&&h.dealt>0)}));
 }
 function deathEffects(b,game,e,hits,ctx,deadIndex){
   // Do not emit events for summoned/replaced actors and non-death departures.
@@ -507,6 +512,7 @@ function deathEffects(b,game,e,hits,ctx,deadIndex){
     spend(b,e,'F02',{display:false});ctx.statusPlayer?.(actor,'blind',.30,e);
   }
   if(own(e,'F03')){
+    extraDRecordReaction(b,e,'F03');
     spend(b,e,'F03',{display:false});
     for(const [i,m] of game.party.entries())if(m.hp>0&&!b.allies?.[i]?.statuses?.petrify)
       ctx.counterPlayer?.(i,e,true,.25,{element:'fire',maxShare:.08,death:true});
@@ -522,11 +528,12 @@ export function passiveEndAction(b,game,ctx={}){
   if(!affected(b))return;
   const hits=b.enemyPassiveHits??[];
   delete b.enemyPassiveHits;
+  extraDObserveIsolation(b);
   // Action boundary includes dual attacks, multihits, and associated follow-up.
   // A dead actor cannot counter. Reflection has higher priority; the special
   // rules may explicitly indicate that it already returned this action.
   const options=b.enemies.flatMap((e,index)=>responseCandidates(b,game,e,hits.filter(h=>h.index===index)));
-  const pick=options.sort((x,y)=>x.priority-y.priority||b.enemies.indexOf(x.e)-b.enemies.indexOf(y.e))[0];
+  const pick=options.sort((x,y)=>x.priority-y.priority||Number(y.mainTarget)-Number(x.mainTarget)||b.enemies.indexOf(x.e)-b.enemies.indexOf(y.e))[0];
   if(pick&&!ctx.reflected&&(!b.enemies.some(e=>e.star===1)||b.enemyPassiveResponseRound!==b.round)){
     b.enemyPassiveResponseRound=b.round;
     spend(b,pick.e,pick.id,{display:false});

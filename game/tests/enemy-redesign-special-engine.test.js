@@ -183,6 +183,8 @@ test('sleep flower reserves third attempt and never uses ordinary direct attack'
  assert.equal(e.skillUses[sk.id],2);
  e.hp=Math.floor(e.maxHp*.7);enemyOpportunity(f,f.index,3);
  assert.equal(e.skillUses[sk.id],3);
+ assert.equal(enemyOpportunity(f,f.index,3)[0],'風の扇');
+ assert.equal(enemyOpportunity(f,f.index,4)[0],'風の扇');
  const flower=f.b.enemies.findIndex(a=>a.redesignSummonEffect==='sleep');assert.ok(flower>=0);
  const before=f.game.party.map(m=>m.hp);
  const events=enemyOpportunity(f,flower,4);
@@ -260,11 +262,24 @@ for(const id of ['E095','E142']){
      if(count===1)enemyOpportunity(f,f.index,1);
      enemyOpportunity(f,f.index,2);const j=e.redesignSpecialPending?.target;assert.ok(j>=0);
      const prey=f.b.enemies[j];seen.add(prey.monsterId+(prey.redesignDerived??''));
+     if(prey.monsterId==='map20_grasel')assert.equal(prey.redesignIndividualExtraState?.graselMarked,true);
+     if(prey.monsterId==='map20_nexa')assert.equal(prey.redesignIndividualExtraState?.nexaMarkedRound,2);
      enemyOpportunity(f,f.index,3);
      assert.equal(prey.redesignRetirementReason,'predation');
      assert.equal(specialRewardEnemies(f.b,{mode:'basic'}).length,count);
      if(prey.redesignDerived==='food')assert.ok(e.redesignSpecial.predationBoost?.count>0);
      else assert.equal(specialRewardEnemies(f.b,{mode:'defeats'}).find(x=>x.monsterId===prey.monsterId)?.redesignCaptured,true);
+     if(prey.monsterId==='map11_granne'||prey.monsterId==='map20_grasel'){
+       const rate=prey.monsterId==='map11_granne'?.12:.10;
+       assert.equal(e.buffs.barrier?.[0],Math.floor(e.maxHp*rate));
+       assert.equal(e.redesignSpecial.predationBoost,undefined);
+     }else if(prey.monsterId==='map20_nexa'){
+       assert.deepEqual(e.redesignSpecial.predationBoost,{count:1,targets:2});
+     }else{
+       assert.deepEqual(e.redesignSpecial.predationBoost,id==='E095'?{count:2,rate:.3}:{count:1,rate:.2});
+     }
+     const action=enemyOpportunity(f,f.index,3)[0];
+     assert.ok(id==='E095'?['捕食の牙','蜜の水弾'].includes(action):action==='異星の牙',action);
    }
    assert.equal(seen.size,3,id+' all actual variants');
  });
@@ -331,4 +346,39 @@ test('E061 direct primary element recorded on transition and first two magic bas
  assert.equal(e.redesignPassiveState.memoShots,2);
  enemyOpportunity(f,f.index,3);assert.equal(e.redesignPassiveState.memoShots,1);
  enemyOpportunity(f,f.index,3);assert.equal(e.redesignPassiveState.memoShots,0);
+});
+
+for(const [id,capped,remaining] of [['E084','深潮の奔流','逆巻く潮'],['E096','開花の奔流','水の花弁']]){
+ test('post-phase sequence skips permanently exhausted technique '+id,()=>{
+   const f=setup(id),e=f.b.enemies[f.index];e.hp=Math.floor(e.maxHp*e.redesignSpecial.threshold/100);command(f);
+   const key=e.skillProfile.skills.find(s=>s.name===capped).id;
+   (e.skillUses??={})[key]=2;
+   e.redesignSpecial.sequenceCursor=0;
+   assert.equal(enemyOpportunity(f,f.index,3)[0],remaining);
+   assert.equal(enemyOpportunity(f,f.index,6)[0],remaining);
+ });
+}
+test('old phase-specific stance expires on phase change but unrelated stronger effects stay',()=>{
+ const f=setup('E050'),e=f.b.enemies[f.index];e.hp=Math.floor(e.maxHp*.55);
+ e.buffs.str=[.1,4];e.buffs.mag=[.4,4];
+ assert.equal(enemyOpportunity(f,f.index,2)[0],'決戦の構え');
+ assert.equal(e.buffs.str[0],.22);
+ e.hp=Math.floor(e.maxHp*.4);command(f);
+ assert.equal(e.redesignSpecial.phase,2);
+ assert.equal(e.buffs.str?.[0],.1);
+ assert.equal(e.buffs.mag?.[0],.4);
+});
+test('actual K126 dark attacks across two commands break the horn, not on first command',()=>{
+ const f=setup('E126'),e=f.b.enemies[f.index];
+ assert.ok(e.redesignReflect);
+ function dark(){
+   const actor=actorForNormal(f,e);
+   f.b.allies[actor].imbue='dark';
+   const profile=attackProfile(f.live,f.game.party[actor],f.b.allies[actor],e,null,false,()=>1,readCombatFormula(f.b));
+   assert.ok(profile.elements.includes('dark'));
+   command(f);
+ }
+ dark();assert.equal(e.redesignSpecial.hornHits,1);assert.ok(e.redesignReflect);
+ dark();assert.equal(e.redesignSpecial.hornHits,2);assert.equal(e.redesignReflect,undefined);
+ assert.ok(e.redesignPassiveSeen.includes('K126'));
 });

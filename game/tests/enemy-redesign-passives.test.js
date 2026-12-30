@@ -243,3 +243,12 @@ test('E133 専用指揮官の強化先は本人が召喚した兵のみ、初期
   assert.equal(passiveStat(b,soldier,'str').buff,.10);
   assert.equal(passiveStat(b,other,'str').buff,0);
 });
+test('同優先度の反応は主対象を優先し、異なる優先度は順序を維持する',()=>{
+  const first=e(['B01']),chosen=e(['B01']),b=battle(first,chosen);
+  const log=[];
+  hit(b,first,10);hit(b,chosen,20,{mainTarget:true});
+  end(b,{damagePlayer:(_i,_amount,enemy)=>log.push(enemy)});
+  assert.deepEqual(log,[chosen]);
+  assert.equal(first.redesignPassiveState.used.B01,undefined);
+  assert.equal(chosen.redesignPassiveState.used.B01,1);
+});

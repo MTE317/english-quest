@@ -1,5 +1,5 @@
 // Only the town debug page imports these actions. No clock, combat or learning overrides.
-import { gainXp, levelCap, xpToNext } from './character.js?v=enemy-redesign-runtime-2';
+import { gainXp, levelCap, xpToNext } from './character.js?v=enemy-redesign-runtime-3';
 import { gainAp } from './ap.js?v=step9-save-1';
 import { recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';

@@ -107,7 +107,7 @@ export function redesignChoices(data,game,b,index,eligible,maxHp,enemyAttackValu
         targets.sort((a,c)=>enemyAttackValue(b.enemies[c])-enemyAttackValue(b.enemies[a])||a-c);
       else if(skill.selector==='highestPhysical')targets.sort((a,c)=>enemyPhysicalAttackValue(b.enemies[c])-enemyPhysicalAttackValue(b.enemies[a])||a-c);
       else targets.sort((a,c)=>enemyRatio(a)-enemyRatio(c)||a-c);
-      return targets.length?[{skill,friend:targets[0]}]:[];
+      return targets.length?[{skill,friend:targets[0],friends:targets}]:[];
     }
     let targets=eligible.filter(i=>{
       const st=b.allies[i].statuses;
