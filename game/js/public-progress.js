@@ -3,7 +3,8 @@ import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, fixedSi
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
-import { computeStats } from './character.js?v=perf-step8-1';
+import { computeStats, offhandWeapon } from './character.js?v=perf-step8-1';
+import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1';
 
 const validCount = n => Number.isSafeInteger(n) && n >= 0;
@@ -70,4 +71,17 @@ export function assertPublicProgress(data, game, run) {
   if (!run.challenge) assertDropState(data, run);
   assertResources(data, game, run.battle);
   assertResources(data, run.snapshot, null);
+}
+
+// 読込時は従来どおり、不適合なサブ装備を町で返却できるようにする。
+// 書込時は返却処理後の構成を検査し、復元できない取引で正本を上書きしない。
+export function assertPublicSave(data, game, run) {
+  assertPublicProgress(data, game, run);
+  if (run) return; // 遠征中は assertResources の能力計算が装備構成も検証する。
+  for (const member of game.party) {
+    if (!record(member.equip)) throw Error('装備枠の保存形式が不正です。');
+    const {rows} = fixedLoadout(data,member);
+    if (rows.offhand?.category === 'weapon' && !offhandWeapon(data,member))
+      throw Error('二刀流の装備条件を満たしていません。');
+  }
 }

@@ -33,7 +33,9 @@ export function dualWieldCheck(data, member, main, sub) {
   const missing = [...new Set([main.kind, sub.kind])].filter(kind => !allowed.has(kind));
   if (missing.length) {
     const names = missing.map(kind => `二刀流（${data.weaponTypes.get(kind)?.name ?? kind}）`).join('・');
-    return { ok: false, reason: `${names}、または二刀流マスターを習得してセットする必要がある` };
+    // 現行の二刀流マスターは解放済みの二刀流を強化するだけ。旧比較版のみ全種解放。
+    const alternative = data.currentSkillCatalogOnly ? '' : '、または二刀流マスター';
+    return { ok: false, reason: `${names}${alternative}を習得してセットする必要がある` };
   }
   return { ok: true, reason: '' };
 }
