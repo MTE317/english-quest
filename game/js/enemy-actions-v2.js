@@ -26,7 +26,12 @@ export function redesignChoices(data,game,b,index,eligible,maxHp,enemyAttackValu
   const output=enemy.buffs?.coreOutput?.[0]??0;
   return enemy.skillProfile.skills.flatMap(base=>{
     const variant=base.phaseVariants?.[phase];
-    const authored=variant ? {...base,...variant} : base;
+    let authored=variant ? {...base,...variant} : base;
+    // A second attack still spends its slot. Only the basic may repeat, against one ally.
+    if(enemy.limitSweepPerRound&&enemy.sweepUsedRound===b.round&&authored.kind==='attack'&&authored.targets>1) {
+      if(!authored.basic) return [];
+      authored={...authored,targets:1};
+    }
     const fallback=authored.basic&&authored.magic&&enemy.statuses?.silence ? authored.silenceFallback : null;
     const skill=fallback ? {...authored,...fallback,id:enemy.monsterId+'_'+fallback.id,type:'physical',magic:false,
       status:undefined,statusRate:undefined,ailments:undefined} : authored;

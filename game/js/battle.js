@@ -1,3 +1,4 @@
+import {applyEnemyProfile} from './enemy-profile-v1.js';
 import { enemyAccuracy } from './enemy-accuracy-v6.js';
 import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
@@ -333,6 +334,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
       if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
   }
+  if (placement && data.enemyProfileRevision===1) applyEnemyProfile(enemy,star);
   // STEP8-3: 特定の地域ボスだけを調整する。同じ敵の他地点・闘技場には波及させない。
   const siteTuning = data.currentBattleOnly && boss && (
     dungeonId === 'map6_ice_arena' && monsterId === 'map6_dorgan' ? [.85, .90]
@@ -5429,7 +5431,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if(skill.selector==='highestAttack')pool.sort((a,c)=>{const x=battleStats(data,game,b,a),y=battleStats(data,game,b,c);return Math.max(y.str,y.mag)-Math.max(x.str,x.mag)||a-c;});
     const targets=[];
     const taunter=enemy.statuses.taunt?.actor;
-    if(count===1&&!skill.showTarget&&pool.includes(taunter)&&!['sleep','freeze','petrify','stun','paralysis'].some(id=>b.allies[taunter].statuses[id]))targets.push(taunter);
+    if((count===1||(enemy.limitSweepPerRound&&skill.basic&&!skill.selector))&&!skill.showTarget&&pool.includes(taunter)&&!['sleep','freeze','petrify','stun','paralysis'].some(id=>b.allies[taunter].statuses[id]))targets.push(taunter);
     while(targets.length<count&&pool.some(i=>!targets.includes(i))){
       const available=pool.filter(i=>!targets.includes(i));
       targets.push(skill.selector?available[0]:weighted(b,available,i=>1+bval(b.allies[i].buffs,'taunt')*f(data,'taunt_weight')));
@@ -5458,6 +5460,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     observe(skill);announce(skill.name);log(b,enemy.name+'は'+b.enemies[selected.friend].name+'を守る構えを取った');finish({performed:true,physical:true});return;
   }
   if(redesigned)intent.sweep=skill.targets==='all'||Number(skill.targets)>1;
+  if(redesigned&&enemy.limitSweepPerRound&&intent.sweep) enemy.sweepUsedRound=b.round;
   if (skill) {
     if(!charge)spendEnemySkill(enemy,skill,b.round);
     enemy.lastSkillId = skill.id;
