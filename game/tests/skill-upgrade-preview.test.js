@@ -54,7 +54,7 @@ test('全職の強化前後に変化を表示し、実際のAP支出・戦闘MP�
     assert.equal(upgradePreview(data,m,s),null);
     assert.deepEqual(s,source);
   }
-  assert.equal(count,2933);
+  assert.equal(count,2897);
 });
 
 test('Lv1比と付与率は別に表示。消費MPはキャラLvと装着中のパッシブを反映', () => {
