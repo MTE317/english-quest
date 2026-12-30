@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project reviewed A2 evidence and V6 weapon series to compact runtime assets; --check for CI."""
+"""Project reviewed A2 evidence with V6 weapons and STEP7 defenses to compact runtime assets; --check for CI."""
 import argparse
 import hashlib
 import json
@@ -8,13 +8,15 @@ import unicodedata
 from pathlib import Path
 import zipfile
 
+from defense_step7 import apply_defense
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/design/equipment-magic-stones-20261229/drop-quality-a2-a4/a2/evidence.zip"
 TARGET = ROOT / "data/fixed_equipment_v1"
 NAMES = TARGET / "names.json"
 SHA256 = "c6b4f3d1578f9e6d2643215659733b62d998988ed8da63ed69763684fab3f7d7"
 CATS = {"武器":"weapon", "防具":"armor", "盾":"shield", "マント":"cloak", "アクセサリー":"accessory"}
-COUNTS = {"weapon":817,"armor":162,"shield":60,"cloak":129,"accessory":233}
+COUNTS = {"weapon":817,"armor":200,"shield":60,"cloak":141,"accessory":239}
 
 def subtype(row, cat):
     fixed = row["fixed"]
@@ -43,7 +45,7 @@ def project(row):
                 qualityBase=row["quality_base"], fixed=row["fixed"])
 
 def apply_names(rows, overlay):
-    """Approved A2 remains the sole source for every field except display name."""
+    """Only override display names after projecting all stats and variants."""
     if overlay.get("schema") != "fixed-equipment-names-v1" or not isinstance(overlay.get("names"), dict):
         raise ValueError("Invalid fixed equipment naming manifest")
     names = overlay["names"]
@@ -118,6 +120,9 @@ def main():
     rows += list(weapon_variants(rows))
     assert len(rows) == len({row["id"] for row in rows}) == 1401
     assert len({row["series"] for row in rows}) == 179
+    apply_defense(rows)
+    assert len(rows) == len({row["id"] for row in rows}) == 1457
+    assert len({row["series"] for row in rows}) == 188
     rows = apply_names(rows, json.loads(NAMES.read_text(encoding="utf-8")))
     for category, n in COUNTS.items():
         group = [row for row in rows if row["category"] == category]

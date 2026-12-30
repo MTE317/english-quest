@@ -60,3 +60,19 @@ test('all 50 jobs can evaluate legal fixed equipment with real stats and preserv
    assert.deepEqual(allUIDs(g),before,job.id);
  }
 });
+
+test('STEP7: new cloaks are eligible while accessory locks, weight and item identity survive',()=>{
+  for(const kind of ['cloak_fast','cloak_dodge']){
+    const g=fresh(),m=g.party[0];m.lv=120;
+    const item=grant(g,c.atStar(12).find(r=>r.fixed.kind===kind).id,3);
+    const trade=grant(g,c.atStar(12).find(r=>r.series==='acc_trade_dex').id,3);
+    m.equipmentLocks={accessory1:true};
+    const locked=m.equip.accessory1,ids=allUIDs(g);
+    equipRecommended(data,g,m);
+    assert.equal(m.equip.cloak?.uid,item.uid);
+    assert.equal(m.equip.accessory1?.uid,locked?.uid);
+    assert.ok(g.storage.gear.some(x=>x.uid===trade.uid)||m.equip.accessory2?.uid===trade.uid);
+    assert.ok(equipmentWeight(data,m).ok);
+    assert.deepEqual(allUIDs(g),ids);
+  }
+});

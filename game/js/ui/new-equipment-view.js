@@ -1,3 +1,5 @@
+import { equipmentFocusView } from './equipment-focus.js';
+import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
 import { resistancePanel } from './gear-resistances.js?v=ally-grades-1';
 import { magicMaterialLabel,revealedUniqueMaterialSites } from './magic-material-disclosure.js';
@@ -100,9 +102,12 @@ export function fixedStorageView(data,game,state,onProtect){
 }
 export function fixedCatalogView(data,game,state){
   const root=el('section',{class:'panel'}), known=new Set([...(game.catalog?.gear??[]),...game.party.flatMap(m=>Object.values(m.equip??{}).filter(Boolean).map(g=>g.id))]);
-  const draw=()=>{const all=data.fixedEquipmentCatalog.models.filter(g=>g.star===Number(state.star??1));
+  const draw=()=>{
+    const star=Number(state.star??1);
+    const filter=equipmentFocusView(data,star,state,draw);
+    const all=data.fixedEquipmentCatalog.atStar(star).filter(g=>!state.equipmentFocus||matchesDropFocus(g,state.equipmentFocus));
     render(root,row('★',select(Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)]),state.star??1,v=>{state.star=v;state.page=0;draw();},'装備の★')),
-      note(all.filter(g=>known.has(g.id)).length+' / '+all.length+' 入手済み'),
+      filter,note(all.filter(g=>known.has(g.id)).length+' / '+all.length+' 入手済み'),
       ...gearPage(draw,all,state,g=>{
         if(!known.has(g.id))return el('span',{class:'fg-unknown'},'未入手');
         const version=quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});

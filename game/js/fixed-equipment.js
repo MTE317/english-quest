@@ -3,7 +3,7 @@
 export const FIXED_EQUIPMENT_SCHEMA = 'fixed-equipment-v1';
 export const FIXED_EQUIPMENT_SOURCE = 'c6b4f3d1578f9e6d2643215659733b62d998988ed8da63ed69763684fab3f7d7';
 export const FIXED_EQUIPMENT_COUNTS = Object.freeze({
-  weapon:817, armor:162, shield:60, cloak:129, accessory:233,
+  weapon:817, armor:200, shield:60, cloak:141, accessory:239,
 });
 export const FIXED_EQUIPMENT_FILES = Object.freeze(Object.keys(FIXED_EQUIPMENT_COUNTS)
   .map(category => `fixed_equipment_v1/${category}.json`));
@@ -125,7 +125,7 @@ export function buildFixedEquipmentCatalog(packs) {
       bySeries.get(row.series).push(row);
     }
   }
-  requireCondition(byId.size===1401 && bySeries.size===179 && byStar.get(12)?.length===179,'総数/シリーズ/★12件数');
+  requireCondition(byId.size===1457 && bySeries.size===188 && byStar.get(12)?.length===188,'総数/シリーズ/★12件数');
   for(let star=1;star<=12;star++) {
     const list=byStar.get(star);
     requireCondition(list && Object.keys(FIXED_EQUIPMENT_COUNTS).every(c=>list.some(m=>m.category===c)),`★${star}: カテゴリ不足`);

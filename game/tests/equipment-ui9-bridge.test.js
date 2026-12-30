@@ -10,8 +10,8 @@ import {qualityEquipmentPage} from '../../docs/design/equipment-ui-20261229/ui2/
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fixture=()=>createUi9Fixture(data);
 const find=(game,predicate)=>game.storage.gear.find(g=>predicate(data.fixedEquipmentCatalog.get(g.id),g));
-test('all 1401 models ×4 qualities use actual fixed catalog, unique physical IDs and exact base/fixed values',()=>{
-  const game=fixture();assert.equal(game.storage.gear.length,5604);const ids=new Set();
+test('all 1457 models ×4 qualities use actual fixed catalog, unique physical IDs and exact base/fixed values',()=>{
+  const game=fixture();assert.equal(game.storage.gear.length,5828);const ids=new Set();
   for(const gear of game.storage.gear){
     const row=fixedGearView(data,gear),model=data.fixedEquipmentCatalog.get(gear.id);
     assert.equal(row.id,gear.uid);assert.equal(row.modelId,model.id);assert.equal(row.quality,gear.quality);
@@ -19,7 +19,7 @@ test('all 1401 models ×4 qualities use actual fixed catalog, unique physical ID
     assert.deepEqual(row.base,Object.fromEntries(Object.entries(model.qualityBase[gear.quality]).map(([k,v])=>[k==='scythe_spell'?'scytheSpell':k,v])));
     assert.deepEqual(row.fixed,model.fixed);assert.equal(row.locked,gear.locked===true);ids.add(row.uid);
   }
-  assert.equal(ids.size,5604);
+  assert.equal(ids.size,5828);
 });
 test('candidate filtering is real canEquip, distinguishes protected copies, uses real level and UID',()=>{
   const game=fixture(),m=game.party[0];m.lv=1;

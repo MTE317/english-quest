@@ -10,7 +10,7 @@ const c=data.fixedEquipmentCatalog;
 const gear=(m,q=0,uid=1)=>({id:m.id,quality:q,uid,equipmentSchema:FIXED_EQUIPMENT_SCHEMA,enh:99,affixes:{STR:999,EVA:999}});
 const at=(predicate)=>c.models.find(predicate);
 const main=at(m=>m.category==='weapon'&&m.fixed.hands===1&&m.fixed.dual_eligible&&m.star===12);
-test('all 5604 fixed profiles resolve without old multipliers; exact primary traits',()=>{
+test('all 5828 fixed profiles resolve without old multipliers; exact primary traits',()=>{
   for(const m of c.models)for(let q=0;q<4;q++){
     const g=gear(m,q);const slot=m.slot==='accessory'?'accessory1':m.slot==='shield'?'offhand':m.slot;
     const equip=slot==='offhand'?{weapon:gear(main,0,2),offhand:g}:{[slot]:g};
