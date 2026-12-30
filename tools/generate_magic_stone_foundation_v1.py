@@ -63,6 +63,23 @@ def outputs(root):
         rows[skill] += 'R' if direct and not spell else ('J' if '-P' in skill else 'I')
     kept.append(revision['aim'])
     effects.append(revision['aim']['id'])
+    previous_rows = dict(rows)  # immutable URL for a cached pre-redesign guard
+    # The job redesign added 35 skills after B4. These rows explicitly review
+    # their actual execution type against the 66-effect runtime projection.
+    addition = json.loads((docs.parent / 'job-skills/new-skill-stone-guards.json').read_text(encoding='utf-8'))['rows']
+    if len(addition) != 35 or set(addition) & set(rows):
+        raise ValueError('Job redesign additions must be 35 distinct new IDs')
+    encode = {v:k for k,v in decode.items()}
+    for skill, decision in addition.items():
+        template = decision['template']
+        if template not in rows or not decision.get('reason'):
+            raise ValueError(f'Unknown or undocumented guard template for {skill}')
+        codes = list(rows[template])
+        for effect, mode in decision.get('overrides', {}).items():
+            codes[effects.index(effect)] = encode[mode]
+        if '-P' in skill and any(decode[c] != 'P' for c in codes):
+            raise ValueError(f'Passive grants direct stone permission: {skill}')
+        rows[skill] = ''.join(codes)
     # The historical B4 design stays intact; the approved B5 personal-level
     # capacity table supersedes its progression-star schedule at runtime.
     master['capacity'] = [{'min_level': level, 'capacity': capacity}
@@ -74,6 +91,12 @@ def outputs(root):
             + 'export const MAGIC_STONE_MASTER = ' + json.dumps(master, ensure_ascii=False, indent=2) + ';\n',
         js / 'magic-stone-skill-guard-data.js':
             '// Generated from B-4 skill-guard.tsv + status-stones.json + stone-revision.json; NORMAL is the separate normal attack row.\n'
+            + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
+            + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
+            + 'export const GUARD_ROWS = {\n'
+            + ',\n'.join('  '+json.dumps(k)+':'+json.dumps(v) for k,v in previous_rows.items()) + '\n};\n',
+        js / 'magic-stone-skill-guard-data-v885.js':
+            '// Generated from B-4 skill-guard.tsv + status-stones.json + stone-revision.json + new-skill-stone-guards.json; NORMAL is the separate normal attack row.\n'
             + 'export const GUARD_EFFECTS = ' + json.dumps(effects, separators=(',', ':')) + ';\n'
             + 'export const GUARD_CODES = ' + json.dumps(design['modeDecode'], separators=(',', ':')) + ';\n'
             + 'export const GUARD_ROWS = {\n'
