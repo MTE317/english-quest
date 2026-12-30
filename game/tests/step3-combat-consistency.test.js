@@ -137,8 +137,12 @@ test('現行の治療専用技能は対象の有無をメニューと発動で�
     const status=skillCureStatuses(data,skill)[0].id;
     const member=target??1;
     b.allies[member].statuses[status]={turns:99};
+    if(s.id==='V2-shrine_maiden-A90')b.queue.push({side:'ally',i:member});
     assert.equal(entry(game,b,s.id).reason,'',s.id);
-    assert.equal(cast(game,b,s.id,target).blocked,undefined,s.id);
+    if(s.id==='V2-shrine_maiden-A90'){
+      setPending(b,{type:'skill',skillId:s.id,target,cure:status},{answerIndex:0});
+      assert.equal(resolvePending(data,game,b,true)?.blocked,undefined,s.id);
+    }else assert.equal(cast(game,b,s.id,target).blocked,undefined,s.id);
     assert.ok(!b.allies[member].statuses[status],s.id);
   }
   // 気合いの一喝は治療対象がなくても状態異常耐性を得られる。

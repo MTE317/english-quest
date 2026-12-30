@@ -33,6 +33,7 @@ function fixture({id,weapon='greatsword',hit=false,skill=false,maximum=false}={}
  b.queue=[...(hit?[{side:'enemy',i:0}]:[]),{side:'ally',i:0},{side:'ally',i:0}];
  assert.deepEqual(nextTurn(data,game,b),{side:'ally',i:0});
  const selected=()=>{
+  if(skill)b.rng=0; // 低命中の猛斧は命中時のダメージを比較する
   const before=b.enemies[0].hp;
   if(skill)assert.equal(actionOptions(data,game,b,0).skills.find(o=>o.skill.id===attackSkill).reason,'');
   setPending(b,skill?{type:'skill',skillId:attackSkill,target:0}:{type:'attack',target:0},{answerIndex:0});

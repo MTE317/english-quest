@@ -77,7 +77,7 @@ import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './grow
 import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction } from './monster-knowledge.js?v=observed-actions-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
-  applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
+  masterRegenAmount, applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity, finishMasterRoundEffects,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
   masterShieldRoom, receivedShieldAmount, LIFE_BARRIER, receivedMealHealing, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
@@ -525,6 +525,15 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function startRound(data, game, b) {
   b.round += 1;
+  for(const r of b.dawn??[]){
+    const m=game.party[r.target];
+    if(r.round===b.round&&m.hp===0&&game.party.some(p=>p.hp>0)){
+      m.hp=Math.max(1,Math.round(maxHp(data,m)*r.rate));
+      recordRecovery(b,'ally',r.target,m.hp);log(b,m.name+'が夜明けの祈りで復帰した');
+    }
+  }
+  delete b.dawn;
+  for(const a of b.allies)if(a.masterEffects?.transferredSong?.until<b.round)delete a.masterEffects.transferredSong;
   for(const enemy of b.enemies)if(enemy.stoneLockUntil<b.round)delete enemy.stoneLockUntil;
   if(b.allies.some(industryMachine))industryMachineRound(data,game,b);
   for(const q of b.gardenMealQueue??[]) if(q.round===b.round && canAct(game,b,q.actor))
@@ -763,6 +772,8 @@ function updateMp(data, statuses, resources, maximum, regen, side) {
 function allyTurnStart(data, game, b, i) {
   const m = game.party[i];
   const a = b.allies[i];
+  delete a.multiGuard;delete a.bloodGuard;delete a.bloodDebt;
+  if(a.stance?.skillId==='V2-samurai-A90')a.stance.values.cut=.30;
   const mx = maxHp(data, m);
   const statuses = a.statuses;
   if(statuses.taunt && tauntTarget(b,statuses.taunt)==null)delete statuses.taunt;
@@ -947,6 +958,7 @@ function healAlly(data, game, b, i, amount, overhealRate = 0, shieldActor = null
   const m = game.party[i];
   if (m.hp <= 0) return 0;
   if (has(b.allies[i], 'noheal', data)) { log(b, `${m.name}は呪いで回復できない`); return 0; }
+  if(b.allies[i].bloodDebt)amount*=.75;
   amount *= 1 + Math.max(0, bval(b.allies[i].buffs, 'receive_heal'));
   const before = m.hp;
   const maximum = battleMaxHp(data,game,b,i);
@@ -994,6 +1006,7 @@ function isMagicSkill(s) {
 /** スキルを今使えるか → 使えない理由（使えるなら ''） */
 export function skillMp(data, member, skill, { battle = null, actor = null } = {}) {
   if (skill.effect?.jump_landing) return 0;
+  const variantMp=skill.variantMp;
   skill = effectiveSkill(data, member, skill, { generation: battle ? battleCombatGeneration(data, battle) : undefined });
   const rate = data.balance.mp_rules?.skill_mp_per_lv ?? 0;
   const elements = skill.effect?.element ? [skill.effect.element] : skill.elements?.length ? skill.elements : ['none'];
@@ -1003,16 +1016,17 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
   const master = masterMpSave(data, member, skill, battle, actor);
   const sovereignMp = sovereignMagic(skill)
     ? sovereignValue(passiveRules(data,member),'magicMp')+ (actor!=null&&battle?.allies[actor]?sovereignEffects(battle.allies[actor],'sovereignMagicMp'):0):0;
+  const extraSave=expandedMpSave(battle,actor,skill);
   const reduction = Math.min(cap, battleAffix(data,member, 'MP_SAVE') / 100
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
-    + sovereignMp + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
+    + extraSave + sovereignMp + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
     + finalMpSave(data,member,skill,battle,actor)
     + horizonMpSave(data,member,skill,battle,actor)+firstLegendMpSave(data,member,skill,battle,actor));
   if(skill.id==='druid_A07'&&actor!=null&&battle?.allies[actor]?.beast)return 0;
   const weaponSkill = skill.kind === 'attack' && (skill.effect?.base ?? 'weapon') === 'weapon';
   const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon, battle??member).weapon_skill_mp_mul ?? 1 : 1;
-  const base = skill.mp * (1 + rate * (member.lv - 1));
+  const base = (variantMp??skill.mp) * (1 + rate * (member.lv - 1));
   const cost=(r, surchargeOverride=null)=>{
     const multiplier=Math.max(1-cap,(1-r)*weaponMul);
     let value=Math.ceil(base*multiplier);
@@ -1394,6 +1408,8 @@ function skillBlock(data, game, b, i, s) {
   const historical = historicalSkill(data, s);
   const equipmentReason = skillEquipmentBlock(data, m, s);
   if (equipmentReason) return equipmentReason;
+  const extraReason=expandedBlock(data,game,b,i,s);
+  if(extraReason)return extraReason;
   const cureReason = pureCureBlock(data, game, b, i, s);
   if (cureReason) return cureReason;
   const fundingReason=isMpTransfer(s) ? mpTransferFundingBlock(data, game, b, i, s) : '';
@@ -1677,6 +1693,8 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
   if (skill.effect.rules?.soul_doom && battle.enemies[action.target]?.boss) return { blocked:'ボスには死の宣告が効かない' };
   const equipped = skill.isFinal ? equippedUltimateIds(member).includes(skill.id) : member.loadout?.actions?.includes(skill.id);
   if (!equipped) return { blocked: 'スキルを装備してください' };
+  const invalid=validateChoice(data,game,battle,actor,skill,action);
+  if(invalid)return {blocked:invalid};
   const reason = skillBlock(data, game, battle, actor, skill);
   if (reason) return { blocked: reason };
   const selectedElement=skill.effect.rules?.choose_element;
@@ -1706,6 +1724,7 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
     }
     return { action: { ...action, target: targets[0], targets } };
   }
+  if(skill.effect.tgt==='all'&&action.variant==='focus')return {action:{...action,targets:[action.target,...living.filter(t=>t!==action.target)]}};
   if (skill.effect.tgt === 'all' && living.length) return { action: { ...action, target: living[0], targets: living } };
   if (living.includes(action.target)) return { action: { ...action, targets: undefined } };
   return { blocked: '生存している敵を選んでください' };
@@ -1793,7 +1812,10 @@ export function resolvePending(data, game, b, correct) {
   const act = reserved ? landingAction(b,i) ?? p.action : p.action;
   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
     : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
+  const savedCombo=act.type==='attack'?a.keepCombo:null;
   beginMasterAction(data, game, b, i, chosenSkill);
+  a.advancedAction.fullSoul=a.soul>=3;
+  if(chosenSkill?.id==='V2-hero-A01')a.advancedAction.criticalFriends=game.party.flatMap((p,k)=>p.hp>0&&p.hp<=.30*maxHp(data,p)?[k]:[]);
   if (!chosenSkill && usesSkillRefresh(data,m) && m.skillRefreshVersion>=10) beginSoulAction(b,i,null);
   const horizonActor=usesSkillRefresh(data,m)&&m.skillRefreshVersion>=11;
   const beforeParty=game.party.map(p=>p.hp);
@@ -1873,6 +1895,7 @@ export function resolvePending(data, game, b, correct) {
   }
   if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   legendFinish(data,game,b,i,chosenSkill,Boolean(a.advancedAction?.executed));
+  if(m.skillRefreshVersion>=15)finishExpanded(data,game,b,i,chosenSkill,act,correct);
   if(a.advancedAction?.executed){
     const n=f2(chosenSkill),w=design(chosenSkill)?.fav;
     const target=act.target??i,unit=b.allies[target],victim=game.party[target];
@@ -1938,6 +1961,7 @@ export function resolvePending(data, game, b, correct) {
   tickStatuses(data, b, a, m.name);
   tickAlchemyEffects(b.allies[i]);
   finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), chosenSkill ?? (act.type === 'attack' ? null : { kind: 'utility', effect: {} }));
+  if(savedCombo&&performed){a.comboStage=savedCombo.stage;a.previousWeaponSkill=savedCombo.id;}
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
   finishNature(data,game,b,i,natureContext(data,game,b,i));
@@ -2270,6 +2294,21 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const formula = seaSkillFormula(b,skill)??(industryWeakActive?{...seaC50,affinityMode:'split'}:null);
   const split = formula && formula.affinityMode !== 'legacy';
   const profile = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  let blended=false;
+  if(direct&&a.bridge&&weaponSkill(skill)&&design(skill)?.fav&&!design(skill).fixed&&!skill.effect.rules?.proxy_attack){
+    const shares=new Map(profile.basicShares??profile.elementShares??profile.elements.map(el=>[el,1/profile.elements.length]));
+    for(const [el,v]of shares)shares.set(el,v*.7);
+    shares.set(a.bridge,(shares.get(a.bridge)??0)+.30);
+    Object.assign(profile,{elements:[...shares.keys()],elementShares:shares,basicShares:shares});
+  }
+  if(['V2-alchemist-A03','V2-alchemist-A04'].includes(j)&&!a.industryReplace&&profile.elements.length===2&&perk(data,m,'alchemist')){
+    const [x,y]=[...profile.elements].sort((l,r)=>elementMul(data,enemy,l)-elementMul(data,enemy,r));
+    const low=elementMul(data,enemy,x),high=elementMul(data,enemy,y);
+    if(low>0&&low<1&&high>=1){
+      profile.elementShares=new Map([[x,.35],[y,.65]]);
+      blended=y;
+    }
+  }
   const { weapon, wt, base, kind, elements: els, elementShares, basicShares, imbued, seaShared } = profile;
   const stoneRoot=split?magicStoneDirectRoot(b,m,i,skill,{primary:stonePrimary,reaction,selectedNormal}):null;
   const stonePlan=stoneRoot?stoneAttackPlan(data,m,a,skill,profile,stoneRoot,{offhand}):null;
@@ -2340,6 +2379,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const soul=soulOutgoingBonus(b,i,e,skill,els,key=>ruleNumber(data,m,key));
   const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els,null,{reaction});
   pm += masterBonus+tactics.damage+soul.bonus+industry.bonus+industryPartyDamage(b,i,e);
+  if(['V2-alchemist-A03','V2-alchemist-A04'].includes(j)&&!a.industryReplace&&perk(data,m,'alchemist'))pm+=.30;
   if(b.horizonActionActor===i||skill?.effect?.rules?.horizon_pet_strike)pm+=horizonAttackBonus(data,game,b,i,e,skill,base);
   if(seaDirect){
     if(b.round<=1)pm+=ruleNumber(data,m,'sea_opening_damage');
@@ -2439,7 +2479,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce);
   const df = defense * statModifier(data, bval(enemy.buffs ?? {}, kind === 'phys' ? 'def' : 'res'),
     enemyStatDebuff(data, enemy, kind === 'phys' ? 'def' : 'res'), enemy.boss);
-  const rate = el => elementMul(data, enemy, el);
+  const rate = el => {
+    const v=elementMul(data,enemy,el);
+    return el===blended&&v>1?1+(v-1)/2:v;
+  };
   let em = split ? affinityAverage(resolvedEls, rate, resolvedShares) : attackElementMultiplier(els, rate, skill);
   if (!split) {
     if(directMagic(skill) && em>1 && els.some(el=>['wind','earth','water'].includes(el)))
@@ -2449,10 +2492,28 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     if (base === 'weapon' && em > 1) em *= traits.weak_damage_mul ?? 1;
     if (em > 1) em *= 1 + Math.min(0.6, battleAffix(data,m, 'WEAK_DMG') / 100);
   }
+  let firstPierce=0,firstPhysical=0;
+  if(direct&&!offhand&&!skill?.effect.secondStrike){
+    if(enemy.hexPierce?.until>=b.round&&enemy.hexPierce.owner!==i){
+      firstPierce+=.15;
+      delete enemy.hexPierce;
+    }
+    if(skill?.kind==='attack'&&base!=='mag'&&!['all','random'].includes(skill.effect.tgt)){
+      if(enemy.passPierce?.until>=b.round&&enemy.passPierce.owner!==i){
+        firstPhysical+=.15;
+        delete enemy.passPierce;
+      }
+      if(a.witness?.until>=b.round&&a.witness.except!==e){
+        firstPhysical+=perk(data,m,'executioner');
+        delete a.witness;
+      }
+    }
+  }
   const partFactor = (el, physical, stone = false) => {
     const raw = rate(el), weak = raw >= 1.5;
     const defenseKind = physical ? 'def' : 'res';
-    const penetration=physical?pierce:magicalPierce;
+    const extra=hitIndex===1?firstPierce+(physical?firstPhysical:0):0;
+    const penetration=Math.min(.9,(physical?pierce:magicalPierce)+extra);
     const partDf = enemy[defenseKind] * (1-(stone?stonePenetration(stoneRoot,physical,penetration):penetration))
       * statModifier(data, bval(enemy.buffs ?? {}, defenseKind), enemyStatDebuff(data, enemy, defenseKind), enemy.boss);
     const floorResist = skill?.effect.noresist && raw > 0 ? Math.max(1, raw) : raw;
@@ -2483,8 +2544,12 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const fixedStrike = base === 'weapon' && !qigong ? wdef?.fixedTraits : null;
   const critBase = st.crit + (fixedStrike?.crit_bonus_pp ?? 0) / 100 + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?0:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+  const combinedAccuracy = ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)+alchemyEffect(a,'hit') + (usesFixedEquipment(m)?0:modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+  const passiveHit=ruleNumber(data,m,'f2Hit')+(wt?.id==='gun'?ruleNumber(data,m,'f2GunHit'):0)
+    +industry.accuracy+legendValue(data,m,'accuracy')+(mods.accuracy??0)
+    +(wt?.id==='gun'&&masterTags(skill).includes('gunshot')?ruleNumber(data,m,'tactics_gun_accuracy'):0);
+  const accuracyBase=combinedAccuracy-(m.skillRefreshVersion>=15?Math.max(0,passiveHit-.20):0);
   const aim = stoneAccuracy(stoneRoot,base,kind);
   const accuracyCap = base==='weapon' && !qigong ? staged?.accuracyCap ?? 1 : 1;
   // Preserve the no-roll path (and RNG sequence) when Aim cannot affect a guaranteed hit.
@@ -2494,12 +2559,18 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   let total = 0, unstonedTotal = 0;
   let crits = 0;
   let misses = 0;
-  const hitRate = usesFixedEquipment(m)
-    ? weaponAccuracy(enemy, kind==='phys' && blind, fixedStrike?.hit_pp ?? 0, accuracy + analyzed + aim - refreshPenalty)
-    : null;
+
   const spread = fixedStrike?.variance_pct;
   const stagecraftBuild=m.skillRefreshVersion>=12&&!reaction&&directStagecraftAttack(skill)?passiveRules(data,m):[];
+  let hitIndex=0;
   for (const h of hits) {
+    const points=skill?.effect.hitPoints?.[hitIndex]??0;
+    let accuracy=accuracyBase+points/100;
+    if(hitIndex++===0&&direct&&weaponSkill(skill)&&skill.effect.tgt!=='all'&&enemy.stepSignal?.round===b.round&&enemy.stepSignal.owner!==i){
+      accuracy+=enemy.stepSignal.points/100;
+      delete enemy.stepSignal;
+    }
+    const hitRate=usesFixedEquipment(m)?weaponAccuracy(enemy,kind==='phys'&&blind,fixedStrike?.hit_pp??0,accuracy+analyzed+aim-refreshPenalty):null;
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
     const hit = j==='V2-gambler-A01'&&a.f2LostBet&&!blind?true:
@@ -2751,6 +2822,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const tacticsBefore = Object.values(a.masterEffects??{}).some(e=>e.tacticsExploit||e.tacticsStatusCrit)
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
+    if(m.skillRefreshVersion>=15)afterExpandedAttack(data,game,b,i,skill,primaryHits,selectedNormal);
     resolveStoneProc(data,game,b,i,skill);
     // Resolve at most one extra V4 ailment across this action's primary hits,
     // before any follow-up attacks. Natural attacks transformed into a proxy
@@ -2869,13 +2941,31 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   if (weaponSkill(skill) && a.advancedAction?.executed) a.advancedAction.weaponTargets=targets;
   if (a.advancedAction?.executed) prepareDuelAttack(game, b, i, targets);
   for (const e of targets) {
-    const r = attackDamage(data, game, b, i, e, skill, cm, { actionBonus, selectedNormal, stonePrimary:true });
+    let strike=skill,scale=cm;
+    if(skill?.effect.rules?.focus!=null)scale*=e===skill.effect.rules.focus?2.1/1.65:1.2/1.65;
+    if(skill?.id==='V2-spellblade-A90')strike={...skill,effect:{...skill.effect,m:skill.effect.m/2,hitPoints:[0]}};
+    if(skill?.id==='V2-monk-A06'&&a.f2Weapon&&a.f2Weapon!==skill.id&&a.lastWeaponTarget!==e)
+      strike={...skill,effect:{...skill.effect,hitPoints:[(skill.effect.hitPoints?.[0]??0)+10]}};
+    const r = attackDamage(data, game, b, i, e, strike, scale, { actionBonus, selectedNormal, stonePrimary:true });
     const before = b.enemies[e].hp;
     const primaryDamage = Math.round(r.damage * (allMul ?? 1));
     const preserved = hitEnemy(data, game, b, i, e, primaryDamage, {
       ...r, prefix: describeHit(r), primaryAction: true,
       preserveStatus: b.voluntaryActor === i ? skill?.effect.rules?.preserveStatus : undefined,
     });
+    if(skill?.id==='V2-spellblade-A90'){
+      delete a.weaponEnchant;delete a.imbue;
+      if(b.enemies[e].hp>0){
+        const next={...strike,effect:{...strike.effect,hitPoints:[10],secondStrike:true}};
+        const second=attackDamage(data,game,b,i,e,next,cm,{actionBonus});
+        hitEnemy(data,game,b,i,e,second.damage,{...second,prefix:describeHit(second),primaryAction:true});
+      }
+    }
+    if(skill?.id==='V2-gladiator-A90'&&secondaryTarget!=null&&b.enemies[secondaryTarget]?.hp>0){
+      const sub={...skill,effect:{...skill.effect,tags:['followup'],m:.8}};
+      const other=attackDamage(data,game,b,i,secondaryTarget,sub,cm,{reaction:true});
+      hitEnemy(data,game,b,i,secondaryTarget,other.damage,{...other,prefix:'横薙ぎ返しの追撃',allowKillEffects:false});
+    }
     const dealt = Math.max(0, before - b.enemies[e].hp);
     const code=f2(skill);
     if(dealt>0){
@@ -3388,6 +3478,7 @@ function horizonContext(data,game,b){
   return {
     log:message=>log(b,message),
     recovery:(actor,skill,power,cm)=>Math.max(0,Math.round(scaledDirectHealing(data,game,b,actor,skill,power,cm))),
+    forecastSkill:(actor,id,source)=>effectiveSkill(data,game.party[actor],data.skills.get(id),{level:game.party[actor].skillLevels?.[source]??1}),
     snapshot:(actor,skill,type,power,cm)=>{
       const member=game.party[actor],st=battleStats(data,game,b,actor),rule=data.basicJobRules.protection;
       const guide=b.allies[actor].horizonGuide;
@@ -3506,7 +3597,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     log(b,'有効な対象がいない');return;
   }
   const boost = action.boost ? skillMpBoost(data, game, b, i, s) : null;
-  const spentMp = skillMp(data, m, s, { battle: b, actor: i }) + (boost?.mp ?? 0);
+  const spentMp = choiceCost(data,game,b,i,s,action) + (boost?.mp ?? 0);
   if (m.mp < spentMp) { log(b, '追加分のMPが足りない'); return; }
   const garden=gardenRule(s), stagecraft=stagecraftRule(s);
   const stagedTargetBlock=stagecraftTargetBlock(b,i,s,target,game.party[target]?.hp>0&&!isPetrified(b,target));
@@ -3523,6 +3614,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   a.advancedAction.skillId=s.id;
   if (a.advancedAction.paidHp > 0) log(b, `${m.name}はHPを${a.advancedAction.paidHp}支払った`);
   m.mp -= spentMp;
+  if(a.advancedAction.paidHp>0&&perk(data,m,'dark_knight'))a.bloodGuard=a.bloodDebt=true;
   // プレビューや行動不能では初回の軽減を消費しない。
   if (matchesTag(s,'tactics_order')) a.firstOrderUsed=true;
   const industryAfterPay=m.mp;
@@ -3540,11 +3632,14 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (s.isFinal && !s.effect.jump_landing) { m.ultimateGauge = 0; if (ultimateRules(data).once_per_battle) a.once.push(s.id); }
   if (s.effect.once) a.once.push(s.id);
   log(b, `${m.name}の${s.name}！`);
+  s=expandAttack(data,game,b,i,s,action,correct);
+  if(runExpandedSupport(data,game,b,i,s,action,cm))return;
   s=supportSkillPower(data,game,b,i,s,action);
   s=arcanaSkillPower(data,game,b,i,s,action,spentMp);
   if (s.id === 'necromancer_U01') s = { ...s, effect: { ...s.effect, m: 1.8 + (a.advancedAction.soulSpent ?? 0) * .25 } };
   s=transformIndustry(a,s,action);
-  if(sovereignMagic(s)&&usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15){
+  if(s.id==='V2-sage-A90')delete a.sovereignLastMagic;
+  if(s.id!=='V2-sage-A90'&&sovereignMagic(s)&&usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15){
     const cast=sovereignMagicAction(a,s),r=sovereignRule(s),p=passiveRules(data,m);
     const mixed=cast.elements.length>=2&&cast.elements.length<=5;
     // 定理は今回の合成で新しい属性を加えた場合のみ。傾倒は固定複合にも適用。
@@ -3599,6 +3694,10 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     const result=stagecraftRoll(stagecraft.gamble,{luck,added:stagecraftValue(ps,'gambleChance'),
       failureDamage:stagecraftValue(ps,'failureDamage'),insurance:a.stagecraftInsurance?.floor??0,roll:p=>chance(b,p)});
     if(!result.won)delete a.stagecraftInsurance;
+    if(action.variant==='double'&&correct&&m.mp>=6){
+      if(result.won)result.multiplier*=perk(data,m,'gambler');
+      else m.mp-=6;
+    }
     a.advancedAction.stagecraftOutcome=result;
     s={...s,effect:{...s.effect,m:s.effect.m*result.multiplier}};
     log(b,`${m.name}の${result.won?'勝負成功':'勝負失敗'}！`);
@@ -3949,6 +4048,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns,f2:no},cm,true),
     roll:(j,rate)=>chance(b,enemyStatusChance(data,b.enemies[j],b.round,'statdown',rate*cm)),
   });
+  if(action.variant==='divide'&&a.masterEffects.gardenMealPrep)Object.assign(a.masterEffects.gardenMealPrep,{divided:true,rate:.8*cm});
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
   consumeTacticsHeal(b,i,s);
   runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,industryAfterPay);
@@ -4130,6 +4230,7 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
   if (rules.cleanse_buffs && (!rules.cleanse_buffs.requires_damage || result.landed && result.damage > 0)) {
     const n = masterCleanseEnemy(enemy, rules.cleanse_buffs.count);
     if(n&&f2(skill)==='V2-pirate-A07')b.allies[actor].f2Boost=true;
+    if(!n&&f2(skill)==='V2-pirate-A07'&&b.round===1&&result.landed)enemy.flagOpening={owner:actor,until:b.round+1};
     if(n&&f2(skill)==='V2-paladin-A04'&&b.allies[actor].masterEffects.blessing?.shield)healAlly(data,game,b,actor,maxHp(data,game.party[actor])*.05);
     if (n) log(b, `${enemy.name}の強化を解除した`);
   }
@@ -4161,7 +4262,10 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
   const n=f2(skill),who=b.allies[actor];
   if(n==='V2-pirate-A05'&&b.round<=1)after={...after,rate:1};
   if(n==='V2-knight-A07'&&who.masterCover)after={...after,rate:after.rate+.10};
-  if(n==='V2-monk-A06'&&who.f2Weapon&&who.f2Weapon!==skill.id)after={...after,debuff:{...after.debuff,spd:.10}};
+  if(n==='V2-monk-A06'&&who.f2Weapon&&who.f2Weapon!==skill.id&&who.lastWeaponTarget===target)after={...after,debuff:{...after.debuff,spd:.10}};
+  if(after&&enemy.flagOpening?.until>=b.round&&enemy.flagOpening.owner!==actor){
+    after={...after,rate:Math.min(1,after.rate+.10)};delete enemy.flagOpening;
+  }
   if (after && chance(b, enemyStatusChance(data, enemy, b.round, 'statdown', after.rate * cm))) {
     if(n==='V2-dark_knight-A07')healAlly(data,game,b,actor,maxHp(data,game.party[actor])*.05);
     for (const [key, value] of Object.entries(after.debuff ?? {})) {
@@ -4357,13 +4461,20 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   }
   if (rules.song_end?.heal) {
     const owned = b.allies.flatMap((_, t) => ownedSongs(b, actor, t)).sort(([, a], [, c]) => a.grantedClock - c.grantedClock);
-    const songId = owned[0]?.[1].skillId;
+    const songId = action.songId??owned[0]?.[1].skillId;
+    const song=owned.find(([,v])=>v.skillId===songId)?.[1];
     if (songId) {
       for (const unit of b.allies) for (const [key, applied] of Object.entries(unit.masterEffects ?? {})) {
         if (applied.song && applied.source === actor && applied.skillId === songId) delete unit.masterEffects[key];
       }
-      const amount = scaledDirectHealing(data, game, b, actor, skill, rules.song_end.heal, cm);
-      for (const t of living) basicJobHealing(data, game, b, actor, t, amount);
+      ally.advancedAction.endedSong=songId;
+      if(action.variant==='transfer'){
+        const values=Object.fromEntries(Object.entries(song.values).map(([k,v])=>[k,1.5*v]));
+        grantMasterEffect(b,target,'transferredSong',{source:actor,remaining:1,values,until:b.round+1,highestOnly:true});
+      }else{
+        const amount=scaledDirectHealing(data, game, b, actor, skill, rules.song_end.heal, cm);
+        for(const t of living)basicJobHealing(data,game,b,actor,t,amount);
+      }
       applySongFinale(data, game, b, actor, (t, hp) => healAlly(data, game, b, t, hp));
     }
   } else if (rules.song_end) for (const t of living) {
@@ -4374,7 +4485,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   }
   applyTacticalRules(data, game, b, actor, skill, target, cm, action, battleStats(data, game, b, actor));
   applySpecialistRules(data,game,b,actor,skill,target,cm);
-  applyPursuitJumpRules(data,game,b,actor,skill,target,cm);
+  applyPursuitJumpRules(data,game,b,actor,skill,target,cm,action);
   applyFirearmSeaArcaneRules(data,game,b,actor,skill,cm,living);
   applyArcaneSkillRules(data,game,b,actor,skill,target,cm,action,living);
   applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,living);
@@ -5020,13 +5131,15 @@ function finishEnemyTurn(enemy, data, b) {
   }
 }
 
-function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false}={},tickRound=true){
+function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false,attack=false}={},tickRound=true){
   const enemy=b.enemies[index];
   let room=enemy.gardenDotRoom??Math.max(1,Math.round(enemy.maxHp*f(data,'dot_tick_cap')));
   if(tickRound) delete enemy.gardenDotRoom;
   if(tickRound) for(const [source,mark] of Object.entries(enemy.gardenMarks??{})) {
     const actor=Number(source);
-    if(enemy.hp>0 && game.party[actor]?.hp>0) {
+    if(mark.branch&&performed&&!attack&&enemy.hp>0&&game.party[actor]?.hp>0)
+      enemy.hexPierce={owner:actor,until:b.round+1};
+    if((!mark.branch||attack)&&enemy.hp>0 && game.party[actor]?.hp>0) {
       const res=enemy.res*statModifier(data,bval(enemy.buffs??{},'res'),enemyStatDebuff(data,enemy,'res'),enemy.boss);
       const amount=Math.min(room,Math.max(0,Math.round(mark.amount*elementMul(data,enemy,'dark')*defenseFactor(res))));
       if(amount) hitEnemy(data,game,b,actor,index,amount,{prefix:'苦呪印が発動！',elements:['dark'],allowKillEffects:false});
@@ -5152,7 +5265,7 @@ function industryMachineRound(data,game,b){
     hitEnemy(data,game,b,i,target,hit.damage,{...hit,prefix:'機械の自動攻撃！',allowKillEffects:false});
   }
 }
-function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
+function absorbCompanionGuard(data,game,b,target,damage,{magic=false,e,element}={}){
   const reactions=playerReactions(b), options=[];
   if(reactions&&(!(damage>0)||b.playerCoverActionClock===(b.enemyActionClock??0)))return damage;
   for(let owner=0;owner<game.party.length;owner++){
@@ -5183,6 +5296,15 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
   const chosen=options.sort((a,c)=>(reactions?Number(a.automatic)-Number(c.automatic):0)||c.guard.placedClock-a.guard.placedClock||c.owner-a.owner)[0];
   if(reactions)recordPlayerCover(b,chosen.owner,chosen.automatic);
   if(chosen.unit.horizon){
+    if(chosen.guard.relay){
+      if(chosen.guard.usedClock!=null){
+        delete chosen.unit.guard;
+        damageAlly(data,game,b,chosen.owner,damage,'相棒と交代！ '+game.party[chosen.owner].name+'に',
+          {side:'enemy',i:e,direct:true,element:element??'none',magic});
+        return 0;
+      }
+      chosen.guard.usedClock=b.enemyActionClock;
+    }
     const reduction=Math.min(.70,ruleNumber(data,game.party[chosen.owner],'horizon_pet_guard_cut'));
     const covered=Math.min(damage,Math.floor(chosen.unit.hp/(1-reduction)));
     chosen.unit.hp-=Math.max(1,Math.round(covered*(1-reduction)));
@@ -5274,7 +5396,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   enemy.maxMp ??= enemyMpCapacity(enemy.lv, enemy.boss);
   enemy.mp ??= enemy.maxMp;
   // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
-  let dotRoom = roundEffects.dotRoom ?? Math.max(1, Math.round(enemy.maxHp * f(data, 'dot_tick_cap')));
+  let dotRoom=roundEffects.dotRoom??(enemy.stepDotRound===b.round?enemy.stepDotRoom:Math.max(1,Math.round(enemy.maxHp*f(data,'dot_tick_cap'))));
   const gardenMarkPresent=Object.keys(enemy.gardenMarks??{}).length>0;
   if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom;
   for (const [id, state] of Object.entries(enemy.statuses)) {
@@ -5301,6 +5423,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
   }
   roundEffects.dotRoom = dotRoom;
+  enemy.stepDotRoom=dotRoom;enemy.stepDotRound=b.round;
   if (first) updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0, 'enemy');
   if (first && enemy.regen && enemy.hp > 0 && !enemy.statuses.petrify && !has(enemy, 'noheal', data)) {
     const before = enemy.hp;
@@ -5599,6 +5722,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const target = game.party[t];
     if (target.hp <= 0) continue;
     const ta = b.allies[t];
+    const extraCut=incomingExpansion(b,t,e,skill?.displayHits);
     const ts = battleStats(data, game, b, t);
     if(reactions)prepareReactionRound(b,ta);
     else if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
@@ -5629,7 +5753,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         }
         // 回避反撃は敵の行動ごとの反応。初撃・技能準備・追撃・吸収・MP回復を呼び出さない。
         const r = attackDamage(data, game, b, t, e, null,
-          (skillCounter || f(data, 'evade_counter_power')) * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
+          counterScale(data,game,b,t,e)*(skillCounter || f(data, 'evade_counter_power')) * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
         hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の回避反撃！${describeHit(r)}`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
       }
       });
@@ -5662,7 +5786,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         + (typeMagic?legendValue(data,target,'magicCut'):0);
       const sovereignCut=typeMagic||!usesSkillRefresh(data,target)||target.skillRefreshVersion<15?0:sovereignEffects(ta,'sovereignPhysicalCut')+
         Math.max(0,...game.party.map((f,j)=>f.hp>0&&!isPetrified(b,j)?sovereignMax(passiveRules(data,f),'partyPhysicalCut'):0));
-      return sovereignCut+bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
+      return extraCut+sovereignCut+bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
         + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
         + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key))
@@ -5708,7 +5832,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
     if(t!==original&&Object.values(ta.masterEffects).some(v=>v.f2==='V2-knight-A05'))dmg*=.95;
     if(ta.tacticsTarget?.target===e&&Object.values(ta.masterEffects).some(v=>v.f2==='V2-gladiator-A06'))dmg*=.85;
-    const remaining=coverEligible&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic}) : dmg;
+    const remaining=coverEligible&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic,e,element:attackElement}) : dmg;
     if(remaining>0){
       let parts;
       if(shieldParts?.length){
@@ -5723,6 +5847,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         {side:'enemy',i:e,direct:true,element:attackElement??'none',magic,parts,...(skill?.displayHits ? {displayHits:skill.displayHits} : {})});
     }
     if (target.hp < beforeHp) {
+      (ta.hurtBy??={})[e]=b.round;
       noteDuelHit(game, b, t, e);
       const amount=ruleNumber(data,target,'hit_weapon_next');
       if(amount>0)ta.hitWeaponNext=amount;
@@ -5790,7 +5915,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         }
         const bonus=ta.stance?.mode==='guard'?ruleNumber(data,target,'guard_counter_bonus'):0;
         const skill = { id: 'reaction', kind: 'attack', elements: counterStance.element ? [counterStance.element] : [],
-          effect: { master: true, base: 'weapon', m: counterStance.m*(1+bonus)*(f2(data.skills.get(counterStance.skillId))==='V2-samurai-A05'&&ta.stance?.mode==='guard'?1.3:1)*(counterStance.f2Sword&&!['sword','katana'].includes(gearDef(data,target.equip.weapon)?.kind)?.9:1), element: counterStance.element, hits: [1], tags: ['reaction'] } };
+          effect: { master: true, base: 'weapon', m: counterScale(data,game,b,t,e)*counterStance.m*(1+bonus)*(f2(data.skills.get(counterStance.skillId))==='V2-samurai-A05'&&ta.stance?.mode==='guard'?1.3:1)*(counterStance.f2Sword&&!['sword','katana'].includes(gearDef(data,target.equip.weapon)?.kind)?.9:1), element: counterStance.element, hits: [1], tags: ['reaction'] } };
         const result = attackDamage(data, game, b, t, e, skill, 1,{reaction:Boolean(reactions)});
         hitEnemy(data, game, b, t, e, result.damage, { ...result, prefix: `${target.name}の反撃！`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
         if(reactions&&counterStance.once) { ta.masterCounterUsed = true; delete ta.masterCounter; }
@@ -5807,7 +5932,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         ta.counterCount += 1;
         ta.counteredEnemyClock=b.enemyActionClock;
       }
-      const r = attackDamage(data, game, b, t, e, null, f(data, 'counter_power') * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
+      const r = attackDamage(data, game, b, t, e, null, counterScale(data,game,b,t,e)*f(data, 'counter_power') * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
       hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の反撃！${describeHit(r)}`, ...(reactions?{allowKillEffects:false,playerReaction:true}:{}) });
     }
     });
@@ -5829,7 +5954,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   for (const ally of b.allies) for (const [key,effect] of Object.entries(ally.masterEffects ?? {}))
     if (effect.consumeDirect && effect.consumedClock === b.enemyActionClock) delete ally.masterEffects[key];
   finishReadGuards(b);
-  finish({performed:true,magic:actionMagic,physical:!actionMagic,physicalAttack:!actionMagic});
+  finish({performed:true,magic:actionMagic,physical:!actionMagic,physicalAttack:!actionMagic,attack:true});
 }
 
 // ---------------- 戦闘のあと ----------------
@@ -5950,3 +6075,378 @@ export function battleRewards(data, game, b, {
 
 
 
+
+
+// Choices are derived again at execution time, before spending any resources.
+const perk=(data,m,job)=>{
+  const id='V2-'+job+'-P90';
+  return m?.loadout?.passives?.includes(id)?passiveRules(data,m).find(r=>r.skill.id===id)?.expansion??0:0;
+};
+const hasReservation=(b,t)=>b.allies[t].jump||b.allies[t].landingReady||
+  b.horizonForecasts?.some(r=>r.actor===t||r.target===t)||b.dawn?.some(r=>r.owner===t);
+const canReceive=(g,b,t)=>g.party[t]?.hp>0&&!isPetrified(b,t);
+const transferable=new Set(['V2-bard-A02','V2-bard-A10','V2-bard-A12']);
+const pendingAlly=(b,t)=>b.queue.some(u=>u.side==='ally'&&u.i===t);
+const volleyCost=(data,m,unit)=>Math.ceil(unit.maxHp*.25*(1-ruleNumber(data,m,'industry_machine_cost')));
+function poisonAdvance(data,g,b,e,rate){
+  const x=b.enemies[e],state=x?.statuses.poison;
+  if(!state||x.hp<=0||x.statuses.toxic||!(state.turns>0))return 0;
+  const cap=Math.max(1,Math.round(x.maxHp*f(data,'dot_tick_cap')));
+  const room=x.stepDotRound===b.round?x.stepDotRoom:cap;
+  return Math.min(x.hp,room,Math.round(x.maxHp*statusValueFor(data,'poison','enemy')*(x.boss?f(data,'boss_dot_mul'):1)*enemyDotPotency(data,g,state)*rate));
+}
+function expandedMpSave(b,i,s){
+  const a=b?.allies[i];if(!a||s.isFinal)return 0;
+  let rate=0;
+  if(a.shadowSave&&['V2-ninja-A04','V2-ninja-A05'].includes(s.id))rate+=a.shadowSave;
+  if(a.healSave&&s.kind==='heal'&&s.id!=='V2-white_mage-A90'&&s.effect.tgt!=='all')rate+=.2;
+  if(a.nextSong&&songSkill(s)&&s.id!==a.nextSong.id&&!b.allies.some(x=>x.masterEffects?.[s.id]?.source===i))rate+=a.nextSong.rate;
+  if(b.spoils?.until>=b.round&&b.spoils.owner!==i&&s.kind==='attack')rate+=b.spoils.rate;
+  return rate;
+}
+function expandedBlock(data,g,b,i,s){
+  const a=b.allies[i],m=g.party[i];
+  switch(s.id){
+    case 'V2-berserker-A90':return a.anger>=2?'':'怒気が2段階必要です';
+    case 'V2-samurai-A90':return a.stance?.mode==='attack'?'':'攻めの構えが必要です';
+    case 'V2-gladiator-A90':return b.enemies[a.tacticsTarget?.target]?.hp>0?'':'生存している敵を指名してください';
+    case 'V2-spellblade-A90':return allySeaEnchant(a)?'':'武器に紋が必要です';
+    case 'V2-puppeteer-A90':return a.puppet?.stance==='attack'&&a.puppet.hp>Math.ceil(a.puppet.maxHp*.25)?'':'攻撃型の人形と耐久が必要です';
+    case 'V2-machinist-A90':return industryMachine(a)&&a.machine.hp>volleyCost(data,m,a.machine)?'':'作業機と耐久が必要です';
+    case 'V2-demon_lord-A90':return a.echoMp>0?'':'直前にMPを払う攻撃魔法が必要です';
+    case 'V2-sword_saint-A90':return a.legendChain?.count>=2?'':'同じ武器技を2回以上続けてください';
+    case 'V2-sage-A90':if(!a.bridgeElement)return '六元素の基礎か転じる術の直後に使用できます';break;
+    case 'V2-strategist-A90':if(b.swappedRound===b.round)return 'この巡は交換済みです';break;
+  }
+  if(design(s)?.extra&&expandedChoices(data,g,b,i,s)?.length===0)return '条件を満たす対象がいません';
+  return '';
+}
+export function expandedChoices(data,g,b,i,s){
+  if(!s?.f2Plan)return null;
+  const a=b.allies[i],m=g.party[i],id=s.id,rule=s.effect.rules??{};
+  const max=(s.level??1)===1+s.effect.levels.length;
+  const opts=[],option=(label,fields={},complete=false)=>opts.push({label,fields,complete});
+  const normal=()=>option('通常');
+  const allies=g.party.flatMap((_,t)=>canReceive(g,b,t)?[t]:[]);
+  const foes=livingEnemies(b),name=t=>g.party[t].name,enemy=t=>b.enemies[t].name+'（'+(t+1)+'）';
+  const pair=(list,fn)=>{for(const t of list)for(const u of list)if(t!==u)fn(t,u);};
+  const ready=allies.filter(t=>pendingAlly(b,t));
+  switch(id){
+    case 'V2-white_mage-A90':case 'V2-dancer-A90':
+      pair(allies,(target,secondaryTarget)=>option(name(target)+(s.kind==='heal'?' 60% ／ ':' 防御 ／ ')+name(secondaryTarget)+(s.kind==='heal'?' 40%':' 力'),{target,secondaryTarget},true));break;
+    case 'V2-strategist-A90':
+      pair(ready.filter(t=>t!==i&&!hasReservation(b,t)),(target,secondaryTarget)=>{
+        if(target<secondaryTarget)option(name(target)+' ⇄ '+name(secondaryTarget),{target,secondaryTarget},true);
+      });break;
+    case 'V2-onmyoji-A90':
+      pair(foes,(target,secondaryTarget)=>option(enemy(target)+' 封印 ／ '+enemy(secondaryTarget)+' 沈黙',{target,secondaryTarget},true));break;
+    case 'V2-shrine_maiden-A90':{
+      const cures=ready.flatMap(t=>['sleep','paralysis','confusion'].filter(k=>aStatus(t,k)).map(k=>({t,k})));
+      function aStatus(t,k){return b.allies[t].statuses[k];}
+      const title=({t,k})=>name(t)+' '+data.statusEffects.get(k).name+'解除（残り'+(Object.keys(b.allies[t].statuses).filter(x=>x!==k).map(x=>data.statusEffects.get(x)?.name).join('・')||'なし')+'）';
+      for(const x of cures){
+        option(title(x),{target:x.t,cure:x.k},true);
+        for(const y of cures)if(y.t>x.t)option(title(x)+' ／ '+title(y),{target:x.t,cure:x.k,secondaryTarget:y.t,cure2:y.k},true);
+      }break;
+    }
+    case 'V2-druid-A90':
+      for(const target of allies)for(const [seed,v] of Object.entries(b.allies[target].masterEffects)){
+        if(v.regen&&v.source===i&&v.remaining>0){
+          const count=Math.min(2,v.remaining),amount=masterRegenAmount(data,g,b,target,v)*count;
+          const heal=has(b.allies[target],'noheal',data)?0:Math.min(battleMaxHp(data,g,b,target)-g.party[target].hp,Math.round(amount));
+          option(name(target)+' '+(data.skills.get(v.skillId??seed)?.name??'継続回復')+' HP＋'+heal+'／残り'+(v.remaining-count)+'回',{target,seed},true);
+        }
+      }break;
+    case 'V2-apothecary-A90':
+      for(const target of foes){
+        const dmg=poisonAdvance(data,g,b,target,rule.expansion);
+        if(dmg>0)option(enemy(target)+' 毒 '+dmg,{target},true);
+      }break;
+    case 'V2-saint-A90':
+      for(const [target,p] of g.party.entries())if(p.hp===0&&!b.dawn?.some(r=>r.target===target||r.owner===i))option(p.name+' 次巡に蘇生',{target},true);break;
+    case 'V2-gladiator-A90':{
+      const target=a.tacticsTarget?.target;
+      if(!foes.includes(target))return [];
+      option(enemy(target)+'のみ',{target},true);
+      for(const t of foes)if(t!==target&&a.hurtBy?.[t]===b.round-1)option(enemy(target)+' → '+enemy(t),{target,secondaryTarget:t},true);
+      break;
+    }
+    case 'V2-sage-A90':
+      for(const secondaryTarget of allies)if(secondaryTarget!==i&&!b.allies[secondaryTarget].bridge)
+        option(name(secondaryTarget)+' に'+data.elements.get(a.bridgeElement)?.name+'を渡す',{secondaryTarget});
+      break;
+    case 'V2-warrior-A01':
+      if(!max)return null;
+      option('通常 1.80倍・命中±0');
+      option('強振 2.10倍・命中−12pt',{variant:'heavy'});break;
+    case 'V2-warrior-A07':
+      if(!foes.some(t=>enemyStatDebuff(data,b.enemies[t],'def')>0))return null;
+      option('自分で貫通');option('防御低下中の敵への貫通15ptを仲間へ',{variant:'pass'});break;
+    case 'V2-dark_knight-A02':
+      if(!a.hpPaidLast)return null;
+      normal();option('回収優先・吸収50%',{variant:'drain'});break;
+    case 'V2-dragoon-A02':
+      if(!max)return null;
+      option('通常着地 3.60倍');option('合図待ち 3.15〜3.75倍',{variant:'signal'});break;
+    case 'V2-black_mage-A04':
+      if(foes.length!==2)return null;
+      option('均等に攻撃');
+      for(const target of foes)option(enemy(target)+'に集中',{variant:'focus',target},true);
+      break;
+    case 'V2-bard-A09':{
+      const songs=new Set(b.allies.flatMap((_,t)=>ownedSongs(b,i,t).map(([,v])=>v.skillId)));
+      for(const songId of songs){
+        const song=data.skills.get(songId)?.name;
+        option(song+'を終えて全体回復',{songId,target:i},true);
+        if(max&&transferable.has(songId))for(const target of allies)if(target!==i)option(song+' → '+name(target),{songId,variant:'transfer',target},true);
+      }break;
+    }
+    case 'V2-hexer-A01':normal();option('分岐型・攻撃に反動／支援に貫通',{variant:'branch'});break;
+    case 'V2-beastmaster-A05':normal();option('相棒との交代',{variant:'relay'});break;
+    case 'V2-merchant-A02':{
+      normal();
+      const list=allies.filter(t=>t!==i&&g.party[t].mp<maxMp(data,g.party[t]));
+      const split=group=>option('均等補給 → '+group.map(name).join('・'),{variant:'split',target:group[0],group},true);
+      for(const x of list)for(const y of list)if(x<y){split([x,y]);for(const z of list)if(z>y)split([x,y,z]);}
+      break;
+    }
+    case 'V2-cook-A01':normal();option('仕込みの取り分け・次の肉／野菜料理を2人に＋80%',{variant:'divide'});break;
+    case 'V2-cook-A03':case 'V2-cook-A04':
+      if(!a.masterEffects.gardenMealPrep?.divided)return null;
+      pair(allies,(target,secondaryTarget)=>{if(target<secondaryTarget)option(name(target)+'・'+name(secondaryTarget),{target,secondaryTarget},true);});break;
+    case 'V2-archaeologist-A09':{
+      const known=foes.filter(t=>industryAnalyzed(data,g,b.enemies[t]));
+      option('分析済み '+known.map(enemy).join('・'));
+      for(const t of foes)if(!known.includes(t)&&known.some(k=>b.enemies[k].types.some(type=>b.enemies[t].types.includes(type))))
+        option('分析の共有 → '+enemy(t),{variant:'share',share:t});break;
+    }
+    default:
+      if(['heal','shield'].includes(rule.horizon?.forecast)&&perk(data,m,'astrologer')){
+        normal();option('予約の付け替え・HPに応じて自動変更',{variant:'switch'});
+      }else if(rule.stagecraft?.gamble&&a.lossId&&a.lossId!==id&&!s.isFinal&&!a.stagecraftInsurance&&perk(data,m,'gambler')){
+        normal();option('追い賭け・失敗時MP6追加',{variant:'double'});
+      }else return null;
+  }
+  return opts.map(o=>({...o,cost:choiceCost(data,g,b,i,s,o.fields)}));
+}
+function variantSkill(s,action){
+  const variantMp=({heavy:8,branch:8,split:4,relay:8})[action.variant];
+  return variantMp?{...s,variantMp}:s;
+}
+function choiceCost(data,g,b,i,s,action){
+  return skillMp(data,g.party[i],variantSkill(s,action),{battle:b,actor:i})
+    +(action.variant==='switch'?2:action.variant==='share'?3:0);
+}
+function validateChoice(data,g,b,i,s,action){
+  const choices=expandedChoices(data,g,b,i,s);
+  if(!choices)return action.variant?'その選択は使えません':'';
+  const valid=choices.find(o=>o.fields.variant===action.variant&&Object.entries(o.fields).every(([k,v])=>
+    k==='target'&&s.id==='V2-bard-A09'&&action.variant!=='transfer'||JSON.stringify(v)===JSON.stringify(action[k])));
+  if(!valid&&s.id==='V2-bard-A09'&&!action.variant&&!action.songId)return '';
+  if(!valid)return '選択した効果・対象を再確認してください';
+  if(valid.cost+(action.variant==='split'?1:0)>g.party[i].mp)return 'MPが足りません';
+  if(action.variant==='relay'&&action.target===i)return '自分以外の仲間を選んでください';
+  if(action.variant==='pass'&&!(enemyStatDebuff(data,b.enemies[action.target],'def')>0))return '防御力が低下した敵を選んでください';
+  return '';
+}
+
+function runExpandedSupport(data,g,b,i,s,act,cm) {
+  const a=b.allies[i],m=g.party[i],t=act.target,u=act.secondaryTarget;
+  const rate=s.effect.rules?.expansion;
+  if(act.variant==='split'){
+    const ratio=k=>g.party[k].mp/maxMp(data,g.party[k]);
+    let left=Math.min(30,m.mp);
+    for(const k of [...act.group].sort((x,y)=>ratio(x)-ratio(y)||x-y)){
+      const p=g.party[k],max=maxMp(data,p);
+      const amount=Math.max(0,Math.min(12,Math.floor(max*.15),left,max-p.mp));
+      p.mp+=amount;m.mp-=amount;left-=amount;
+      if(amount)log(b,p.name+'にMP '+amount+'を譲渡');
+    }
+    return true;
+  }
+  if(!design(s)?.extra||s.kind==='attack')return false;
+  switch(s.id){
+    case 'V2-white_mage-A90':{
+      const total=scaledDirectHealing(data,g,b,i,s,rate,cm);
+      for(const [k,part]of [[t,.6],[u,.4]])basicJobHealing(data,g,b,i,k,Math.round(total*part));
+      break;
+    }
+    case 'V2-paladin-A90':
+      grantBlessing(data,g,b,i,t,{...s,effect:{rules:{blessing:{m:rate,turns:3}}}},battleStats(data,g,b,i),cm);break;
+    case 'V2-ascetic-A90':a.multiGuard={rate:rate*cm};break;
+    case 'V2-onmyoji-A90':
+      for(const [k,id]of [[t,'seal'],[u,'silence']])applyAttackStatuses(data,g,b,i,k,{st:[id,rate],status_turns:3},cm,true);
+      break;
+    case 'V2-shrine_maiden-A90':
+      for(const [k,id]of [[t,act.cure],[u,act.cure2]])if(k!=null)masterCure(data,g,b,i,k,[id],cm,1);
+      break;
+    case 'V2-druid-A90':{
+      const effects=b.allies[t].masterEffects,v=effects[act.seed],count=Math.min(2,v.remaining);
+      healAlly(data,g,b,t,masterRegenAmount(data,g,b,t,v)*count*cm);
+      v.remaining-=count;if(!v.remaining)delete effects[act.seed];break;
+    }
+    case 'V2-dancer-A90':
+      for(const [k,key]of [[t,'def'],[u,'str']])grantMasterEffect(b,k,s.id,{values:{[key]:rate*cm},source:i,remaining:1,skillId:s.id,highestOnly:true});
+      a.supportDanceGroup='support';break;
+    case 'V2-strategist-A90':{
+      const pos=k=>b.queue.findIndex(x=>x.side==='ally'&&x.i===k);
+      const x=pos(t),y=pos(u);
+      [b.queue[x],b.queue[y]]=[b.queue[y],b.queue[x]];
+      b.swappedRound=b.round;break;
+    }
+    case 'V2-apothecary-A90':{
+      const e=b.enemies[t],damage=Math.min(e.hp,Math.max(1,Math.round(poisonAdvance(data,g,b,t,rate)*cm)));
+      if(e.stepDotRound!==b.round)e.stepDotRoom=Math.max(1,Math.round(e.maxHp*f(data,'dot_tick_cap')));
+      e.stepDotRound=b.round;e.stepDotRoom-=damage;
+      if(e.multiActionEffects?.round===b.round)e.multiActionEffects.dotRoom=e.stepDotRoom;
+      if(e.gardenDotRoom!=null)e.gardenDotRoom=Math.min(e.gardenDotRoom,e.stepDotRoom);
+      if(--e.statuses.poison.turns<=0)delete e.statuses.poison;
+      recordHit(b,'enemy',t,damage,{side:'ally',i});e.hp-=damage;
+      log(b,e.name+'に毒で'+damage+'のダメージ');break;
+    }
+    case 'V2-saint-A90':
+      (b.dawn??=[]).push({owner:i,target:t,round:b.round+1,rate:Math.min(1,rate*cm+ruleNumber(data,m,'f2Revive'))});break;
+    default:return false;
+  }
+  return true;
+}
+function expandAttack(data,g,b,i,s,act,correct){
+  if(!s.f2Plan||s.effect.jump_landing)return s;
+  const a=b.allies[i],m=g.party[i],e={...s.effect},r=e.rules={...e.rules};
+  if(act.variant==='heavy'){e.m=2.1;e.hitPoints=[-12];}
+  if(act.variant==='drain'){e.m=1.5;r.lifesteal=.5;}
+  if(act.variant==='pass'){e.defign=Math.max(0,(e.defign??0)-.15);r.passPierce=true;}
+  if(act.variant==='focus')r.focus=act.target;
+  switch(s.id){
+    case 'V2-berserker-A90':{
+      const spent=Math.ceil(a.anger/2);
+      if(correct){a.anger-=spent;e.m*=1+.34*spent;}
+      break;
+    }
+    case 'V2-samurai-A90':r.stance={mode:'guard',turns:3,values:{cut:.15},counter:{m:.4,element:'slash',direct:true}};break;
+    case 'V2-assassin-A90':if(b.enemies[act.target]?.statuses.sleep){e.m=r.sleepPower;e.defign=.40;}break;
+    case 'V2-puppeteer-A90':a.puppet.hp-=Math.ceil(a.puppet.maxHp*.25);r.stagecraft={puppetAttack:true};break;
+    case 'V2-machinist-A90':a.machine.hp-=volleyCost(data,m,a.machine);r.industry={needsMachine:true,formula:true};break;
+    case 'V2-demon_lord-A90':e.m+=.03*Math.min(30,a.echoMp);r.sea_formula=true;break;
+    case 'V2-sword_saint-A90':if(a.legendChain.count===3)e.m=r.thirdPower;delete a.legendChain;break;
+    case 'V2-sage-A90':
+      e.element=a.bridgeElement;s={...s,elements:[e.element]};
+      b.allies[act.secondaryTarget].bridge=e.element;break;
+  }
+  return {...s,effect:e};
+}
+function giveMaxShield(data,g,b,t,key,rate,turns,i){
+  const effects=b.allies[t].masterEffects;
+  const shield=receivedShieldAmount(data,g,b,t,key,maxHp(data,g.party[t])*rate);
+  if(!shield||shield<=(effects[key]?.shield??0))return false;
+  grantMasterEffect(b,t,key,{source:i,remaining:turns,shield});
+  return true;
+}
+function lowestAlive(data,g,filter=()=>true){
+  const ratio=t=>g.party[t].hp/maxHp(data,g.party[t]);
+  return g.party.flatMap((m,t)=>m.hp>0&&filter(t)?[t]:[]).sort((x,y)=>ratio(x)-ratio(y)||x-y)[0];
+}
+
+function afterExpandedAttack(data,g,b,i,s,hits,normal) {
+  const m=g.party[i],a=b.allies[i],state=a.advancedAction;
+  if(!state||b.voluntaryActor!==i||s?.effect.rules?.proxy_attack||masterTags(s).some(t=>['trap','reaction','followup'].includes(t)))return;
+  const single=s?.effect.tgt!=='all'&&s?.effect.tgt!=='random';
+  const primary=hits.filter(h=>h.damage>0);
+  if(primary.length)state.hitExpanded=true;
+  if(normal||s?.kind==='attack')a.attackedRound=b.round;
+  for(const h of primary){
+    const e=b.enemies[h.target];
+    if(s?.id==='V2-thief-A90'&&e.lastOpportunityRound!==b.round)
+      e.stepSignal={owner:i,round:b.round,points:s.effect.rules.expansion};
+    if(s?.effect.rules?.passPierce)e.passPierce={owner:i,until:b.round+1};
+    if(h.elements?.includes('pierce'))for(const [k,x]of b.allies.entries()){
+      if(k===i||!x.jump?.signal||x.jump.target!==h.target)continue;
+      x.jump.skill.effect.m*=3.75/3.15;
+      x.jump.skill.effect.defign=(x.jump.skill.effect.defign??0)+.15;
+      delete x.jump.signal;
+    }
+    if(h.killed){
+      state.bodyKill=true;
+      for(const [owner,round]of Object.entries(e.witnesses??{})){
+        if(+owner!==i&&round===b.round&&g.party[owner].hp>0)b.allies[owner].witness={until:b.round+1,except:h.target};
+      }
+    }else if(single&&perk(data,m,'executioner'))(e.witnesses??={})[i]=b.round;
+  }
+  if(!primary.length)return;
+  if(s?.id==='V2-white_mage-A07'&&g.party.every(p=>p.hp>maxHp(data,p)*.5))state.earnHeal=true;
+  if(s?.id==='V2-necromancer-A01'&&state.fullSoul)giveMaxShield(data,g,b,i,'soulReserve',.06,2,i);
+  if(s?.id==='V2-summoner-A02'){
+    const t=lowestAlive(data,g);
+    if(t!=null&&a.f2Prev==='V2-summoner-A03')giveMaxShield(data,g,b,t,'earthPact',.06,2,i);
+    if(t!=null&&a.f2Prev==='V2-summoner-A04')healAlly(data,g,b,t,maxHp(data,g.party[t])*.06);
+  }
+  if(s?.id==='V2-hero-A01'&&state.bodyKill&&!a.savedFriend){
+    const t=lowestAlive(data,g,k=>k!==i&&state.criticalFriends?.includes(k)&&g.party[k].hp<=.3*maxHp(data,g.party[k]));
+    if(t!=null&&giveMaxShield(data,g,b,t,'rescueSlash',.08,1,i))a.savedFriend=true;
+  }
+  if(!single||!weaponSkill(s))return;
+  if(a.prayers&&gearDef(data,m.equip.weapon)?.kind==='spear'){
+    const heal=perk(data,m,'warrior_monk');
+    if(heal)for(const [k,p]of g.party.entries())if(p.hp>0)healAlly(data,g,b,k,heal*maxHp(data,p));
+  }
+  if(b.commandRound!==b.round&&!(s.id==='V2-overlord-A01'&&!a.f2Acted)){
+    const team=b.allies.flatMap((x,k)=>k!==i&&x.attackedRound===b.round?[k]:[]);
+    if(team.length>=3){
+      const shield=perk(data,m,'overlord'),t=lowestAlive(data,g,k=>team.includes(k));
+      if(shield&&t!=null&&giveMaxShield(data,g,b,t,'rearCommand',shield,1,i))b.commandRound=b.round;
+    }
+  }
+}
+
+function finishExpanded(data,g,b,i,s,act,correct) {
+  const a=b.allies[i],m=g.party[i],state=a.advancedAction;
+  if(!state?.executed)return;
+  if(b.spoils&&b.spoils.owner!==i)delete b.spoils;
+  if(state.bodyKill&&b.spoilsRound!==b.round){
+    const rate=perk(data,m,'pirate');
+    if(rate&&!b.spoils){b.spoils={owner:i,until:b.round+1,rate};b.spoilsRound=b.round;}
+  }
+  if(state.bodyKill&&weaponSkill(s)&&a.comboStage>=1&&perk(data,m,'monk')&&passiveRules(data,m).some(x=>x.combo))
+    a.keepCombo={stage:a.comboStage,id:s.id};
+  else delete a.keepCombo;
+  delete a.shadowSave;
+  delete a.bridge;
+  a.healSave=!!state.earnHeal;
+  a.nextSong=state.endedSong?{id:state.endedSong,rate:perk(data,m,'bard')}:null;
+  a.hpPaidLast=state.paidHp>0;
+  a.lossId=state.stagecraftOutcome?.won===false&&state.hitExpanded&&correct&&act.variant!=='double'&&!s?.isFinal?s.id:null;
+  a.prayers=false;
+  if(['V2-warrior_monk-A05','V2-warrior_monk-A07'].includes(s?.id)&&canReceive(g,b,act.target)){
+    a.prayers=a.prayerTarget!=null&&a.prayerTarget!==act.target;
+    a.prayerTarget=act.target;
+  }else delete a.prayerTarget;
+  a.lastWeaponTarget=weaponSkill(s)?act.target:null;
+  a.bridgeElement=['V2-sage-A01','V2-sage-A03'].includes(s?.id)?act.element:null;
+  a.echoMp=s?.kind==='attack'&&s.effect.base==='mag'&&!s.isFinal&&!s.effect.rules?.proxy_attack&&s.id!=='V2-demon_lord-A90'&&state.mpPaid>0
+    ?state.mpPaid/(1+(data.balance.mp_rules?.skill_mp_per_lv??0)*(m.lv-1)):0;
+  if(b.dawn)b.dawn=b.dawn.filter(r=>g.party[r.target].hp===0);
+}
+
+function incomingExpansion(b,t,e,displayed){
+  const a=b.allies[t],clock=b.enemyActionClock;
+  if(a.incoming?.clock!==clock){
+    let cut=0;
+    for(const key of ['shardGuard','riposte']){
+      const v=a[key];
+      if(v?.enemy===e&&v.until>=b.round&&clock>v.after){cut+=v.rate??.30;delete a[key];}
+    }
+    if(a.bloodGuard){cut+=.25;delete a.bloodGuard;}
+    a.incoming={clock,cut,multi:a.multiGuard?.rate??0,index:0};
+    delete a.multiGuard;
+  }
+  const state=a.incoming;
+  // Some attacks are a single damage roll displayed as multiple equal parts.
+  const portion=state.index++?1:1-1/Math.max(1,displayed??1);
+  return state.cut+portion*state.multi;
+}
+function counterScale(data,g,b,t,e){
+  const rate=perk(data,g.party[t],'knight');
+  if(!rate)return 1;
+  b.allies[t].riposte={enemy:e,until:b.round+1,after:b.enemyActionClock,rate};
+  return .8;
+}

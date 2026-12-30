@@ -97,6 +97,12 @@ function resolve(data,game,b,row,ctx){
 function release(data,game,b,predicate,ctx){
   const selected=(b.horizonForecasts??[]).filter(predicate);
   if(!selected.length)return;
+  for(const row of selected){
+    const other=row.alternative,member=game.party[row.target];
+    if(!other||!member||own(b,row.actor).some(x=>x.type===other.type))continue;
+    const ratio=member.hp/maxHp(data,member);
+    if(other.type==='heal'?ratio<=.5:ratio>=.9)Object.assign(row,other);
+  }
   b.horizonForecasts=b.horizonForecasts.filter(row=>!selected.includes(row));
   for(const row of selected)resolve(data,game,b,row,ctx);
 }
@@ -138,7 +144,14 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
     const queue=(type,m,{when,at=target,due=b.round+1,turns=3}={})=>{
       const bonus=ruleNumber(data,member,type.startsWith('attack')?'horizon_forecast_attack':'horizon_forecast_support');
       const power=m*(1+bonus);
-      b.horizonForecasts.push({actor:i,id:skill.id,name:skill.name,type,target:at,when,due,turns,power,cm,
+      let alternative;
+      if(action.variant==='switch'&&['heal','shield'].includes(type)){
+        const other=ctx.forecastSkill(i,type==='heal'?'V2-astrologer-A02':'V2-astrologer-A04',skill.id);
+        const rule=horizonRule(other),value=rule.m*(1+bonus);
+        alternative={type:rule.forecast,id:other.id,name:other.name,power:value,turns:rule.turns??3,
+          snapshot:ctx.snapshot(i,other,rule.forecast,value,cm)};
+      }
+      b.horizonForecasts.push({actor:i,id:skill.id,name:skill.name,type,target:at,when,due,turns,power,cm,alternative,
         snapshot:ctx.snapshot(i,skill,type,power,cm)});
     };
     if(r.starUltimate){
@@ -164,7 +177,7 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
     const hp=Math.max(1,Math.floor(maxHp(data,member)*companionHp*(1+ruleNumber(data,member,'horizon_pet_hp'))*cm));
     a.companion={hp,maxHp:hp,remaining:3,grantedClock:clock,guard:null,horizon:true};
   }
-  if(r.petGuard)a.companion.guard={target,remaining:3,placedClock:clock};
+  if(r.petGuard)a.companion.guard={target,remaining:3,placedClock:clock,relay:action.variant==='relay'};
   if(r.petHeal){
     const {target:t,key}=petTargets(game,b)[action.resourceIndex??0];
     const unit=b.allies[t][key];

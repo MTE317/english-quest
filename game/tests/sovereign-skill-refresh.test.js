@@ -1,3 +1,4 @@
+import {catalog} from '../js/f2-data.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {actionOptions,allyElementMultiplier,attackProfile,battleStats,createBattle,makeEnemy,skillAffinityTargets,nextTurn,resolvePending,setPending,skillMp,targetKind} from '../js/battle.js';
@@ -15,7 +16,7 @@ const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,f
 const enabled={...raw.warriorSkillRefresh,enabled:true};
 const preview=buildGameData({...raw,warriorSkillRefresh:enabled});
 const released=buildGameData(raw);
-const jobs={sage:18,saint:16,overlord:16};
+const jobs={sage:19,saint:17,overlord:17};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));
 const id=(job,suffix)=>`V2-${job}-${suffix}`;
 function candidate(job){
@@ -64,7 +65,7 @@ function cast(f,b,key,target=f.actor,element,resourceIndex,targets){
 }
 
 import {readFileSync} from 'node:fs';
-test('the public game loads all 850 skills and applies the refreshed rules to a new party', async () => {
+test('the public game loads all 885 skills and applies the refreshed rules to a new party', async () => {
   const published = await loadLiveData();
   const design=readFileSync(new URL('../../docs/design/ap-progression/skill-ap-ledger.csv',import.meta.url),'utf8').trim().split(/\r?\n/)
     .slice(1).map(row=>row.split(',',1)[0]).filter(id=>id!=='V2-common-P01');
@@ -74,7 +75,7 @@ test('the public game loads all 850 skills and applies the refreshed rules to a 
   assert.equal(design.length,849);
   assert.equal(new Set(design).size,849);
   // 旧台帳の共通版を除いた849件に、今回の黒魔道士版を加える。
-  assert.deepEqual(actual.sort(),[...design, 'V2-black_mage-P10'].sort());
+  assert.deepEqual(actual.sort(),[...design, 'V2-black_mage-P10', ...Object.keys(catalog).filter(id=>catalog[id].extra)].sort());
   assert.equal(released.skillRefresh,undefined);
   const thief = newGame(published).party.find(member => member.job === 'thief');
   assert.deepEqual(capacity(published, thief), { actions: 15, passives: 15 });
@@ -119,7 +120,7 @@ test('Saint pays real MP to restore a defeated ally using the authored revival f
   assert.equal(b.allies[1].f2Cut,.30);
   assert(f.member.mp<mp);
 });
-test('fresh launch uses real paid changes and all 50 new skills accept AP and equipment',()=>{
+test('fresh launch uses real paid changes and all 53 new skills accept AP and equipment',()=>{
   assert.equal(preview.skillRefresh.version,15);
   for(const [job,count] of Object.entries(jobs)){
     const f=candidate(job);

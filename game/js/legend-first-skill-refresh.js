@@ -62,7 +62,8 @@ export function legendDamage(data,g,b,i,t,s){
     if(s&&!s.isFinal)scale*=1-legendValue(data,m,'activePenalty');
     if(s&&!s.isFinal&&a.legendPreparation&&a.legendPreparation.clock!==b.actionClock)scale*=a.legendPreparation.scale;
     bonus+=currentChain*legendValue(data,m,'sameDamage');
-    scale*=1+currentChain*(r.sameRank??0)+(a.legendChain?.count??0)*(r.anyRank??0);
+    const repeats=a.legendChain?.count??0;
+    scale*=s?.id==='V2-sword_saint-U01'?[1,1.25,1.5,2][repeats]:1+currentChain*(r.sameRank??0)+repeats*(r.anyRank??0);
     if(hasLow&&r.lowMultiplier)scale*=r.lowMultiplier;
     if((hasLow||hasKo)&&r.criticalPartyMultiplier)scale*=r.criticalPartyMultiplier;
     if(r.unactedMultiplier&&b.enemies[t]?.lastOpportunityRound!==b.round)scale*=r.unactedMultiplier;
@@ -83,7 +84,7 @@ export function legendFinish(data,g,b,i,s,voluntary){
   if(a.legendPreparation&&a.legendPreparation.clock!==b.actionClock)delete a.legendPreparation;
   if(used)delete a.legendCoverTicket;
   const previous=a.legendChain;
-  if(voluntary&&used&&weapon(s)&&!s.isFinal){
+  if(voluntary&&used&&weapon(s)&&!s.isFinal&&s.id!=='V2-sword_saint-A90'){
     a.legendChain={id:s.id,count:Math.min(3,previous?.id===s.id?previous.count+1:1)};
     const cut=legendValue(data,g.party[i],'sameCut');
     if(previous?.id===s.id&&cut)grantMasterEffect(b,i,'legend-repeat-cut',{values:{cut},remaining:1,grantedClock:b.actionClock,source:i});

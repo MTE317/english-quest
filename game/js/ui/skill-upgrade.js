@@ -25,7 +25,17 @@ const orderLabels = {
   exploit: '弱体時の攻撃強化', partyDamage: '全員の攻撃強化', partyGuard: '全員の被ダメージ軽減',
   ultimate: '全員の攻撃・回復の強化', decisive: '攻撃・回復の強化', dex: '器用さ上昇',
 };
+export const expansionLabels={
+  knight:'反撃後の軽減率',thief:'次の仲間の命中補正',white_mage:'合計回復倍率',bard:'次の歌のMP軽減率',
+  paladin:'加護倍率',warrior_monk:'全員の回復率',ascetic:'連撃の軽減率',executioner:'防御無視率',
+  pirate:'仲間のMP軽減率',onmyoji:'封印・沈黙の基本付与率',dancer:'防御力・力上昇率',gambler:'成功時の倍率',
+  apothecary:'毒の前倒し割合',saint:'蘇生時のHP割合',overlord:'障壁の最大HP比',
+};
 function labelFor(key, skill) {
+  if(key==='expansion')return expansionLabels[skill.job];
+  if(key==='substitute.save')return '回避後のMP軽減率';
+  if(key==='thirdPower')return '反復三段階の威力';
+  if(key==='sleepPower')return '睡眠時の威力';
   const rules = skill.effect.rules;
   if (key === 'next_damage.rate' && rules?.next_damage?.weaponOnly) return '次の武器攻撃の強化';
   if (key === 'next_damage.rate' && rules?.next_damage?.tag === 'gunshot') return '次の銃技の強化';
@@ -85,7 +95,7 @@ export function upgradePreview(data, member, skill) {
     const label = labelFor(key, nextSkill);
     if (!label) continue;
     const index = relative.has(key) && first.get(key);
-    const format = value => key === 'selected_normal_crit' ? '+' + value + '倍'
+    const format = value => key==='expansion'&&skill.job==='thief'?value+'pt':key === 'selected_normal_crit' ? '+' + value + '倍'
       : ['f2Hit', 'f2Resist'].includes(key) ? percent(value).replace('%', 'pt')
       : units[key] ? Math.floor(value) + units[key] : percent(index ? value / index : value);
     const before = format(a), improved = format(b);

@@ -152,13 +152,14 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (skill?.effect.rules?.familiar_start_damage && state?.familiarAtStart)rate+=skill.effect.rules.familiar_start_damage;
   if (skill?.effect.rules?.own_curse_mark_damage && ownCurseMark(b,actor,target))rate+=skill.effect.rules.own_curse_mark_damage;
   // 同じ敵への種族特効パッシブだけを合算。技固有の特効と装備は別に扱う。
-  let raceBonus = 0;
+  let raceBonus = 0, unactedBonus = 0;
   for (const rule of [...passiveRules(data, member), skill?.effect?.rules ?? {}]) {
     for (const condition of rule.condition_damage ?? []) if (scopeMatches(skill, condition.scope)
       && (!condition.elements?.length || condition.elements.some(id => elements.includes(id)))
       && (condition.when==='target_hp_below' && targetHp!=null ? targetHp<=b.enemies[target].maxHp*condition.threshold
         : masterCondition(data, game, b, actor, target, condition, { ...skill, elements }))) {
-      if (condition.when === 'target_type' && rule.skill) raceBonus += condition.rate ?? 0;
+      if (condition.when === 'target_unacted') unactedBonus=Math.max(unactedBonus,condition.rate??0);
+      else if (condition.when === 'target_type' && rule.skill) raceBonus += condition.rate ?? 0;
       else rate += condition.rate ?? 0;
     }
     if (rule.combo && weaponSkill(skill)) rate += (a.comboStage ?? 0) * rule.combo.step;
@@ -166,11 +167,15 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       && skill?.elements?.some(el => rule.instrument.elements?.includes(el))) rate += rule.instrument.damage ?? 0;
   }
   rate += Math.min(RACE_PASSIVE_CAP, raceBonus);
+  // The native skill multiplier is applied separately. Use only the larger bonus.
+  const intrinsic=skill?.effect?.rules?.skill_multiplier_when;
+  const builtIn=intrinsic?.when==='target_unacted'?intrinsic.m:skill?.effect?.rules?.legendFirst?.unactedMultiplier;
+  if(unactedBonus)rate+=builtIn?Math.max(0,(1+unactedBonus)/builtIn-1):unactedBonus;
   if (a.currentBoost && !skill?.isFinal && skill?.effect?.base === 'mag' && !reactionSkill(skill)) rate += a.currentBoost.damage ?? 0;
   if (normalQigong(skill) && a.advancedAction?.executed) rate += (a.advancedAction.qigongBonus ?? 0)
     + (a.advancedAction.previousSelfRecovery ? skill.effect.rules?.previous_self_recovery ?? 0 : 0);
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
-  if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover?.45:0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
+  if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover?.225:0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
   for (const effect of Object.values(a.masterEffects ?? {})) {
     if (effect.nextDamage && (!(effect.nextDamage.nextDirect || effect.nextDamage.voluntaryOnly) || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
@@ -331,7 +336,13 @@ function sourceSongBonus(data, game, b, effect) {
 export function masterBuff(data, game, b, target, key) {
   const ally = b.allies[target];
   const stance = (ally?.stance?.values?.[key] ?? 0) + (key === 'res' && ally?.stance?.mode === 'guard' ? ruleNumber(data, game.party[target], 'guard_stance_res') : 0);
-  return Object.values(ally?.masterEffects ?? {}).reduce((sum, effect) => sum + (effect.values?.[key] ?? 0) * (1 + sourceSongBonus(data, game, b, effect)), stance);
+  let highest=0,regular=0;
+  for(const effect of Object.values(ally?.masterEffects??{})){
+    const value=(effect.values?.[key]??0)*(1+sourceSongBonus(data,game,b,effect));
+    if(effect.highestOnly)highest=Math.max(highest,value);
+    else regular+=value;
+  }
+  return stance+(highest?Math.max(regular,highest):regular);
 }
 export function masterMpSave(data, member, skill, b = null, actor = null) {
   if (skill.isFinal) return { rate: 0, minimum: 0 };
@@ -426,7 +437,7 @@ export function startMasterOpportunity(data, game, b, actor, ctx) {
   }
   delete a.masterCounterUsed;
 }
-function masterRegenAmount(data, game, b, target, effect, gardenRules = null) {
+export function masterRegenAmount(data, game, b, target, effect, gardenRules = null) {
   const caster=game.party[effect.source],regen=effect.regen,seed=regen.seed;
   const staleSize=seed ? seed.step*seed.count : 0;
   let amount = ((regen.amount ?? 0)+staleSize) * (1 + sourceSongBonus(data, game, b, effect));
@@ -773,7 +784,7 @@ function finishAdvancedAction(data, game, b, actor, skill, voluntary) {
   const ally=b.allies[actor], rule=angerRule(data,game.party[actor]);
   if (game.party[actor].hp<=0 || !rule) ally.anger=0;
   else if (voluntary && ally.advancedAction?.executed) {
-    if ((!skill || weaponSkill(skill)) && !skill?.isFinal && !skill?.effect.rules?.spend_anger && !skill?.effect.rules?.spend_anger_multiplier &&
+    if ((!skill || weaponSkill(skill)) && !skill?.isFinal && !skill?.effect.rules?.spend_anger && !skill?.effect.rules?.spend_anger_multiplier && skill?.id!=='V2-berserker-A90' &&
         (rule.refresh ? ally.advancedAction.attackLegal === true : ally.advancedAction.actualDamage>0))
       ally.anger=Math.min(rule.max,angerStage(data,game,b,actor)+1);
     else if (skill && skill.kind!=='attack' && !masterTags(skill).includes('attack_prepare'))
@@ -897,6 +908,7 @@ export function absorbMasterShields(b, target, damage, source, notify, analyzed 
     if (effect.shield<=0) {
       delete b.allies[target].masterEffects[key];
       if (effect.blessing) (b.brokenBlessings??=[]).push({target,effect,enemy:source.i});
+      if(effect.skillId==='V2-paladin-A90'&&source?.direct)b.allies[target].shardGuard={enemy:source.i,until:b.round+1,after:b.enemyActionClock};
     }
     if (damage<=0) break;
   }
@@ -1133,7 +1145,10 @@ export function cloneDefense(b, actor, {single=true,sureHit=false}={}) {
   if (sureHit) return result;
   if (single && ally.substitute) {
     if (ally.substitute.consumeOnHit && !cloneCount(ally)) { delete ally.substitute; return result; }
-    if (ally.substitute.consumeOnHit) ally.clones.shift();
+    if (ally.substitute.consumeOnHit) {
+      ally.clones.shift();
+      if(ally.substitute.save)ally.shadowSave=ally.substitute.save;
+    }
     result.substitute=true;
     delete ally.substitute;
     return result;
@@ -1186,7 +1201,7 @@ export function applySpecialistRules(data, game, b, actor, skill, target, cm) {
     }
     ally.clones=clones;
   }
-  if (rules.substitute) ally.substitute={skillId:skill.id,expire:rules.substitute.expire,...(rules.substitute.consume_on_hit?{consumeOnHit:true}:{})};
+  if (rules.substitute) ally.substitute={skillId:skill.id,expire:rules.substitute.expire,save:rules.substitute.save??0,...(rules.substitute.consume_on_hit?{consumeOnHit:true}:{})};
   if (rules.next_magic_echo) grantMasterEffect(b,actor,skill.id,{
     skillId:skill.id,nextMagicEcho:{m:rules.next_magic_echo.m},remaining:rules.next_magic_echo.turns});
   if (rules.clone_empower) grantMasterEffect(b,actor,skill.id,{
@@ -1313,7 +1328,7 @@ export function recordPreparation(b, actor, skill, before) {
     return (source===skill.id || source.startsWith(skill.id+':')) && after[key]!==before[key];
   });
 }
-export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm) {
+export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm, action={}) {
   const ally=b.allies[actor],rules=skill.effect.rules??{};
   const setMark=(enemy,turns)=>{
     if (!(b.enemies[enemy]?.hp>0)) return;
@@ -1353,6 +1368,10 @@ export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm) {
       tags:['active','physical','weapon'],rules:rules.jump.cut?{discipline_landing_cut:{rate:rules.jump.cut,turns:rules.jump.turns}}:{}}};
     delete landing.effect.levels;
     ally.jump={skill:landing,target,source:actor,level:skill.level??1,cm,boost,mpPaid:ally.advancedAction.mpPaid};
+    if(action.variant==='signal'){
+      landing.effect.m*=3.15/3.6;
+      ally.jump.signal=true;
+    }
   }
 }
 export const isAirborne=(b,actor)=>Boolean(b.allies[actor]?.jump);
