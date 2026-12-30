@@ -6,7 +6,7 @@ import {publicDepartureSelection,publicEquipmentFocus,campaignStopSatisfied,obse
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {getPolicy,ACCURACIES,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery} from '../step2-simulation/policy.mjs';
+import {getPolicy,ACCURACIES,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier} from '../step2-simulation/policy.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync,readFileSync,existsSync,renameSync,mkdirSync} from 'node:fs';
 import {loadLiveData,loadLiveLearning,loadPublicAdventureData} from '../difficulty-design/live-data.mjs';
@@ -17,6 +17,7 @@ import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {GameSession} from '../../js/save.js';
 import {worldEntries,worldDataForRun} from '../../js/world-journey.js';
 import {discoveryCandidates} from '../../js/world-discovery.js';
+import {evaluate} from '../../js/expr.js?v=skill-growth-2';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,continueRun,returnToTown,returnItems,isBossBattle,updateAdventureCombatV4} from '../../js/dungeon.js';
 import {adventureContextV4,quoteAdventureEffectsV4} from '../../js/adventure-effects-v4.js';
 import {materialAActive} from '../../js/material-economy-a.js';
@@ -98,15 +99,30 @@ let trip=0,losses={},cooldowns={},last={},jobProbe=null,branchLineage=null,total
 if(checkpoint&&existsSync(checkpoint)){
  const saved=JSON.parse(readFileSync(checkpoint,'utf8'));
  const capRepair=process.env.ROUTE_CAP_REPAIR==='1';
+ assert(!(capRepair&&process.env.AUDIT_RESUME_SAME_ENGINE==='1'),'choose exactly one checkpoint branching mechanism');
  if(capRepair){
   assert.equal(saved.config.routeCap,undefined,'route-cap repair only accepts the prior capped harness');
   const {runnerSHA:oldRunner,...oldComparable}=saved.config;
   const {runnerSHA:newRunner,routeCap:newCap,...newComparable}=config;
   assert.equal(newCap,12);assert.deepEqual(oldComparable,newComparable,'non-cap policy changed in repair');
+ }else if(process.env.AUDIT_RESUME_SAME_ENGINE==='1'){
+  // Only verification-runner corrections may branch an earned checkpoint.
+  // Source engine trees and all policy settings other than runner code must
+  // agree; the old runner hash is recomputed from its actual Git commit.
+  const oldSHA=saved.baselineSHA;
+  assert.equal(execFileSync('git',['rev-parse','--verify',oldSHA+'^{commit}'],{cwd:repoRoot,encoding:'utf8'}).trim(),oldSHA);
+  const oldHash=createHash('sha256');
+  for(const file of ['game/verification/magic-b7/campaign.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs'])
+   oldHash.update(execFileSync('git',['show',oldSHA+':'+file],{cwd:repoRoot,maxBuffer:64*1024*1024}));
+  assert.equal(oldHash.digest('hex'),saved.config.runnerSHA,'source runner hash mismatch');
+  for(const [key,tree] of Object.entries(engineTrees))
+   assert.equal(execFileSync('git',['rev-parse',oldSHA+':'+key],{cwd:repoRoot,encoding:'utf8'}).trim(),tree,'source engine tree mismatch: '+key);
+  const {runnerSHA:oldRunner,...oldConfig}=saved.config,{runnerSHA:newRunner,...newConfig}=config;
+  assert.deepEqual(oldConfig,newConfig,'engine or policy configuration changed');
  }else assert.deepEqual(saved.config,config,'checkpoint policy, accuracy, seed or runner mismatch');
- assert.equal(saved.baselineSHA,SHA,'checkpoint engine mismatch');
+ if(process.env.AUDIT_RESUME_SAME_ENGINE!=='1')assert.equal(saved.baselineSHA,SHA,'checkpoint engine mismatch');
  ({trip,losses,cooldowns,last,totals,discoveryProgress}=saved);
- jobProbe=null;branchLineage=capRepair?{fromTrip:saved.trip,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only hardcoded rankCap 3 repaired to 12'}:saved.branchLineage??null;
+ jobProbe=null;branchLineage=capRepair?{fromTrip:saved.trip,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only hardcoded rankCap 3 repaired to 12'}:process.env.AUDIT_RESUME_SAME_ENGINE==='1'?{fromTrip:saved.trip,sourceBaseline:saved.baselineSHA,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only zero-XP frontier recovery; original game engine and policy config verified'}:saved.branchLineage??null;
  assert(session.startNew(saved.game));learnStorage.m=new Map(saved.learning);
 }else assert(session.startNew(createNewGame(d,defaultPartySpecs(d))));
 learnStore=new SingleWriterLearningStore(learnStorage);
@@ -265,6 +281,9 @@ const finalBoss=node=>Boolean(node.fixedBattles?.[node.battles]?.boss&&node.fixe
 const placedLevel=(node,id)=>d.encounterStatPreview?.revisions.get(node.rank+':'+d.encounterStatPreview.active[node.rank])?.get(id)?.level??d.monsters.get(id)?.fixedStats?.level??node.level;
 const meanEnemyLevel=node=>{const ids=node.sections.flatMap(x=>x.pool).concat(Object.values(node.fixedBattles??{}).flatMap(x=>x.enemies));return ids.length?ids.reduce((n,id)=>n+placedLevel(node,id),0)/ids.length:node.level;};
 const nodeLv=new Map(d.worldRoutes.nodes.map(n=>[n.id,meanEnemyLevel(n)]));
+const fixedTarget=node=>Math.max(nodeLv.get(node.id),...Object.values(node.fixedBattles??{}).flatMap(x=>x.enemies).map(id=>placedLevel(node,id)));
+const highestPlacedLevel=node=>Math.max(nodeLv.get(node.id),...node.sections.flatMap(x=>x.pool).concat(Object.values(node.fixedBattles??{}).flatMap(x=>x.enemies),(node.bounties??[]).map(x=>x.id)).map(id=>placedLevel(node,id)));
+const nativeOverlevelFormula=d.balance.battle_formulas?.overlevel??'max(0, 1 - 0.25 * max(0, (Lv - enemyLv) - 1))';
 function siteChoice(g){
  const accessible=g.worldJourney.stones.flatMap(stone=>worldEntries(d,g,stone).map(node=>({stone,node})));
  assert(accessible.length);
@@ -295,6 +314,12 @@ function siteChoice(g){
        const viableB=candidates.filter(({node})=>node.rank===maxClear+1&&Object.keys(node.fixedBattles??{}).length&&
         Math.max(nodeLv.get(node.id),...Object.values(node.fixedBattles).flatMap(x=>x.enemies).map(id=>placedLevel(node,id)))<=avg+2-Math.min(2,losses[node.id]??0));
        if(viableB.length)candidates=viableB;
+       else {
+         const forced=xpBlockedFrontier(p,{ready,maxClear,level:avg,candidates,
+           targetLevel:({node})=>fixedTarget(node),
+           canGainXp:({node})=>g.party.some(m=>evaluate(nativeOverlevelFormula,{Lv:m.lv,enemyLv:highestPlacedLevel(node)})>0)});
+         if(forced.length)candidates=forced;
+       }
      }
    }
  }

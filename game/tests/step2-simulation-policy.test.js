@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PROFILE_NAMES,ACCURACIES,getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,choiceAllowed} from '../verification/step2-simulation/policy.mjs';
+import {PROFILE_NAMES,ACCURACIES,getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier,choiceAllowed} from '../verification/step2-simulation/policy.mjs';
 
 test('STEP2 defines four distinct frozen policies and four independent answer rates',()=>{
  assert.deepEqual(PROFILE_NAMES,['beginner','standard','advanced','completionist']);
@@ -60,4 +60,15 @@ test('STEP2 policy rejects absent, blocked or unimplemented multi-step combat ch
   assert.equal(choiceAllowed({[key]:key==='reason'?'not allowed':[1]}),false);
  }
  assert.equal(choiceAllowed({reason:'',itemChoices:[],civicItems:[],natureChoices:[]}),true);
+});
+
+test('progressive policy probes a legal next star if all eligible lower routes yield zero EXP',()=>{
+ const p=getPolicy('advanced'),lower={node:{rank:9,level:90}},next={node:{rank:10,level:100}},far={node:{rank:10,level:101}},later={node:{rank:11,level:100}};
+ const state={ready:true,maxClear:9,level:95,candidates:[lower,next,far,later],
+  canGainXp:({node})=>node.level+5>95,targetLevel:({node})=>node.level};
+ assert.deepEqual(xpBlockedFrontier(p,state),[next]);
+ assert.deepEqual(xpBlockedFrontier(p,{...state,ready:false}),[]);
+ assert.deepEqual(xpBlockedFrontier(p,{...state,canGainXp:()=>true}),[]);
+ assert.deepEqual(xpBlockedFrontier(p,{...state,candidates:[lower,far,later]}),[]);
+ assert.deepEqual(xpBlockedFrontier(getPolicy('standard'),state),[]);
 });

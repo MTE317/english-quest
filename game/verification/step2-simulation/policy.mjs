@@ -32,3 +32,13 @@ export function shouldPrioritizeDiscovery(p,{trip,lastProgress,level,maxLevel,un
 export function choiceAllowed(entry) {
  return Boolean(entry&&!entry.reason&&!entry.itemChoices?.length&&!entry.civicItems?.length&&!entry.natureChoices?.length);
 }
+
+// A cautious AI must not wait forever for Lv+1 if all eligible lower-tier
+// encounters have zero EXP under the native overlevel rule. This is a
+// verification-only fallback: no unlock, grant, stat or reward modification.
+export function xpBlockedFrontier(p,{ready,maxClear,level,candidates,canGainXp,targetLevel}) {
+ if(p.routePrep!=='progressive'||!ready)return [];
+ const lower=candidates.filter(x=>x.node.rank<=maxClear);
+ if(!lower.length||lower.some(canGainXp))return [];
+ return candidates.filter(x=>x.node.rank===maxClear+1&&targetLevel(x)<=level+5);
+}
