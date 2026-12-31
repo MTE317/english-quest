@@ -35,3 +35,13 @@ node --test game/tests/nightly-expeditions.test.js
 - `--resume` の利用は途中記録保存用。基準コミットやコードを変えて継続してはいけない。過去結果は新コミットの実測値に混ぜない。
 - 単戦勝率の基準値と遠征踏破率を同一視しない。1〜2seedの探索的値では確率の目標達成を断定できない。経済や育成の自然到達性、ブラウザー実機はこの遠征比較の範囲外。
 - GitHub Actionsの Night Expedition Simulation は★別ジョブの結果をJSONL artifact化する。各行に実際の実行コミットと設定が含まれる。
+
+## 集計
+
+```sh
+node game/verification/nightly-20261231/summarize-expeditions.mjs \
+  game/verification/nightly-20261231/expedition-results/standard-star-*.jsonl.gz > /tmp/eq-route-summary.json
+node --test game/tests/nightly-expedition-summary.test.js
+```
+
+集計はコミット・ランナー・設定が異なる列を別グループに分ける。★別・地点別の踏破率、Wilson 95%区間、実到達した分類別勝率、中央値/P90、消費と異常値の集計を出力する（小標本・異質な地点を合算した参考区間。連戦内の戦闘は独立ではない）。計測値は [EXPEDITION-RESULTS.md](EXPEDITION-RESULTS.md)。
