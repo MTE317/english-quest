@@ -1,11 +1,15 @@
 {
+  "chain-passives": "2f44c56b3b0a25d6e8e0cb7602a32ad9a2be75058a41b51186fa10d0765569c0",
+  "enemy-conditional": "c68384502810bd373ba3945af20dc69fef67583800d088a359b7353bcd71fd7f",
+  "enemy-extended-curse": "468512f9aa33d6337113dabaec3f35e2736d84df5bac4dfe6000788a5d32bd16",
+  "enemy-extended-lowhp": "486a5847b40c916f5343f5b6075a18019ece25b5d71e84adb7811441eba66de0",
+  "enemy-extended-silence": "43a5a45eda95ecb38ce9b4e68733068490863bf7bc7d3e84e049f28b8a1b9e97",
+  "enemy-extended": "dee7af9e26c498130ec2d6e8296a26554b1a900d33c9b6fae223d65f44c3ae27",
+  "enemy-smoke": "e46dba275b23f1e0a38be0ebc0b9c803d3f4fc9543003de8a9ab023e8de354a0",
+  "extreme-stones": "6208073e476e77184e3135c25a6389b0d95a7eadf1a6f93113c62db18552cb4a",
   "passive-context5": "b32c5d2542c0a8aac15050aa8c1d23a8b2dc816cb1d51c95a86dbfaac4703ef0",
   "passive-context6": "25759ac66a7745484cd8ccd9185f5731e268ebb844c1a02d2c57578dfd7a17f0",
-  "targeted-passives": "72533320e53b06da66bf73e5543886eac79e436d08943bfa8fd460c24a0089b9",
-  "extreme-stones": "6208073e476e77184e3135c25a6389b0d95a7eadf1a6f93113c62db18552cb4a",
   "resource-boundary": "451daddddaf3a0b2c0eb92a357c3aa0ca4da86b662138e4b9cabe1cf5c9cc149",
-  "enemy-smoke": "e46dba275b23f1e0a38be0ebc0b9c803d3f4fc9543003de8a9ab023e8de354a0",
-  "enemy-conditional": "c68384502810bd373ba3945af20dc69fef67583800d088a359b7353bcd71fd7f",
-  "enemy-extended": "dee7af9e26c498130ec2d6e8296a26554b1a900d33c9b6fae223d65f44c3ae27",
-  "enemy-extended-lowhp": "486a5847b40c916f5343f5b6075a18019ece25b5d71e84adb7811441eba66de0"
+  "status-passives": "04a61854883c8308b3ddd83bbba059fc191e9fb2455a41d0b891bf9d5c29f439",
+  "targeted-passives": "72533320e53b06da66bf73e5543886eac79e436d08943bfa8fd460c24a0089b9"
 }

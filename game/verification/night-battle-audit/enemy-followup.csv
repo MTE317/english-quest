@@ -2,7 +2,7 @@ enemy_id,action_name,observed,fixture,site,floor,seed,announced_count
 map11_centra,融合の業火,True,enemy-extended-lowhp,map11_genesis_chamber,9,302967,1
 map11_grave,大鋏打ち,False,,,,,
 map12_barava,疾風の乱爪,True,enemy-extended,map12_lightning_pass,3,200234,1
-map13_enros,体当たり,False,,,,,
+map13_enros,体当たり,True,enemy-extended-silence,map13_still_corridor,4,430888,8
 map13_enros,停止の波,True,enemy-extended,map13_still_corridor,4,200331,3
 map13_procros,未来穿ち,False,,,,,
 map13_retrocros,過去の奔流,False,,,,,
@@ -33,7 +33,7 @@ map2_catacombs_nox,決戦の構え,True,enemy-extended-lowhp,map2_old_catacombs,
 map2_catacombs_verm,決戦の構え,True,enemy-extended-lowhp,map2_old_catacombs,3,301706,1
 map2_pass_grondel,岩砕きの大拳・決戦,True,enemy-extended-lowhp,map2_stoneguard_pass,4,301900,5
 map2_pass_grondel,決戦の構え,True,enemy-extended-lowhp,map2_stoneguard_pass,4,301900,1
-map2_trail_valstorm,翼打ち,False,,,,,
+map2_trail_valstorm,翼打ち,True,enemy-extended-silence,map2_windward_trail,4,430500,7
 map3_city_zalk,決戦の構え,True,enemy-extended-lowhp,map3_drowned_quarter,3,302094,1
 map3_city_zalk,薙ぎ払い打撃,True,enemy-extended,map3_drowned_quarter,3,199167,5
 map3_palace_neptos,決戦の構え,True,enemy-extended-lowhp,map3_ocean_palace,6,302191,1
@@ -42,7 +42,7 @@ map3_palace_neptos,薙ぎ払い打撃,True,enemy-extended,map3_ocean_palace,6,19
 map4_den_baruk,決戦の構え,True,enemy-extended-lowhp,map4_primeval_dragon_den,5,302385,1
 map4_spring_aster,星杖打ち,False,,,,,
 map4_spring_aster,星泉の再生,True,enemy-extended-lowhp,map4_starfall_spring,3,302288,1
-map4_spring_aster,星泉の牽制,False,,,,,
+map4_spring_aster,星泉の牽制,True,enemy-extended-silence,map4_starfall_spring,3,430597,9
 map5_null_eyris,零界封縛・拡散,False,,,,,
 map5_null_orthez,封骸の破壊拳,True,enemy-extended-lowhp,map5_sector_zero,5,302676,1
 map5_seal_gramus,決戦の構え,True,enemy-extended-lowhp,map5_sealed_corridor,4,302482,1

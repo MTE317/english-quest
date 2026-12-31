@@ -9,287 +9,760 @@
   },
   "combinedPassive": {
     "attemptedIds": 350,
-    "observedAny": 331,
-    "observedAllEndpoints": 330,
-    "observedEndpoints": 648,
+    "observedAny": 350,
+    "observedAllEndpoints": 350,
+    "observedEndpoints": 684,
     "possibleEndpoints": 684
   },
   "currentGenericSeedAttempts": {
     "passive-context5": 449,
     "passive-context6": 371
   },
-  "targetedPassives": {
-    "V2-assassin-P04@1": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 370,
-          "hpLost": 0,
-          "evasion": 0.11982608695652175,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 370のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 308,
-          "hpLost": 0,
-          "evasion": 0.11982608695652175,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 308のダメージ"
-          ]
+  "additionalPassiveFixtures": {
+    "targeted-passives": {
+      "V2-assassin-P04@1": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 370,
+            "hpLost": 0,
+            "evasion": 0.11982608695652175,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 370のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 308,
+            "hpLost": 0,
+            "evasion": 0.11982608695652175,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 308のダメージ"
+            ]
+          }
+        }
+      },
+      "V2-assassin-P04@5": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 401,
+            "hpLost": 0,
+            "evasion": 0.11982608695652175,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 401のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 308,
+            "hpLost": 0,
+            "evasion": 0.11982608695652175,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 308のダメージ"
+            ]
+          }
+        }
+      },
+      "V2-hunter-P06@1": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 4,
+        "example": {
+          "seed": 74626,
+          "with": {
+            "damage": 369,
+            "hpLost": 0,
+            "evasion": 0.08573913043478262,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 369のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 0,
+            "evasion": 0.08573913043478262,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンは攻撃を回避した"
+            ]
+          }
+        }
+      },
+      "V2-hunter-P06@5": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 7,
+        "example": {
+          "seed": 71750,
+          "with": {
+            "damage": 391,
+            "hpLost": 0,
+            "evasion": 0.08573913043478262,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 391のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 0,
+            "evasion": 0.08573913043478262,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンは攻撃を回避した"
+            ]
+          }
+        }
+      },
+      "V2-thief-P08@1": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 0,
+            "hpLost": 71,
+            "evasion": 0.18982608695652176,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "ゴブリンの攻撃！ アルスに 71のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 75,
+            "evasion": 0.13982608695652174,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "ゴブリンの攻撃！ アルスに 75のダメージ"
+            ]
+          }
+        }
+      },
+      "V2-thief-P08@5": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 0,
+            "hpLost": 71,
+            "evasion": 0.20232608695652174,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "ゴブリンの攻撃！ アルスに 71のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 75,
+            "evasion": 0.13982608695652174,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "ゴブリンの攻撃！ アルスに 75のダメージ"
+            ]
+          }
+        }
+      },
+      "V2-ninja-P06@1": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 14,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 255,
+            "hpLost": 0,
+            "evasion": 0.6,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスはひらりとかわした",
+              "アルスの回避反撃！会心！ゴブリンに 255のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 0,
+            "evasion": 0.6,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスはひらりとかわした"
+            ]
+          }
+        }
+      },
+      "V2-ninja-P06@5": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 14,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 383,
+            "hpLost": 0,
+            "evasion": 0.6,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスはひらりとかわした",
+              "アルスの回避反撃！会心！ゴブリンに 383のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 0,
+            "hpLost": 0,
+            "evasion": 0.6,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスはひらりとかわした"
+            ]
+          }
+        }
+      },
+      "V2-spellblade-P07@1": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 273,
+            "hpLost": 0,
+            "evasion": 0.09582608695652176,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 273のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 228,
+            "hpLost": 0,
+            "evasion": 0.09582608695652176,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 228のダメージ"
+            ]
+          }
+        }
+      },
+      "V2-spellblade-P07@5": {
+        "seeds": 32,
+        "observed": true,
+        "differences": 32,
+        "example": {
+          "seed": 71031,
+          "with": {
+            "damage": 296,
+            "hpLost": 0,
+            "evasion": 0.09582608695652176,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 296のダメージ"
+            ]
+          },
+          "without": {
+            "damage": 228,
+            "hpLost": 0,
+            "evasion": 0.09582608695652176,
+            "log": [
+              "ゴブリンが あらわれた！",
+              "アルスの攻撃！",
+              "ゴブリンに 228のダメージ"
+            ]
+          }
         }
       }
     },
-    "V2-assassin-P04@5": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 401,
-          "hpLost": 0,
-          "evasion": 0.11982608695652175,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 401のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 308,
-          "hpLost": 0,
-          "evasion": 0.11982608695652175,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 308のダメージ"
-          ]
+    "chain-passives": {
+      "V2-spellblade-P06@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 494,
+          "without": 411
+        }
+      },
+      "V2-spellblade-P06@5": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 535,
+          "without": 411
+        }
+      },
+      "V2-bard-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 20,
+          "without": 23
+        }
+      },
+      "V2-bard-P90@3": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 17,
+          "without": 23
+        }
+      },
+      "V2-pirate-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 7,
+          "without": 8
+        }
+      },
+      "V2-pirate-P90@3": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 6,
+          "without": 8
+        }
+      },
+      "V2-executioner-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 81,
+          "without": 74
+        }
+      },
+      "V2-executioner-P90@3": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 89,
+          "without": 74
+        }
+      },
+      "V2-warrior_monk-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 3,
+          "without": 0
+        }
+      },
+      "V2-warrior_monk-P90@3": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 6,
+          "without": 0
+        }
+      },
+      "V2-monk-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 1,
+          "without": 0
+        }
+      },
+      "V2-overlord-P90@1": {
+        "observed": true,
+        "differences": 5,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 46,
+          "without": 0
+        }
+      },
+      "V2-overlord-P90@3": {
+        "observed": true,
+        "differences": 5,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": 93,
+          "without": 0
+        }
+      },
+      "V2-knight-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": {
+            "first": 117,
+            "counter": 94,
+            "second": 98
+          },
+          "without": {
+            "first": 117,
+            "counter": 117,
+            "second": 108
+          }
+        }
+      },
+      "V2-knight-P90@3": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": {
+            "first": 117,
+            "counter": 94,
+            "second": 87
+          },
+          "without": {
+            "first": 117,
+            "counter": 117,
+            "second": 108
+          }
+        }
+      },
+      "V2-gambler-P90@1": {
+        "observed": true,
+        "differences": 12,
+        "errors": 0,
+        "example": {
+          "seed": 1641,
+          "with": {
+            "lost": true,
+            "mp": 19,
+            "damage": 222
+          },
+          "without": {
+            "lost": true,
+            "mp": 13,
+            "damage": 222
+          }
+        }
+      },
+      "V2-gambler-P90@3": {
+        "observed": true,
+        "differences": 12,
+        "errors": 0,
+        "example": {
+          "seed": 1641,
+          "with": {
+            "lost": true,
+            "mp": 19,
+            "damage": 222
+          },
+          "without": {
+            "lost": true,
+            "mp": 13,
+            "damage": 222
+          }
+        }
+      },
+      "V2-dark_knight-P90@1": {
+        "observed": true,
+        "differences": 6,
+        "errors": 0,
+        "example": {
+          "seed": 110,
+          "with": {
+            "first": 106,
+            "second": 141,
+            "healed": 218
+          },
+          "without": {
+            "first": 141,
+            "second": 141,
+            "healed": 290
+          }
         }
       }
     },
-    "V2-hunter-P06@1": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 4,
-      "example": {
-        "seed": 74626,
-        "with": {
-          "damage": 369,
-          "hpLost": 0,
-          "evasion": 0.08573913043478262,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 369のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 0,
-          "evasion": 0.08573913043478262,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンは攻撃を回避した"
-          ]
+    "status-passives": {
+      "V2-alchemist-P05@1": {
+        "n": 64,
+        "observed": true,
+        "with": 12,
+        "without": 9,
+        "plus": 3,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-hunter-P06@5": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 7,
-      "example": {
-        "seed": 71750,
-        "with": {
-          "damage": 391,
-          "hpLost": 0,
-          "evasion": 0.08573913043478262,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 391のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 0,
-          "evasion": 0.08573913043478262,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンは攻撃を回避した"
-          ]
+      },
+      "V2-alchemist-P05@5": {
+        "n": 64,
+        "observed": true,
+        "with": 12,
+        "without": 9,
+        "plus": 3,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-thief-P08@1": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 0,
-          "hpLost": 71,
-          "evasion": 0.18982608695652176,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "ゴブリンの攻撃！ アルスに 71のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 75,
-          "evasion": 0.13982608695652174,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "ゴブリンの攻撃！ アルスに 75のダメージ"
-          ]
+      },
+      "V2-assassin-P05@1": {
+        "n": 64,
+        "observed": true,
+        "with": 30,
+        "without": 28,
+        "plus": 2,
+        "minus": 0,
+        "example": {
+          "seed": 2184817,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-thief-P08@5": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 0,
-          "hpLost": 71,
-          "evasion": 0.20232608695652174,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "ゴブリンの攻撃！ アルスに 71のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 75,
-          "evasion": 0.13982608695652174,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "ゴブリンの攻撃！ アルスに 75のダメージ"
-          ]
+      },
+      "V2-assassin-P05@5": {
+        "n": 64,
+        "observed": true,
+        "with": 30,
+        "without": 28,
+        "plus": 2,
+        "minus": 0,
+        "example": {
+          "seed": 2184817,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-ninja-P06@1": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 14,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 255,
-          "hpLost": 0,
-          "evasion": 0.6,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスはひらりとかわした",
-            "アルスの回避反撃！会心！ゴブリンに 255のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 0,
-          "evasion": 0.6,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスはひらりとかわした"
-          ]
+      },
+      "V2-beastmaster-P05@1": {
+        "n": 64,
+        "observed": true,
+        "with": 9,
+        "without": 0,
+        "plus": 9,
+        "minus": 0,
+        "example": {
+          "seed": 102184,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-ninja-P06@5": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 14,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 383,
-          "hpLost": 0,
-          "evasion": 0.6,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスはひらりとかわした",
-            "アルスの回避反撃！会心！ゴブリンに 383のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 0,
-          "hpLost": 0,
-          "evasion": 0.6,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスはひらりとかわした"
-          ]
+      },
+      "V2-bounty_hunter-P01@1": {
+        "n": 64,
+        "observed": true,
+        "with": 44,
+        "without": 37,
+        "plus": 7,
+        "minus": 0,
+        "example": {
+          "seed": 697222,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-spellblade-P07@1": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 273,
-          "hpLost": 0,
-          "evasion": 0.09582608695652176,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 273のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 228,
-          "hpLost": 0,
-          "evasion": 0.09582608695652176,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 228のダメージ"
-          ]
+      },
+      "V2-bounty_hunter-P01@5": {
+        "n": 64,
+        "observed": true,
+        "with": 48,
+        "without": 37,
+        "plus": 11,
+        "minus": 0,
+        "example": {
+          "seed": 300530,
+          "with": true,
+          "without": false
         }
-      }
-    },
-    "V2-spellblade-P07@5": {
-      "seeds": 32,
-      "observed": true,
-      "differences": 32,
-      "example": {
-        "seed": 71031,
-        "with": {
-          "damage": 296,
-          "hpLost": 0,
-          "evasion": 0.09582608695652176,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 296のダメージ"
-          ]
-        },
-        "without": {
-          "damage": 228,
-          "hpLost": 0,
-          "evasion": 0.09582608695652176,
-          "log": [
-            "ゴブリンが あらわれた！",
-            "アルスの攻撃！",
-            "ゴブリンに 228のダメージ"
-          ]
+      },
+      "V2-dancer-P04@1": {
+        "n": 64,
+        "observed": true,
+        "with": 20,
+        "without": 16,
+        "plus": 4,
+        "minus": 0,
+        "example": {
+          "seed": 2978201,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-dancer-P04@5": {
+        "n": 64,
+        "observed": true,
+        "with": 22,
+        "without": 16,
+        "plus": 6,
+        "minus": 0,
+        "example": {
+          "seed": 895568,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-gunner-P07@1": {
+        "n": 64,
+        "observed": true,
+        "with": 8,
+        "without": 0,
+        "plus": 8,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-gunner-P07@5": {
+        "n": 64,
+        "observed": true,
+        "with": 11,
+        "without": 0,
+        "plus": 11,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-hexer-P05@1": {
+        "n": 64,
+        "observed": true,
+        "with": 37,
+        "without": 27,
+        "plus": 10,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-hexer-P05@5": {
+        "n": 64,
+        "observed": true,
+        "with": 41,
+        "without": 27,
+        "plus": 14,
+        "minus": 0,
+        "example": {
+          "seed": 201357,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-jester-P04@1": {
+        "n": 64,
+        "observed": true,
+        "with": 30,
+        "without": 29,
+        "plus": 1,
+        "minus": 0,
+        "example": {
+          "seed": 1887298,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-jester-P04@5": {
+        "n": 64,
+        "observed": true,
+        "with": 30,
+        "without": 29,
+        "plus": 1,
+        "minus": 0,
+        "example": {
+          "seed": 1887298,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-paladin-P03@1": {
+        "n": 64,
+        "observed": true,
+        "with": 46,
+        "without": 35,
+        "plus": 11,
+        "minus": 0,
+        "example": {
+          "seed": 895568,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-paladin-P03@5": {
+        "n": 64,
+        "observed": true,
+        "with": 48,
+        "without": 35,
+        "plus": 13,
+        "minus": 0,
+        "example": {
+          "seed": 895568,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-witch-P06@1": {
+        "n": 64,
+        "observed": true,
+        "with": 13,
+        "without": 9,
+        "plus": 4,
+        "minus": 0,
+        "example": {
+          "seed": 1788125,
+          "with": true,
+          "without": false
+        }
+      },
+      "V2-witch-P06@5": {
+        "n": 64,
+        "observed": true,
+        "with": 14,
+        "without": 9,
+        "plus": 5,
+        "minus": 0,
+        "example": {
+          "seed": 3011,
+          "with": true,
+          "without": false
         }
       }
     }
@@ -360,6 +833,50 @@
         "observedNames": 143,
         "scope": "guard-only 18-round cap, legal source formations, HP refill synthetic, enemy initial HP 35% synthetic, no difficulty or all conditions claim"
       }
+    },
+    "enemy-extended-silence": {
+      "formations": 17,
+      "questions": 952,
+      "actions": 545,
+      "blocked": 0,
+      "errors": 0,
+      "summary": {
+        "type": "summary",
+        "catalogIds": 698,
+        "sourceCoverage": 698,
+        "formations": 17,
+        "desired": 18,
+        "tested": 18,
+        "activeWithAnnouncedAction": 18,
+        "withoutAction": [],
+        "failed": 0,
+        "declaredNames": 81,
+        "declaredObserved": 59,
+        "observedNames": 81,
+        "scope": "guard-only 10-round cap, legal source formations, HP refill synthetic, enemy initial silence synthetic, no difficulty or all conditions claim"
+      }
+    },
+    "enemy-extended-curse": {
+      "formations": 17,
+      "questions": 966,
+      "actions": 539,
+      "blocked": 0,
+      "errors": 0,
+      "summary": {
+        "type": "summary",
+        "catalogIds": 698,
+        "sourceCoverage": 698,
+        "formations": 17,
+        "desired": 18,
+        "tested": 18,
+        "activeWithAnnouncedAction": 18,
+        "withoutAction": [],
+        "failed": 0,
+        "declaredNames": 81,
+        "declaredObserved": 61,
+        "observedNames": 74,
+        "scope": "guard-only 10-round cap, legal source formations, HP refill synthetic, enemy initial HP 50% synthetic, ally initial curse synthetic, no difficulty or all conditions claim"
+      }
     }
   },
   "enemyConditional": {
@@ -373,8 +890,8 @@
     "exceptions": 0,
     "scope": "synthetic legal source formation conditions; test selection priority only; not normal trigger-frequency evidence"
   },
-  "enemyNewlyObserved": 31,
-  "enemyRemaining": 23,
+  "enemyNewlyObserved": 34,
+  "enemyRemaining": 20,
   "extremeStones": [
     {
       "kind": "attack",

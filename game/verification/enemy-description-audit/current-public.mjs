@@ -289,6 +289,9 @@ if(process.env.CONDITIONAL_FILE){
 // never a normal survival/clear-rate measurement. The default is unchanged.
 const rounds=Number(process.env.ENEMY_AUDIT_ROUNDS??6),refill=process.env.ENEMY_AUDIT_REFILL==='1';
 const enemyHpPct=Number(process.env.ENEMY_AUDIT_ENEMY_HP_PCT??100);
+const enemyStatus=process.env.ENEMY_AUDIT_ENEMY_STATUS??'',allyStatus=process.env.ENEMY_AUDIT_ALLY_STATUS??'';
+assert(!enemyStatus||d.statusEffects.has(enemyStatus));
+assert(!allyStatus||d.statusEffects.has(allyStatus));
 assert(Number.isSafeInteger(rounds)&&rounds>=1&&rounds<=100);
 assert(Number.isFinite(enemyHpPct)&&enemyHpPct>0&&enemyHpPct<=100);
 for(const c of picked){
@@ -296,6 +299,8 @@ for(const c of picked){
  const foes=prepare(c);
  const b=createBattle(d,g,{enemies:foes,seed,canFlee:false});const actions={},declaredHere={},declaredNamesHere={},errs=[];
  if(enemyHpPct!==100)for(const e of b.enemies)e.hp=Math.max(1,Math.floor(e.maxHp*enemyHpPct/100));
+ if(enemyStatus)for(const e of b.enemies)e.statuses[enemyStatus]={turns:3,n:1,actor:0};
+ if(allyStatus)for(const a of b.allies){a.statuses[allyStatus]={turns:3,n:1,actor:0};a.redesignStatusClock={[allyStatus]:0};}
  for(const e of b.enemies){tested.add(e.monsterId);declaredHere[e.monsterId]=[...new Set(e.skillProfile?.skills?.map(s=>s.id)??[])];declaredNamesHere[e.monsterId]=[...new Set(e.skillProfile?.skills?.map(s=>s.name)??[])];for(const s of e.skillProfile?.skills??[]){if(!declared.has(e.monsterId))declared.set(e.monsterId,new Set());declared.get(e.monsterId).add(s.name);}}
  let questions=0,steps=0,blocked=0;
  try{
@@ -313,5 +318,5 @@ for(const c of picked){
  console.log(JSON.stringify({type:'formation',...meta,seed,foes:b.enemies.map(e=>e.monsterId),declaredHere,declaredNamesHere,actions,questions,round:b.round,outcome:b.result,blocked,steps,errors:errs}));
 }
 const desired=only.size?only:ids;
-console.log(JSON.stringify({type:'summary',catalogIds:ids.size,sourceCoverage:source.size,formations:picked.length,desired:desired.size,tested:[...desired].filter(id=>tested.has(id)).length,activeWithAnnouncedAction:[...desired].filter(id=>actioned.has(id)).length,withoutAction:[...desired].filter(id=>!actioned.has(id)),failed,declaredNames:[...declared.values()].reduce((s,v)=>s+v.size,0),declaredObserved:[...declared].reduce((s,[id,names])=>s+[...names].filter(n=>observed.get(id)?.has(n)).length,0),observedNames:[...observed.values()].reduce((s,v)=>s+v.size,0),scope:'guard-only '+rounds+'-round cap, legal source formations, '+(refill?'HP refill synthetic, ':'')+(enemyHpPct!==100?'enemy initial HP '+enemyHpPct+'% synthetic, ':'')+'no difficulty or all conditions claim'}));
+console.log(JSON.stringify({type:'summary',catalogIds:ids.size,sourceCoverage:source.size,formations:picked.length,desired:desired.size,tested:[...desired].filter(id=>tested.has(id)).length,activeWithAnnouncedAction:[...desired].filter(id=>actioned.has(id)).length,withoutAction:[...desired].filter(id=>!actioned.has(id)),failed,declaredNames:[...declared.values()].reduce((s,v)=>s+v.size,0),declaredObserved:[...declared].reduce((s,[id,names])=>s+[...names].filter(n=>observed.get(id)?.has(n)).length,0),observedNames:[...observed.values()].reduce((s,v)=>s+v.size,0),scope:'guard-only '+rounds+'-round cap, legal source formations, '+(refill?'HP refill synthetic, ':'')+(enemyHpPct!==100?'enemy initial HP '+enemyHpPct+'% synthetic, ':'')+(enemyStatus?'enemy initial '+enemyStatus+' synthetic, ':'')+(allyStatus?'ally initial '+allyStatus+' synthetic, ':'')+'no difficulty or all conditions claim'}));
 if(failed)process.exitCode=1;
