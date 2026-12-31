@@ -58,7 +58,7 @@ test('撃破と石化で装備・素材の精算は同一。逃走・未撃破�
   const missed = settle(session,[enemy]); // departure seed 117: first attempt misses
   assert.deepEqual(missed.loot.gear,[]);
   assert.equal(missed.next,session.game.nextUid);
-  session.run.fixedEquipmentRng=0; // force a successful attempt, only equipment RNG changes
+  session.run.fixedEquipmentRng=1982; // first roll .0042 succeeds at 20%; only equipment RNG changes
   const win = settle(session,[enemy]);
   assert.equal(missed.loot.gold,win.loot.gold);
   assert.deepEqual(missed.loot.materials,win.loot.materials);

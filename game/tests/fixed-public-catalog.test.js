@@ -86,7 +86,7 @@ test('戦闘時間切れでも遭遇階・希少種の遭遇と逃走を保存�
   game.worldJourney.seen.push(node.key);
   const {session,reload}=sessionFor(game);
   startRun(data,session,{dungeonId:node.id,seed:42});
-  session.updateRun(run=>{run.rareRng=1972;run.fixedEquipmentRng=0;});
+  session.updateRun(run=>{run.rareRng=1972;run.fixedEquipmentRng=1982;});
   startNextBattle(data,session);
   const rare=session.run.battle.enemies.find(e=>e.rare);
   assert.ok(rare);
@@ -110,7 +110,7 @@ test('踏破前後の再開・帰還・売却を通じて確定した装備と�
   const game=fresh(), {session,reload}=sessionFor(game);
   const equipmentFocus={mode:'precise',category:'armor',subtype:'light',slot:'arm'};
   startRun(data,session,{dungeonId:'map1_grassland',seed:42,equipmentFocus});
-  session.updateRun(run=>{run.fixedEquipmentRng=0;}); // guarantee an item for catalog/sell assertions
+  session.updateRun(run=>{run.fixedEquipmentRng=1982;}); // first roll .0042 succeeds at 20%; upper-star item is new to catalog
   const active=reload();
   assert.equal(active.run.equipmentFocus,undefined);
   assert.equal(active.run.fixedEquipmentDropSite.focus,undefined);
