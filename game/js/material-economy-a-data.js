@@ -190,7 +190,7 @@ export const MATERIAL_A_SITES = {
         30
       ]
     ],
-    "jewel": "ward:water"
+    "jewel": "bounty"
   },
   "map2_white_quarry": {
     "star": 2,
@@ -454,7 +454,7 @@ export const MATERIAL_A_SITES = {
         30
       ]
     ],
-    "jewel": "bounty"
+    "jewel": "ward:water"
   },
   "map3_coral_shoals": {
     "star": 3,
