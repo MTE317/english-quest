@@ -1,6 +1,6 @@
 import { PUBLIC_GEAR_SALE_BY_STAR, PUBLIC_CATALYST_SALE } from './public-gold-economy.js';
 import { fixedEquipmentPerformance, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { WEAPON_GROUPS as groups, weaponGroup } from './fixed-equipment-groups.js';
 
 // Every catalyst is shared across all equipment stars. Recipe IDs stay unchanged.

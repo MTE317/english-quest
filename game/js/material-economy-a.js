@@ -1,7 +1,7 @@
 import { PUBLIC_JEWEL_FEES, PUBLIC_BOUNTY_FEES } from './public-gold-economy.js';
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
-import { rollCatalysts, FIXED_CATALYST_MATERIALS } from './fixed-equipment-economy.js';
-import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js';
+import { rollCatalysts, FIXED_CATALYST_MATERIALS } from './fixed-equipment-economy.js?v=loot-search-1';
+import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js?v=loot-search-1';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
 export { C as MATERIAL_A_CONFIG };
@@ -38,7 +38,7 @@ export function rollRareMagicMaterials(star,rng){
   }
   return out;
 }
-export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng,perEnemy=false}={}){
+export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng,perEnemy=false,lootSearch=false}={}){
   const p=sites[site], out={};if(!p)return out;
   const role=Math.max(-1,...enemies.map(e=>C.roleOrder.indexOf(e.role)));
   if(role>=0){
@@ -62,7 +62,7 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
     // Keep the expedition RNG position stable for catalysts and subsequent encounters.
     if(role>=0){rng();rng();}
     if(magicRng!==rng)advancePreviousMagicUnique(rng,star,enemies);
-    for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng,{perEnemy})))add(out,id,count);
+    for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng,{perEnemy,lootSearch})))add(out,id,count);
     if(rare?.reward==='crystal'){
       if(perEnemy)for(const [id,count] of Object.entries(rollRareMagicMaterials(star,magicRng)))add(out,id,count);
       else for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));

@@ -1,18 +1,19 @@
-import { firstMagicCoreCount, magicCoreId } from '../magic-stone-economy.js';
-import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js';
+import { firstMagicCoreCount, magicCoreId } from '../magic-stone-economy.js?v=loot-search-1';
+import { LOOT_SEARCH_KEY, lootSearchCost, lootSearchAvailable } from '../loot-search.js?v=loot-search-1';
+import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js?v=loot-search-1';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet } from './expedition-ui.js?v=enemy-redesign-runtime-3';
+import { button, note, openSheet } from './expedition-ui.js?v=loot-search-1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
-  adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=enemy-redesign-runtime-3';
-import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=inheritance-gates-2-escape-reroll-1';
+  adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=loot-search-1';
+import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=loot-search-1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-trophies-1';
 
-const labels={precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
+const labels={[LOOT_SEARCH_KEY]:'戦利品探索',precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
   monster:'魔物探索',discovery:'ダンジョン探索',bounty:'賞金首探索',offense:'攻勢',
   element_guard:'属性結界',status_guard:'状態異常結界'};
 const effectGroups = [
@@ -22,7 +23,7 @@ const effectGroups = [
 ];
 // Use generic category art until the concrete material is known.
 const materialEffectSprites = {
-  precise:'equipment-magic-stone', enchant:'imprint-stone',
+  [LOOT_SEARCH_KEY]:'imprint-stone', precise:'equipment-magic-stone', enchant:'imprint-stone',
   rarity:'star-luck-crystal', bounty:'adventure-jewel', offense:'adventure-jewel',
   element_guard:'adventure-jewel', status_guard:'adventure-jewel',
 };
@@ -60,6 +61,7 @@ function targetLabel(data,key,target,ctx){
 }
 function entryLabel(data,e,ctx){return labels[e.key]+(e.target===undefined?'':'：'+targetLabel(data,e.key,e.target,ctx));}
 function detail(ctx,e,showDuration=true){
+  if(e.key===LOOT_SEARCH_KEY)return '装備・敵固有素材のドロップ率 90%';
   if(e.key==='precise')return '対象の抽選重み ×'+adventureSearchMultiplier(e.target,e.key==='precise');
   if(e.key==='enchant'){
     const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
@@ -92,7 +94,7 @@ function effectInfo(data, ctx, entry, state, action = '', paidStoneId) {
       action ? el('span', { class: 'adventure-v4-action' }, action) : null) : null,
   ];
 }
-const fixedGroups=effectGroups.slice(1);
+const fixedGroups=[{name:'報酬',tone:'loot',keys:[LOOT_SEARCH_KEY]},...effectGroups.slice(1)];
 function options(data,ctx,key,others){
   if(key==='bounty'&&ctx.bountyTargets?.length)return [undefined,...ctx.bountyTargets];
   if(key==='precise'){
@@ -132,6 +134,7 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
     note([departure ? `遠征費 ${formatGold(fee)}` : null,
       departure && gold !== undefined && gold > 0 ? `追加効果 ${formatGold(gold)}` : null,
       `所持 ${formatGold(game.gold)}`].filter(Boolean).join(' ／ ')),
+    selection.some(e=>e.key===LOOT_SEARCH_KEY)?note('戦利品探索：必要 '+lootSearchCost(ctx.star)+'個 ／ 使用可能 '+lootSearchAvailable(stock)+'個（各素材を4個残し、多い順に自動消費）'):null,
     ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>{
       const label=entryLabel(data,r,ctx)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1';
@@ -229,7 +232,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
         const next=[...entries];if(e){next[i]=e;state.adventureSelection=next.filter(Boolean);}else{next.splice(i,1);state.adventureSelection=next;}onChange();
       });},{class:'adventure-v4-row',disabled:session.readOnly,
         'aria-label':`追加効果 枠${i+1} ${entry?entryLabel(data,entry,ctx)+'を変更':'空き枠に追加'}`});
-    })),note(ctx.fixedEquipment?'探索・戦闘から最大3枠。素材とゴールドは出発時に消費し、踏破まで変更できません。':'報酬・探索・戦闘から最大3枠。素材とゴールドは出発時に消費します。'),preview.view,firstPanel);
+    })),note(ctx.fixedEquipment?'報酬・探索・戦闘から最大3枠。素材とゴールドは出発時に消費し、踏破まで変更できません。':'報酬・探索・戦闘から最大3枠。素材とゴールドは出発時に消費します。'),preview.view,firstPanel);
   return {panel,quote:preview.quote,options:preview.options,selection:entries};
 }
 export function fieldAdventureV4(data,session,refresh){

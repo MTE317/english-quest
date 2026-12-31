@@ -1,5 +1,5 @@
-import { materialAActive } from './material-economy-a.js';
-import { materialCleanupActive } from "./material-cleanup.js";
+import { materialAActive } from './material-economy-a.js?v=loot-search-1';
+import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';
 import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=step9-debug-cleanup-1';

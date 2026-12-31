@@ -5,8 +5,8 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
-import { gearAffixValue } from '../character.js?v=enemy-redesign-runtime-3';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=enemy-redesign-runtime-3';
+import { gearAffixValue } from '../character.js?v=loot-search-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=loot-search-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=equipment-ui2-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。

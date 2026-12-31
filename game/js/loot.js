@@ -1,13 +1,14 @@
-import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js';
+import { LOOT_SEARCH_KEY } from './loot-search.js?v=loot-search-1';
+import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { materialAActive, rollBattleMaterialA } from './material-economy-a.js';
-import { materialCleanupActive } from "./material-cleanup.js";
+import { materialAActive, rollBattleMaterialA } from './material-economy-a.js?v=loot-search-1';
+import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { stoneV3Active, rollBattleStones } from './adventure-stones-v3.js';
-import { worldEconomyActive, worldEnemyGold } from './world-economy.js';
+import { worldEconomyActive, worldEnemyGold } from './world-economy.js?v=loot-search-1';
 import { dungeonLootProfileForRun, dungeonLootCategoryWeight } from './dungeon-loot-profile.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { rareDefeat } from './rare-species.js';
-import { rareRewards, addRareCrystals } from './rare-rewards.js?v=enemy-redesign-runtime-3';
+import { rareRewards, addRareCrystals } from './rare-rewards.js?v=loot-search-1';
 import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js?v=step9-save-1';
 import {introTrialRoute} from './intro-equipment-trial.js?v=gear12-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
@@ -15,11 +16,11 @@ import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomO
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
-import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=loot-search-1';
 import { affixV4ForRun, AFFIX_DESIGN_V4, dungeonProfileV4, dungeonGearWeightV4 } from './affix-design-v4.js';
-import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=enemy-redesign-runtime-3';
+import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=loot-search-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=step9-save-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=enemy-redesign-runtime-3';
+import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=loot-search-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=gear12-1';
 import { savedRareMultiplier, rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
@@ -30,7 +31,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=enemy-redesign-runtime-3';
+import { makeGear, offhandWeapon } from './character.js?v=loot-search-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
@@ -281,6 +282,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const ranked=rarityFirstForRun(data,ruleSnapshot);
     const v4=ranked&&affixV4ForRun(data,ruleSnapshot);
     const stoneV3=v4&&stoneV3Active(data)&&(!ruleSnapshot?.worldVersion||ruleSnapshot.adventureStonesV3===true);
+    const lootSearch=fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision)&&Boolean(adventureEffectV4(ruleSnapshot,dungeonId,LOOT_SEARCH_KEY));
     function awardStones() {
       // 石化勝利は生存中でも撃破扱い。逃走した敵は素材・装備のどちらからも除く。
       const defeated=enemies.filter(e=>!e.fled&&(e.hp==null||e.hp<=0||e.statuses?.petrify)).map(e=>({
@@ -290,7 +292,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
       const drops = materialAActive(data)
         ? rollBattleMaterialA(dungeonId,star,defeated,rng,{
-            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision),
+            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision),lootSearch,
           })
         : rollBattleStones(dungeonId,star,defeated,rng,rare);
       for (const [id,count] of Object.entries(drops)) mats[id]=(mats[id]??0)+count;
@@ -301,7 +303,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       if (!stoneV3 || !materialAActive(data)) throw Error('固定装備の素材経済が未設定です。');
       const defeated = awardStones();
       const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,defeated.map(e=>e.role),equipmentRng,
-        {rareEquipment:special?.rare.reward==='equipment'});
+        {rareEquipment:special?.rare.reward==='equipment',lootSearch});
       gear.push(...mintFixedEquipmentBatch(data.fixedEquipmentCatalog,game,descriptors));
       return rewards();
     }

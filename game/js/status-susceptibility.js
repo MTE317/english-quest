@@ -1,6 +1,6 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
-import { computeStats } from './character.js?v=enemy-redesign-runtime-3';
+import { allyStatusChance } from './battle.js?v=loot-search-1';
+import { computeStats } from './character.js?v=loot-search-1';
 
 import { allyResistanceGrade as susceptibilityGrade } from './ally-resistance.js?v=ally-symbols-2';
 export { ALLY_RESISTANCE as STATUS_SUSCEPTIBILITY } from './ally-resistance.js?v=ally-symbols-2';

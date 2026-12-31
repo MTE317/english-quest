@@ -1,19 +1,21 @@
+import { LOOT_SEARCH_KEY, lootSearchCost, planLootSearchPayment } from './loot-search.js?v=loot-search-1';
 import { PUBLIC_EXPLORATION_FEES } from './public-gold-economy.js';
-import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
 import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
-import { materialAActive, jewelPayment } from './material-economy-a.js';
-import { materialCleanupActive } from "./material-cleanup.js";
+import { materialAActive, jewelPayment } from './material-economy-a.js?v=loot-search-1';
+import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 // V4 direct-expedition payment engine. The caller must commit the returned state
 // together with expedition creation; quoting never mutates or consumes inventory.
 import { stoneV3Active, stoneOptions, stoneEffectCost, stoneGrade, STONE_V3 } from './adventure-stones-v3.js';
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
-import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
-import { dropRefreshPool } from './drop-refresh.js?v=enemy-redesign-runtime-3';
+import { manaMaterialId } from './drop-refresh-materials.js?v=loot-search-1';
+import { dropRefreshPool } from './drop-refresh.js?v=loot-search-1';
 import { affixV4Candidates } from './affix-design-v4.js';
 
 const price = Object.freeze({
+  [LOOT_SEARCH_KEY]:[0,0,0,0],
   search:[180,700,2200,7500], precise:[250,1200,3900,14000],
   enchant:[150,650,2000,7500], rarity:[200,800,2500,8500],
   bounty:[150,500,1500,6500], monster:[130,300,700,2200], discovery:[0,0,0,0],
@@ -99,7 +101,7 @@ function normalizedSelection(selection,context) {
   for(const entry of selection){
     need(entry&&own(price,entry.key),'冒険追加効果が不正です。');
     const {key,essence}=entry;
-    if(context.fixedEquipment)need(['monster','discovery','bounty',...ADVENTURE_COMBAT_KEYS_V4].includes(key),'廃止された冒険追加効果です。');
+    if(context.fixedEquipment)need([LOOT_SEARCH_KEY,'monster','discovery','bounty',...ADVENTURE_COMBAT_KEYS_V4].includes(key),'廃止された冒険追加効果です。');
     if(materialCleanup)need(key!=='essence_gain'&&essence===undefined,'廃止された冒険追加効果・素材です。');
     if(key==='discovery')need(materialEconomyA&&hasDiscovery,'この地点には発見率を上げられる道がありません。');
     if(materialEconomyA&&key==='monster')need(hasMonster,'この地点には未遭遇・未討伐の対象がいません。');
@@ -108,6 +110,12 @@ function normalizedSelection(selection,context) {
     if(['rarity','monster','discovery','essence_gain'].includes(key))need(target===undefined,'この効果に対象指定はありません。');
     const exclusive=['search','precise'].includes(key)?'search':(['element_guard','status_guard'].includes(key)?key+':'+target:key);
     need(!unique.has(exclusive),'同じ冒険追加効果を重複して選択できません。');unique.add(exclusive);
+    if(key===LOOT_SEARCH_KEY){
+      need(context.fixedEquipment&&materialEconomyA,'この遠征では戦利品探索を使用できません。');
+      need(target===undefined&&entry.stone===undefined&&essence===undefined,'戦利品探索に対象・素材指定はありません。');
+      result.push({key,options:[],gold:0,mana:0,crystal:0,lootSearch:lootSearchCost(star)});
+      continue;
+    }
     let options=[],mana=1,crystal=0;
     if(key==='search'||key==='precise'){validateSearch(entry,pool,stoneV3);mana=band===0?1:2;}
     else if(key==='enchant'){
@@ -203,6 +211,11 @@ export function quoteAdventureEffectsV4(game,context,selection,{reserve={}}={}) 
   });
   const assigned=context.materialCleanup?{used:{},chosen:entries.map(()=>null)}:assignEssences(entries,stock,reserve,essenceGrade(star));
   for(const [id,count] of Object.entries(assigned.used))add(materialPayment,id,count);
+  if(entries.some(e=>e.key===LOOT_SEARCH_KEY)){
+    const plan=planLootSearchPayment(stock,star);
+    need(plan.available>=plan.cost,'戦利品探索の素材が不足しています。必要 '+plan.cost+'個 ／ 使用可能 '+plan.available+'個');
+    for(const [id,count] of Object.entries(plan.materials))add(materialPayment,id,count);
+  }
   const warnings=Object.keys(materialPayment).filter(id=>(stock[id]??0)-materialPayment[id]<(reserve[id]??0));
   return {siteId:context.siteId,star,gold:golden,materials:materialPayment,warnings,
     slots:entries.map(({key,target},i)=>({key,...(target===undefined?{}:{target}),...(assigned.chosen[i]?{essenceId:assigned.chosen[i]}:{}),...(paidStones[i]?{stoneId:paidStones[i],...(stoneGrade(paidStones[i])>=0?{stoneGrade:stoneGrade(paidStones[i])}:{})}:{})}))};

@@ -1,9 +1,9 @@
-import { compareResistances } from './gear-resistances.js?v=enemy-redesign-runtime-3';
+import { compareResistances } from './gear-resistances.js?v=loot-search-1';
 // The fixed-generation catalog and character engine
 // are the only authority. No migration, minting, persistence, or live mutation.
 import { FIXED_EQUIPMENT_SCHEMA,isFixedEquipmentGear,fixedEquipmentPerformance } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedLoadout } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
-import { SLOTS,SLOT_LABEL,STAT_LABEL,canEquip,equipFromStorage,unequip,computeStats,equipmentAttackPreview,scytheSpellPower,slotAcceptsGear } from '../character.js?v=enemy-redesign-runtime-3';
+import { SLOTS,SLOT_LABEL,STAT_LABEL,canEquip,equipFromStorage,unequip,computeStats,equipmentAttackPreview,scytheSpellPower,slotAcceptsGear } from '../character.js?v=loot-search-1';
 import { equipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { assertMagicStoneState,incompatibleMagicStoneUids,readMagicStoneState } from '../magic-stone-state.js';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';

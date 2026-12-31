@@ -1,4 +1,4 @@
-import { materialCleanupActive } from "./material-cleanup.js";
+import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { installIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=gear12-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';

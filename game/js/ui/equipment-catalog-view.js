@@ -1,17 +1,17 @@
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-3';
-import { dropRefreshPreview } from '../drop-refresh.js?v=enemy-redesign-runtime-3';
+import { equipmentCatalogRows } from './drop-refresh-catalog.js?v=loot-search-1';
+import { dropRefreshPreview } from '../drop-refresh.js?v=loot-search-1';
 import { introTrialRoute } from '../intro-equipment-trial.js?v=gear12-1';
-import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=enemy-redesign-runtime-3';
+import { gearDef, equipmentRequiredLevel, SLOT_LABEL } from '../character.js?v=loot-search-1';
 import { definitionWeight } from '../equipment-weight.js?v=gear12-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=enemy-redesign-runtime-3';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=enemy-redesign-runtime-3';
+import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=loot-search-1';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=loot-search-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
-import { catalogSites } from '../monster-catalog-details.js?v=monster-disclosure-1';
+import { catalogSites } from '../monster-catalog-details.js?v=loot-search-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;

@@ -1,7 +1,7 @@
 import { WEAPON_LINEUP } from './common-weapon-drops.js';
 import { LINEUP_V2 } from './drop-lineup-v2-data.js?v=lineup-after-named-1';
 // 不足している通常装備と、別★にも出現する賞金首の地点別固有品。
-import { craftAccess } from './craft-access.js?v=gear12-1';
+import { craftAccess } from './craft-access.js?v=loot-search-1';
 import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=gear12-1';
 
 const NORMAL_ADDITIONS = [

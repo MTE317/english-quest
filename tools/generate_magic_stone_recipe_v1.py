@@ -62,8 +62,8 @@ def outputs():
         tier,e,g,ids=r['tier'],r['effectId'],r['group'],r['enemyIds']
         n=bands.index(tier)
         assert r['itemId']==f"gem_{g}_{e}_{tier}"
-        assert r['core']==(5,15,25)[n] and r['imprint']==n+1 and r['gold']==(1500,20000,100000)[n]
-        assert r['catalyst']==(0 if g=='all' else (1,2,2)[n])
+        assert r['core']==(5,15,25)[n] and r['imprint']==(2,3,5)[n] and r['gold']==(1500,20000,100000)[n]
+        assert r['catalyst']==(0 if g=='all' else (2,4,6)[n])
         assert len(ids)==len(set(ids))==n+1,r['itemId']
         roles=[uniques[id]['role'] for id in ids]
         assert all(band(uniques[id]['firstStar'])==n for id in ids),r['itemId']

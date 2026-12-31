@@ -1,8 +1,8 @@
 // 習得標準順と効果分類を一か所で管理する。表示用途のみ。習得・セット順・戦闘データは変更しない。
-import { skillCategory, skillLoadoutKind } from './ui/skill-presentation.js?v=enemy-redesign-runtime-3';
+import { skillCategory, skillLoadoutKind } from './ui/skill-presentation.js?v=loot-search-1';
 import { skillSummary } from './skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { design, resolveF2 } from './f2.js';
-import { targetKind } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
+import { targetKind } from './battle.js?v=loot-search-1';
 import { categoryOverrides, orderOverrides } from './skill-display-overrides.js?v=skill-order-1';
 
 const activeCategories = ['攻撃', '回復・治療', '防御・支援', '妨害・調査'];
