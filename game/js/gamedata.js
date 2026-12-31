@@ -595,7 +595,8 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       };
       const masterFiles = fixedEquipmentPublicRelease ? FILES : {...FILES, ...LEGACY_WORKSHOP_FILES};
       const masters = new Map(Object.entries(masterFiles)
-        .filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery')
+        .filter(([key]) => key !== 'introEquipmentTrial' && key !== 'alchemyRecipes' && key !== 'jobMastery'
+          && (!fixedEquipmentPublicRelease || key !== 'jobUnlocks'))
         .map(entry => [entry[0], readMaster(entry)]));
       // MAP5 の存在確認後、他の大きなマスターの完了を待たず現行世界の依存表を取得する。
       const world = masters.get('worldMap5').then(async ([, map5]) => {
@@ -655,6 +656,11 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       raw.currentBattleOnly = publishEquipment && !legacyBattleFixtures && !legacyWorldFixtures
         && !legacyCalendarFixtures && !legacyEquipmentFixtures && !legacySkillFixtures
         && raw.currentEquipmentOnly && raw.currentSkillCatalogOnly;
+      // 公開固定装備版の42職の解放は、必須の闘技場マスターだけで決まる。
+      // 旧神殿の素材・発見・ランク解放表は明示比較でのみ従来どおり取得する。
+      if (fixedEquipmentPublicRelease && !raw.currentBattleOnly) {
+        raw.jobUnlocks = (await readMaster(['jobUnlocks', FILES.jobUnlocks]))[1];
+      }
       // 公開フラグだけで比較用の旧戦闘・素材プロファイルを切り捨てない。
       if (fixedEquipmentPublicRelease) {
         if (materialAConfigured(raw)) {
@@ -732,5 +738,5 @@ export const LEGACY_COMPARISON_FILES = Object.freeze({
 });
 // 公開ロードの必須表と、検証用に追加する旧表を区別する。
 // GAME_FILES は既存比較・生成スクリプトの入力契約として維持する。
-export const PUBLIC_CORE_FILES = Object.freeze(Object.fromEntries(Object.entries(FILES).filter(([key]) => key !== 'jobMastery' && key !== 'alchemyRecipes')));
+export const PUBLIC_CORE_FILES = Object.freeze(Object.fromEntries(Object.entries(FILES).filter(([key]) => !['jobMastery','alchemyRecipes','jobUnlocks'].includes(key))));
 export const GAME_FILES = { ...FILES, ...LEGACY_WORKSHOP_FILES, ...EQUIPMENT_TRIAL_FILES, ...LEGACY_COMPARISON_FILES };
