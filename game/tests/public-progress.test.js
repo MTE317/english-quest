@@ -92,7 +92,7 @@ test('EQ0-01 勝利精算前の乱数・抽選地点の破損は再開前に止�
 });
 
 test('EQ0-01 乱数0と最大値、従来の抽選世代、廃止前の絞り込みを再抽選せず復元する', () => {
-  for (const revision of [undefined, 1, 2, 3, 4, 5, 6, 7]) {
+  for (const revision of [undefined, 1, 2, 3, 4, 5, 6, 7, 8]) {
     const storage = new MemoryStorage();
     const state = JSON.parse(battle);
     const run = state.run;

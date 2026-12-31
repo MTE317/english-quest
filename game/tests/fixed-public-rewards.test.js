@@ -77,7 +77,7 @@ test('撃破と石化で装備・素材の精算は同一。逃走・未撃破�
 });
 
 
-test('live revisions 6 and 7: identical enemies each award equipment/catalysts, legacy revision 5 caps both',()=>{
+test('live revisions 6–8: identical enemies each award equipment/catalysts, legacy revision 5 caps both',()=>{
   const session=depart();
   const enemy={...makeEnemy(data,'slime',{lv:1}),hp:0};
   const enemies=[enemy,{...enemy},{...enemy,fled:true},{...enemy,hp:1},
@@ -89,14 +89,16 @@ test('live revisions 6 and 7: identical enemies each award equipment/catalysts, 
       ruleSnapshot:run,equipmentRng:()=>equipmentRoll,magicRng:()=>0
     });
   };
-  for(const [revision,count] of [[5,1],[6,3],[7,3]]){
+  for(const [revision,count] of [[5,1],[6,3],[7,3],[8,3]]){
     const loot=sample(revision);
     assert.equal(loot.gear.length,count);
     assert.equal(loot.materials.find(x=>x.id==='ms_catalyst_blade')?.count,count);
   }
-  const previous=sample(6,.25), current=sample(7,.25);
-  assert.equal(previous.gear.length,3);
-  assert.equal(current.gear.length,0);
+  const rev6=sample(6,.25), previous=sample(7,.25), current=sample(8,.25);
+  assert.equal(rev6.gear.length,3);
+  assert.equal(previous.gear.length,0);
+  assert.equal(current.gear.length,3);
+  assert.equal(sample(8,.5).gear.length,0);
   assert.deepEqual(current.materials,previous.materials);
   assert.equal(current.gold,previous.gold);
 });
