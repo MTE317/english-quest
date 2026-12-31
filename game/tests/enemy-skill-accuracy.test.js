@@ -37,6 +37,8 @@ test('B案は承認済み35技だけ、対応する物理非通常技が各現�
   assert.equal(fixedEnemySkillHitPoints(actor('map5_auto_trixel'),attack('自律精密射撃')),20);
   assert.equal(fixedEnemySkillHitPoints(actor('goblin'),attack('力まかせの一撃')),-10);
   assert.equal(fixedEnemySkillHitPoints(actor('map15_rivet'),attack('釘の乱射')),-5);
+  assert.equal(fixedEnemySkillHitPoints(actor('map4_bounty_obsidurn'),attack('黒晶の重撃')),-5);
+  assert.equal(fixedEnemySkillHitPoints(actor('unrelated'),attack('黒晶の重撃')),0);
 });
 
 test('通常攻撃・魔法・同名の別個体・派生体は補正を継承しない。旧敵固有補正は無視する',()=>{

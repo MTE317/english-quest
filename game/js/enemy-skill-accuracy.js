@@ -49,7 +49,11 @@ function physicalSpecial(skill) {
 export function fixedEnemySkillHitPoints(enemy, skill) {
   if (!enemy || enemy.redesignDerived || !physicalSpecial(skill)) return 0;
   const key = (enemy.monsterId ?? enemy.id) + '|' + skill.name;
-  return Object.hasOwn(ENEMY_SKILL_HIT_POINTS, key) ? ENEMY_SKILL_HIT_POINTS[key] : 0;
+  // MAP4's reviewed tactics rename the same heavy action for Obsidurn.
+  // The approved base-master name and the current battle name are one skill.
+  const canonical = key === 'map4_bounty_obsidurn|黒晶の重撃'
+    ? 'map4_bounty_obsidurn|打撃の重撃' : key;
+  return Object.hasOwn(ENEMY_SKILL_HIT_POINTS, canonical) ? ENEMY_SKILL_HIT_POINTS[canonical] : 0;
 }
 
 // The existing conditional modifier (e.g. Zenrak S20) is a fraction on the
