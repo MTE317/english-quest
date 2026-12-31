@@ -1,6 +1,6 @@
 import { siteDropGroups } from './fixed-drop-sites.js';
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=loot-search-1';
+import { DROP_REVISION, FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=loot-search-1';
 import { matchesDropFocus } from './fixed-equipment-focus.js';
 import { dungeonProfileV4 } from './affix-design-v4.js';
 
@@ -17,8 +17,8 @@ export function fixedVictoryRole(defeatedRoles) {
   }
   return rank<0?null:roles[rank];
 }
-export const DROP_REVISION = 8;
-export const hasIndividualDropRevision = revision => revision === 6 || revision === 7 || revision === DROP_REVISION;
+export { DROP_REVISION };
+export const hasIndividualDropRevision = revision => [6,7,8,DROP_REVISION].includes(revision);
 export const hasGroupDropRevision = revision => revision === 4 || revision === 5 || hasIndividualDropRevision(revision);
 
 export function fixedSiteForNode(star,siteId) {

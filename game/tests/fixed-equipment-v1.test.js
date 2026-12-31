@@ -139,7 +139,8 @@ test('site and focus weights compose, detailed armor replaces ×9 with ×15 and 
   close(sum(target.filter(head),x=>x.probability),w*15/(1+14*w));
   assert.throws(()=>fixedDropDistribution(catalog,1,2,{legacy:true,focus:{mode:'precise',category:'weapon',subtype:'gun'}}),/現★/);
   assert.throws(()=>fixedDropDistribution(catalog,1,1,{legacy:true,focus:{mode:'precise',category:'cloak',subtype:'cloak'}}),/詳細/);
-  assert.throws(()=>fixedDropDistribution(catalog,1,3),/ドロップ★/);
+  assert.throws(()=>fixedDropDistribution(catalog,1,4),/ドロップ★/);
+  assert.throws(()=>fixedDropDistribution(catalog,1,3,{trialRevision:8}),/ドロップ★/);
 });
 
 test('quality normalized by band and role, count limits and upper star always +0',()=>{
