@@ -1,0 +1,45 @@
+name: Night Expedition Simulation
+on:
+  pull_request:
+    paths:
+      - game/verification/nightly-20261231/expeditions.mjs
+      - .github/workflows/night-expedition-simulation.yml
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'Independent trials per site (1–20)'
+        required: false
+        default: '2'
+
+jobs:
+  native-expeditions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        star: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run current engine, all published sites at this star
+        env:
+          RUNS: ${{ inputs.runs || '2' }}
+          STAR: ${{ matrix.star }}
+        run: |
+          [[ "$RUNS" =~ ^([1-9]|1[0-9]|20)$ ]]
+          mkdir -p /tmp/eq-night-expeditions
+          node game/verification/nightly-20261231/expeditions.mjs \
+            --stars "$STAR" --runs "$RUNS" --seed 20261231 --accuracy .8 \
+            --quality 0 --stones standard --supplies 5,7,3 \
+            --out /tmp/eq-night-expeditions/standard.jsonl
+      - name: Upload raw records even if later observations fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expedition-star-${{ matrix.star }}
+          path: /tmp/eq-night-expeditions
+          if-no-files-found: warn
