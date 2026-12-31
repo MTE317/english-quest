@@ -104,7 +104,8 @@ test('生息情報と戦利品図鑑の詳細カードは同じ値を表示し�
   const view=guildHabitatView(data,g,undefined,{dungeon:id,region:String(node.region??1)},()=>{});
   const card=byClass(view,'site-loot-card')[0];
   assert.equal(card.text,showSiteDropRates(dropRefreshSiteInfo(data,id),data).text);
-  assert.ok(view.all().some(n=>n.tag==='h3'&&n.text==='ダンジョン情報'));
+  assert.equal(view.attrs['aria-label'],'ダンジョン情報');
+  assert.ok(!view.all().some(n=>n.tag==='h3'&&n.text==='ダンジョン情報'));
   assert.doesNotMatch(view.text,/ダンジョンの生息情報/);
   assert.doesNotMatch(view.text,HIDDEN_DETAILS);
   assert.deepEqual(byClass(card,'site-loot-theme-art').map(n=>n.attrs.src),
