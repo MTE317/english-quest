@@ -1,6 +1,6 @@
 import { monsterNameParts } from './monster-type-icons.js';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
-import { openSkillDetails } from './skill-details.js?v=skill-order-1-skill-fixed-1';
+import { openSkillDetails } from './skill-details.js?v=skill-icons-live-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -32,7 +32,7 @@ import { afterDungeonEntrance } from './dungeon-entrance.js?v=battle-entrance-ar
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBattleEvadeSound } from '../battle-sound.js?v=victory-overlay-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { ultimateGauge } from './skill-presentation.js?v=enemy-redesign-runtime-3';
-import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
+import { skillIcon } from './skill-icons.js?v=skill-icons-live-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';

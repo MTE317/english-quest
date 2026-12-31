@@ -21,7 +21,7 @@ import {
 } from '../dungeon.js?v=inheritance-gates-2-escape-reroll-1';
 import { backpackSummary } from '../loot.js?v=enemy-redesign-runtime-3';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=enemy-redesign-runtime-3';
-import { createBattleView } from '../ui/battle-view.js?v=skill-order-1-skill-fixed-1';
+import { createBattleView } from '../ui/battle-view.js?v=skill-icons-live-1';
 import { rewardBreakdown } from '../ui/reward-summary.js';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=enemy-redesign-runtime-3';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=enemy-redesign-runtime-3';

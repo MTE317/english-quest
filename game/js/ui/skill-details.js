@@ -10,7 +10,7 @@ import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=enemy-redesign-run
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
-import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
+import { skillIcon } from './skill-icons.js?v=skill-icons-live-1';
 
 const stats = {
   luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',
