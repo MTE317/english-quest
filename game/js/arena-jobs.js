@@ -184,6 +184,9 @@ export function installArenaJobs(data, config) {
       throw Error('闘技場の指定地点が重複しています：'+tier.id);
     for(const {siteId,bossId} of tier.gateSites){
       const site=data.worldRoutes?.nodes.find(n=>n.id===siteId);
+      // 旧比較・試遊用の部分ワールドでは追加対象が未公開の場合がある。
+      // 公開版では全17地点を必ず検証し、従来5地点は全プロファイルで必須とする。
+      if(!data.currentBattleOnly&&siteId!==tier.gateSiteId&&(!site||site.pending))continue;
       if(!site||site.pending||site.rank!==tier.rank||site.bossId!==bossId||
         site.fixedBattles?.[site.battles]?.boss!==bossId||!data.monsters.has(bossId))
         throw Error('闘技場の指定ボス解放条件が不正です：'+tier.id+' '+siteId);

@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { maxHp, maxMp } from '../character.js?v=enemy-redesign-runtime-3';
-import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=random-equipment-drop-1';
+import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=inheritance-gates-2';
 import { itemIcon } from './item-icons.js?v=unique-crystals-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';

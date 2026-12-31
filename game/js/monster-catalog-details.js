@@ -2,7 +2,7 @@ import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-
 import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-3';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-redesign-runtime-3';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=random-equipment-drop-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=inheritance-gates-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 

@@ -3,7 +3,7 @@ import { materialAActive } from './material-economy-a.js';
 import { stoneV3Active, luckStone } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4 } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-3';
-import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=champion-combat-2';
+import { JOB_ARENA_VERSION, JOB_ARENA_BOSS_VERSION, arenaBossRunAction, arenaTier, validateArenaBoss, registerArenaBoss } from './arena-jobs.js?v=inheritance-gates-2';
 import { recoverTownParty } from './town-recovery.js?v=enemy-redesign-runtime-3';
 import { RARITY_CRYSTAL_IDS } from './rarity-items.js?v=affix-transfer-1';
 

@@ -68,6 +68,21 @@ test('闘技場v2ローダーは不完全な相性・旧プロファイル・重
   }
 });
 
+test('現行公開では追加対象地点の欠損を拒否し、旧比較の未公開地点のみ許容する',()=>{
+  const base=()=>({...data,monsters:new Map([...data.monsters].filter(([,m])=>!m.arenaOnly))});
+  const siteId='map8_salt_crypt';
+  const missing=d=>({...d,worldRoutes:{...d.worldRoutes,nodes:d.worldRoutes.nodes.filter(n=>n.id!==siteId)}});
+  const current=missing(base());
+  assert.equal(current.currentBattleOnly,true);
+  assert.throws(()=>installArenaJobs(current,config),/map8_salt_crypt/);
+  assert.ok([...current.monsters.values()].every(m=>!m.arenaOnly));
+  const historical={...missing(base()),currentBattleOnly:false};
+  assert.equal(installArenaJobs(historical,config).arenaJobProgression,true);
+  const invalid=base();
+  invalid.worldRoutes={...invalid.worldRoutes,nodes:invalid.worldRoutes.nodes.filter(n=>n.id!==JOB_ARENA_TIERS[0].gateSiteId)};
+  assert.throws(()=>installArenaJobs({...invalid,currentBattleOnly:false},config),/map1_well/);
+});
+
 function isolatedAction(t,skill){
   // 固有行動ごとに実際のエンジンで条件を整え、選択と一回の処理を検証。
   // 攻撃力のみ検査用に下げる。勝率シミュレーションは本番値を使用。
