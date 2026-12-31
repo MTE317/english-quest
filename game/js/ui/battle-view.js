@@ -1,4 +1,4 @@
-import { monsterNameParts } from './monster-type-icons.js';
+import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
 import { openSkillDetails } from './skill-details.js?v=skill-icons-live-2';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
@@ -24,7 +24,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
-import { battleEnemyDetail } from './battle-enemy-detail.js?v=loot-search-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-category-icons-1';
 import { visibleEnemyMechanics, pendingEnemyMechanic, enemyAppearanceLabel, enemyFieldLayout } from './enemy-redesign-view.js?v=enemy-redesign-runtime-1';
 import { affinityView } from './enemy-affinity-view.js?v=loot-search-1';
 import { startBattleMusic } from '../battle-music.js?v=final-bgm-1';

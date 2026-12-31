@@ -1,4 +1,4 @@
-import { monsterNameParts } from './monster-type-icons.js';
+import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { magicUniqueSource } from '../magic-stone-economy.js?v=loot-search-1';
 import { rareMaterialImprints } from '../material-economy-a.js?v=loot-search-1';
@@ -10,7 +10,7 @@ import { rareRewards, crystalRows } from '../rare-rewards.js?v=loot-search-1';
 import { essenceConversionTarget } from '../essences.js?v=loot-search-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
+import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=loot-search-1';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=loot-search-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
@@ -120,7 +120,7 @@ function rareDetail(data,game,monster,dungeonId) {
   });
   return [
     el('header',{},catalogPortrait(monster,64),el('div',{},catalogTitle(data,monster,known),
-      note(known.types?'希少種・'+(data.monsterTypes.get(monster.type)?.name??monster.type):'希少種'))),
+      note(known.types?(data.monsterTypes.get(monster.type)?.name??monster.type):waiting(count,MONSTER_UNLOCK_THRESHOLDS.types)))),
     el('div',{class:'catalog-detail-body'},
       section('遭遇記録',pairs([['遭遇',book.rareEncounters?.[id]??0],['討伐',count],['逃走',book.rareEscapes?.[id]??0]]),
         note('逃走は敵が逃げた回数です。報酬は倒して戦闘に勝つと獲得できます。')),
@@ -163,7 +163,7 @@ export function catalogDropNotes(data, info, rr) {
   return notes;
 }
 
-export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeonId} = {}) {
+export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
   if (!game.catalog?.monsters?.includes(monster.id)) return [];
   if (monster.isRare) return rareDetail(data,game,monster,dungeonId);
   const count = game.catalog?.defeats?.[monster.id] ?? 0;
@@ -232,7 +232,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   draw(sites[0]);
   return [
     el('header',{},catalogPortrait(monster,64),el('div',{},catalogTitle(data,monster,known),
-      el('p',{class:'small muted'},'討伐 '+count+'体'+(showKind&&monster.isBoss?'・ボス':'')))),
+      el('p',{class:'small muted'},'討伐 '+count+'体'))),
     el('div',{class:'catalog-progress'},el('progress',{max:5,value:Math.min(5,count),'aria-label':'討伐による図鑑解放進捗'}),
       el('span',{},'討伐解放 '+Math.min(5,count)+'/5')),
     count>=1&&sites.length>1?el('label',{class:'catalog-site-picker'},'出現地点・★',
@@ -294,14 +294,17 @@ export function monsterCatalogView(data, game, state) {
     render(grid,window.map(monster=>{
       const seen=encountered.has(monster.id);
       const count=game.catalog?.defeats?.[monster.id]??0;
-      const types=seen && monsterUnlocks(monster,count).types ? monster.types : [];
+      const known=monsterUnlocks(monster,seen?count:0);
+      const types=known.types ? monster.types : [];
+      const roleLabel=monsterCategoryLabel(data,monster,known);
       const typeLabel=types.map(id=>'・'+(data.monsterTypes.get(id)?.name??id)).join('');
       const portrait=catalogPortrait(seen?monster:null);
       const button=el('button',{type:'button',class:'shop-slot',disabled:!seen,
         'aria-pressed':String(selected?.id===monster.id),
-        'aria-label':seen?`${monster.name}・討伐${count}体${typeLabel}`:'未発見のモンスター',
+        'aria-label':seen?`${monster.name}・討伐${count}体${typeLabel}${roleLabel?'・'+roleLabel:''}`:'未発見のモンスター',
         onclick:()=>select(monster)},portrait,
-        el('span',{class:'shop-slot-name'},seen?monster.name:'未発見'));
+        el('span',{class:'shop-slot-name catalog-monster-name'},
+          monsterCategoryIcon(data,monster,known),el('span',{},seen?monster.name:'未発見')));
       buttons.set(monster.id,button);
       return button;
     }));
