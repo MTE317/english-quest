@@ -16,11 +16,12 @@ export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
 // Historical revision 4 and older; kept for already-started expeditions.
 export const BASE_DROP_COUNT=Object.freeze({normal:1.5,strong:1.25,midboss:2,boss:3,bounty:4});
 const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
-// Revision 6: each defeated enemy independently rolls zero or one item per attempt.
+// Revision 7: normal enemies roll at 20%; other enemy roles are unchanged.
 export const FIXED_DROP_TRIALS=freezeRows({
-  normal:[1,.30], strong:[2,.60], midboss:[2,.70], boss:[3,.70], bounty:[4,.75],
+  normal:[1,.20], strong:[2,.60], midboss:[2,.70], boss:[3,.70], bounty:[4,.75],
 });
-const PREVIOUS_DROP_TRIALS=freezeRows({...FIXED_DROP_TRIALS,normal:[1,.50]});
+const REVISION_5_DROP_TRIALS=freezeRows({...FIXED_DROP_TRIALS,normal:[1,.50]});
+const REVISION_6_DROP_TRIALS=freezeRows({...FIXED_DROP_TRIALS,normal:[1,.30]});
 export const FIXED_ROLE_QUALITY=freezeRows({
   normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
   boss:[.20,.45,.28,.07], bounty:[.10,.40,.38,.12],
@@ -184,7 +185,8 @@ export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
   };
   const independent=options.independent ?? !legacy;
   if(independent){
-    const [attempts,chance]=(options.previousTrials?PREVIOUS_DROP_TRIALS:FIXED_DROP_TRIALS)[role];
+    const trials=options.trialRevision===5?REVISION_5_DROP_TRIALS:options.trialRevision===6?REVISION_6_DROP_TRIALS:FIXED_DROP_TRIALS;
+    const [attempts,chance]=trials[role];
     for(let i=0;i<attempts;i++) if(uniform(rng)<chance) award();
   } else {
     const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];

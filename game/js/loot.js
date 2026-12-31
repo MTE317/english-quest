@@ -1,4 +1,4 @@
-import { fixedEquipmentRun, assertFixedParty, DROP_REVISION, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js';
 import { mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { materialAActive, rollBattleMaterialA } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
@@ -290,7 +290,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
       const drops = materialAActive(data)
         ? rollBattleMaterialA(dungeonId,star,defeated,rng,{
-            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision===DROP_REVISION,
+            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision),
           })
         : rollBattleStones(dungeonId,star,defeated,rng,rare);
       for (const [id,count] of Object.entries(drops)) mats[id]=(mats[id]??0)+count;
