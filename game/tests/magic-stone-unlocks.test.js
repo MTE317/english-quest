@@ -13,7 +13,7 @@ import {magicStoneRecipeUnlockStar,magicStoneReturnedStar,pendingMagicStoneRecip
   recordMagicStoneRecipeReturn,assertMagicStoneRecipeProgress} from '../js/magic-stone-unlocks.js';
 import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
 import {magicMaterialPresentation,revealedUniqueMaterialSites} from '../js/ui/magic-material-disclosure.js';
-import {recipeRows} from '../js/ui/stone-view.js';
+import {recipeRows,stoneWorkshop} from '../js/ui/stone-view.js';
 import {magicStoneCatalogView} from '../js/ui/new-equipment-view.js';
 import {showReturnNotices} from '../js/ui/return-notices.js';
 
@@ -129,29 +129,59 @@ test('旧v5は実踏破を復元し、発見、サブ・隠し、試験、下位
   assert.throws(()=>assertMagicStoneRecipeProgress({magicStoneRecipeProgress:{star:13,pendingFrom:null}}),/不正/);
 });
 
-test('地域ヒントだけ先に公開し、敵の討伐情報が揃っても素材を入手するまで名前・絵・地点を隠す',()=>{
+test('固有素材は入手または対象の敵5体討伐で名称・絵を公開。地域ヒントと地点の条件は維持する',()=>{
   const game=fresh();
   const material=MAGIC_STONE_UNIQUE_MATERIALS.find(r=>r.sites.some(id=>nodes.some(n=>n.id===id&&n.habitat?.some(h=>h.id===r.enemyId))));
   const node=nodes.find(n=>material.sites.includes(n.id)&&n.habitat?.some(h=>h.id===material.enemyId));
-  game.catalog={monsters:[material.enemyId],defeats:{[material.enemyId]:99},encounterSites:{[material.enemyId]:{[node.id]:[1]}}};
+  const other=MAGIC_STONE_UNIQUE_MATERIALS.find(r=>r.enemyId!==material.enemyId);
+  game.catalog={monsters:[material.enemyId,other.enemyId],defeats:{[material.enemyId]:0,[other.enemyId]:5},encounterSites:{[material.enemyId]:{[node.id]:[1]}}};
+  for(const count of [0,1,4]){
+    game.catalog.defeats[material.enemyId]=count;
+    const unknown=magicMaterialPresentation(data,game,material.id);
+    assert.equal(unknown.label,'？？？（未発見素材）');assert.equal(unknown.iconId,'material');assert.deepEqual(unknown.sites,[]);
+    assert.deepEqual(unknown.regions.map(r=>r.id),[...new Set(nodes.filter(n=>material.sites.includes(n.id)).map(n=>n.region??1))].sort((a,b)=>a-b));
+    assert.ok(unknown.regions.every(r=>Object.keys(r).sort().join()==='id,name,unlocked'));
+  }
+  game.catalog.defeats[material.enemyId]=5;
+  const known=magicMaterialPresentation(data,game,material.id);
+  assert.equal(known.label,material.name);assert.equal(known.iconId,material.id);
   assert.ok(revealedUniqueMaterialSites(data,game,material.id).length>0);
-  const unknown=magicMaterialPresentation(data,game,material.id);
-  assert.equal(unknown.label,'？？？（未発見素材）');assert.equal(unknown.iconId,'material');assert.deepEqual(unknown.sites,[]);
-  assert.deepEqual(unknown.regions.map(r=>r.id),[...new Set(nodes.filter(n=>material.sites.includes(n.id)).map(n=>n.region??1))].sort((a,b)=>a-b));
-  assert.ok(unknown.regions.every(r=>Object.keys(r).sort().join()==='id,name,unlocked'));
+  assert.deepEqual(known.sites.map(s=>s.id),[node.id]);
+  assert.equal(game.storage.materials[material.id]??0,0);
+  assert.notEqual(game.discoveredMaterials?.[material.id],true);
+  game.catalog.defeats[material.enemyId]=4;
+  game.storage.materials[material.id]=1;
+  const owned=magicMaterialPresentation(data,game,material.id);
+  assert.equal(owned.label,material.name);assert.equal(owned.iconId,material.id);assert.deepEqual(owned.sites,[]);
+  game.discoveredMaterials={[material.id]:true};delete game.storage.materials[material.id];
+  assert.deepEqual(magicMaterialPresentation(data,game,material.id),owned);
   const many=MAGIC_STONE_UNIQUE_MATERIALS.find(m=>new Set(nodes.filter(n=>m.sites.includes(n.id)).map(n=>n.region??1)).size>1);
   const multi=magicMaterialPresentation(data,game,many.id);
   assert.ok(multi.regions.length>1);
   assert.ok(multi.regions.some(r=>!r.unlocked));
-  game.storage.materials[material.id]=1;
-  assert.equal(magicMaterialPresentation(data,game,material.id).label,material.name);
-  game.discoveredMaterials={[material.id]:true};delete game.storage.materials[material.id];
-  const known=magicMaterialPresentation(data,game,material.id);
-  assert.equal(known.label,material.name);assert.equal(known.iconId,material.id);assert.ok(known.sites.length);
+});
+
+test('全固有素材の4→5体討伐で名称・絵が切り替わる。地点履歴のない旧記録でも入手先詳細は漏れない',()=>{
+  const game=fresh();
+  game.catalog={monsters:MAGIC_STONE_UNIQUE_MATERIALS.map(r=>r.enemyId),defeats:{}};
+  for(const material of MAGIC_STONE_UNIQUE_MATERIALS){
+    game.catalog.defeats[material.enemyId]=4;
+    const unknown=magicMaterialPresentation(data,game,material.id);
+    assert.equal(unknown.label,'？？？（未発見素材）',material.id);
+    game.catalog.defeats[material.enemyId]=5;
+    const known=magicMaterialPresentation(data,game,material.id);
+    assert.equal(known.label,material.name,material.id);
+    assert.equal(known.iconId,material.id);
+    assert.deepEqual(known.sites,[],material.id);
+    assert.deepEqual(known.regions,unknown.regions);
+  }
+  // Enemy knowledge alone must neither unlock higher-star recipes nor grant materials.
+  assert.equal(recipeRows(game,magicStoneContext(data,game),{}).length,42);
+  assert.ok(MAGIC_STONE_UNIQUE_MATERIALS.every(m=>!(game.storage.materials[m.id]>0)));
 });
 
 class TestNode {
-  constructor(text=''){this.text=text;this.attrs={};this.children=[];}
+  constructor(text='',tag=''){this.text=text;this.tag=tag;this.attrs={};this.children=[];}
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
   setAttribute(k,v){this.attrs[k]=String(v);}
@@ -163,6 +193,43 @@ class TestNode {
   querySelector(){return this.all().find(n=>n.open);}
   get textContent(){return this.text+this.children.filter(n=>!n.removed).map(n=>n.textContent).join('');}
 }
+test('工房・魔石図鑑の同一レシピで4→5体討伐後の再開時に表示だけが変わる',t=>{
+  const before={document:globalThis.document,Node:globalThis.Node};
+  globalThis.Node=TestNode;
+  globalThis.document={createElement:tag=>new TestNode('',tag),createTextNode:s=>new TestNode(String(s))};
+  t.after(()=>Object.assign(globalThis,before));
+  const game=fresh(),storage=new MemoryStorage(),session=new GameSession({storage});
+  const item=magicStoneCatalog.listItems().find(i=>i.group==='all'&&magicStoneRecipeUnlockStar(recipe(i.itemId))===1);
+  const materialId=recipe(item.itemId).options[0].find(m=>m.id.startsWith('ms_unique_')).id;
+  const material=MAGIC_STONE_UNIQUE_MATERIALS.find(m=>m.id===materialId);
+  const materialName=data.materials.get(materialId).name;
+  game.catalog.monsters=[material.enemyId];
+  game.catalog.defeats={[material.enemyId]:4};
+  assert.ok(session.startNew(game));
+  const views=s=>{
+    const workshop=stoneWorkshop(data,s,{group:'all',rank:item.rank,key:item.itemId},()=>{});
+    const items=magicStoneCatalog.listItems().filter(i=>i.group==='all'&&i.rank===item.rank&&magicStoneRecipeUnlockStar(recipe(i.itemId))===1);
+    const book=magicStoneCatalogView(data,s,{group:'all',rank:item.rank,page:Math.floor(items.indexOf(item)/24)});
+    const details=book.all().filter(n=>n.className==='ms-recipe')[items.indexOf(item)%24];
+    assert.ok(details);details.open=true;details.ontoggle();
+    return [workshop,details];
+  };
+  for(const view of views(session)){
+    assert.match(view.textContent,/？？？（未発見素材）/);
+    assert.ok(!view.textContent.includes(materialName));
+  }
+  session.transactTown(g=>{g.catalog.defeats[material.enemyId]=5;});
+  const resumed=new GameSession({storage});
+  assert.equal(resumed.game.catalog.defeats[material.enemyId],5);
+  for(const view of views(resumed)){
+    assert.ok(view.textContent.includes(materialName));
+    assert.doesNotMatch(view.textContent,/？？？（未発見素材）/);
+  }
+  assert.equal(resumed.game.storage.materials[materialId]??0,0);
+  assert.notEqual(resumed.game.discoveredMaterials?.[materialId],true);
+  assert.equal(quoteMagicStoneCraft(resumed.game,magicStoneContext(data,resumed.game),{itemId:item.itemId,recipeIndex:0,qty:1}).affordable,false);
+});
+
 test('魔石図鑑も未解放を隠し、新規解放ポップは保存付きの閉じる操作で一度だけ消える',t=>{
   const before={document:globalThis.document,Node:globalThis.Node};
   globalThis.Node=TestNode;
