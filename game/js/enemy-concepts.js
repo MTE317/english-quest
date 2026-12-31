@@ -1,10 +1,11 @@
 // 個別コンセプト改訂。遠征（闘技場を含む）開始時の世代を保持する。
 import {enemyConceptEditsV1} from './enemy-concepts-v1.js';
 export function activeEnemyConceptRevision(data) {
-  return data.balance.enemy_concept_revision === 1 ? 1 : 0;
+  const revision = data.balance.enemy_concept_revision;
+  return revision === 1 || revision === 2 ? revision : 0;
 }
 export function applyEnemyConcepts(run,enemies) {
-  if(run.enemyConceptRevision!==1) return;
+  if(![1,2].includes(run.enemyConceptRevision)) return;
   for(const enemy of enemies) {
     const edits=enemyConceptEditsV1[enemy.monsterId];
     if(!edits||enemy.skillProfile?.version!==2) continue;

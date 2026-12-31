@@ -39,7 +39,7 @@ test('公開245種のうち67種を個別査定、通常・季節は変更しな
   assert.equal(ledger.length,67);
   assert.equal(decisions.size,67);
   assert.deepEqual(data.balance.enemy_action_counts,Object.fromEntries(ledger.filter(r=>r.actionCount>1).map(r=>[r.id,r.actionCount])));
-  assert.equal(activeEnemyConceptRevision(data),1);
+  assert.equal(activeEnemyConceptRevision(data),2);
   assert.equal(ledger.filter(r=>r.actionCount===2).length,47);
   assert.equal(ledger.filter(r=>r.actionCount===3).length,3);
   for(const r of review){
@@ -119,7 +119,7 @@ test('遠征の新旧世代・回数の保存と再読込、闘技場の開始�
   session.startNew(createNewGame(data,defaultPartySpecs(data)));
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:12});
   const saved=new GameSession({storage});
-  assert.equal(saved.run.enemyConceptRevision,1);
+  assert.equal(saved.run.enemyConceptRevision,2);
   assert.deepEqual(saved.run.enemyActionCounts,data.balance.enemy_action_counts);
   startNextBattle(data,saved);
   const resumed=new GameSession({storage});

@@ -154,6 +154,11 @@ export function applyBossRedesign(run,enemies) {
     if(immediateEdits[id])immediate(e,...immediateEdits[id]);
     remove(e,removeEdits[id]??[]);
     applyBossEdits(e,id);applyExtraA(e,id);applyExtraBProfile(e);applyExtraC(e);
+    // STEP4: E015の完成済み技構成にだけ適用。旧遠征は従来の範囲を保持する。
+    if(id==='E015' && run.enemyConceptRevision===2){
+      change(e,'岩拳',{targets:2});
+      change(e,'薙ぎ払い斬撃',{targets:4});
+    }
     if(['E020','E044','E058'].includes(id)) {
       e.limitSweepPerRound=true;
       for(const skill of e.skillProfile.skills)if(skill.kind==='attack'&&wide(skill)&&(skill.targets==='all'||skill.targets>2))skill.targets=2;

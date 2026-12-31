@@ -19,7 +19,8 @@ const old=encounterStatsForRun(data,{...pin,enemyStatRevisions:Object.fromEntrie
 test('全12★の配置版は完全、旧版は保持、技・行動数・Lv・MP・装備差は変更しない',()=>{
  assert.equal(data.worldRoutes.nodes.length,123);
  for(const {star,baseRevision,revision,profiles} of config.stars){
-  assert.equal(pin.enemyStatRevisions[star],revision);
+  const adjustment=config.earlyAdjustments?.find(row=>row.star===star);
+  assert.equal(pin.enemyStatRevisions[star],adjustment?.revision??revision);
   const previous=old.encounterStatsByStar.get(star),current=live.encounterStatsByStar.get(star);
   assert.equal(previous.size,current.size);
   assert.equal(current.size,Object.keys(profiles).length);
@@ -28,7 +29,8 @@ test('全12★の配置版は完全、旧版は保持、技・行動数・Lv・M
   assert.equal(fieldEnemyHpRate(live,star),1);
   assert.equal(fieldEnemyHpRate(old,star),star>=5&&star<=7?.92:1);
   for(const [id,values] of current){
-   assert.deepEqual(values,{...previous.get(id),...profiles[id]});
+   assert.deepEqual(values,{...previous.get(id),...profiles[id],...adjustment?.profiles[id]});
+   assert.deepEqual(data.encounterStatPreview.revisions.get(star+':'+revision).get(id),{...previous.get(id),...profiles[id]});
    assert.equal(values.level,previous.get(id).level);
    assert.equal(values.mp,previous.get(id).mp);
   }
