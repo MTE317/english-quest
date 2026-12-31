@@ -149,7 +149,17 @@ test('タブ・未解放・挑戦可能・制覇表示、DOMにも未遭遇の�
   const walk=n=>[n,...n.children.flatMap(walk)];
   const g=fresh();open(g,CHAMPION_TIERS[2]);open(g,CHAMPION_TIERS[7]);grantChampionVictory(data,g,CHAMPION_TIERS[7].id);
   let selected=null,started=null;const menu=active=>arenaMenu({data,game:g,active,onSelect:v=>selected=v,onStart:v=>started=v});
-  const jobs=walk(menu('jobs'));assert.equal(jobs.filter(n=>n.tag==='section'&&n.className?.startsWith('arena-tier')).length,5);
+  const jobs=walk(menu('jobs'));const jobRows=jobs.filter(n=>n.tag==='section'&&n.className?.startsWith('arena-tier'));
+  assert.equal(jobRows.length,5);
+  for(const [i,tier] of JOB_ARENA_TIERS.entries()){
+    assert.match(jobRows[i].textContent,/いずれかの最終ボス討伐/);
+    for(const gate of tier.gateSites)assert.ok(jobRows[i].textContent.includes(data.worldRoutes.nodes.find(n=>n.id===gate.siteId).name));
+  }
+  g.cleared[JOB_ARENA_TIERS[0].gateSites[1].siteId]=1;
+  const openedFirst=walk(menu('jobs')).find(n=>n.tag==='section'&&n.className?.startsWith('arena-tier'));
+  assert.match(openedFirst.textContent,/挑戦可能/);
+  assert.equal(walk(openedFirst).find(n=>n.tag==='button').attrs.disabled,undefined);
+  delete g.cleared[JOB_ARENA_TIERS[0].gateSites[1].siteId];
   jobs.find(n=>n.attrs.id==='arena-tab-champion').events.click();assert.equal(selected,'champion');
   const champ=menu('champion'),nodes=walk(champ);
   const rows=nodes.filter(n=>n.tag==='section'&&n.className?.startsWith('arena-tier'));assert.equal(rows.length,12);

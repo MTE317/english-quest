@@ -7,7 +7,7 @@ import {horizonAllowance} from '../horizon-skill-refresh.js?v=enemy-redesign-run
 import {assertExpeditionWeight} from '../equipment-weight.js?v=gear12-1';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
 import {recoverTownParty} from '../town-recovery.js?v=enemy-redesign-runtime-3';
-import {loadGameData} from '../gamedata.js?v=enemy-redesign-runtime-3';
+import {loadGameData} from '../gamedata.js?v=inheritance-gates-2';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadWordCatalog} from '../learning-catalog.js?v=step7-word-only-1';
 import {Scheduler} from '../srs.js?v=adventure-learning-1';
@@ -22,10 +22,10 @@ import {el,render} from '../dom.js?v=step9-debug-cleanup-1';
 import {setSceneMusic,finishBattleMusic} from '../battle-music.js?v=final-bgm-1';
 import {installGameShell} from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import {recordMonsterDefeats} from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
-import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=champion-combat-2';
+import {JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,JOB_ARENA_NAME,INHERITANCE_GATE_VERSION,inheritanceCanChallenge,settleJobArenaVictory,newlyAvailableArenaTiers} from '../arena-jobs.js?v=inheritance-gates-2';
 
 import {CHAMPION_ARENA_VERSION,championTier,championCanChallenge,settleChampionVictory,activeArenaTier} from '../arena-champions.js?v=enemy-redesign-runtime-3';
-import {arenaMenu} from '../ui/arena-menu.js?v=enemy-redesign-runtime-3';
+import {arenaMenu} from '../ui/arena-menu.js?v=inheritance-gates-2';
 import {settleArenaFlee} from '../arena-retreat.js';
 
 const view=document.getElementById('view');
@@ -43,7 +43,7 @@ function shuffle(values){
 }
 function start(tier){
   const champion=Boolean(championTier(tier.id));
-  if(champion?!championCanChallenge(data,session.game,tier.id):!inheritanceCanChallenge(session.game,tier.id))throw Error(champion?'該当★の地域ボスを討伐してください。':'指定の地域ボス討伐と前階級の制覇が必要です。');
+  if(champion?!championCanChallenge(data,session.game,tier.id):!inheritanceCanChallenge(session.game,tier.id))throw Error(champion?'該当★の地域ボスを討伐してください。':'対象地点のいずれかの最終ボス討伐'+(tier.rank>1?'と前階級の制覇':'')+'が必要です。');
   if(session.readOnly||session.run)throw Error('町で挑戦してください。');
   const pool=arenaReviewWords(lex,store).map(w=>w.id);
   if(!pool.length)throw Error('教材を学習してから挑戦してください。');

@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
+import { loadGameData } from '../gamedata.js?v=inheritance-gates-2';
 import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';
 import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-3';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';

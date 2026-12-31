@@ -5,11 +5,11 @@ export const JOB_ARENA_BOSS_VERSION = 2;
 export const JOB_ARENA_NAME = '継承の試練';
 export const INHERITANCE_GATE_VERSION = 1;
 const gates = [
-  ['map1_well','map1_well_keeper'],
-  ['map2_stoneguard_pass','map2_pass_grondel'],
-  ['map2_forest_king_gate','map2_gate_sylvan'],
-  ['map3_ocean_palace','map3_palace_neptos'],
-  ['map1_castle','map1_castle_lord'],
+  [['map1_well','map1_well_keeper'],['map1_old_road','map1_old_road_knight']],
+  [['map2_stoneguard_pass','map2_pass_grondel'],['map2_old_catacombs','map2_catacombs_nox']],
+  [['map2_forest_king_gate','map2_gate_sylvan'],['map2_windward_trail','map2_trail_valstorm'],['map3_coral_shoals','map3_coral_shelka']],
+  [['map3_ocean_palace','map3_palace_neptos'],['map3_drowned_quarter','map3_city_neris'],['map3_moontide_altar','map3_altar_selene'],['map8_salt_crypt','map8_salvan'],['map9_tidal_canal','map9_ecrio']],
+  [['map1_castle','map1_castle_lord'],['map4_thundercrest','map4_ridge_zaig'],['map4_starfall_spring','map4_spring_aster'],['map5_abandoned_foundry','map5_foundry_bastion'],['map7_wind_glade','map7_tirne']],
 ];
 const groups = [
   ['paladin','berserker','samurai','gladiator','warrior_monk','elementalist','shrine_maiden','dancer','apothecary'],
@@ -21,7 +21,9 @@ const groups = [
 export const JOB_ARENA_TIERS = Object.freeze(groups.map((jobs,i)=>Object.freeze({
   id: 'job_arena_'+(i+1), rank:i+1, name:'★'+(i+1)+'級',
   recommendedLevel:5+10*i, jobs:Object.freeze(jobs), enemyId:'job_trial_v2_'+(i+1),
-  gateSiteId:gates[i][0],gateBossId:gates[i][1],
+  // 従来の指定地点は比較検証用にも維持し、新規挑戦は全候補のいずれかを使う。
+  gateSiteId:gates[i][0][0],gateBossId:gates[i][0][1],
+  gateSites:Object.freeze(gates[i].map(([siteId,bossId])=>Object.freeze({siteId,bossId}))),
 })));
 export function arenaJobsActive(data) { return data.arenaJobProgression === true; }
 export function arenaTier(id) { return JOB_ARENA_TIERS.find(t=>t.id===id); }
@@ -30,7 +32,7 @@ export function arenaGateStatus(game,id) {
   const tier=arenaTier(id);
   if(!tier)return null;
   const cleared=arenaCleared(game,id);
-  const bossDefeated=Number(game.cleared?.[tier.gateSiteId]??0)>0;
+  const bossDefeated=tier.gateSites.some(({siteId})=>Number(game.cleared?.[siteId]??0)>0);
   const previousCleared=tier.rank===1||arenaCleared(game,JOB_ARENA_TIERS[tier.rank-2].id);
   return {cleared,bossDefeated,previousCleared,available:cleared||(bossDefeated&&previousCleared)};
 }
@@ -178,10 +180,17 @@ export function validateArenaBoss(data,row,tier,{champion=false}={}){
 
 export function installArenaJobs(data, config) {
   for(const tier of JOB_ARENA_TIERS){
-    const site=data.worldRoutes?.nodes.find(n=>n.id===tier.gateSiteId);
-    if(!site||site.pending||site.rank!==tier.rank||site.bossId!==tier.gateBossId||
-      site.fixedBattles?.[site.battles]?.boss!==tier.gateBossId||!data.monsters.has(tier.gateBossId))
-      throw Error('闘技場の指定ボス解放条件が不正です：'+tier.id);
+    if(new Set(tier.gateSites.map(g=>g.siteId)).size!==tier.gateSites.length)
+      throw Error('闘技場の指定地点が重複しています：'+tier.id);
+    for(const {siteId,bossId} of tier.gateSites){
+      const site=data.worldRoutes?.nodes.find(n=>n.id===siteId);
+      // 旧比較・試遊用の部分ワールドでは追加対象が未公開の場合がある。
+      // 公開版では全17地点を必ず検証し、従来5地点は全プロファイルで必須とする。
+      if(!data.currentBattleOnly&&siteId!==tier.gateSiteId&&(!site||site.pending))continue;
+      if(!site||site.pending||site.rank!==tier.rank||site.bossId!==bossId||
+        site.fixedBattles?.[site.battles]?.boss!==bossId||!data.monsters.has(bossId))
+        throw Error('闘技場の指定ボス解放条件が不正です：'+tier.id+' '+siteId);
+    }
   }
   const ids=JOB_ARENA_TIERS.flatMap(t=>t.jobs);
   const additional=data.jobs.filter(j=>j.tier!=='base'&&j.skillsReady!==false).map(j=>j.id);

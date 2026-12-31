@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=random-equipment-drop-1';
+import { returnItems } from '../dungeon.js?v=inheritance-gates-2';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

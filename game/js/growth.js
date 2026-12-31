@@ -7,7 +7,7 @@ import { equippedUltimateIds, ultimateSlotLimit } from './ultimate-slots.js?v=ul
 import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
 import { rankForFacilityLevel } from './facilities.js';
 import { jobMaterials } from './job-materials.js?v=step9-debug-cleanup-1';
-import { arenaJobsActive } from './arena-jobs.js?v=champion-combat-2';
+import { arenaJobsActive } from './arena-jobs.js?v=inheritance-gates-2';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';

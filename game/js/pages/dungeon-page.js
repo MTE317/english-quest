@@ -6,7 +6,7 @@ import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=enemy-redesign-runtime-3';
 import { itemIcon } from '../ui/item-icons.js?v=unique-trophies-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
-import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
+import { loadGameData } from '../gamedata.js?v=inheritance-gates-2';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -18,7 +18,7 @@ import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot,
-} from '../dungeon.js?v=random-equipment-drop-1';
+} from '../dungeon.js?v=inheritance-gates-2';
 import { backpackSummary } from '../loot.js?v=enemy-redesign-runtime-3';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=enemy-redesign-runtime-3';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-redesign-runtime-3';
@@ -27,7 +27,7 @@ import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=enem
 import { expeditionCarry } from '../ui/expedition-carry.js?v=enemy-redesign-runtime-3';
 import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=inheritance-gates-2';
 import { setSceneMusic, stopSceneMusic, finishBattleMusic } from '../battle-music.js?v=final-bgm-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=enemy-redesign-runtime-3';
 

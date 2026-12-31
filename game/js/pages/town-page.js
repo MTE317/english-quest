@@ -11,10 +11,10 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=enemy-redesign-runtime-3';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
+import { loadGameData } from '../gamedata.js?v=inheritance-gates-2';
 import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';
 import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-3';
-import { seededRng } from '../dungeon.js?v=random-equipment-drop-1';
+import { seededRng } from '../dungeon.js?v=inheritance-gates-2';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=enemy-redesign-runtime-3';
@@ -31,7 +31,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=enemy-redesign-runtime-3';
 import { materialCatalogView } from '../ui/material-catalog-view.js?v=enemy-redesign-runtime-3';
 import { enchantCatalogView } from '../ui/enchant-catalog-view.js?v=enemy-redesign-runtime-3';
-import { showReturnNotices } from '../ui/return-notices.js?v=step9-debug-cleanup-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=inheritance-gates-2';
 import { recoverTownParty } from '../town-recovery.js?v=enemy-redesign-runtime-3';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
