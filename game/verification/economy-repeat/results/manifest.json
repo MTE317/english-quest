@@ -1,0 +1,104 @@
+{
+  "schema": "eq-economy-repeat-evidence-v1",
+  "sourceTrees": {
+    "1c82a881473cce3cfecb01783d2db723d2ddbc13": {
+      "data": "0e0935cfc55c96a60f39511a483a5b642262b0f8",
+      "game/js": "f46245963e422c78941586ac740787113bd583f9",
+      "sim": "1d859e8a3e8d93bd5454048b824a486657bd4741",
+      "game/verification/difficulty-design": "86993f271005a28402dbbfb34bf83bd0e5ba9c51",
+      "game/verification/step2-simulation": "c165878382fd00af5b72f81a0dfaf823fae747a3"
+    },
+    "a8309361e37299a4c74291ee0f1c88b30c677f30": {
+      "data": "0e0935cfc55c96a60f39511a483a5b642262b0f8",
+      "game/js": "0637e584d501d4c8d056c08d4675dd621f7a1f70",
+      "sim": "1d859e8a3e8d93bd5454048b824a486657bd4741",
+      "game/verification/difficulty-design": "86993f271005a28402dbbfb34bf83bd0e5ba9c51",
+      "game/verification/step2-simulation": "c165878382fd00af5b72f81a0dfaf823fae747a3"
+    },
+    "908c5461eecc369492c0af4c0d35e8ff0e926d43": {
+      "data": "0e0935cfc55c96a60f39511a483a5b642262b0f8",
+      "game/js": "0637e584d501d4c8d056c08d4675dd621f7a1f70",
+      "sim": "1d859e8a3e8d93bd5454048b824a486657bd4741",
+      "game/verification/difficulty-design": "86993f271005a28402dbbfb34bf83bd0e5ba9c51",
+      "game/verification/step2-simulation": "c165878382fd00af5b72f81a0dfaf823fae747a3"
+    }
+  },
+  "localCommitAlias": {
+    "local": "908c5461eecc369492c0af4c0d35e8ff0e926d43",
+    "published": "4a7c1e203dc9669c1fed29a46f84ba1d7f4e4f4a",
+    "fullTree": "00cc95fc99a82cb08c2e1f90a713ce10e22e7234",
+    "reason": "Initial PR upload used identical Git tree; author timestamp differs. Verified actual remote create_tree response matched local tree."
+  },
+  "runnerHashes": {
+    "initialFiles": {
+      "run.mjs": "bbe2da8e843b01f264e9f32a5ebf077282a36de23dff4c1d7008aa531fd108a8",
+      "model.mjs": "5fd0abb65ef2b4ff08d4c7100beb166ed0774689b617361cb6bb1653733d5bca"
+    },
+    "rotationCombinedSHA256": "561eb361f4e4a844986a2aed4f2086e276b6d035d9aa336f43c0e13a64682059"
+  },
+  "condition": "forced-win actual native settlement, not combat/natural progression; no user save, no injected reward materials, baseline synthetic LV and reached-site unlock only",
+  "milestones": [
+    5,
+    10,
+    20
+  ],
+  "raws": {
+    "before.jsonl.gz": {
+      "rows": 369,
+      "series": 123,
+      "uniqueSitesOrRoutes": 123,
+      "trialsPerSiteOrRoute": 1,
+      "clears": 2460,
+      "settledBattles": 12040,
+      "bountyBattles": 0,
+      "recordedBaselineCounts": {
+        "1c82a881473cce3cfecb01783d2db723d2ddbc13": 369
+      },
+      "seeds": "625802",
+      "sha256": "41ff6f0802b01a39e60e85fc5db9cea348b7a6d92219d10596eb4d1c2738bc5f"
+    },
+    "current.jsonl.gz": {
+      "rows": 738,
+      "series": 246,
+      "uniqueSitesOrRoutes": 123,
+      "trialsPerSiteOrRoute": 1,
+      "clears": 4920,
+      "settledBattles": 24080,
+      "bountyBattles": 0,
+      "recordedBaselineCounts": {
+        "a8309361e37299a4c74291ee0f1c88b30c677f30": 504,
+        "908c5461eecc369492c0af4c0d35e8ff0e926d43": 234
+      },
+      "seeds": "625802",
+      "sha256": "d00d74c3ee2777ffceb8d993b91a4aa5edcd717871d39f9d725aac760c0f48d9"
+    },
+    "holdout.jsonl.gz": {
+      "rows": 72,
+      "series": 24,
+      "uniqueSitesOrRoutes": 12,
+      "trialsPerSiteOrRoute": 1,
+      "clears": 480,
+      "settledBattles": 2800,
+      "bountyBattles": 0,
+      "recordedBaselineCounts": {
+        "908c5461eecc369492c0af4c0d35e8ff0e926d43": 72
+      },
+      "seeds": "833179",
+      "sha256": "358696311ac0a70f04ee70c90346f85a70728ca2f76f8c0627559e6fab91c130"
+    },
+    "rotation.jsonl.gz": {
+      "rows": 288,
+      "series": 96,
+      "uniqueSitesOrRoutes": 12,
+      "trialsPerSiteOrRoute": 2,
+      "clears": 1920,
+      "settledBattles": 9432,
+      "bountyBattles": 76,
+      "recordedBaselineCounts": {
+        "a8309361e37299a4c74291ee0f1c88b30c677f30": 288
+      },
+      "seeds": "625802",
+      "sha256": "00be836b540db0184106a770098e79ddd693d5984205e93fd08a9277d3910605"
+    }
+  }
+}
