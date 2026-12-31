@@ -33,18 +33,21 @@ for(const n of nodes){
   }
  }
 }
+const candidate=JSON.parse(fs.readFileSync(new URL('resolved.json',root),'utf8'));
+const selected=new Set(candidate.uniqueSources.map(s=>s.enemyId));
 const uniqueSources=[];
 for(const [id,r] of roles){
  const role=[...r].sort((a,b)=>['normal','strong','midboss','boss','bounty'].indexOf(b)-['normal','strong','midboss','boss','bounty'].indexOf(a))[0];
  const m=d.monsters.get(id);
- if(['boss','midboss','bounty'].includes(role)||m.types.some(t=>['divine_beast','aberration'].includes(t)))uniqueSources.push({enemyId:id,role,sites:[...placements.get(id).keys()],firstStar:Math.min(...placements.get(id).values()),name:m.name,types:m.types,multipleRoles:[...r]});
+ if(['boss','midboss','bounty'].includes(role))assert.ok(selected.has(id),id);
+ if(selected.has(id))uniqueSources.push({enemyId:id,role,sites:[...placements.get(id).keys()],firstStar:Math.min(...placements.get(id).values()),name:m.name,types:m.types,multipleRoles:[...r]});
 }
 const actual={sites:nodes.map(n=>({siteId:n.id,star:n.rank,kind:d.worldDiscovery.kindByKey[n.key]})),uniqueSources};
-assert.equal(actual.sites.length,123);assert.equal(uniqueSources.length,186);
+assert.equal(actual.sites.length,123);assert.equal(uniqueSources.length,233);assert.equal(selected.size,233);
+assert.deepEqual(new Set(uniqueSources.map(s=>s.enemyId)),selected);
 assert.ok(uniqueSources.every(s=>s.multipleRoles.length===1));
 if(process.argv.includes('--write'))fs.writeFileSync(path,JSON.stringify(actual,null,2));
 else assert.deepEqual(actual,JSON.parse(fs.readFileSync(path,'utf8')));
-const candidate=JSON.parse(fs.readFileSync(new URL('resolved.json',root),'utf8'));
 assert.deepEqual(new Set(candidate.recipes.map(x=>x.itemId)),new Set(magicStoneCatalog.listItems().map(x=>x.itemId)));
 for(const e of candidate.effects){const live=magicStoneCatalog.effect(e.effectId);assert.ok(live);assert.equal(live.group_specific,e.weaponSpecific);assert.equal(live.name,e.name);}
-console.log('Verified 123 live sites, 186 eligible enemy IDs, 738 items, 66 effects.');
+console.log('Verified 123 live sites, 233 selected enemy IDs, 738 items, 66 effects.');

@@ -680,6 +680,22 @@
       ]
     },
     {
+      "enemyId": "map1_valley_ironboar",
+      "role": "strong",
+      "sites": [
+        "map1_valley"
+      ],
+      "firstStar": 3,
+      "name": "鉄牙のボルガ",
+      "types": [
+        "beast",
+        "machine"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map1_bounty_grimgar",
       "role": "bounty",
       "sites": [
@@ -692,6 +708,36 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map1_nycter",
+      "role": "normal",
+      "sites": [
+        "map1_castle"
+      ],
+      "firstStar": 5,
+      "name": "ニクテル",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "m04_007",
+      "role": "normal",
+      "sites": [
+        "map1_castle"
+      ],
+      "firstStar": 5,
+      "name": "骨の騎士",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -955,6 +1001,21 @@
       ]
     },
     {
+      "enemyId": "map3_pearl_klav",
+      "role": "strong",
+      "sites": [
+        "map3_pearl_cove"
+      ],
+      "firstStar": 3,
+      "name": "クラーヴ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map3_city_zalk",
       "role": "midboss",
       "sites": [
@@ -999,21 +1060,6 @@
       ],
       "multipleRoles": [
         "bounty"
-      ]
-    },
-    {
-      "enemyId": "eq3_moon_guard",
-      "role": "normal",
-      "sites": [
-        "map3_moontide_altar"
-      ],
-      "firstStar": 4,
-      "name": "セラフィ",
-      "types": [
-        "divine_beast"
-      ],
-      "multipleRoles": [
-        "normal"
       ]
     },
     {
@@ -1142,6 +1188,21 @@
       ]
     },
     {
+      "enemyId": "map4_obsid_sord",
+      "role": "strong",
+      "sites": [
+        "map4_obsidian_crags"
+      ],
+      "firstStar": 4,
+      "name": "ソルド",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map4_bounty_obsidurn",
       "role": "bounty",
       "sites": [
@@ -1155,6 +1216,36 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map4_flame_flit",
+      "role": "normal",
+      "sites": [
+        "map4_scorching_ascent"
+      ],
+      "firstStar": 5,
+      "name": "フリット",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map4_flame_ignel",
+      "role": "strong",
+      "sites": [
+        "map4_scorching_ascent"
+      ],
+      "firstStar": 5,
+      "name": "イグネル",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -1206,6 +1297,38 @@
       ]
     },
     {
+      "enemyId": "map4_melt_volk",
+      "role": "strong",
+      "sites": [
+        "map4_meltcrystal_cavern",
+        "map5_alloy_vault",
+        "map12_wind_gate"
+      ],
+      "firstStar": 5,
+      "name": "ヴォルク",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map4_ridge_throm",
+      "role": "strong",
+      "sites": [
+        "map4_thundercrest"
+      ],
+      "firstStar": 5,
+      "name": "スロム",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map4_ridge_zaig",
       "role": "boss",
       "sites": [
@@ -1234,6 +1357,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map4_sky_draen",
+      "role": "normal",
+      "sites": [
+        "map4_firmament_altar"
+      ],
+      "firstStar": 6,
+      "name": "ドライエン",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -1299,6 +1437,36 @@
       ]
     },
     {
+      "enemyId": "map4_den_rhodra",
+      "role": "strong",
+      "sites": [
+        "map4_primeval_dragon_den"
+      ],
+      "firstStar": 6,
+      "name": "ロドラ",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map4_den_ohrun",
+      "role": "strong",
+      "sites": [
+        "map4_primeval_dragon_den"
+      ],
+      "firstStar": 6,
+      "name": "オールン",
+      "types": [
+        "dragon"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map4_den_baruk",
       "role": "midboss",
       "sites": [
@@ -1341,6 +1509,21 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map5_trans_orx",
+      "role": "strong",
+      "sites": [
+        "map5_transport"
+      ],
+      "firstStar": 5,
+      "name": "オルクス",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -1440,6 +1623,21 @@
       ]
     },
     {
+      "enemyId": "map5_alloy_bruk",
+      "role": "strong",
+      "sites": [
+        "map5_alloy_vault"
+      ],
+      "firstStar": 5,
+      "name": "ブルク",
+      "types": [
+        "humanoid"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map5_tower_arkon",
       "role": "boss",
       "sites": [
@@ -1532,6 +1730,21 @@
       ]
     },
     {
+      "enemyId": "map4_future_berio",
+      "role": "strong",
+      "sites": [
+        "map5_sector_zero"
+      ],
+      "firstStar": 7,
+      "name": "熱喰いのベリオ",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map5_null_orthez",
       "role": "midboss",
       "sites": [
@@ -1609,6 +1822,21 @@
       ]
     },
     {
+      "enemyId": "map6_turim",
+      "role": "strong",
+      "sites": [
+        "map6_azure_cave"
+      ],
+      "firstStar": 6,
+      "name": "氷角のトゥリム",
+      "types": [
+        "beast"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map6_gracil",
       "role": "boss",
       "sites": [
@@ -1621,6 +1849,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map6_shurei",
+      "role": "normal",
+      "sites": [
+        "map6_crystal_mine"
+      ],
+      "firstStar": 7,
+      "name": "氷晶のシュレイ",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -1714,6 +1957,21 @@
       ]
     },
     {
+      "enemyId": "map7_milache",
+      "role": "strong",
+      "sites": [
+        "map7_dream_garden"
+      ],
+      "firstStar": 7,
+      "name": "惑粉のミラシェ",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map7_faremia",
       "role": "bounty",
       "sites": [
@@ -1726,6 +1984,36 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map7_verk",
+      "role": "normal",
+      "sites": [
+        "map7_insect_nest"
+      ],
+      "firstStar": 7,
+      "name": "千針のヴェルク",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map7_solma",
+      "role": "normal",
+      "sites": [
+        "map7_insect_nest"
+      ],
+      "firstStar": 7,
+      "name": "菌殻のソルマ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -1756,6 +2044,51 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map7_helga",
+      "role": "normal",
+      "sites": [
+        "map7_mycelium_maze"
+      ],
+      "firstStar": 10,
+      "name": "毒針のヘルガ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map7_amarga",
+      "role": "normal",
+      "sites": [
+        "map7_mycelium_maze"
+      ],
+      "firstStar": 10,
+      "name": "毒蕾のアマルガ",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map7_borma",
+      "role": "normal",
+      "sites": [
+        "map7_mycelium_maze"
+      ],
+      "firstStar": 10,
+      "name": "蝕顎のボルマ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -1819,6 +2152,21 @@
       ]
     },
     {
+      "enemyId": "map8_garm",
+      "role": "strong",
+      "sites": [
+        "map8_crystal_palace"
+      ],
+      "firstStar": 8,
+      "name": "石晶のガルム",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map8_cavalry",
       "role": "midboss",
       "sites": [
@@ -1876,6 +2224,51 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map9_elyua",
+      "role": "normal",
+      "sites": [
+        "map9_sky_isles"
+      ],
+      "firstStar": 6,
+      "name": "風爪のエリュア",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map9_shuraha",
+      "role": "normal",
+      "sites": [
+        "map9_sky_isles"
+      ],
+      "firstStar": 6,
+      "name": "嶺眼のシュラハ",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map9_albar",
+      "role": "strong",
+      "sites": [
+        "map9_sky_isles"
+      ],
+      "firstStar": 6,
+      "name": "風乗りのアルバル",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -1999,6 +2392,21 @@
       ]
     },
     {
+      "enemyId": "map10_luxid",
+      "role": "normal",
+      "sites": [
+        "map10_twin_temple"
+      ],
+      "firstStar": 8,
+      "name": "鏡盾のルクシド",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
       "enemyId": "map10_luciam",
       "role": "boss",
       "sites": [
@@ -2026,6 +2434,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map10_ferel",
+      "role": "normal",
+      "sites": [
+        "map10_fairy_grove"
+      ],
+      "firstStar": 9,
+      "name": "輝殻のフェレル",
+      "types": [
+        "fairy"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -2119,6 +2542,37 @@
       ]
     },
     {
+      "enemyId": "map11_polune",
+      "role": "strong",
+      "sites": [
+        "map11_predator_house"
+      ],
+      "firstStar": 8,
+      "name": "弾種のポルーネ",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map11_carne",
+      "role": "normal",
+      "sites": [
+        "map11_predator_house",
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 8,
+      "name": "肉花のカルネ",
+      "types": [
+        "plant"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
       "enemyId": "map11_gloria",
       "role": "bounty",
       "sites": [
@@ -2176,6 +2630,21 @@
       "name": "融肉のギルザ",
       "types": [
         "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map11_borm",
+      "role": "normal",
+      "sites": [
+        "map11_genesis_chamber"
+      ],
+      "firstStar": 10,
+      "name": "発熱嚢のボルム",
+      "types": [
+        "amorphous"
       ],
       "multipleRoles": [
         "normal"
@@ -2269,6 +2738,22 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map12_phirant",
+      "role": "normal",
+      "sites": [
+        "map12_hollow_cliffs",
+        "map12_dragon_peak"
+      ],
+      "firstStar": 8,
+      "name": "風爪のフィラント",
+      "types": [
+        "bird"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -2393,6 +2878,36 @@
       ]
     },
     {
+      "enemyId": "map13_felda",
+      "role": "strong",
+      "sites": [
+        "map13_rift_gate"
+      ],
+      "firstStar": 9,
+      "name": "氷刻のフェルダ",
+      "types": [
+        "ghost"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
+      "enemyId": "map13_alvi",
+      "role": "strong",
+      "sites": [
+        "map13_rift_gate"
+      ],
+      "firstStar": 9,
+      "name": "雷刻のアルヴィ",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map13_valein",
       "role": "midboss",
       "sites": [
@@ -2453,6 +2968,21 @@
       ]
     },
     {
+      "enemyId": "map14_veg",
+      "role": "normal",
+      "sites": [
+        "map14_archive_court"
+      ],
+      "firstStar": 7,
+      "name": "書盾のヴェグ",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
       "enemyId": "map14_lufelis",
       "role": "bounty",
       "sites": [
@@ -2465,6 +2995,22 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map14_mercia",
+      "role": "normal",
+      "sites": [
+        "map14_warded_hall",
+        "map14_radiant_gallery"
+      ],
+      "firstStar": 8,
+      "name": "祈環のメルシア",
+      "types": [
+        "spirit"
+      ],
+      "multipleRoles": [
+        "normal"
       ]
     },
     {
@@ -2495,6 +3041,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map14_orti",
+      "role": "strong",
+      "sites": [
+        "map14_three_rings"
+      ],
+      "firstStar": 9,
+      "name": "雷文のオルティ",
+      "types": [
+        "golem"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -2552,6 +3113,21 @@
       "name": "詞頁のエルドラ",
       "types": [
         "aberration"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map14_verna",
+      "role": "normal",
+      "sites": [
+        "map14_forbidden_vault"
+      ],
+      "firstStar": 10,
+      "name": "祭盾のヴェルナ",
+      "types": [
+        "humanoid"
       ],
       "multipleRoles": [
         "normal"
@@ -2618,6 +3194,21 @@
       ]
     },
     {
+      "enemyId": "map15_vila",
+      "role": "normal",
+      "sites": [
+        "map15_scorched_lab"
+      ],
+      "firstStar": 9,
+      "name": "漏蝕のヴィラ",
+      "types": [
+        "insect"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
       "enemyId": "map15_beligana",
       "role": "bounty",
       "sites": [
@@ -2630,6 +3221,51 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map15_garne",
+      "role": "normal",
+      "sites": [
+        "map15_automaton_works"
+      ],
+      "firstStar": 9,
+      "name": "雷装のガルネ",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map15_rivet",
+      "role": "normal",
+      "sites": [
+        "map15_automaton_works"
+      ],
+      "firstStar": 9,
+      "name": "鋳釘機リベト",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
+      "enemyId": "map15_magnil",
+      "role": "strong",
+      "sites": [
+        "map15_automaton_works"
+      ],
+      "firstStar": 9,
+      "name": "磁輪盾マグニル",
+      "types": [
+        "machine"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -2723,6 +3359,21 @@
       ]
     },
     {
+      "enemyId": "map16_moldeck",
+      "role": "normal",
+      "sites": [
+        "map16_shadow_depths"
+      ],
+      "firstStar": 9,
+      "name": "黒鉤のモルデック",
+      "types": [
+        "demon"
+      ],
+      "multipleRoles": [
+        "normal"
+      ]
+    },
+    {
       "enemyId": "map16_garek",
       "role": "normal",
       "sites": [
@@ -2765,6 +3416,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map16_ragul",
+      "role": "strong",
+      "sites": [
+        "map16_reversal_gate"
+      ],
+      "firstStar": 10,
+      "name": "重天のラグル",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -2981,6 +3647,21 @@
       ]
     },
     {
+      "enemyId": "map17_norgal",
+      "role": "strong",
+      "sites": [
+        "map17_origin_tree"
+      ],
+      "firstStar": 12,
+      "name": "地脈のノルガル",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "strong"
+      ]
+    },
+    {
       "enemyId": "map17_ilmera",
       "role": "midboss",
       "sites": [
@@ -3023,6 +3704,21 @@
       ],
       "multipleRoles": [
         "bounty"
+      ]
+    },
+    {
+      "enemyId": "map18_dolme",
+      "role": "strong",
+      "sites": [
+        "map18_army_graves"
+      ],
+      "firstStar": 11,
+      "name": "墓盾のドルメ",
+      "types": [
+        "undead"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {
@@ -3143,6 +3839,21 @@
       ],
       "multipleRoles": [
         "boss"
+      ]
+    },
+    {
+      "enemyId": "map19_margo",
+      "role": "strong",
+      "sites": [
+        "map19_iron_field"
+      ],
+      "firstStar": 11,
+      "name": "鉄鎚のマルゴ",
+      "types": [
+        "giant"
+      ],
+      "multipleRoles": [
+        "strong"
       ]
     },
     {

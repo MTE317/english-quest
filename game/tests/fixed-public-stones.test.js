@@ -224,7 +224,7 @@ test('賞金首探索は複数候補の地点で指定できる。見積時の�
   assert.equal(planWorldBounty(data,game,node,()=>.15),null);
 });
 
-test('賞金首45体の討伐素材は必ず1個。通常敵と強敵の個別調整は区分別の分布も照合する',()=>{
+test('賞金首45体の討伐素材は80%で1個。通常敵と強敵の個別調整は区分別の分布も照合する',()=>{
   const counts={};
   for(const monster of data.monsters.values()){
     const source=magicUniqueSource(monster.id);
@@ -234,9 +234,10 @@ test('賞金首45体の討伐素材は必ず1個。通常敵と強敵の個別�
     if(source.role!=='bounty')continue;
     const enemy={id:monster.id,role:'bounty',hp:0,types:monster.types};
     const site=source.sites[0],star=data.dungeons.get(site).rank;
-    const reward=rollBattleMaterialA(site,star,[enemy,enemy],()=>.999999,{fixedEquipment:true});
+    const reward=rollBattleMaterialA(site,star,[enemy,enemy],()=>.799999,{fixedEquipment:true});
     assert.equal(reward[source.id],1,monster.id);
+    assert.equal(rollBattleMaterialA(site,star,[enemy,enemy],()=>.8,{fixedEquipment:true})[source.id],undefined,monster.id);
   }
-  assert.deepEqual(counts,{'normal-20':20,'normal-25':5,'normal-30':12,'normal-35':2,'normal-40':1,'normal-55':1,
-    'strong-35':2,'strong-45':1,'midboss-40':26,'boss-50':71,'bounty-100':45});
+  assert.deepEqual(counts,{'normal-20':20,'normal-25':5,'normal-30':12,'normal-35':25,'normal-40':1,'normal-55':1,
+    'strong-35':2,'strong-45':25,'midboss-40':26,'boss-50':71,'bounty-80':45});
 });

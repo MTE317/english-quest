@@ -11,7 +11,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 DOC=ROOT/'docs/design/magic-stone-production-20261229'
 bands=['low','mid','high']
 groups=['blade','assault','reach','ranged','focus']
-rates={'normal':{.20,.25,.30,.35,.40,.55},'strong':{.35,.45},'midboss':{.40},'boss':{.50},'bounty':{1.0}}
+rates={'normal':{.20,.25,.30,.35,.40,.55},'strong':{.35,.45},'midboss':{.40},'boss':{.50},'bounty':{.80}}
 
 def read(name):
     return json.loads((DOC/name).read_text(encoding='utf-8'))
@@ -39,8 +39,9 @@ def outputs():
         assert any(site_meta[s]['star']==first and site_meta[s]['kind']=='main' for s in locations)
 
     uniques={u['enemyId']:u for u in live['uniqueSources']}
-    assert len(uniques)==len(source['uniqueSources'])==186
+    assert len(uniques)==len(source['uniqueSources'])==233
     assert set(uniques)=={u['enemyId'] for u in source['uniqueSources']}
+    names={u['enemyId']:u['materialName'] for u in source['uniqueSources']}
     for u in source['uniqueSources']:
         a=uniques[u['enemyId']]
         assert a['role']==u['role'] and a['firstStar']==u['firstStar'] and set(a['sites'])==set(u['siteIds'])
@@ -52,42 +53,46 @@ def outputs():
               for g in (groups if rule['weaponSpecific'] else ['all']) for tier in bands}
     assert len(recipes)==len(expected)==738 and {r['itemId'] for r in recipes}==expected
     used=collections.Counter()
-    assigned=set()
+    elite={'boss','midboss','bounty'}
+    common={'normal','strong'}
     shared=0
+    bounty_recipes=0
     generated=[]
     for r in recipes:
-        tier,e,g,id=r['tier'],r['effectId'],r['group'],r['enemyId']
+        tier,e,g,ids=r['tier'],r['effectId'],r['group'],r['enemyIds']
         n=bands.index(tier)
         assert r['itemId']==f"gem_{g}_{e}_{tier}"
         assert r['core']==(5,15,25)[n] and r['imprint']==n+1 and r['gold']==(1500,20000,100000)[n]
         assert r['catalyst']==(0 if g=='all' else (1,2,2)[n])
-        u=uniques[id]
-        assert band(u['firstStar'])==n and (e,id) not in assigned
-        assigned.add((e,id))
-        used[id]+=1
-        assert r['firstStar']==max(u['firstStar'],effects[e]['firstImprintStar']),r['itemId']
-        if any(site_meta[s]['star']<=r['firstStar'] for s in where[e].intersection(u['sites'])):
+        assert len(ids)==len(set(ids))==n+1,r['itemId']
+        roles=[uniques[id]['role'] for id in ids]
+        assert all(band(uniques[id]['firstStar'])==n for id in ids),r['itemId']
+        if n==0:
+            assert roles[0] in elite|{'strong'}
+        else:
+            assert sum(role in common for role in roles)==1
+            assert sum(role in elite for role in roles)==n
+        assert roles.count('bounty')<=1
+        bounty_recipes+=int('bounty' in roles)
+        used.update(ids)
+        assert r['firstStar']==max(effects[e]['firstImprintStar'],*(uniques[id]['firstStar'] for id in ids)),r['itemId']
+        if any(site_meta[s]['star']<=r['firstStar'] for id in ids for s in where[e].intersection(uniques[id]['sites'])):
             shared+=1
         option=[{'id':'ms_core_'+tier,'qty':r['core']},{'id':'ms_imprint_'+e,'qty':r['imprint']}]
         if r['catalyst']:
             option.append({'id':'ms_catalyst_'+g,'qty':r['catalyst']})
-        option.append({'id':f'ms_unique_{tier}_{id}','qty':1})
+        option.extend({'id':f'ms_unique_{tier}_{id}','qty':1} for id in ids)
         generated.append({'itemId':r['itemId'],'gold':r['gold'],'options':[option]})
     assert set(used)==set(uniques)
-    assert all(used[id]==1 for id,u in uniques.items() if u['role']=='bounty')
-    assert shared==282
-    # Keep existing approved names where the old material actually maps to
-    # this enemy; generate otherwise distinct readable, spoiler-gated names.
-    old=ROOT/'docs/design/equipment-magic-stones-20261229/material-design-v3/magic-stone-material-candidate.json'
-    old_catalog=json.loads(old.read_text(encoding='utf-8'))['material_catalog']
-    names={r['enemy_id']:r['name'] for r in old_catalog}
+    assert sum(used.values())==1476
+    assert bounty_recipes==92
+    assert max(used[id] for id,u in uniques.items() if band(u['firstStar'])==0)<=20
+    # Names and IDs are reviewed explicitly; existing entries retain their names.
     materials=[]
     used_name=set()
-    suffix={'normal':'魔晶','strong':'霊核','midboss':'証片','boss':'秘晶','bounty':'討伐証'}
     for id,u in uniques.items():
         tier=bands[band(u['firstStar'])]
-        name=names.get(id) or u['name']+'の'+suffix[u['role']]
-        if name in used_name:name=u['name']+'の固有晶'
+        name=names[id]
         assert name not in used_name
         used_name.add(name)
         materials.append(dict(id=f'ms_unique_{tier}_{id}',name=name,tier=tier,enemyId=id,role=u['role'],chance=u['chance'],
@@ -98,7 +103,7 @@ def outputs():
       'uniqueMaterials':len(materials),'uniqueRoleCounts':dict(collections.Counter(u['role'] for u in materials)),
       'uniqueTierCounts':dict(collections.Counter(u['tier'] for u in materials)),
       'recipes':len(recipes),'uniqueSlots':sum(used.values()),'uniqueUsed':len(used),
-      'sameSiteByFirstStar':shared,'alternativeCount':0,
+      'anySameSiteByFirstStar':shared,'alternativeCount':0,'bountyRecipeCount':bounty_recipes,
       'firstStarCounts':{b:dict(sorted(collections.Counter(r['firstStar'] for r in recipes if r['tier']==b).items())) for b in bands},
     }
     return {
@@ -114,5 +119,5 @@ def main():
         if args.check:
             if path.read_text(encoding='utf-8')!=content:raise SystemExit('Generated source differs: '+str(path))
         else:path.write_text(content,encoding='utf-8',newline='\n')
-    print('Magic stone production source verified: 66 effects / 660 slots / 186 uniques / 738 recipes.')
+    print('Magic stone production source verified: 66 effects / 660 slots / 233 uniques / 738 recipes.')
 if __name__=='__main__':main()

@@ -162,5 +162,5 @@ test('all 738 actual recipe IDs and every option: exact, each one short, 1G shor
       assert.deepEqual(convertedResult.nextGame.storage.materials,{[low]:1});
     }
   }
-  assert.deepEqual({options,missing,lowerOnly},{options:738,missing:2889,lowerOnly:492});
+  assert.deepEqual({options,missing,lowerOnly},{options:738,missing:3627,lowerOnly:492});
 });

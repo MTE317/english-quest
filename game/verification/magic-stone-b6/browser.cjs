@@ -29,6 +29,8 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      const item=magicStoneCatalog.item('gem_all_phys_slash_high');
      const recipe=data.magicStoneRecipesV1.get(item.itemId);
      if(recipe.options.length!==1)throw Error('1品に対し制作経路は1つです。');
+     const uniqueIds=recipe.options[0].filter(m=>m.id.startsWith('ms_unique_')).map(m=>m.id);
+     if(uniqueIds.length!==3||new Set(uniqueIds).size!==3)throw Error('上級の固有素材は異なる3種です。');
      for(const m of recipe.options[0])game.storage.materials[m.id]=m.qty*2;
      if(recipe.options[0].find(m=>m.id==='ms_core_high')?.qty!==25)throw Error('上級原石必要数が不一致');
      game.storage.materials.ms_imprint_warrior=7; // retained old-generation material, never convertible
@@ -42,9 +44,9 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      const icons={imprints:materials.filter(m=>m.id.startsWith('ms_imprint_')).length,unique:materials.filter(m=>m.id.startsWith('ms_unique_')).length,
        complete:materials.every(m=>{const icon=materialIcon(m);return icon?.getAttribute('data-item-icon')&&icon.style.backgroundImage.includes('.png');})};
      if(!new GameSession().startNew(game))throw Error('fixture save failed');
-     return {name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
+     return {uniqueIds,name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
    },lowIds);
-   assert.deepEqual(fixture.icons,{imprints:66,unique:186,complete:true});
+   assert.deepEqual(fixture.icons,{imprints:66,unique:233,complete:true});
    const game=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key);
    const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
    await page.goto(base+'/game/index.html?facility=workshop');
@@ -90,6 +92,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.equal(after.storage.materials.ms_imprint_warrior,7);
    assert.equal(after.storage.materials.ms_core_mid??0,0);
    assert.equal(after.storage.materials.ms_core_high??0,0);
+   for(const id of fixture.uniqueIds)assert.equal(after.storage.materials[id]??0,0,id);
    const openStones=async()=>{
      await page.getByRole('button',{name:'装備',exact:true}).click();
      await page.getByRole('button',{name:'魔石',exact:true}).click();
