@@ -1,13 +1,13 @@
 import { expansionLabels } from './skill-upgrade.js?v=enemy-redesign-runtime-3';
-import { skillConditions } from './skill-conditions.js';
+import { skillConditions } from './skill-conditions.js?v=skill-fixed-1';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
 import { jobEffectRows } from './job-effect-rows.js?v=enemy-redesign-runtime-3';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
-import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
+import { battleSkillMp } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
-import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=enemy-redesign-runtime-3';
-import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
+import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
+import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
 import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
@@ -51,7 +51,7 @@ export function skillDetails(data, member, skill, battle = null) {
     } else add(['heal','heal_all'].includes(skill.kind) ? '基礎回復量' : '基礎威力', multiplier(e.m));
   }
   if (skill.kind !== 'passive') {
-    const mp = skillMp(data, member, skill, { battle, actor: battle?.turn?.i });
+    const mp = battleSkillMp(data, member, skill, { battle, actor: battle?.turn?.i });
     add('消費MP', mp);
     if (mp !== current.mp) add('補正前の消費MP', current.mp);
   }
@@ -71,7 +71,6 @@ export function skillDetails(data, member, skill, battle = null) {
   if(e.hitPoints)add('命中補正',e.hitPoints.map(v=>(v>0?'＋':v===0?'±':'')+v+'pt').join(' ／ '));
   else change('命中率', e.accuracy, 'pt');
   if(current.id==='V2-gunner-A09')add('未行動時の威力',multiplier(e.m*r.skill_multiplier_when.m)+'（同条件は最大のみ）');
-  if(current.id==='V2-warrior-A01'&&current.level===5)add('強振','2.10倍・命中−12pt・基本MP8');
   if(current.id==='V2-ninja-A02'&&r.substitute?.save)add('影替わりで回避後','直後の風遁・霧遁のMP−20%');
   if(current.id==='V2-sword_saint-U01')add('反復3回', '7.00倍・反復を消費');
   if(current.id==='V2-overlord-A09'&&battle?.turn?.side==='ally'){

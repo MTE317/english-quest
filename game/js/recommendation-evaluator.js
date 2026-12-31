@@ -9,7 +9,7 @@ import { fixedLoadout, fixedResistance, isFixedPersonalDirect, fixedDirectDamage
 import { attackReference, referenceEquipment, normalizeAttackElements, defenseFactor, isPhysicalElement } from './combat-formula.js';
 import { equipmentTargetStar } from './destination-star.js?v=gear-only-1';
 import { armorStarFactor, weaponStarFactor } from './early-encounter-balance.js';
-import { attackProfile, skillMp } from './battle.js?v=enemy-redesign-runtime-3';
+import { attackProfile, skillMp } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { design, proficiency } from './f2.js';
 
 const FORMULA = {mode:'split', equipmentElements:'C50'};

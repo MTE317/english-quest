@@ -2,7 +2,7 @@ import { effectiveSkill, learnedSkillLevel, skillMaxLevel, learnBlock, upgradeSk
   skillWeaponBlock, learnAndEquipSkill, upgradeSkill } from './growth.js?v=enemy-redesign-runtime-3';
 import { refreshSkillAvailable } from './skill-refresh.js';
 import { skillLoadoutKind, isSkillEquipped } from './ui/skill-presentation.js?v=enemy-redesign-runtime-3';
-import { skillSummary } from './skill-effects.js?v=skill-copy-2';
+import { skillSummary } from './skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { saveLoadout } from './skill-loadout.js?v=enemy-redesign-runtime-3';
 import { sortSkillLearning, skillEffectCategory } from './skill-display-order.js?v=skill-order-1';
 

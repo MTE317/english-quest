@@ -15,7 +15,7 @@
 // - 戦闘の外で魔法を唱えても、術者の状態異常の残り回数は減らさない（唱えて異常を消す抜け道を作らない）。
 // - 蘇生道具は手持ちの回復手段と回復後の不足・費用を比較し、治療は安い順に使う。HP・MPの道具は今の道具屋で買える物だけを使い、
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
-import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=enemy-redesign-runtime-3';
+import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { maxHp, maxMp } from './character.js?v=enemy-redesign-runtime-3';
 import { effectiveSkill } from './growth.js?v=enemy-redesign-runtime-3';
 import { skillCuresPetrify } from './skill-cure-targets.js';

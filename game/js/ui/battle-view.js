@@ -1,6 +1,6 @@
 import { monsterNameParts } from './monster-type-icons.js';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
-import { openSkillDetails } from './skill-details.js?v=skill-order-1';
+import { openSkillDetails } from './skill-details.js?v=skill-order-1-skill-fixed-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
@@ -17,7 +17,7 @@ import { battleCheckpoint } from '../battle-checkpoint.js';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
-import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-redesign-runtime-3';
+import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, battleSkillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=enemy-redesign-runtime-3';
 import { maxHp, maxMp } from '../character.js?v=enemy-redesign-runtime-3';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -33,8 +33,8 @@ import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound, playBat
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { ultimateGauge } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
-import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=enemy-redesign-runtime-3';
+import { skillSummary } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=step9-debug-cleanup-1';
 import { chargeForbidden } from '../enemy-actions-v2.js?v=enemy-redesign-runtime-3';
 
@@ -864,7 +864,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     showPanel('戦闘開始', entranceCommands, {focus: false});
   }
 
-  const battleMp = skill => skillMp(data, g.party[b.turn.i], skill, { battle: b, actor: b.turn.i });
+  const battleMp = skill => battleSkillMp(data, g.party[b.turn.i], skill, { battle: b, actor: b.turn.i });
 
   let selectedItemCategory='all';
   function showCommand(sub = null, message = null) {
@@ -947,46 +947,26 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const elements = entry.elements ?? skill.effect.rules?.choose_element ?? skill.effect.rules?.choose_mode ?? [];
     const sub = skill.isFinal ? 'ultimate' : 'skill';
     const back = () => showCommand(sub);
-    const chooseBoost = (selected, resourceTargets) => {
+    const chooseWithItems = (selected, resourceTargets) => {
       const reasons = { ...entry.targetReasons, ...resourceTargets, ally: entry.allyTargetReasons };
       if ((skill.effect.rules?.trio_items||skill.effect.rules?.civic_items) && !selected.itemId) return showPanel(`${skill.name}の品物`,[
         el('div',{class:'battle-action-list'},[...entry.itemChoices,...entry.civicItems].map(item=>listChoice(item.name,`×${item.count}`,data.items.get(item.id)?.effect==='revive_pct'?data.items.get(item.id).description:null,
-          ()=>chooseBoost({...selected,itemId:item.id})))),
+          ()=>chooseWithItems({...selected,itemId:item.id},resourceTargets)))),
       ],{back});
-      if (entry.optionalClone && selected.consumeClone==null) return showPanel(`${skill.name}の分身`,[
-        el('p',{class:'battle-notice'},'分身1体を使うと、今回の一撃が強まります。'),
-        el('div',{class:'battle-action-list'},
-          listChoice('分身を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,consumeClone:false})),
-          listChoice('分身を使う',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,consumeClone:true}))),
-      ],{back});
-      if (entry.optionalBlessing && selected.consumeBlessing == null) return showPanel(`${skill.name}の加護`,[
-        el('p',{class:'battle-notice'},'自分の加護を消費すると、今回の直接ダメージが増えます。'),
-        el('div',{class:'battle-action-list'},
-          listChoice('加護を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,consumeBlessing:false})),
-          listChoice('加護を消費する',`MP ${battleMp(skill)}`,'威力が上がる',()=>chooseBoost({...selected,consumeBlessing:true}))),
-      ],{back});
-      if (!entry.boost) return chooseTarget(selected, sub, reasons);
-      const baseMp = battleMp(skill);
-      const extraMp = entry.boost.mp;
-      showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, skillSummary(data, skill, skill.level, b)),
-        el('div', { class: 'battle-action-list' },
-          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
-          listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, '威力が上がる',
-            () => chooseTarget({ ...selected, boost: true }, sub, reasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
-      ], { back });
+      return chooseTarget(selected, sub, reasons);
     };
     const chooseResource = selected => {
-      if (!entry.natureChoices?.length) return chooseBoost(selected);
+      if (!entry.natureChoices?.length) return chooseWithItems(selected);
       return showPanel(`${skill.name}の対象`,[el('div',{class:'battle-action-list'},entry.natureChoices.map(resource=>
-        listChoice(resource.label,'',null,()=>chooseBoost({...selected,resourceIndex:resource.index},resource.targetReasons))))],{back});
+        listChoice(resource.label,'',null,()=>chooseWithItems({...selected,resourceIndex:resource.index},resource.targetReasons))))],{back});
     };
     const options=expandedChoices(data,g,b,b.turn.i,effectiveSkill(data,g.party[b.turn.i],skill));
     if(options){
       if(!options.length)return showCommand(sub,'選べる対象がいません。');
+      if(skill.id==='V2-bard-A09' && options.length===1 && g.party[b.turn.i].mp>=options[0].cost) return ask({...action,...options[0].fields});
       return showPanel(skill.name,[el('div',{class:'battle-action-list'},options.map(o=>{
         const next={...action,...o.fields};
-        const needed=o.cost+(o.fields.variant==='split'?1:0);
+        const needed=o.cost;
         return listChoice(o.label,'MP '+o.cost,null,()=>o.complete?ask(next):chooseResource(next),
           g.party[b.turn.i].mp<needed?'MPが足りない':'');
       }))],{back});

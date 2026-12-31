@@ -75,7 +75,6 @@ export function resolveIndustrySupport(b,actor,skill,target,action,cm,ctx){
   if(r.erosion&&skill.kind!=='attack')ctx.erode(target,action.element,r.erosion*cm,r.rate*cm,r.turns);
   if(r.partyWeak||r.partySpecies||r.partyAccuracy){
     const targets=r.scanAll||r.partyAccuracy?ctx.enemies().filter(i=>ctx.analyzed(i)):[target];
-    if(r.partyAccuracy&&action.variant==='share'&&!targets.includes(action.share))targets.push(action.share);
     for(const t of ctx.allies())ctx.grant(t,{
       ...(r.partyWeak?{industryWeak:r.partyWeak*cm*bonus}:{}),
       ...(r.partySpecies?{industrySpecies:{targets,rate:r.partySpecies*cm*bonus}}:{}),

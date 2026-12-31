@@ -1,5 +1,5 @@
 import {runtimeEquipmentDefinition} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
-import {catalog, jobGrades} from './f2-data.js';
+import {catalog, jobGrades} from './f2-data.js?v=skill-fixed-1';
 export const RACE_PASSIVE_CAP = 0.50;
 export const design=s=>s?.f2Plan?catalog[s.id]:undefined;
 export const skillKey = skill => design(skill) ? skill.id : undefined;

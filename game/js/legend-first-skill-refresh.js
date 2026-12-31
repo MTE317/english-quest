@@ -1,5 +1,5 @@
 import {gearDef,maxHp,offhandWeapon} from './character.js?v=enemy-redesign-runtime-3';
-import {grantMasterEffect,masterTags,passiveRules} from './job-combat.js?v=enemy-redesign-runtime-3';
+import {grantMasterEffect,masterTags,passiveRules} from './job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 
 export const legendFirst=s=>s?.effect?.rules?.legendFirst;
 const passives=(data,m)=>m.skillRefreshVersion>=14?passiveRules(data,m).flatMap(rule=>rule.legendFirst?[rule.legendFirst]:[]):[];

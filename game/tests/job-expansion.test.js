@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame,defaultPartySpecs } from '../js/game-state.js';
-import { createBattle,makeEnemy,nextTurn,setPending,resolvePending,expandedChoices,actionOptions } from '../js/battle.js';
+import { createBattle,makeEnemy,nextTurn,setPending,resolvePending,expandedChoices,actionOptions,skillMp,battleSkillMp } from '../js/battle.js';
 import { effectiveSkill,skillMaxLevel,usedCapacity,equipBlock } from '../js/growth.js';
 import { catalog,jobGrades } from '../js/f2-data.js';
 
@@ -108,32 +108,93 @@ test('特殊治療のセットは順不同で容量1、安定反応と安定配�
     assert.match(equipBlock(data,m,data.skills.get(id)),/併用|同時/);
   }
 });
-test('最大強化した剛断ちの強振は選択時のMPを支払い、威力が上がる',()=>{
-  const normal=scenario(data.skills.get('V2-warrior-A01'));
-  const heavy=scenario(data.skills.get('V2-warrior-A01'));
-  const choices=expandedChoices(data,heavy.g,heavy.b,0,heavy.s);
-  assert.equal(choices.length,2);
-  heavy.act.variant='heavy';
-  normal.cast();heavy.cast();
-  assert.equal(500-normal.m.mp,choices[0].cost);
-  assert.equal(500-heavy.m.mp,choices[1].cost);
-  assert.ok(choices[1].cost>choices[0].cost);
-  assert.ok(heavy.b.enemies[0].hp<normal.b.enemies[0].hp);
+test('旧分岐を持った技能は最大強化・条件成立時も効果選択を返さない',()=>{
+  for(const id of ['warrior-A01','warrior-A07','dark_knight-A02','dragoon-A02','black_mage-A04','hexer-A01','beastmaster-A05','merchant-A02','cook-A01','cook-A03','cook-A04','archaeologist-A09','astrologer-A02','astrologer-A04','gambler-A02','gambler-A04','gambler-A06']){
+    const {g,b,a,s}=scenario(data.skills.get('V2-'+id));
+    a.hpPaidLast=true;a.lossId='V2-gambler-A04';b.enemies[0].hp=0;
+    assert.equal(expandedChoices(data,g,b,0,s),null,id);
+  }
 });
-test('予約の付け替えは発動時の残HPを参照し、追加MPを一度だけ支払う',()=>{
-  const {g,b,m,s,act,cast}=scenario(data.skills.get('V2-astrologer-A02'));
-  const passive='V2-astrologer-P90';
-  m.learned.push(passive);m.loadout.passives=[passive];
-  const [normal,switched]=expandedChoices(data,g,b,0,s);
-  assert.equal(switched.cost,normal.cost+2);
-  act.target=1;act.variant='switch';cast();
-  assert.equal(500-m.mp,switched.cost);
+test('剛断ちは最大強化でも通常性能に固定、廃止された予約行動は消費前に拒否',()=>{
+  const normal=scenario(data.skills.get('V2-warrior-A01'));
+  const old=scenario(data.skills.get('V2-warrior-A01'));
+  assert.deepEqual([normal.s.effect.m,normal.s.effect.hitPoints[0]],[1.8,0]);
+  const cost=skillMp(data,normal.m,normal.s,{battle:normal.b,actor:0});
+  assert.ok(!normal.cast()?.blocked);
+  assert.equal(500-normal.m.mp,cost);
+  assert.ok(normal.b.enemies[0].hp<10000);
+  old.act.variant='heavy';
+  assert.match(old.cast().blocked,/廃止/);
+  assert.equal(old.m.mp,500);
+  assert.equal(old.b.enemies[0].hp,10000);
+  assert.equal(old.b.pending,null);
+});
+function passive(c,id){c.m.learned.push(id);c.m.loadout.passives=[id];}
+test('予約の付け替えは装着時に自動適用、追加MP2を一度だけ支払う',()=>{
+  const c=scenario(data.skills.get('V2-astrologer-A02'));
+  const {g,b,m,s,act,cast}=c;
+  passive(c,'V2-astrologer-P90');
+  const normal=skillMp(data,m,s,{battle:b,actor:0}), switched=battleSkillMp(data,m,s,{battle:b,actor:0});
+  assert.equal(switched,normal+2);
+  assert.equal(expandedChoices(data,g,b,0,s),null);
+  act.target=1;cast();
+  assert.equal(500-m.mp,switched);
   assert.equal(b.horizonForecasts.length,1);
+  assert.ok(b.horizonForecasts[0].alternative);
   g.party[1].hp=1;
   nextTurn(data,g,b);
   assert.equal(b.horizonForecasts.length,0);
   assert.ok(g.party[1].hp>1);
-  assert.equal(500-m.mp,switched.cost);
+  assert.equal(500-m.mp,switched);
+  const low=scenario(data.skills.get('V2-astrologer-A02'));
+  passive(low,'V2-astrologer-P90');
+  low.m.mp=skillMp(data,low.m,low.s,{battle:low.b,actor:0});
+  assert.equal(battleSkillMp(data,low.m,low.s,{battle:low.b,actor:0}),low.m.mp);
+  low.act.target=1;low.cast();
+  assert.equal(low.m.mp,0);
+  assert.equal(low.b.horizonForecasts[0].alternative,undefined);
+});
+test('魔力集中は装着・MP充足で自動発動し、追加分不足では通常威力で発動',()=>{
+  const normal=scenario(data.skills.get('V2-black_mage-A01'));
+  const high=scenario(data.skills.get('V2-black_mage-A01'));
+  const low=scenario(data.skills.get('V2-black_mage-A01'));
+  for(const c of [high,low])passive(c,'V2-black_mage-P01');
+  const base=skillMp(data,high.m,high.s,{battle:high.b,actor:0});
+  const extra=battleSkillMp(data,high.m,high.s,{battle:high.b,actor:0});
+  assert.equal(extra,base+Math.ceil(base*.2));
+  low.m.mp=base;
+  assert.equal(battleSkillMp(data,low.m,low.s,{battle:low.b,actor:0}),base);
+  for(const c of [normal,high,low])assert.ok(!c.cast()?.blocked);
+  assert.equal(500-high.m.mp,extra);
+  assert.equal(low.m.mp,0);
+  assert.ok(high.b.enemies[0].hp<normal.b.enemies[0].hp);
+  assert.equal(low.b.enemies[0].hp,normal.b.enemies[0].hp);
+});
+test('影刃は分身があれば自動消費して追撃し、分身なしでも使える',()=>{
+  const plain=scenario(data.skills.get('V2-ninja-A08'));
+  const cloned=scenario(data.skills.get('V2-ninja-A08'));
+  cloned.a.clones=[{remaining:3,evasion:.5,explicitDefense:true}];
+  assert.ok(!plain.cast()?.blocked);
+  assert.ok(!cloned.cast()?.blocked);
+  assert.equal(cloned.a.clones.length,0);
+  assert.ok(cloned.b.enemies[0].hp<plain.b.enemies[0].hp);
+});
+test('追い賭けは条件を満たす場合に選択なしで自動発動し、追加MP不足なら通常賭け',()=>{
+  const normal=scenario(data.skills.get('V2-gambler-A02'));
+  const auto=scenario(data.skills.get('V2-gambler-A02'));
+  const low=scenario(data.skills.get('V2-gambler-A02'));
+  for(const c of [auto,low]){passive(c,'V2-gambler-P90');c.a.lossId='V2-gambler-A04';}
+  const base=skillMp(data,low.m,low.s,{battle:low.b,actor:0});
+  low.m.mp=base;
+  for(const c of [normal,auto,low]){
+    assert.equal(expandedChoices(data,c.g,c.b,0,c.s),null);
+    assert.ok(!c.cast()?.blocked);
+  }
+  assert.equal(low.m.mp,0);
+  assert.equal(low.b.enemies[0].hp,normal.b.enemies[0].hp);
+  // 同じ乱数列：成功時は威力増、失敗時は追加6MP、いずれも自動。
+  assert.ok(auto.b.enemies[0].hp<normal.b.enemies[0].hp || normal.m.mp-auto.m.mp===6);
+  assert.equal(auto.a.lossId,null);
 });
 test('手番の交換は対象が行動済みになれば消費前に拒否',()=>{
   const {m,b,act,cast}=scenario(data.skills.get('V2-strategist-A90'));

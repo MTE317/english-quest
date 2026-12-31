@@ -1,4 +1,4 @@
-import { skillSummaries } from './skill-summaries.js';
+import { skillSummaries } from './skill-summaries.js?v=skill-fixed-1';
 import { enemyStatusDuration } from './status-balance.js';
 import {design} from './f2.js';
 import { playerSupport, skillFullRounds } from './player-support-rules.js?v=player-support-1';

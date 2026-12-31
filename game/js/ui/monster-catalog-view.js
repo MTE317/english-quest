@@ -14,7 +14,7 @@ import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../m
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-3';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=monster-disclosure-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp, makeEnemy } from '../battle.js?v=enemy-redesign-runtime-3';
+import { expeditionBattleAp, makeEnemy } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { affinityView } from './enemy-affinity-view.js?v=enemy-redesign-runtime-3';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
