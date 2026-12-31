@@ -88,10 +88,10 @@ V2-archaeologist-P01,passive,1,True,baseline,41,baseline:V2-archaeologist-A05,
 V2-archaeologist-P01,passive,5,True,baseline,41,baseline:V2-archaeologist-A05,
 V2-archaeologist-P02,passive,1,True,baseline,41,baseline:events=0,
 V2-archaeologist-P02,passive,5,True,baseline,41,baseline:events=0,
-V2-archaeologist-P03,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P03,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P04,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-archaeologist-P04,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-archaeologist-P03,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual outgoing HP loss,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-archaeologist-P03,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual outgoing HP loss,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-archaeologist-P04,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual incoming HP loss,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-archaeologist-P04,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual incoming HP loss,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-archaeologist-P05,passive,1,True,baseline,41,baseline:V2-archaeologist-A05,
 V2-archaeologist-P05,passive,5,True,baseline,41,baseline:V2-archaeologist-A05,
 V2-archaeologist-U01,ultimate,1,True,baseline,41,baseline:events=0,
@@ -280,8 +280,8 @@ V2-berserker-P01,passive,1,True,baseline,41,baseline:V2-berserker-A01,
 V2-berserker-P01,passive,5,True,baseline,41,baseline:V2-berserker-A01,
 V2-berserker-P02,passive,1,True,baseline,41,baseline:str,
 V2-berserker-P02,passive,5,True,baseline,41,baseline:str,
-V2-berserker-P03,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-berserker-P03,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-berserker-P03,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual outgoing damage,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-berserker-P03,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual outgoing damage,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-berserker-P04,passive,1,True,baseline;conditional,41;2027;930217;41,conditional:matched actual enemy hit: magic,needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-berserker-P04,passive,5,True,baseline;conditional,41;2027;930217;41,conditional:matched actual enemy hit: magic,needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-berserker-P05,passive,1,True,baseline,41,baseline:str;def,
@@ -330,7 +330,7 @@ V2-black_mage-P08,passive,1,True,baseline,41,baseline:V2-black_mage-A91,
 V2-black_mage-P08,passive,5,True,baseline,41,baseline:V2-black_mage-A91,
 V2-black_mage-P09,passive,1,True,baseline,41,baseline:V2-black_mage-A01,
 V2-black_mage-P09,passive,5,True,baseline,41,baseline:V2-black_mage-A01,
-V2-black_mage-P10,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-black_mage-P10,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:native recoverAfterBattle call,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-black_mage-U01,ultimate,1,True,baseline,41,baseline:events=3,
 V2-bounty_hunter-A01,active,1,True,baseline,41,baseline:events=0,
 V2-bounty_hunter-A02,active,1,True,baseline,41,baseline:events=1,
@@ -750,8 +750,8 @@ V2-hero-P02,passive,1,True,baseline,41,baseline:str;res,
 V2-hero-P02,passive,5,True,baseline,41,baseline:str;res,
 V2-hero-P03,passive,1,True,baseline;conditional,41;2027;930217;41,conditional:matched actual enemy hit: magic,needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-hero-P03,passive,5,True,baseline;conditional,41;2027;930217;41,conditional:matched actual enemy hit: magic,needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-hero-P04,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-hero-P04,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-hero-P04,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual other-ally lethal rescue + ward,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-hero-P04,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual other-ally lethal rescue + ward,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-hero-P05,passive,1,True,baseline;conditional,41;2027;930217;41,conditional:matched normal attack under context,needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-hero-P05,passive,5,True,baseline;conditional,41;2027;930217;41,conditional:matched normal attack under context,needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-hero-P06,passive,1,True,baseline;conditional,41;2027;930217;41,conditional:matched normal attack under context,needs dedicated passive trigger (aggregated modifier alone not proof)
@@ -899,8 +899,8 @@ V2-machinist-P02,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930
 V2-machinist-P02,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-machinist-P03,passive,1,True,baseline,41,baseline:V2-machinist-A01,
 V2-machinist-P03,passive,3,True,baseline,41,baseline:V2-machinist-A01,
-V2-machinist-P04,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-machinist-P04,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-machinist-P04,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual machine autoattack damage,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-machinist-P04,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual machine autoattack damage,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-machinist-P05,passive,1,True,baseline,41,baseline:V2-machinist-A06,
 V2-machinist-P05,passive,5,True,baseline,41,baseline:V2-machinist-A06,
 V2-machinist-P06,passive,1,True,baseline,41,baseline:V2-machinist-A08,
@@ -1017,8 +1017,8 @@ V2-ninja-A07,active,1,True,baseline,41,baseline:events=0,
 V2-ninja-A07,active,5,True,baseline,41,baseline:events=0,
 V2-ninja-A08,active,1,True,baseline,41,baseline:events=1,
 V2-ninja-A08,active,5,True,baseline,41,baseline:events=1,
-V2-ninja-P01,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-ninja-P01,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-ninja-P01,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual clone-spending follow-up,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-ninja-P01,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual clone-spending follow-up,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-ninja-P02,passive,1,True,baseline,41,baseline:spd;evasion,
 V2-ninja-P02,passive,5,True,baseline,41,baseline:spd;evasion,
 V2-ninja-P03,passive,1,True,baseline,41,baseline:V2-ninja-A04,
@@ -1185,13 +1185,13 @@ V2-puppeteer-P01,passive,1,True,baseline,41,baseline:V2-puppeteer-A01,
 V2-puppeteer-P01,passive,5,True,baseline,41,baseline:V2-puppeteer-A01,
 V2-puppeteer-P02,passive,1,True,baseline,41,baseline:mag,
 V2-puppeteer-P02,passive,5,True,baseline,41,baseline:mag,
-V2-puppeteer-P03,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
-V2-puppeteer-P03,passive,5,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-puppeteer-P03,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual incoming puppet HP,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-puppeteer-P03,passive,5,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual incoming puppet HP,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-puppeteer-P04,passive,1,True,baseline,41,baseline:V2-puppeteer-A02,
 V2-puppeteer-P04,passive,5,True,baseline,41,baseline:V2-puppeteer-A02,
 V2-puppeteer-P05,passive,1,True,baseline,41,baseline:V2-puppeteer-A05,
 V2-puppeteer-P05,passive,5,True,baseline,41,baseline:V2-puppeteer-A05,
-V2-puppeteer-P06,passive,1,False,baseline;conditional,41;2027;930217;41;2027;930217,,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
+V2-puppeteer-P06,passive,1,True,baseline;conditional;dedicated,41;2027;930217;41;2027;930217,;dedicated:actual autonomous guard,needs dedicated passive trigger (aggregated modifier alone not proof);needs dedicated passive trigger (aggregated modifier alone not proof)
 V2-puppeteer-U01,ultimate,1,True,baseline,41,baseline:events=0,
 V2-sage-A01,active,1,True,baseline,41,baseline:events=1,
 V2-sage-A01,active,5,True,baseline,41,baseline:events=1,
