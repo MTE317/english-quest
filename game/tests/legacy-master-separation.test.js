@@ -39,6 +39,10 @@ test('旧マスターをlegacyへ移し、現行一覧と旧ルートの参照�
   for (const file of ['economy_by_rank.csv', 'facility_ranks.csv']) {
     assert.ok(Object.values(PUBLIC_CORE_FILES).includes(file), file);
   }
+  // 旧神殿の解放表は比較・生成元の契約だけ残す。
+  assert.ok(!Object.values(PUBLIC_CORE_FILES).includes('job_unlocks.csv'));
+  assert.equal(GAME_FILES.jobUnlocks, 'job_unlocks.csv');
+  assert.ok((await readFile(new URL(GAME_FILES.jobUnlocks, root))).length > 0);
   for (const file of archivedRolls) {
     assert.ok(!Object.values(PUBLIC_CORE_FILES).includes(file), file);
     assert.ok(Object.values(GAME_FILES).includes(file), file);
@@ -77,6 +81,8 @@ test('旧ルート用ファイルがなくても現行ワールドと比較用�
   assert.ok(data.dungeonFloors.every(row=>data.dungeons.has(row.dungeonId)));
   assert.ok(fetched.includes('world_source_templates.json'));
   assert.ok(!fetched.includes('job_mastery.csv'));
+  assert.ok(fetched.includes('job_unlocks.csv'));
+  assert.equal(data.jobUnlocks.size,42);
   assert.deepEqual(data.jobMastery, []);
   assert.equal(data.seasonCalendarRetired, true);
   assert.ok(data.facilities.length > 0);
@@ -89,12 +95,13 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
   const fetched = new Set();
   let count = 0, bytes = 0;
   let missingHpMp = false;
+  const retiredPublic = new Set([...archivedRolls, 'job_unlocks.csv']);
   t.mock.method(globalThis, 'fetch', async input => {
     const url = new URL(input);
     assert.ok(url.href.startsWith(root.href), url.href);
     const file = decodeURIComponent(url.pathname.slice(root.pathname.length));
     fetched.add(file);
-    if (blocked(file) || archivedRolls.includes(file) || (missingHpMp && file === 'fixed_equipment_hpmp_v1.json')) {
+    if (blocked(file) || retiredPublic.has(file) || (missingHpMp && file === 'fixed_equipment_hpmp_v1.json')) {
       return new Response(null, { status: 404 });
     }
     const body = await readFile(url);
@@ -115,7 +122,9 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
   const recovered = await retry(profile);
   assert.deepEqual(recovered.fixedEquipmentHpMp,data.fixedEquipmentHpMp);
   assert.strictEqual(recovered,await retry(profile));
-  assert.deepEqual([...fetched].filter(file => blocked(file) || archivedRolls.includes(file)), []);
+  assert.deepEqual([...fetched].filter(file => blocked(file) || retiredPublic.has(file)), []);
+  assert.equal(data.jobUnlocks.size, 0);
+  assert.equal(data.arenaJobProgression, true);
   assert.ok(!fetched.has('alchemy_recipes.csv'));
   assert.equal(data.fixedEquipmentCatalog.size, 1457);
   assert.equal(data.materials.size, 327);
@@ -132,4 +141,62 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
     assert.equal(recipe.gold, {low:5000,mid:50000,high:300000}[itemId.split('_').at(-1)]);
     assert.deepEqual(recipe.options, options);
   }
+});
+
+test('旧神殿の解放表が404でも、公開固定装備の新規ゲーム・17地点の闘技場解放・無料転職が成立する', async t => {
+  const fetched = [];
+  t.mock.method(globalThis, 'fetch', async input => {
+    const url = new URL(input);
+    const file = decodeURIComponent(url.pathname.slice(root.pathname.length));
+    fetched.push(file);
+    if (file === 'job_unlocks.csv') return new Response(null, {status:404});
+    return new Response(await readFile(url), {status:200});
+  });
+  const {loadGameData} = await import('../js/gamedata.js?fixed-job-unlocks');
+  const {createNewGame,defaultPartySpecs,normalizeGame} = await import('../js/game-state.js');
+  const {availableJobs,changeJob,jobWeightPlan} = await import('../js/growth.js');
+  const {unlockJob,discoverJobs} = await import('../js/temple.js');
+  const {JOB_ARENA_TIERS,JOB_ARENA_VERSION,JOB_ARENA_BOSS_VERSION,INHERITANCE_GATE_VERSION,
+    inheritanceCanChallenge,settleJobArenaVictory} = await import('../js/arena-jobs.js');
+  const data = await loadGameData({fixedEquipmentPublicRelease:true});
+  assert.ok(!fetched.includes('job_unlocks.csv'));
+  const game = createNewGame(data,defaultPartySpecs(data));
+  assert.equal(game.party.length,6);
+  assert.equal(availableJobs(data,game).length,8);
+  assert.throws(()=>unlockJob(data,game,JOB_ARENA_TIERS[0].jobs[0]),/闘技場/);
+  discoverJobs(data,game,JOB_ARENA_TIERS[0].gateSiteId,()=>0);
+  assert.equal(availableJobs(data,game).length,8);
+  let gates = 0;
+  for(const tier of JOB_ARENA_TIERS) {
+    assert.equal(inheritanceCanChallenge(game,tier.id), false);
+    for(const gate of tier.gateSites) {
+      const probe = structuredClone(game);
+      probe.cleared[gate.siteId] = 1;
+      assert.equal(inheritanceCanChallenge(probe,tier.id), true);
+      gates++;
+    }
+    game.cleared[tier.gateSites.at(-1).siteId] = 1;
+    const run = {challenge:'arena',arenaTier:tier.id,jobArenaVersion:JOB_ARENA_VERSION,
+      jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION,
+      battlesDone:1,battle:null,snapshot:structuredClone(game)};
+    assert.deepEqual(settleJobArenaVictory(data,game,run),tier.jobs);
+    assert.deepEqual(settleJobArenaVictory(data,game,run),[]);
+    const job = tier.jobs[0];
+    const before = {gold:game.gold,materials:structuredClone(game.storage.materials),ap:game.party[0].ap};
+    const plan = jobWeightPlan(data,game.party[0],job);
+    changeJob(data,game,0,job,{removeUids:plan?.removed?.map(g=>g.uid)??[]});
+    assert.equal(game.party[0].job,job);
+    assert.deepEqual({gold:game.gold,materials:game.storage.materials,ap:game.party[0].ap},before);
+    normalizeGame(data,game);
+  }
+  assert.equal(gates,17);
+  assert.equal(availableJobs(data,game).length,50);
+});
+
+test('固定装備と明示旧戦闘fixtureを組み合わせる比較プロファイルには旧解放表を残す', async () => {
+  const {loadLiveData} = await import('../verification/difficulty-design/live-data.mjs');
+  const comparison = await loadLiveData({fixedEquipmentPublicRelease:true,legacyBattleFixtures:true});
+  assert.ok(!comparison.currentBattleOnly);
+  assert.equal(comparison.fixedEquipmentPublicRelease,true);
+  assert.equal(comparison.jobUnlocks.size,42);
 });
