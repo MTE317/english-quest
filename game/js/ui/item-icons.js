@@ -111,7 +111,7 @@ const materialAtlas = new URL('../../art/items/material-icons.png?v=material-det
 const coreAtlas = new URL('../../art/items/magic-cores.png', import.meta.url);
 const coreSprites = ['ms_core_low', 'ms_core_mid', 'ms_core_high'];
 
-// unique-materials.png の並び。敵の二つ名を除き、最後の「の」以降で絵を共有する。
+// unique-materials.png の並び。特殊素材と、個別絵が未登録の素材の共通絵。
 const uniqueAtlas = new URL('../../art/items/unique-materials.png', import.meta.url);
 const uniqueSprites = [
   '討伐証', '証片', '秘晶', '魔晶', '霊核', '黙晶', '吹雪霊晶',
@@ -175,12 +175,36 @@ const crystalEnemies = [
   'map19_sein', 'map19_dolk', 'map19_verdi', 'map19_arvel',
 ];
 
+// unique-trophies.png の左上から横順。最終行の右端は空き。
+const trophyAtlas = new URL('../../art/items/unique-trophies.png', import.meta.url);
+const trophyEnemies = [
+  // 討伐証（40種）
+  'map1_bounty_almiraj', 'map1_bounty_grimgar', 'map6_valro', 'map1_bounty_oberon', 'map7_faremia',
+  'map11_gloria', 'map2_bounty_aerok', 'thunderbird', 'map12_askaro', 'map4_bounty_stellar',
+  'map14_lufelis', 'map6_guld', 'map2_bounty_naglas', 'map3_bounty_barl', 'map11_grave',
+  'map3_bounty_caelum', 'map9_calvi', 'map9_reivo', 'map3_bounty_delgis', 'map3_bounty_morla',
+  'map8_forno', 'map2_bounty_morvan', 'map18_rigva', 'map18_vernas', 'map2_bounty_gald',
+  'map4_bounty_obsidurn', 'map12_baldona', 'map7_ragam', 'map4_bounty_ashkarn', 'map4_bounty_kaized',
+  'map16_gargano', 'map5_bounty_asmod', 'map5_bounty_gearwulf', 'map5_bounty_voldrant', 'map13_chronom',
+  'map13_orvas', 'wandering_armor', 'map5_bounty_nullox', 'map10_vilmi', 'map14_maldia',
+  // 証片（19種）
+  'map1_well_keeper', 'map2_gate_bulk', 'map3_city_zalk', 'map3_palace_triton', 'map4_canopy_orion',
+  'map5_seal_gramus', 'map1_castle_mordred', 'map2_catacombs_verm', 'map5_null_orthez', 'map4_den_baruk',
+  'map9_aldo', 'map11_meltina', 'map12_barava', 'map16_regna', 'map5_core_vertig',
+  'map14_garone', 'map8_cavalry', 'map10_fiora', 'map19_balzark',
+];
+
 const uniqueIcons = new Map();
 for (const {id, name, enemyId} of MAGIC_STONE_UNIQUE_MATERIALS) {
   const motif = name.slice(name.lastIndexOf('の') + 1);
   const crystal = ['魔晶', '霊核', '秘晶'].includes(motif) ? crystalEnemies.indexOf(enemyId) : -1;
   if (crystal >= 0) {
     uniqueIcons.set(id, [crystalAtlas, crystal, 13, 10]);
+    continue;
+  }
+  const trophy = ['討伐証', '証片'].includes(motif) ? trophyEnemies.indexOf(enemyId) : -1;
+  if (trophy >= 0) {
+    uniqueIcons.set(id, [trophyAtlas, trophy, 10, 6]);
     continue;
   }
   const index = uniqueSprites.indexOf(motif);

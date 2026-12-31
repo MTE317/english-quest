@@ -9,7 +9,7 @@ import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemova
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { readMagicStoneState } from '../magic-stone-state.js';
-import { materialIcon,spriteIcon } from './item-icons.js?v=unique-crystals-1';
+import { materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
 import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';

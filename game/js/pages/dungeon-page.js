@@ -4,7 +4,7 @@ import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=enemy-redesign-runtime-3';
-import { itemIcon } from '../ui/item-icons.js?v=unique-crystals-1';
+import { itemIcon } from '../ui/item-icons.js?v=unique-trophies-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
 import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
