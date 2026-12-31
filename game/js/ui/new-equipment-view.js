@@ -11,6 +11,7 @@ import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { readMagicStoneState } from '../magic-stone-state.js';
 import { itemIcon,materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
 import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
+import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { gearTile } from './fixed-gear-dialog.js?v=equipment-names-magic-1';
@@ -221,16 +222,18 @@ export function fixedCatalogView(data,game,state){
   draw();return root;
 }
 function materialRow(data,game,id,text) {
-  const {label,iconId,sites}=magicMaterialPresentation(data,game,id);
+  const {label,iconId,sites,regions=[]}=magicMaterialPresentation(data,game,id);
   return el('li',{class:'ms-material-row'},materialIcon(iconId),
     el('div',{},el('strong',{},label),el('span',{},text),
+      regions.map(r=>el('small',{},'入手地域：'+r.name+(r.unlocked?'':'（未解放地域）'))),
       sites.map(site=>el('small',{},site.name+'・'+site.enemyName))));
 }
 export function magicStoneCatalogView(data,session,state){
   const root=el('section',{class:'panel','aria-label':'魔石図鑑'});
   const draw=()=>{
     const context=magicStoneContext(data,session.game);
-    const items=magicStoneCatalog.listItems().filter(i=>(!state.group||i.group===state.group)&&(!state.rank||i.rank===state.rank));
+    const items=magicStoneCatalog.listItems().filter(i=>(!state.group||i.group===state.group)&&(!state.rank||i.rank===state.rank)
+      &&(!context.enforceRecipeProgress||magicStoneRecipeUnlocked(context,context.recipes?.get(i.itemId))));
     const recipeSection=i=>{
       const [description,extra]=stoneEffectText(i);
       const recipe=context.recipes?.get(i.itemId),details=el('details',{class:'ms-recipe'},el('summary',{},

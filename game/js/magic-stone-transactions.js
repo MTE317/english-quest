@@ -1,4 +1,5 @@
 import { magicStoneCatalog, MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
+import { magicStoneRecipeUnlocked } from './magic-stone-unlocks.js';
 import { MAGIC_CORE_IDS, ownedMaterial, planMagicCorePayment } from './magic-stone-core-payment.js';
 import { assertMagicStoneState, readMagicStoneState, emptyMagicStoneState, equippedMagicStones,
   validateMagicStoneLoadout, incompatibleMagicStoneUids, validRequestId, clearMagicStoneLock } from './magic-stone-state.js';
@@ -42,12 +43,13 @@ function multiply(a,b) {
   const result=a*b;if(!safe(result))fail('取引数量が大きすぎます。');return result;
 }
 export function quoteMagicStoneCraft(game,context,{itemId,recipeIndex,qty}) {
-  // Crafting is based on the approved recipe, exact materials and gold only.
-  // Public discovery / species-name masking belongs to the presentation layer.
+  // Public crafting also requires a successfully returned expedition at its unlock star.
+  // Species knowledge and personal equipment never gate the recipe.
   if(!magicStoneCatalog.item(itemId))fail('魔石の品IDが不明です。');
   if(!context.recipes||!recipeCatalogs.has(context.recipes))fail('魔石制作レシピはまだ解禁されていません。');
   const recipe=context.recipes.get(itemId);
   if(!recipe)fail('制作レシピがありません。');
+  if(!magicStoneRecipeUnlocked(context,recipe))fail('この魔石の制作レシピはまだ解放されていません。');
   if(!safe(qty)||qty<1||qty>1000||!safe(recipeIndex)||recipeIndex<0||recipeIndex>=recipe.options.length)
     fail('制作個数またはレシピ選択が不正です。');
   if(!safe(game.gold)||game.gold<0)fail('所持金の記録が不正です。');

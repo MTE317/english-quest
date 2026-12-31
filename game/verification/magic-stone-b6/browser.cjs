@@ -26,6 +26,8 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      const {materialIcon}=await import('./js/ui/item-icons.js');
      const data=await loadGameData({includeFixedEquipmentCatalog:true});
      const game=createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
+     // This fixture verifies end-game crafting, not progression.
+     game.magicStoneRecipeProgress={star:12,pendingFrom:null};
      const item=magicStoneCatalog.item('gem_all_phys_slash_high');
      const recipe=data.magicStoneRecipesV1.get(item.itemId);
      if(recipe.options.length!==1)throw Error('1品に対し制作経路は1つです。');
@@ -70,7 +72,8 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.match(await detail.innerText(),/斬撃の魔石/);
    assert.equal(await detail.getByLabel('制作経路').count(),0);
    await page.locator('[data-item="gem_all_phys_blunt_high"]').click();
-   assert.match(await detail.innerText(),/未確認の固有素材/);
+   assert.match(await detail.innerText(),/？？？（未発見素材）/);
+   assert.match(await detail.innerText(),/入手地域：/);
    assert.ok(!(await detail.innerText()).includes(fixture.unknown));
    await page.getByLabel('制作可能のみ').check();
    await page.locator('[data-item="gem_all_phys_slash_high"]').click();

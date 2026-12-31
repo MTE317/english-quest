@@ -2,6 +2,7 @@ import {specialRewardEnemies} from './enemy-redesign-special.js?v=enemy-redesign
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
+import { recordMagicStoneRecipeReturn } from './magic-stone-unlocks.js';
 import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, legacyFixedSiteForNode, DROP_REVISION, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
@@ -1177,6 +1178,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     }
     if(!publicDiscoveryExpedition(data))queueRecipeUnlockNotice(data, game, run.snapshot);
     queueArenaUnlockNotice(data, game, run.snapshot);
+    recordMagicStoneRecipeReturn(data,game,run);
   });
 }
 

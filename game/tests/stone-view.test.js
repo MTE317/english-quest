@@ -11,7 +11,9 @@ const start=()=>createNewGame(data,defaultPartySpecs(data));
 const slash='gem_all_phys_slash_high';
 
 test('工房は全738品・各1経路を対象にし、装着容量や主武器で制作を制限しない',()=>{
-  const game=start(), context=magicStoneContext(data,game);
+  const game=start();
+  game.magicStoneRecipeProgress={star:12,pendingFrom:null};
+  const context=magicStoneContext(data,game);
   const before=structuredClone(game);
   const all=recipeRows(game,context,{});
   assert.equal(all.length,738);
@@ -84,7 +86,9 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
 });
 
 test('魔石の説明は元の属性の強化と対象技の一致判定を区別する',()=>{
-  const game=start(),rows=recipeRows(game,magicStoneContext(data,game),{});
+  const game=start();
+  game.magicStoneRecipeProgress={star:12,pendingFrom:null};
+  const rows=recipeRows(game,magicStoneContext(data,game),{});
   const detail=id=>stoneEffectText(rows.find(({x})=>x.itemId===id).x)[1];
   assert.match(detail('gem_blade_elem_fire_high'),/元から持つ同属性.*17%.*変換分は強化対象外/);
   assert.match(detail('gem_focus_proc_burn_high'),/主対象.*失敗率の80%/);
