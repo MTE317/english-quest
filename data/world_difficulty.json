@@ -130,6 +130,18 @@
     "midboss": 0.75,
     "boss": 0.65
   },
+  "earlyAdjustments": [
+    {"star": 1, "baseRevision": 6, "revision": 7, "profiles": {
+      "map1_old_road_knight": {"hp": 3750}
+    }},
+    {"star": 2, "baseRevision": 6, "revision": 7, "profiles": {
+      "map2_catacombs_verm": {"hp": 4300, "str": 900}
+    }},
+    {"star": 3, "baseRevision": 8, "revision": 9, "profiles": {
+      "map3_coral_shelka": {"hp": 12400},
+      "map3_pearl_klav": {"hp": 10400, "str": 1450}
+    }}
+  ],
   "stars": [
     {
       "star": 1,

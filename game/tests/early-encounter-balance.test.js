@@ -59,17 +59,17 @@ test('旧エリート指定は配置★ごとの通常能力・行動数に影�
 });
 
 test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は通常個体になる', () => {
-  for (const revision of [3,4,5,6]) {
+  for (const revision of [3,4,5,6,7]) {
     const storage = new MemoryStorage(), session = new GameSession({storage});
     session.startNew(createNewGame(data, defaultPartySpecs(data)));
     startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:37});
-    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [6,6,8]);
-    if (revision < 6) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
+    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [7,7,9]);
+    if (revision < 7) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
     const restored = new GameSession({storage});
     const enemies = startNextBattle(data,restored).enemies;
     assert.ok(enemies.every(e => !e.eliteId));
     const first = enemies.find(e => e.monsterId === 'slime');
-    const expected = makeEnemy(({3: previous, 4: v10b, 5: current, 6: published})[revision], 'slime', {dungeonId:'map1_grassland'});
+    const expected = makeEnemy(({3: previous, 4: v10b, 5: current, 6: encounterStatsForRun(data,{...run,enemyStatRevisions:{...run.enemyStatRevisions,1:6}}), 7: published})[revision], 'slime', {dungeonId:'map1_grassland'});
     assert.equal(first.lv, 1);
     assert.equal(first.actionCount, expected.actionCount);
     assert.equal(first.maxHp, expected.maxHp);
@@ -248,7 +248,7 @@ test('#792時点の★4〜7の全154配置でLv・MP・技・報酬・相性・�
 });
 
 test('同★・1★差の配置改訂は新しい遠征だけに適用し、対象外の配置を維持する', () => {
-  assert.deepEqual(run.enemyStatRevisions,{1:6,2:6,3:8,4:5,5:6,6:7,7:7,8:2,9:2,10:2,11:2,12:2});
+  assert.deepEqual(run.enemyStatRevisions,{1:7,2:7,3:9,4:5,5:6,6:7,7:7,8:2,9:2,10:2,11:2,12:2});
   for (const tier of [1,2,3,4,5]) {
     const id = 'job_trial_v2_' + tier;
     assert.deepEqual(makeEnemy(current,id),makeEnemy(prior,id));

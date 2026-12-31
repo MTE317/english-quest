@@ -4,9 +4,9 @@ const STAT_KEYS = ['hp','str','mag','def','res','spd'];
 const positive = n => Number.isSafeInteger(n) && n > 0;
 
 export function installWorldDifficulty(data, config) {
-  const { version, stars, levelCurve, bossReplay } = config ?? {};
+  const { version, stars, levelCurve, bossReplay, earlyAdjustments = [] } = config ?? {};
   const cap = data.balance.player.level_cap;
-  if (version !== 1 || !Array.isArray(stars) || stars.length !== 12 ||
+  if (version !== 1 || !Array.isArray(earlyAdjustments) || !Array.isArray(stars) || stars.length !== 12 ||
       levelCurve?.first_level !== 1 || levelCurve.values?.length !== cap - 1 ||
       levelCurve.values.some((v,i,a) => !positive(v) || (i > 0 && v < a[i-1])) ||
       bossReplay?.first_star !== 2 || bossReplay.last_star !== 12 ||
@@ -41,6 +41,34 @@ export function installWorldDifficulty(data, config) {
     combat.set(key,prior.combat.get(oldKey)); // actions and tactics are unchanged
     active[star] = revision;
     published.set(star,rows);
+  }
+  // STEP4: publish partial early-star adjustments as new placement revisions.
+  // Keep the prior published rows intact for expeditions already in progress.
+  for (const {star, baseRevision, revision, profiles} of earlyAdjustments) {
+    const key = star+':'+revision, oldKey = star+':'+baseRevision;
+    const old = revisions.get(oldKey);
+    if (!Number.isInteger(star) || star < 1 || star > 3 ||
+        active[star] !== baseRevision || revision !== baseRevision+1 ||
+        revisions.has(key) || !old || !profiles || !Object.keys(profiles).length) {
+      throw Error('公開難易度の序盤調整版が不正です：'+key);
+    }
+    const rows = new Map(old);
+    for (const [id,patch] of Object.entries(profiles)) {
+      const keys = Object.keys(patch ?? {});
+      if (!old.has(id) || !keys.length || keys.some(k => !STAT_KEYS.includes(k) || !positive(patch[k]))) {
+        throw Error('公開難易度の序盤調整値が不正です：'+key+' '+id);
+      }
+      rows.set(id,Object.freeze({...old.get(id),...patch}));
+    }
+    revisions.set(key,rows);
+    combat.set(key,combat.get(oldKey));
+    active[star] = revision;
+    published.set(star,rows);
+  }
+  const adjustedHp = new Map();
+  for (const [,rows] of [...published].sort(([a],[b])=>a-b)) for (const [id,stats] of rows) {
+    if (adjustedHp.has(id) && stats.hp <= adjustedHp.get(id)) throw Error('公開難易度の★間HPが逆転しています：'+id);
+    adjustedHp.set(id,stats.hp);
   }
   data.encounterStatPreview = {revisions,combat,active:Object.freeze(active)};
   // Marker is based on the selected revision's table, not on star alone.

@@ -119,7 +119,7 @@ test('遠征の新旧世代・回数の保存と再読込、闘技場の開始�
   session.startNew(createNewGame(data,defaultPartySpecs(data)));
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:12});
   const saved=new GameSession({storage});
-  assert.equal(saved.run.enemyConceptRevision,1);
+  assert.equal(saved.run.enemyConceptRevision,2);
   assert.deepEqual(saved.run.enemyActionCounts,data.balance.enemy_action_counts);
   startNextBattle(data,saved);
   const resumed=new GameSession({storage});

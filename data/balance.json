@@ -206,7 +206,7 @@
     "map5_null_orthez": 2,
     "map5_null_azravel": 2
   },
-  "enemy_concept_revision": 1,
+  "enemy_concept_revision": 2,
   "alchemy_v2": {"enabled": false, "publish": true, "maxStar": 12},
   "early_encounter_balance": [
     {
