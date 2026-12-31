@@ -4,11 +4,16 @@ import { magicUniqueSource } from '../magic-stone-economy.js';
 import { catalogMonster, monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
 import { knownHabitatSites } from '../monster-catalog-details.js?v=enemy-redesign-runtime-3';
 const uniqueById=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.id,row]));
+// Use the bestiary's drop-information unlock, not a separate kill threshold.
+function dropKnownMonster(data,game,row){
+  if(!row||!(game.catalog?.monsters??[]).includes(row.enemyId))return null;
+  const monster=catalogMonster(data,row.enemyId);
+  return monster&&monsterUnlocks(monster,game.catalog?.defeats?.[row.enemyId]??0,game.catalog?.affinities?.[row.enemyId]).drops?monster:null;
+}
 export function revealedUniqueMaterialSites(data,game,id){
   const row=uniqueById.get(id);
-  if(!row||!(game.catalog?.monsters??[]).includes(row.enemyId))return [];
-  const monster=catalogMonster(data,row.enemyId);
-  if(!monster||!monsterUnlocks(monster,game.catalog?.defeats?.[row.enemyId]??0).drops)return [];
+  const monster=dropKnownMonster(data,game,row);
+  if(!monster)return [];
   return knownHabitatSites(data,game,monster).filter(site=>(site.observed||hasGuildHabitat(game,site.id))&&row.sites.includes(site.id)&&magicUniqueSource(row.enemyId,site.star)?.id===id)
     .map(site=>({...site,enemyId:monster.id,enemyName:monster.name}));
 }
@@ -27,7 +32,9 @@ export function magicMaterialPresentation(data,game,id){
   if(unique&&data.fixedEquipmentPublicRelease===true){
     const regions=uniqueMaterialRegions(data,game,unique);
     const acquired=game.discoveredMaterials?.[id]===true||game.storage?.materials?.[id]>0;
-    if(!acquired)return {label:'？？？（未発見素材）',iconId:'material',sites:[],regions};
+    // The name/icon can be known even when an older save has no encounter-site history.
+    // Exact sources keep their own observed/purchased-site restrictions.
+    if(!acquired&&!dropKnownMonster(data,game,unique))return {label:'？？？（未発見素材）',iconId:'material',sites:[],regions};
     return {label:data.materials.get(id)?.name??unique.name,iconId:id,sites:revealedUniqueMaterialSites(data,game,id),regions};
   }
   const sites=revealedUniqueMaterialSites(data,game,id);
