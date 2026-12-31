@@ -4,7 +4,7 @@ import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { materialASite, jewelId } from '../material-economy-a.js';
 import { siteDropLabel } from '../fixed-drop-sites.js';
-import { fixedDropDistribution, FIXED_UPPER_STAR_CHANCE } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { fixedDropDistribution } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { guildHabitatOffers } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
 const label={weapon:'武器',armor:'防具',gear:'装具',shield:'盾',cloak:'マント',accessory:'アクセサリー'};
 const sprites={weapon:'sword',armor:'medium-body',gear:'accessory',shield:'shield',cloak:'cloak',accessory:'accessory'};
@@ -52,10 +52,7 @@ export function fixedSiteLootView(data,id){
       el('div',{class:'fixed-loot-breakdown'},
         el('h6',{},'装具の内訳（全体比）'),
         el('ul',{class:'fixed-loot-rates fixed-loot-subrates'},
-          ['shield','cloak','accessory'].map(key=>rateCard(key,rates[key])))),
-      el('div',{class:'fixed-loot-quality'},
-        el('div',{},el('small',{},'装備品質'),el('strong',{},'+0〜+3')),
-        node.rank<12?el('div',{},el('small',{},'次の★の装備（+0）'),el('strong',{},percent(FIXED_UPPER_STAR_CHANCE))):null)),
+          ['shield','cloak','accessory'].map(key=>rateCard(key,rates[key]))))),
     el('section',{class:'fixed-loot-section','aria-label':'入手機会のある素材'},
       el('h5',{},'入手機会のある素材'),
       materialGroup(data,'触媒',[...catalysts]),
