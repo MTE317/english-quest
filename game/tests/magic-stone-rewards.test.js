@@ -147,7 +147,7 @@ test('B-7 real settlement: independent magic RNG, saved battle resume determinis
    const loot=rollBattleLoot(data,g,r.dungeonId,r.floor,foes,seededRng(r),{ruleSnapshot:r,equipmentRng:seededRng(r,'fixedEquipmentRng'),magicRng});return [loot.gold,loot.gear,loot.materials.filter(x=>!x.id.startsWith('ms_unique_')&&!x.id.startsWith('ms_imprint_')),r.rng,r.fixedEquipmentRng];};
  assert.deepEqual(roll(yes),roll(no));assert.ok(retry.loot);
 });
-test('B-7 real bounty flee/petrified victory uses independent one-roll core, no duplicate after reload',()=>{
+test('B-7 real bounty flee earns no core, separate petrified victory uses one roll, no duplicate after reload',()=>{
  // Find an actual scheduled optional bounty; no injected enemies or rewards.
  let pair;
  for(const seed of [1980,5000,10000,100000,123456,789012,456789,987654,20261229]){const p=make(seed);if(p.s.run.bounty?.optional){pair=p;break;}}
@@ -160,14 +160,22 @@ test('B-7 real bounty flee/petrified victory uses independent one-roll core, no 
  assert.equal(s.run.state,'bounty_choice');
  const instance=s.run.bountyEncounter.instanceId;
  chooseWorldBounty(data,s,'challenge',instance);
+ const victoryStorage=new MemoryStorage();
+ const victory=new GameSession({storage:victoryStorage});
+ assert.ok(victory.store.write(structuredClone(s.state)));
  const bounty=s.run.battle.enemies.find(e=>e.bounty);assert.ok(bounty);bounty.hp=0;s.run.battle.result='fled';
  assert.equal(afterBattle(data,s).loot,null);
  assert.equal(s.run.magicStoneBountyCoreRolled,undefined);
  let reloaded=new GameSession({storage});
- chooseWorldBounty(data,reloaded,'challenge',instance);
+ assert.equal(reloaded.run.state,'ready');
+ startNextBattle(data,reloaded);
+ assert.ok(reloaded.run.battle.enemies.every(e=>!e.bounty));
+ win(reloaded);
+ assert.equal(reloaded.run.magicStoneBountyCoreRolled,undefined);
+ reloaded=new GameSession({storage:victoryStorage});
  const result=win(reloaded,{stone:true});assert.equal(reloaded.run.magicStoneBountyCoreRolled,true);
  const prev=structuredClone(reloaded.run.backpack);
- reloaded=new GameSession({storage});assert.throws(()=>afterBattle(data,reloaded),/戦闘はまだ/);
+ reloaded=new GameSession({storage:victoryStorage});assert.throws(()=>afterBattle(data,reloaded),/戦闘はまだ/);
  assert.deepEqual(reloaded.run.backpack,prev);assert.ok(result.loot);
 });
 

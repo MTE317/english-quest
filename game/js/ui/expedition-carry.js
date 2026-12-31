@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=inheritance-gates-2';
+import { returnItems } from '../dungeon.js?v=inheritance-gates-2-escape-reroll-1';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

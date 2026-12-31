@@ -17,8 +17,8 @@ import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=enemy-re
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
-  flushPendingLoot,
-} from '../dungeon.js?v=inheritance-gates-2';
+  flushPendingLoot, discardBountyRetry,
+} from '../dungeon.js?v=inheritance-gates-2-escape-reroll-1';
 import { backpackSummary } from '../loot.js?v=enemy-redesign-runtime-3';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=enemy-redesign-runtime-3';
 import { createBattleView } from '../ui/battle-view.js?v=skill-order-1';
@@ -285,10 +285,7 @@ function showRun(result = null, { recovered = false } = {}) {
     if (run.state === 'bounty_choice') {
       // 逃走後だけは回復できる通常の戦闘間画面に戻す。
       if (run.bountyEncounter.state === 'retry') {
-        session.updateRun(current => {
-          current.bounty.state = current.bountyEncounter.state = 'challenge';
-          current.state = 'ready';
-        });
+        session.updateRun(discardBountyRetry);
         return showRun(result, { recovered });
       }
       chooseWorldBounty(data, session, 'challenge', run.bountyEncounter.instanceId);
