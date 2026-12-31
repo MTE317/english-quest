@@ -138,7 +138,7 @@ export function stoneWorkshop(data,session,state,refresh) {
   const root=el('section',{class:'stone-ui','aria-label':'魔石制作'});
   const context=magicStoneContext(data,session.game), stock=readTownStoneView(session,data);
   const counts=new Map(stock.ownership.map(row=>[row.key,row]));
-  state.group??='blade';state.rank??='low';
+  state.group??='';state.rank??='low';
   function filter(k){return v=>{state[k]=v;state.key=null;state.page=0;draw();};}
   function success(id,qty){
     state.made={id,qty};

@@ -1,4 +1,4 @@
-import { stoneWorkshop } from '../ui/stone-view.js?v=stone-inventory-1';
+import { stoneWorkshop } from '../ui/stone-view.js?v=stone-craft-filter-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=loot-search-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
