@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { loadLiveData, loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
 import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../js/monster-catalog-details.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeEnemy, createBattle, battleRewards } from '../js/battle.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
 import { learnMonsterAction } from '../js/monster-knowledge.js';
+import { makeRare, rareSpecies } from '../js/rare-species.js';
 import { monsterCatalogDetail } from '../js/ui/monster-catalog-view.js';
 
 function installCatalogDom() {
@@ -114,5 +115,69 @@ test('全公開地点の図鑑APは敵1体の戦闘APと一致し、闘技場に
   } finally {
     globalThis.Node = previous.Node;
     globalThis.document = previous.document;
+  }
+});
+
+test('回避率は討伐4回で解放し、選択地点の戦闘値を%で表示する',async()=>{
+  const data=await loadPublicGameData();
+  const nodes=data.worldRoutes.nodes.filter(n=>!n.pending);
+  const candidates=new Map();
+  for(const site of nodes) {
+    for(const {id} of site.habitat??[]) {
+      const monster=data.monsters.get(id);
+      if(!monster||monster.arenaOnly)continue;
+      const [p]=catalogEnemyProfiles(data,monster,{...site,star:site.rank,floors:[]});
+      if(!p)continue;
+      const rows=candidates.get(id)??[];
+      rows.push({site,monster,evasion:p.enemy.evasion});
+      candidates.set(id,rows);
+    }
+  }
+  const all=[...candidates.values()].flat();
+  const zero=all.find(x=>x.evasion===0);
+  const nonzero=all.find(x=>x.evasion>0);
+  const multi=[...candidates.values()].find(rows=>new Set(rows.map(r=>r.evasion)).size>1);
+  assert.ok(zero&&nonzero&&multi,'0%、正の回避率、地点差のある敵が存在する');
+  const previous=installCatalogDom();
+  try {
+    const view=(row,count)=>{
+      const {monster,site}=row;
+      const game={catalog:{monsters:[monster.id],defeats:{[monster.id]:count},encounterSites:{[monster.id]:{[site.id]:[1]}}}};
+      return monsterCatalogDetail(data,game,monster,{dungeonId:site.id}).filter(Boolean).map(n=>n.textContent).join(' ');
+    };
+    const format=value=>Math.round(value*1000)/10+'%';
+    for(const row of [zero,nonzero,...multi]){
+      for(const count of [0,1,3])assert.match(view(row,count),new RegExp('回避率\\s*未解放（討伐 '+count+'/4）'));
+      assert.match(view(row,4),new RegExp('回避率\\s*'+format(row.evasion).replace('.','\\.')+'(?:\\s|$)'));
+    }
+    const arena=[...data.monsters.values()].find(m=>m.arenaOnly);
+    const arenaGame={catalog:{monsters:[arena.id],defeats:{[arena.id]:4}}};
+    const arenaView=monsterCatalogDetail(data,arenaGame,arena).filter(Boolean).map(n=>n.textContent).join(' ');
+    assert.match(arenaView,/回避率\s*0%/);
+    const noSiteGame={catalog:{monsters:[nonzero.monster.id],defeats:{[nonzero.monster.id]:4}}};
+    const noSiteView=monsterCatalogDetail(data,noSiteGame,nonzero.monster).filter(Boolean).map(n=>n.textContent).join(' ');
+    assert.match(noSiteView,/回避率\s*—/);
+  } finally {
+    globalThis.Node=previous.Node;
+    globalThis.document=previous.document;
+  }
+});
+
+test('希少種の回避率も討伐4回で解放され、地点の能力値と一致する',async()=>{
+  const data=await loadPublicGameData();
+  const site=data.worldRoutes.nodes.find(n=>!n.pending&&makeRare(n.id)?.evasion>0);
+  assert.ok(site);
+  const enemy=makeRare(site.id),monster=rareSpecies.find(m=>m.id===enemy.monsterId);
+  assert.ok(monster);
+  const game={catalog:{monsters:[monster.id],defeats:{[monster.id]:3},encounterSites:{[monster.id]:{[site.id]:[1]}}}};
+  const previous=installCatalogDom();
+  try{
+    const view=()=>monsterCatalogDetail(data,game,monster,{dungeonId:site.id}).filter(Boolean).map(n=>n.textContent).join(' ');
+    assert.doesNotMatch(view(),/回避率/);
+    game.catalog.defeats[monster.id]=4;
+    assert.match(view(),new RegExp('回避率\\s*'+(Math.round(enemy.evasion*1000)/10)+'%'));
+  }finally{
+    globalThis.Node=previous.Node;
+    globalThis.document=previous.document;
   }
 });
