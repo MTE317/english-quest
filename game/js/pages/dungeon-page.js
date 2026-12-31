@@ -1,3 +1,4 @@
+import { siteDropLabel } from '../fixed-drop-sites.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=exploration-icons-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
@@ -154,6 +155,7 @@ function showJourneyDeparture(message) {
   render(view, alerts, el('div', { class: 'ex-prep ex-stack' },
     el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
+    purchased && game.fixedEquipmentSchema ? el('div', { class: 'small muted' }, '装備の傾向　'+siteDropLabel(node.id)) : null,
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
     adventure.panel,
     partyStatus(data, game.party, partyPanel, { preparing: true }), supplies(data, session),

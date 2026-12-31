@@ -68,12 +68,12 @@ test('name-only revision preserves drop distributions, legal focus, and same-see
     for(const siteCategory of categories){
       for(const focus of focuses){
         for(let rollStar=star;rollStar<=Math.min(star+1,12);rollStar++){
-          assert.deepEqual(fixedDropDistribution(previous,star,rollStar,{siteCategory,focus}),fixedDropDistribution(current,star,rollStar,{siteCategory,focus}));
+          assert.deepEqual(fixedDropDistribution(previous,star,rollStar,{legacy:true,siteCategory,focus}),fixedDropDistribution(current,star,rollStar,{legacy:true,siteCategory,focus}));
           distributions++;
         }
       }
       for(const role of Object.keys(FIXED_ROLE_QUALITY))for(const quantity of [false,true])for(const quality of [false,true]){
-        const options={star,role,siteCategory,focus:null,quantity,quality},seed=123456+rolls++;
+        const options={legacy:true,star,role,siteCategory,focus:null,quantity,quality},seed=123456+rolls++;
         assert.deepEqual(rollFixedEquipmentDrops(previous,options,rng(seed)),rollFixedEquipmentDrops(current,options,rng(seed)));
       }
     }

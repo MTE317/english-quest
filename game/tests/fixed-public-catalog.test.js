@@ -5,7 +5,7 @@ import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-s
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty} from '../js/dungeon.js';
-import {fixedSiteForNode,fixedVictoryEquipmentDescriptors} from '../js/fixed-equipment-acquisition.js';
+import {legacyFixedSiteForNode,fixedVictoryEquipmentDescriptors} from '../js/fixed-equipment-acquisition.js';
 import {focusSubtype,matchesDropFocus} from '../js/fixed-equipment-focus.js';
 import {fixedDropDistribution,FIXED_ARMOR_PART_MULTIPLIER,FIXED_CATEGORY_MULTIPLIERS,
   FIXED_PRECISE_MULTIPLIERS} from '../js/fixed-equipment-drops.js';
@@ -190,20 +190,20 @@ function focusOptions(pool) {
   return [...options.values()];
 }
 
-test('全地点で出発時の絞り込み倍率、同★・越境の抽選と品質を照合する',()=>{
+test('旧遠征の全地点で出発時の絞り込み倍率、同★・越境の抽選と品質を照合する',()=>{
   const catalog=data.fixedEquipmentCatalog;
   const {fixedEquipmentSchema}=fresh();
   assert.equal(catalog.models.length,1457);
   assert.equal(new Set(nodes.map(n=>n.rank)).size,12);
   for(const {rank:star,id} of nodes) {
     for(const focus of focusOptions(catalog.atStar(star))) {
-      const site=fixedSiteForNode(catalog,star,id,focus);
+      const site=legacyFixedSiteForNode(catalog,star,id,focus);
       assert.deepEqual(site.focus??null,focus);
       const run={fixedEquipmentSchema,fixedEquipmentDropSite:site};
       const multiplier=!focus?1:focus.mode==='category'?FIXED_CATEGORY_MULTIPLIERS[focus.category]:
         focus.slot?FIXED_ARMOR_PART_MULTIPLIER:FIXED_PRECISE_MULTIPLIERS[focus.category];
       for(const tier of star<12?[star,star+1]:[star]) {
-        const options={siteCategory:site.category};
+        const options={legacy:true,siteCategory:site.category};
         const base=fixedDropDistribution(catalog,star,tier,options);
         const pool=catalog.atStar(tier);
         const weights=base.map(({probability},i)=>

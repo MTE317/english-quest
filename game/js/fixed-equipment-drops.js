@@ -1,16 +1,19 @@
+import { WEAPON_GROUPS } from './fixed-equipment-groups.js';
+import { siteDropGroups } from './fixed-drop-sites.js';
 import { matchesDropFocus as matches } from './fixed-equipment-focus.js';
 // Only the victory settlement adapter may call this after confirming a win.
 // No monster/material/gold/UID/inventory or adventure-payment mutations here.
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar } from './fixed-equipment.js?v=fixed-equipment-v1';
 
-export const FIXED_DROP_CATEGORIES=Object.freeze({weapon:40,armor:30,shield:5,cloak:10,accessory:15});
+export const FIXED_DROP_CATEGORIES=Object.freeze({weapon:32,armor:30,shield:5,cloak:12,accessory:21});
+export const LEGACY_DROP_CATEGORIES=Object.freeze({weapon:40,armor:30,shield:5,cloak:10,accessory:15});
 export const FIXED_SITE_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:4,cloak:3,accessory:3});
 export const FIXED_CATEGORY_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:5,cloak:5,accessory:3});
 export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:20,armor:9,shield:12,cloak:12,accessory:12});
 export const FIXED_ARMOR_PART_MULTIPLIER=15;
 export const FIXED_UPPER_STAR_CHANCE=0.1;
 export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
-export const BASE_DROP_COUNT=Object.freeze({normal:1.25,strong:1.25,midboss:2,boss:3,bounty:4});
+export const BASE_DROP_COUNT=Object.freeze({normal:1.5,strong:1.25,midboss:2,boss:3,bounty:4});
 const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
 export const FIXED_ROLE_QUALITY=freezeRows({
   normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
@@ -61,7 +64,41 @@ export function validateFocus(catalog,star,focus) {
     ...(focus.mode==='precise'?{subtype:focus.subtype}:{}),
     ...(focus.slot?{slot:focus.slot}:{})};
 }
-function normalizeRows(catalog,rollStar,siteCategory,focus,previous=false,oldPool=false) {
+// Percentages are allocated to categories and weapon types before splitting
+// among models. Recompute the eligible types for the actual (possibly upper) star.
+function currentWeights(siteId, weaponTypes) {
+  const groups = siteId == null ? [] : siteDropGroups(siteId);
+  const category = { ...FIXED_DROP_CATEGORIES };
+  const weaponBonus = new Map();
+  function add(group, points) {
+    if (Object.hasOwn(category, group)) {
+      category[group] += points;
+      return;
+    }
+    const types = WEAPON_GROUPS[group][1].filter(type => weaponTypes.has(type));
+    if (!types.length) throw Error('優遇対象の武器がありません。');
+    for (const type of types) weaponBonus.set(type, points / types.length);
+  }
+  if (groups.length === 2) {
+    for (const key of categories) category[key] *= 0.8;
+    for (const group of groups) add(group, 10);
+  } else if (groups.length === 1) {
+    const [group] = groups;
+    const weapon = group === 'weapon' || Object.hasOwn(WEAPON_GROUPS, group);
+    category.weapon = weapon ? 60 : 20;
+    category.armor = group === 'armor' ? 60 : 20;
+    const gear = 100 - category.weapon - category.armor;
+    const share = group === 'weapon' || group === 'armor' ? 0 : 30;
+    if (weapon) category.weapon -= share;
+    const gearBase = FIXED_DROP_CATEGORIES.shield + FIXED_DROP_CATEGORIES.cloak + FIXED_DROP_CATEGORIES.accessory;
+    for (const key of ['shield','cloak','accessory'])
+      category[key] *= (gear - (weapon ? 0 : share)) / gearBase;
+    if (share) add(group, share);
+  }
+  return { category, weaponBonus };
+}
+
+function normalizeRows(catalog,rollStar,{siteId,siteCategory,focus,previous,oldPool,legacy}) {
   const pool=catalog.atStar(rollStar);
   const rows=oldPool?pool.filter(row=>!newSeries.has(row.series)):pool;
   const groups=new Map(), distinct=new Map();
@@ -71,11 +108,15 @@ function normalizeRows(catalog,rollStar,siteCategory,focus,previous=false,oldPoo
     if(!distinct.has(row.category)) distinct.set(row.category,new Set());
     distinct.get(row.category).add(group);
   }
+  const { category, weaponBonus } = legacy
+    ? { category: LEGACY_DROP_CATEGORIES, weaponBonus: null }
+    : currentWeights(siteId, distinct.get('weapon'));
   // A valid precise target may not exist in the *next* tier; don't force an
   // ineligible model and don't reroll the star. Fall back to site-only weights.
   const effective=focus&&rows.some(row=>matches(row,focus))?focus:null;
   const weighted=rows.map(row=>{
-    let weight=FIXED_DROP_CATEGORIES[row.category]/distinct.get(row.category).size/groups.get(`${row.category}:${groupOf(row,oldPool)}`);
+    const extra = row.category === 'weapon' ? weaponBonus?.get(row.subtype) ?? 0 : 0;
+    let weight=(category[row.category]/distinct.get(row.category).size+extra)/groups.get(`${row.category}:${groupOf(row,oldPool)}`);
     if(siteCategory===row.category) weight*=FIXED_SITE_MULTIPLIERS[row.category];
     if(effective&&matches(row,effective)) {
       weight*=effective.mode==='category'?FIXED_CATEGORY_MULTIPLIERS[row.category]
@@ -88,14 +129,20 @@ function normalizeRows(catalog,rollStar,siteCategory,focus,previous=false,oldPoo
   return weighted.map(({value,weight})=>({value,weight:weight/total}));
 }
 
-/** Distribution of model IDs conditional on the selected drop star.
- * The requested focus is always validated against the expedition's own star. */
-export function fixedDropDistribution(catalog, expeditionStar, rollStar=expeditionStar, {siteCategory=null,focus=null,oldPool=false}={}) {
+// Only saved expeditions from revisions 0–3 may use manual focus or old multipliers.
+function dropOptions(catalog, star, {siteId,siteCategory=null,focus=null,previous=false,oldPool=previous,legacy=oldPool}) {
+  if (legacy ? siteId != null : siteCategory != null || focus != null || previous || oldPool)
+    throw Error('固定装備の抽選世代と地点補正が一致しません。');
+  if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
+  return { siteId,siteCategory,focus:validateFocus(catalog,star,focus),previous,oldPool,legacy };
+}
+
+/** Model probabilities conditional on the selected drop star, shared with the catalog. */
+export function fixedDropDistribution(catalog, expeditionStar, rollStar=expeditionStar, options={}) {
   requireCatalog(catalog); validateEquipmentStar(expeditionStar);validateEquipmentStar(rollStar);
   if(rollStar!==expeditionStar && rollStar!==expeditionStar+1) throw new RangeError('装備ドロップ★が不正です');
-  if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
-  const permitted=validateFocus(catalog,expeditionStar,focus);
-  return normalizeRows(catalog,rollStar,siteCategory,permitted,false,oldPool).map(({value,weight})=>({id:value,probability:weight}));
+  return normalizeRows(catalog,rollStar,dropOptions(catalog,expeditionStar,options))
+    .map(({value,weight})=>({id:value,probability:weight}));
 }
 
 export function fixedQualityDistribution(star,role,boost=false,previous=false) {
@@ -110,15 +157,16 @@ export function fixedQualityDistribution(star,role,boost=false,previous=false) {
 /** Highest-priority battle role is passed by victory settlement.
  * quantity/quality are already-paid snapshot options, not purchase APIs.
  * The function returns immutable-value descriptors; mint exactly once at settlement. */
-export function rollFixedEquipmentDrops(catalog,{star,role,siteCategory=null,focus=null,quantity=false,quality=false,previous=false,oldPool=previous},rng=Math.random) {
+export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
+  const {star,role,quantity=false,quality=false} = options;
   requireCatalog(catalog);validateEquipmentStar(star);requireRole(role);
   if(typeof quantity!=='boolean'||typeof quality!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
-  if(siteCategory!==null&&!categories.has(siteCategory)) throw new Error('地点カテゴリが不正です');
-  focus=validateFocus(catalog,star,focus);
-  const same=normalizeRows(catalog,star,siteCategory,focus,previous,oldPool);
-  const upper=star<12?normalizeRows(catalog,star+1,siteCategory,focus,previous,oldPool):null;
+  const opts=dropOptions(catalog,star,options);
+  const {previous,legacy}=opts;
+  const same=normalizeRows(catalog,star,opts);
+  const upper=star<12?normalizeRows(catalog,star+1,opts):null;
   const qualityRows=fixedQualityDistribution(star,role,quality,previous).map((weight,value)=>({weight,value}));
-  const base=BASE_DROP_COUNT[role];
+  const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];
   const count=previous
     ? (Number.isInteger(base)?base+2:selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng))
     : (Number.isInteger(base)?base:1+Number(uniform(rng)>=2-base));
