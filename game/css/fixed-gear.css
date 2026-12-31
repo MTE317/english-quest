@@ -199,12 +199,6 @@ html:has(.fg-dialog[open]) { overflow:hidden; }
 .fixed-loot-breakdown { display:grid; gap:6px; }
 .fixed-loot-subrates .fixed-loot-rate { background:var(--panel); }
 .fixed-loot-subrates .fixed-loot-rate-value { font-size:1.08rem; }
-.fixed-loot-quality {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
-  gap:6px; padding:8px; border:1px solid var(--line); border-radius:7px; background:var(--bg);
-}
-.fixed-loot-quality > div { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; justify-content:space-between; min-width:0; }
-.fixed-loot-quality strong { color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .fixed-loot-material-group { display:grid; gap:6px; }
 .fixed-loot-material-grid {
   display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,8.2rem),1fr));
