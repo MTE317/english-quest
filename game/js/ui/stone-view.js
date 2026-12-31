@@ -8,7 +8,7 @@ import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runti
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
 import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-3';
-import { materialIcon } from './item-icons.js?v=unique-materials-1';
+import { materialIcon } from './item-icons.js?v=unique-crystals-1';
 import { confirmStoneOperation } from './new-equipment-view.js?v=enemy-redesign-runtime-3';
 
 const ranks = catalog.master.ranks;

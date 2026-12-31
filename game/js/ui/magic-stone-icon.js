@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=unique-materials-1';
+import { spriteIcon } from './item-icons.js?v=unique-crystals-1';
 
 // art/items/magic-stones.png は 64px 四方、11列×6行。マスターの並べ替えで絵を変えない。
 export const STONE_ICON_IDS = Object.freeze([

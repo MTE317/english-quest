@@ -122,23 +122,81 @@ const uniqueSprites = [
   '古巨骨', '焔章', '氷章', '雷章', '氷刻紋', '不滅紋', '封印片',
   '武王槌', '武王刃', '戦将刃', '墓刃片', '骸盾片', '猛菌冠', '光冠',
 ];
-const uniqueSpriteIndices = new Map();
-for (const {id, name} of MAGIC_STONE_UNIQUE_MATERIALS) {
+// unique-crystals.png の左上から横順。等級変更やマスターの並べ替えに依存しない敵IDで指定する。
+const crystalAtlas = new URL('../../art/items/unique-crystals.png', import.meta.url);
+const crystalEnemies = [
+  // 魔晶（風・炎・氷、毒・昆虫・異形）
+  'map1_nycter', 'map4_sky_draen', 'map9_elyua', 'map9_shuraha',
+  'map12_phirant', 'map4_flame_flit', 'map6_shurei', 'map11_borm',
+  'map7_verk', 'map7_solma', 'map7_helga', 'map7_amarga',
+  'map7_borma', 'map11_carne', 'map15_vila', 'map16_moldeck',
+  // 魔晶（装甲・機械）と霊核（獣・竜・森）
+  'm04_007', 'map10_luxid', 'map10_ferel', 'map14_veg',
+  'map14_mercia', 'map14_verna', 'map15_garne', 'map15_rivet',
+  'map1_valley_ironboar', 'map3_pearl_klav', 'map4_flame_ignel', 'map4_den_rhodra',
+  'map4_den_ohrun', 'map7_milache', 'map9_albar', 'map11_polune',
+  // 霊核（氷・雷・機巧、岩石・溶岩）
+  'map6_turim', 'map13_felda', 'map13_alvi', 'map4_ridge_throm',
+  'map14_orti', 'map5_trans_orx', 'map5_alloy_bruk', 'map15_magnil',
+  'map4_obsid_sord', 'map4_melt_volk', 'map4_future_berio', 'map8_garm',
+  'map16_ragul', 'map17_norgal', 'map18_dolme', 'map19_margo',
+  // 神獣の魔晶
+  'map4_cloud_zeon', 'map4_sky_aurion', 'map4_sky_solfer',
+  'map17_oren', 'map17_gratia', 'map17_elgaia',
+  'map17_arcelis', 'map17_ceres', 'map17_rayel',
+  'map17_ilva', 'map17_ragnia', 'map18_olmea',
+  // 異形の魔晶
+  'map5_lab_noedra', 'map5_null_eyris', 'map5_null_zenrak',
+  'map11_nerek', 'map11_milga', 'map11_gilza',
+  'map11_rugmea', 'map13_orve', 'map13_nerik',
+  'map14_eldora', 'map16_garek', 'map16_egra',
+  // 星・深淵の魔晶と異形の霊核
+  'map18_lunax', 'map20_egul', 'map20_zelnak',
+  'map20_grasel', 'map20_nexa', 'map20_balgoa',
+  'map20_orva', 'map20_nemedis', 'map20_nocte',
+  'map10_zelna', 'map16_egne', 'map20_molvi',
+  // 秘晶（古城・森と大地）
+  'map1_old_road_knight', 'map1_castle_lord', 'map2_catacombs_nox',
+  'map2_pass_grondel', 'map2_gate_sylvan', 'map8_salvan',
+  'map7_tirne', 'map7_velgaza', 'map7_molzea',
+  // 秘晶（海と鏡）
+  'map3_coral_shelka', 'map9_ecrio', 'map11_luvora',
+  'map3_city_neris', 'map3_altar_selene', 'map3_palace_neptos',
+  'map10_negrad', 'map10_luciam', 'map10_noxiam',
+  // 秘晶（天空・神獣と竜）
+  'map2_trail_valstorm', 'map12_volnia', 'map4_ridge_zaig',
+  'map4_spring_aster', 'map4_canopy_caeloth', 'map17_arcelion',
+  'map4_den_ryuzan', 'map6_gracil', 'map8_terragal',
+  'map9_aqueris', 'map15_ignelard', 'map20_elnagis',
+  // 秘晶（機巧・時と戦王）
+  'map5_foundry_bastion', 'map5_tower_arkon', 'map5_core_lumegis', 'map5_null_azravel',
+  'map10_glichet', 'map13_enros', 'map13_procros', 'map13_retrocros',
+  'map15_carva', 'map15_zorken', 'map16_balkran', 'map16_dolvan',
+  'map19_sein', 'map19_dolk', 'map19_verdi', 'map19_arvel',
+];
+
+const uniqueIcons = new Map();
+for (const {id, name, enemyId} of MAGIC_STONE_UNIQUE_MATERIALS) {
   const motif = name.slice(name.lastIndexOf('の') + 1);
+  const crystal = ['魔晶', '霊核', '秘晶'].includes(motif) ? crystalEnemies.indexOf(enemyId) : -1;
+  if (crystal >= 0) {
+    uniqueIcons.set(id, [crystalAtlas, crystal, 13, 10]);
+    continue;
+  }
   const index = uniqueSprites.indexOf(motif);
-  if (index >= 0) uniqueSpriteIndices.set(id, index);
+  if (index >= 0) uniqueIcons.set(id, [uniqueAtlas, index, 7, 7]);
 }
 
 function spriteSheet(key) {
-  if (uniqueSpriteIndices.has(key)) return [uniqueAtlas, uniqueSprites, 7, 7];
-  if (coreSprites.includes(key)) return [coreAtlas, coreSprites, 3, 1];
-  if (MATERIAL_SPRITES.includes(key)) return [materialAtlas, MATERIAL_SPRITES, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS];
-  return [atlas, ITEM_SPRITES, 8, 6];
+  if (uniqueIcons.has(key)) return uniqueIcons.get(key);
+  if (coreSprites.includes(key)) return [coreAtlas, coreSprites.indexOf(key), 3, 1];
+  const material = MATERIAL_SPRITES.indexOf(key);
+  if (material >= 0) return [materialAtlas, material, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS];
+  return [atlas, ITEM_SPRITES.indexOf(key), 8, 6];
 }
 
 export function spriteIcon(key, className = 'equipment-icon') {
-  const [sheet, keys, columns, rows] = spriteSheet(key);
-  const index = uniqueSpriteIndices.get(key) ?? keys.indexOf(key);
+  const [sheet, index, columns, rows] = spriteSheet(key);
   if (index < 0) return null;
   return el('span', {
     class: className + ' item-pixel-icon',
@@ -172,7 +230,7 @@ export function materialIconKey(material, fallbackId = '') {
     const candidate='imprint_stone_'+family.replace(/^elem_/,'element_').replace(/^phys_/,'element_');
     return MATERIAL_SPRITES.includes(candidate)?candidate:'imprint-stone';
   }
-  if (id.startsWith('ms_unique_')) return uniqueSpriteIndices.has(id) ? id : 'material';
+  if (id.startsWith('ms_unique_')) return uniqueIcons.has(id) ? id : 'material';
   if (id.startsWith('equipment_stone_')) return 'equipment-magic-stone';
   if (id.startsWith('imprint_stone_')) return 'imprint-stone';
   if (id.startsWith('adventure_jewel_')) return 'adventure-jewel';
