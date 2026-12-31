@@ -58,3 +58,9 @@ node game/verification/night-audit-current/earned-arena.mjs \
   normal growth, leaves the enemy and gear unchanged and wins through the
   real battle engine. These fixtures never enter the earned checkpoint CLI and
   are not evidence of natural difficulty.
+
+## 夜間検証 2026-12-31〜01-01
+
+現行の実戦AIは `step2-simulation/replay-combat.mjs` を使用する（旧 `night-audit-natural` ではなく、現行の対象指定、行動制約、実行確認を使う）。受け取った実取得checkpointに `config.engineTrees` が記録されている場合、Gitで確認した基準data/game/js treeと照合する。検証manifestにランナーと現行AIのハッシュ、各観測に戦闘HP/MP消費・道具・与被ダメージを追加。
+
+実取得チェックポイント・今回の戦闘記録・検証結果は [NIGHT-20261231-ARENA.md](NIGHT-20261231-ARENA.md) を参照。本番コード・ゲームデータには変更なし。最新の並行UI変更後のセーブであると仮定しないこと。

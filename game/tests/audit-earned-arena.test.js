@@ -1,6 +1,10 @@
 // Synthetic admission/rollback probes only. Never a natural campaign checkpoint.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {MemoryStorage} from './helpers.js';
 import {loadPublicAdventureData} from '../verification/difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
@@ -9,7 +13,7 @@ import {Scheduler} from '../js/srs.js';
 import {gainXp} from '../js/character.js';
 import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {CHAMPION_TIERS,championCanChallenge} from '../js/arena-champions.js';
-import {arenaInventory,openArenaFixture,startNativeArena,settleNativeArena,measureNativeArena} from '../verification/night-audit-current/earned-arena.mjs';
+import {arenaInventory,openArenaFixture,startNativeArena,settleNativeArena,measureNativeArena,readEarnedCheckpoint} from '../verification/night-audit-current/earned-arena.mjs';
 const {data,srs,catalog}=await loadPublicAdventureData(),lex=catalog.lexicon;
 function synthetic({earnedWord=true,clearedSite=false}={}){
  const game=createNewGame(data,defaultPartySpecs(data)),storage=new MemoryStorage();
@@ -66,4 +70,21 @@ test('synthetic high-level legal party wins with real engine and first/repeat re
    assert.equal(repeat.outcome,'win');
    assert.deepEqual(repeat.unlocked,[]);assert.equal(repeat.reward,null);
  }
+});
+
+test('earned checkpoint rejects mismatched recorded production tree',()=>{
+ const baseline=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+ const tree=path=>execFileSync('git',['rev-parse',baseline+':'+path],{encoding:'utf8'}).trim();
+ const base=synthetic({clearedSite:true});
+ const dir=mkdtempSync(join(tmpdir(),'earned-arena-tree-test-')),path=join(dir,'invalid.json');
+ try{
+   // Constructed data is deliberately never accepted as actual recorded play.
+   // A valid-looking commit field cannot override inconsistent tree evidence.
+   writeFileSync(path,JSON.stringify({...base.row,baselineSHA:baseline,trip:1,totals:{questions:1},
+     config:{accuracy:.8,engineTrees:{data:tree('data'),'game/js':'not-the-source-tree'}}}));
+   assert.throws(()=>readEarnedCheckpoint(path,baseline),/checkpoint engine tree mismatch: game\/js/);
+   writeFileSync(path,JSON.stringify({...base.row,baselineSHA:baseline,trip:1,totals:{questions:1},synthetic:true,
+     config:{accuracy:.8,engineTrees:{data:tree('data'),'game/js':tree('game/js')}}}));
+   assert.throws(()=>readEarnedCheckpoint(path,baseline),/synthetic fixture/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

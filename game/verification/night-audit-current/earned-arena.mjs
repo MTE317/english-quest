@@ -27,7 +27,7 @@ import {partyCanAct} from '../../js/character.js';
 import {createBattle,makeEnemy,finishBattle,nextTurn,prepareQuizAction,setPending,resolvePending,actionOptions} from '../../js/battle.js';
 import {recordMonsterDefeats} from '../../js/monster-knowledge.js';
 import {availableJobs} from '../../js/growth.js';
-import {runBattle,seedFor} from '../night-audit-natural/replay-combat.mjs';
+import {runBattle,seedFor} from '../step2-simulation/replay-combat.mjs';
 import {rngFor} from '../../../sim/balance.mjs';
 
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
@@ -58,6 +58,9 @@ export function readEarnedCheckpoint(path,baselineSHA) {
   assert.ok(!row.synthetic&&row.source?.kind!=='synthetic','synthetic fixture is not an earned checkpoint');
   assert.ok(Number.isInteger(row.trip)&&row.trip>0,'no completed campaign trip');
   assert.ok(Number(row.totals?.questions)>0,'no actual earned questions');
+  const treeEvidence=row.config?.engineTrees;
+  if(treeEvidence)for(const path of ['data','game/js'])
+    assert.equal(treeEvidence[path],git('rev-parse',baselineSHA+':'+path),'checkpoint engine tree mismatch: '+path);
   const accuracy=row.accuracy??row.config?.accuracy;
   assert.ok(Number.isFinite(accuracy)&&accuracy>0&&accuracy<=1,'campaign accuracy absent');
   return {row,source:{kind:'earned',baselineSHA,file:basename(path),sha256:createHash('sha256').update(raw).digest('hex'),
@@ -176,7 +179,7 @@ export function settleNativeArena(data,f,t) {
 export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQuestions=240}={}) {
   const before=arenaInventory(f.session.game),b=startNativeArena(data,f,t,seed),g=f.session.game;
   const pool=f.session.run.questionPool;
-  let i=0,m;const skillUses={},verified={},wordIds=new Set();
+  let i=0,m,incoming=0,outgoing=0;const skillUses={},verified={},wordIds=new Set();
   function useReviewWord() {
     const id=pool[i++%pool.length];
     wordIds.add(id);
@@ -194,7 +197,10 @@ export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQu
   }else{
     globalThis.__championMemo=true;
     try{m=runBattle(data,g,b,seed,accuracy,mode,{maxQuestions,priorityDiagnostic:{guardOnVisibleWarning:true},
-      beforeResolve:useReviewWord,onAction:a=>{
+      beforeResolve:useReviewWord,onHit:hit=>{
+        if(hit.target?.side==='ally')incoming+=hit.damage??0;
+        else if(hit.source?.side==='ally'&&hit.target?.side==='enemy')outgoing+=hit.damage??0;
+      },onAction:a=>{
         if(a.skillId&&!a.blocked){const k=a.slot+':'+a.skillId;skillUses[k]=(skillUses[k]??0)+1;if(a.verifiedExecution)verified[k]=(verified[k]??0)+1;}
       }});}finally{globalThis.__championMemo=false;}
   }
@@ -205,6 +211,8 @@ export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQu
     questions:m.questions,correct:m.correct,rounds:m.rounds,enemyActions:m.enemyActions??null,
     blocked:m.blocked??null,knockouts:m.endingKnockouts??null,itemsUsed:m.itemsUsed??null,
     hpRemainingPct:m.hpRemainingPct??null,mpRemainingPct:m.mpRemainingPct??null,reviewWordsUsed:wordIds.size,
+    hpSpent:m.hpSpent??null,mpSpent:m.mpSpent??null,itemCounts:m.itemCounts??null,
+    incoming:mode==='escape'?null:incoming,outgoing:mode==='escape'?null:outgoing,
     acceptedSkillActions:skillUses,verifiedAdvancedActions:verified,jobCount:availableJobs(data,f.session.game).length,
     before,after,...status};
 }
@@ -218,7 +226,9 @@ async function main(paths) {
   const accuracies=(process.env.ARENA_ACCURACIES??'1,.9,.8').split(',').map(Number);
   const trials=Number(process.env.ARENA_TRIALS??3),retries=Number(process.env.ARENA_RETRIES??3);
   assert(accuracies.every(v=>v>0&&v<=1)&&Number.isInteger(trials)&&trials>=1&&trials<=100&&Number.isInteger(retries)&&retries>=1&&retries<=10);
-  print({type:'manifest',...baseline,mode:'earned-only',sources:sources.map(c=>c.source),accuracies,trials,retries,
+  const runnerHash=createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url)))
+    .update(readFileSync(new URL('../step2-simulation/replay-combat.mjs',import.meta.url))).digest('hex');
+  print({type:'manifest',...baseline,runnerHash,mode:'earned-only',sources:sources.map(c=>c.source),accuracies,trials,retries,
     caveat:'independent checkpoint replays, not a full campaign; answer correctness seeded within actually earned review pool; no checkpoint writes'});
   for(const target of JOB_ARENA_TIERS){
     const c=sources.find(c=>arenaGateStatus(c.row.game,target.id)?.bossDefeated||arenaGateStatus(c.row.game,target.id)?.cleared);
