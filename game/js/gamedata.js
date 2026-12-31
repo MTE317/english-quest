@@ -712,9 +712,10 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
         if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
-        // Explicit preview API: descriptors only, never persisted or rewarded here.
+        // Preview never mints rewards. Historical staging retains its previous RNG/count contract.
         data.previewFixedEquipmentDrops = (options, rng) =>
-          rollFixedEquipmentDrops(data.fixedEquipmentCatalog, options, rng);
+          rollFixedEquipmentDrops(data.fixedEquipmentCatalog, fixedEquipmentPublicRelease
+            ? options : {independent:false,...options}, rng);
       }
       return validateEnemyActionCounts(installChampionArena(installArenaJobs(data, arena.data), champions.data));
     })();

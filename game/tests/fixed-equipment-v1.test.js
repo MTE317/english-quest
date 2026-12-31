@@ -150,13 +150,13 @@ test('quality normalized by band and role, count limits and upper star always +0
     close(sum(boosted),1);assert.ok(boosted[3]>normal[3]);
     const min=role==='normal'||role==='strong'?1:role==='midboss'?2:role==='boss'?3:4;
     const max=role==='normal'||role==='strong'?2:min;
-    const low=rollFixedEquipmentDrops(catalog,{star,role},()=>0);
+    const low=rollFixedEquipmentDrops(catalog,{independent:false,star,role},()=>0);
     assert.equal(low.length,min);
     for(const d of low){assert.equal(catalog.get(d.id).star,Math.min(12,star+1));assert.equal(d.quality,0);}
-    const high=rollFixedEquipmentDrops(catalog,{star,role,quality:true},()=>.999999);
+    const high=rollFixedEquipmentDrops(catalog,{independent:false,star,role,quality:true},()=>.999999);
     assert.equal(high.length,max);
     for(const d of high){assert.equal(catalog.get(d.id).star,star);assert.equal(d.quality,3);}
-    assert.equal(rollFixedEquipmentDrops(catalog,{star,role,quantity:true,quality:true},()=>0).length,min*2);
+    assert.equal(rollFixedEquipmentDrops(catalog,{independent:false,star,role,quantity:true,quality:true},()=>0).length,min*2);
   }
   assert.throws(()=>rollFixedEquipmentDrops(catalog,{star:13,role:'boss'},()=>0),/★/);
   assert.throws(()=>rollFixedEquipmentDrops(catalog,{star:1,role:'unknown'},()=>0),/区分/);
@@ -166,9 +166,9 @@ test('ordinary count threshold, independent non-recursive extra draws, band-inde
   for(const role of ['normal','strong']){
     const threshold=role==='normal' ? .5 : .75;
     for(const [r,count] of [[0,1],[threshold-1e-6,1],[threshold,2],[.999999,2]])
-      assert.equal(rollFixedEquipmentDrops(catalog,{star:1,role},()=>r).length,count);
+      assert.equal(rollFixedEquipmentDrops(catalog,{independent:false,star:1,role},()=>r).length,count);
     for(const [r,count] of [[.399999,2],[.40,1]])
-      assert.equal(rollFixedEquipmentDrops(catalog,{star:12,role,quantity:true},()=>r).length,count);
+      assert.equal(rollFixedEquipmentDrops(catalog,{independent:false,star:12,role,quantity:true},()=>r).length,count);
   }
   for(let star=1;star<=12;star++)close(fixedQualityDistribution(star,'normal',true)[3],.06/1.12);
 });
@@ -177,7 +177,7 @@ test('seeded smoke: higher star around 10%, extra count around 40%, quality inde
   let seed=381;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
   let total=0,upper=0,same=0,q3=0;
   for(let i=0;i<3000;i++){
-    const a=rollFixedEquipmentDrops(catalog,{star:8,role:'boss',quantity:true,quality:true},rng);
+    const a=rollFixedEquipmentDrops(catalog,{independent:false,star:8,role:'boss',quantity:true,quality:true},rng);
     for(const d of a){
       total++;if(catalog.get(d.id).star===9){upper++;assert.equal(d.quality,0);}
       else{same++;if(d.quality===3)q3++;}

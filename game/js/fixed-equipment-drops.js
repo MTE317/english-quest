@@ -13,8 +13,13 @@ export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:20,armor:9,shield:1
 export const FIXED_ARMOR_PART_MULTIPLIER=15;
 export const FIXED_UPPER_STAR_CHANCE=0.1;
 export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
+// Historical revision 4 and older; kept for already-started expeditions.
 export const BASE_DROP_COUNT=Object.freeze({normal:1.5,strong:1.25,midboss:2,boss:3,bounty:4});
 const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
+// Revision 5: each attempt independently awards zero or one equipment item.
+export const FIXED_DROP_TRIALS=freezeRows({
+  normal:[1,.50], strong:[2,.60], midboss:[2,.70], boss:[3,.70], bounty:[4,.75],
+});
 export const FIXED_ROLE_QUALITY=freezeRows({
   normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
   boss:[.20,.45,.28,.07], bounty:[.10,.40,.38,.12],
@@ -166,19 +171,26 @@ export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
   const same=normalizeRows(catalog,star,opts);
   const upper=star<12?normalizeRows(catalog,star+1,opts):null;
   const qualityRows=fixedQualityDistribution(star,role,quality,previous).map((weight,value)=>({weight,value}));
-  const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];
-  const count=previous
-    ? (Number.isInteger(base)?base+2:selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng))
-    : (Number.isInteger(base)?base:1+Number(uniform(rng)>=2-base));
   const descriptors=[];
   function rollOne(){
     const next=upper!==null&&uniform(rng)<FIXED_UPPER_STAR_CHANCE;
     const id=selectWeighted(next?upper:same,rng);
     descriptors.push({id,quality:next?0:selectWeighted(qualityRows,rng)});
   }
-  for(let i=0;i<count;i++){
+  const award=()=>{
     rollOne();
     if(quantity&&uniform(rng)<(previous?0.25:FIXED_QUANTITY_EXTRA_CHANCE)) rollOne();
+  };
+  const independent=options.independent ?? !legacy;
+  if(independent){
+    const [attempts,chance]=FIXED_DROP_TRIALS[role];
+    for(let i=0;i<attempts;i++) if(uniform(rng)<chance) award();
+  } else {
+    const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];
+    const count=previous
+      ? (Number.isInteger(base)?base+2:selectWeighted([{value:2,weight:1},{value:3,weight:2},{value:4,weight:1}],rng))
+      : (Number.isInteger(base)?base:1+Number(uniform(rng)>=2-base));
+    for(let i=0;i<count;i++) award();
   }
   return descriptors;
 }
