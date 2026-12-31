@@ -1,0 +1,14 @@
+abc8d868eeef8b7d1a20dc0e5d1d0711ac36bc2005c0c8bc37df671da0bcefce  ./battle/early-battles.jsonl.gz
+7cbb4d970e5751d6a0c5b38fbccee74cdf34c1c1ca802651269ec886fef60b69  ./battle/early-kits.jsonl.gz
+34bf6c26c3f907224c465a52f765a126e02c98783c215a945ea159118d12d446  ./battle/fixtures-q0.jsonl.gz
+0b13d81e4aff2be36e096fd38fb5c7f5f0b5762251eda78ca91b7181488b1979  ./battle/late-battles.jsonl.gz
+d4698513bf946a88a8c6636934ad911c79062948a56b31bcba48fd65bd1e2a2d  ./battle/late-kits.jsonl.gz
+7877057e6eadd481735247238badff464fb7a995c46c01ee3259e14f9d2df810  ./battle/reproduce.sh
+99fc88748d8623198fb7ebbf48b35d12fce7b8d5ba287bf58e6ff4157e2575e9  ./battle/summary.json
+dc09090e867829819446c7afd6eefefa48c58a1833e9747a0c104e24b7545db2  ./data-audit-output.txt
+dc25c1f9557d295fd196f5810929f09c22fdf53962594de6691b55aeffb7956e  ./data-audit.mjs
+832267304c18e06699ee7c691b2d3cfcb45ec2a216beec66205354b873a34cb5  ./pre-gold/README.md
+e9c7a52a1dd322db40f148cd6ffb7cfdaae690882f7871c04a5532c469e3f6e1  ./pre-gold/advanced.jsonl.gz
+3b300933d97559fa9d0cefdce9aeec4083cbb7f2a66e605cfc612ca88e56f6a4  ./pre-gold/arena.jsonl.gz
+b766beb19104c10991b65afde5a77089dc90dec63f18af7cebbc1b0a87ff9c19  ./pre-gold/beginner.jsonl.gz
+fa1b9e263263d6508279ab38deaa336d569de1f3d2d02b437c6f4a5c7ca04dd6  ./pre-gold/standard.jsonl.gz
