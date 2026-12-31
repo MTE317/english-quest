@@ -5,7 +5,7 @@ import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommend
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=enemy-redesign-runtime-3';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=enemy-redesign-runtime-3';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=inventory-tabs-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
