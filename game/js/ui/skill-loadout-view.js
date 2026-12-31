@@ -6,8 +6,9 @@ import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=enemy-redesign-runtime-3';
-import { skillCategory, skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
+import { skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
+import { skillEffectCategory, skillEffectCategories } from '../skill-display-order.js?v=skill-order-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const cost = s => s.isFinal ? 1 : s.cost;
@@ -15,19 +16,6 @@ const costText = s => s.isFinal ? '1枠' : `容量 ${s.cost}`;
 const button = (label, onclick, attrs = {}) => el('button', { type: 'button', onclick, ...attrs }, label);
 const toggle = (label, active, onclick) => button(label, onclick, { 'aria-pressed': String(active) });
 const small = text => el('small', {}, text);
-
-export function loadoutCategory(skill, summary) {
-  if (skill.isFinal) return skillCategory({ ...skill, isFinal: false });
-  if (skill.kind !== 'passive') return skill.kind === 'jump' ? '攻撃' : skillCategory(skill);
-  // 複合効果は一覧で一つの主分類に寄せる。
-  const text = skill.name + summary;
-  if (/探索|獲得|ドロップ|逃走|報酬|宝箱|二刀流|調査/.test(text)) return '特殊・探索';
-  if (/回復|消費MP|MP消費|蘇生|治療|吸収|節約/.test(text)) return '回復・MP';
-  if (/耐性|軽減|被ダメ|受ける|防ぐ|防御|無効|護衛|守る|盾|被弾|減らす/.test(text)) return '防御・耐性';
-  if (/ダメージ|威力|攻撃|与える|会心|与ダメ|特効|クリティカル/.test(text)) return '攻撃強化';
-  if (skill.effect?.mod || /HP|MP|STR|SPD|DEF|DEX|LUK|MND|MAG|RES|能力|素早さ|命中|回避/.test(text)) return '能力強化';
-  return '特殊・探索';
-}
 
 export function popup(title, ...children) {
   const dialog = el('dialog', { class: 'loadout loadout-dialog', 'aria-label': title },
@@ -100,7 +88,7 @@ function filterControls(filters, entries, jobName, swapping, change) {
       [...values].map(([id, text]) => el('option', { value: id, selected: filters[key] === id }, text)));
   }
   const jobs = new Map(entries.map(s => [s.job, jobName(s.job)]));
-  const categories = new Map(entries.map(s => [s.category, s.category]));
+  const categories = new Map(skillEffectCategories(entries.map(s => s.category)).map(c => [c, c]));
   const flags = [['usable', '使用可能のみ'], ['hide', '装備中を除外'], ['fits', swapping ? '交換可能のみ' : '空き容量内']];
   return [
     el('div', { class: 'ls-filters' },
@@ -135,9 +123,10 @@ export function loadoutView(data, session, index, state, { detailsButton, jobNam
       .map(base => {
         const s = effectiveSkill(data, member, base);
         const summary = skillSummary(data, s);
-        return { ...s, base, summary, category: loadoutCategory(s, summary), equipped: ids.includes(s.id),
+        return { ...s, base, summary, category: skillEffectCategory(data, base), equipped: ids.includes(s.id),
           reason: skillWeaponBlock(data, member, base), levelLabel: skillMaxLevel(base) > 1 ? ` Lv${learnedSkillLevel(member, base)}` : '' };
       });
+    if (filters.category && !entries.some(s => s.category === filters.category)) filters.category = '';
     const byId = new Map(entries.map(s => [s.id, s]));
     const list = el('div', { class: learned ? 'ls-list learned' : 'ls-list', role: 'group',
       'aria-label': learned ? '習得済みスキル一覧' : '装備中スキル一覧' });

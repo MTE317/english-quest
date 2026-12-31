@@ -8,6 +8,7 @@ import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
+import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
 import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
 
 const stats = {
@@ -188,7 +189,8 @@ function valuesSection(title, rows) {
 }
 
 export function openSkillDetails(data, member, skill, opener, battle = null) {
-  const heading = [data.jobsById.get(skill.job).name, skillCategory(skill), skillCostLabel(skill),
+  const category = skillEffectCategory(data, skill);
+  const heading = [data.jobsById.get(skill.job).name, ...(skill.isFinal || skill.kind === 'passive' ? [skillCategory(skill), category] : [category]), skillCostLabel(skill),
     learnedSkillLevel(member, skill) ? '習得済み' : '未習得・習得時の性能'];
   const { rows, conditions, extra, cures, status, description, reference } = skillDetails(data, member, skill, battle);
   const equipment = skillWeaponText(data, skill);

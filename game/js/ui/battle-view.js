@@ -1,6 +1,6 @@
 import { monsterNameParts } from './monster-type-icons.js';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
-import { openSkillDetails } from './skill-details.js?v=enemy-redesign-runtime-3';
+import { openSkillDetails } from './skill-details.js?v=skill-order-1';
 import { playerSupport, roundDurationLabel } from '../player-support-rules.js?v=player-support-1';
 import { battleItemCategory } from '../alchemy-v2.js?v=step9-save-1';
 import { readCombatFormula } from '../combat-formula.js';
