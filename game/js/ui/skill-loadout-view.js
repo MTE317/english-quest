@@ -7,7 +7,7 @@ import { skillSummary } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { moveSkill, replaceSkills, saveLoadout } from '../skill-loadout.js?v=loot-search-1';
 import { skillLoadoutKind, equippedSkillIds, skillWeaponText } from './skill-presentation.js?v=loot-search-1';
-import { skillIcon } from './skill-icons.js?v=loot-search-1';
+import { skillIcon } from './skill-icons.js?v=skill-icons-live-2';
 import { skillEffectCategory, skillEffectCategories } from '../skill-display-order.js?v=loot-search-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };

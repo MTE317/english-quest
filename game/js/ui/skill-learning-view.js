@@ -7,9 +7,9 @@ import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=loot-search-1';
 import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=loot-search-1';
 import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=loot-search-1';
-import { skillIcon } from './skill-icons.js?v=loot-search-1';
+import { skillIcon } from './skill-icons.js?v=skill-icons-live-2';
 import { skillUpgradeView } from './skill-upgrade.js?v=loot-search-1';
-import { popup, exchange } from './skill-loadout-view.js?v=loot-search-1';
+import { popup, exchange } from './skill-loadout-view.js?v=skill-icons-live-2';
 import { skillEffectCategories } from '../skill-display-order.js?v=loot-search-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
