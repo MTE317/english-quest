@@ -36,6 +36,7 @@ test('工房・図鑑と全体通常攻撃の武器詳細は状態異常の判�
   globalThis.Node=TestNode;
   globalThis.document={body:new TestNode(),createElement:()=>new TestNode(),createTextNode:text=>new TestNode(text)};
   const game = createNewGame(data, defaultPartySpecs(data));
+  game.magicStoneRecipeProgress={star:12,pendingFrom:null};
   const items = magicStoneCatalog.listItems();
   const notes = items.filter(i=>i.exclusive==='proc').map(i=>stoneEffectText(i)[1]);
   assert.ok(notes.length);

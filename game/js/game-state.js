@@ -4,6 +4,7 @@ import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=e
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js?v=enemy-redesign-runtime-3';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
+import { magicStoneRecipeProgressActive, magicStoneReturnedStar } from './magic-stone-unlocks.js';
 import { stoneV3Active } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { RETIRED_ADVENTURE_MATERIALS_V4 } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-3';
@@ -72,6 +73,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedE
     party: [],
     storage: { gear: [], materials: {} },
     magicStoneV1: emptyMagicStoneState(),
+    ...(data.fixedEquipmentPublicRelease?{magicStoneRecipeProgress:{star:1,pendingFrom:null}}:{}),
     items: { ...(start.items ?? {}) },
     introRouteVersion: 1,
     ...(!data.currentSkillCatalogOnly ? { contentUpdates: { build36: true, dualWield: true } } : {}),
@@ -204,6 +206,10 @@ function assertGameProgress(data, game, run) {
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   assertGameProgress(data, game, run);
+  if(magicStoneRecipeProgressActive(data)&&game.magicStoneRecipeProgress===undefined){
+    // The departure snapshot is the last town state for an in-progress v5 save.
+    game.magicStoneRecipeProgress={star:magicStoneReturnedStar(data,run?.snapshot??game),pendingFrom:null};
+  }
   if (data.currentWorldOnly) {
     // 廃止した訓練場の報酬用記録。実際の学習日誌・SRS・詠唱や取得済みEXP/APとは別。
     for (const key of ['xpPerQuestion','trainingRewardDay','trainingRewardIds']) delete game[key];

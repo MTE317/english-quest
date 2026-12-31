@@ -2,6 +2,7 @@ import { gearDef, equipFromStorage, unequip } from './character.js?v=enemy-redes
 import { changeJobAndRecommend } from './growth.js?v=enemy-redesign-runtime-3';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import { magicStoneProgressStar, MAGIC_STONE_TOWN_TX } from './magic-stone-state.js';
+import { magicStoneRecipeProgressActive, magicStoneReturnedStar } from './magic-stone-unlocks.js';
 import { planMagicStoneCommand, previewMagicStoneChange, quoteMagicStoneCraft } from './magic-stone-transactions.js';
 
 export function knownMagicStoneRaces(data,game) {
@@ -10,8 +11,10 @@ export function knownMagicStoneRaces(data,game) {
   return new Set([...ids].flatMap(id=>data.monsters?.get(id)?.types??[]));
 }
 export function magicStoneContext(data,game) {
+  const enforceRecipeProgress=magicStoneRecipeProgressActive(data);
   return {
-    star:magicStoneProgressStar(data,game),knownRaces:knownMagicStoneRaces(data,game),
+    star:enforceRecipeProgress?magicStoneReturnedStar(data,game):magicStoneProgressStar(data,game),
+    enforceRecipeProgress,knownRaces:knownMagicStoneRaces(data,game),
     // A complete catalog installed by the fixed equipment loader activates craft.
     recipes:data.magicStoneRecipesV1?.complete===true?data.magicStoneRecipesV1:null,
     weaponGroup:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null,

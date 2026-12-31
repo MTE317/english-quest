@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { itemShopCategory, sortItemShopStock } from '../js/ui/item-shop-order.js';
 import { stackSellPrice, sellStack, stackSellStock } from '../js/shop-selling.js';
 
 const data = {
@@ -82,7 +83,7 @@ test('道具屋の売却に素材・道具のカテゴリと1個・5個・全部
   const source = readFileSync(new URL('../js/ui/town-shops.js', import.meta.url), 'utf8');
   const game = fresh(), uiData = { ...data, weaponTypes: new Map(), armorWeights: new Map(), rarityTable: [] };
   const context = vm.createContext({fixedEquipmentRun,
-    stackSellStock, sellStack, itemShopStock: () => [], shopView: (_state, catalogs) => catalogs,
+    stackSellStock, sellStack, itemShopCategory, sortItemShopStock, itemShopStock: () => [], shopView: (_state, catalogs) => catalogs,
     uiIcon: id => id, stars: rank => '★' + rank, goldText: amount => amount + ' G',
     itemCategories: [], gearCategories: [{ id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' }],
   });

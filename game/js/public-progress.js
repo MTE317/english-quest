@@ -6,6 +6,7 @@ import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2
 import { computeStats, offhandWeapon } from './character.js?v=enemy-redesign-runtime-3';
 import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1';
+import { assertMagicStoneRecipeProgress } from './magic-stone-unlocks.js';
 
 const validCount = n => Number.isSafeInteger(n) && n >= 0;
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -19,6 +20,7 @@ function assertStock(data, stock) {
 
 function assertHoldings(data, game, run = null) {
   assertShopBalances(game);
+  assertMagicStoneRecipeProgress(game);
   assertStock(data, game.storage);
   if (run && !run.challenge) assertStock(data, run.backpack);
   const gear = assertFixedParty(data, game, run);

@@ -100,12 +100,14 @@ test('魔石の既知種族は遭遇済みの魔物だけから取得し、制�
   Object.defineProperty(game,'habitatPurchases',{get(){assert.fail('購入済み生息地への不要な参照');}});
   const context = magicStoneContext(data,game);
   assert.deepEqual(context.knownRaces,expected);
-  const quote = quoteMagicStoneCraft(game,context,{itemId:'gem_blade_elem_fire_low',recipeIndex:0,qty:1});
+  const quote = quoteMagicStoneCraft(game,context,{itemId:'gem_blade_elem_ice_low',recipeIndex:0,qty:1});
   assert.equal(quote.maxCraftable,0);
 });
 
 test('公開版の全制作経路で材料と料金を正確に消費し、同一取引の再実行で増殖しない', () => {
-  const context = magicStoneContext(data,fresh());
+  const unlocked=fresh();
+  unlocked.magicStoneRecipeProgress={star:12,pendingFrom:null};
+  const context = magicStoneContext(data,unlocked);
   for (const item of magicStoneCatalog.listItems()) {
     const {itemId} = item, recipe = context.recipes.get(itemId);
     for (const [recipeIndex,option] of recipe.options.entries()) {

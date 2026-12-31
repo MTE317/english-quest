@@ -6,6 +6,7 @@ import { magicStoneCatalog as catalog, MAGIC_STONE_SLOTS } from '../magic-stone-
 import { validateMagicStoneLoadout } from '../magic-stone-state.js';
 import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
+import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
 import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-3';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
@@ -73,14 +74,14 @@ function grid(entries,state,draw,onPick) {
 }
 
 export function recipeRows(game,context,state) {
-  // Do not derive craftability from a character's current weapon, capacity or story progress.
+  // Recipes are limited by returned expedition progress, never by weapon or capacity.
   const rows=[];
   for(const x of catalog.listItems()){
     if(state.rank&&x.rank!==state.rank)continue;
     if(state.group&&x.group!=='all'&&x.group!==state.group)continue;
     if(state.category&&effect(x).category!==state.category)continue;
     const recipe=context.recipes?.get(x.itemId);
-    if(!recipe)continue;
+    if(!magicStoneRecipeUnlocked(context,recipe))continue;
     const {maxCraftable}=quoteMagicStoneCraft(game,context,{itemId:x.itemId,recipeIndex:0,qty:1});
     const ok=maxCraftable>0;
     if(state.only&&!ok)continue;
@@ -99,10 +100,11 @@ function recipeDetail(data,session,context,entry,editable,refresh) {
     const max=q.maxCraftable;
     const setQty=n=>{qty=n;draw();};
     const materials=q.materials.map(m=>{
-      const {label,iconId,sites}=magicMaterialPresentation(data,game,m.id);
+      const {label,iconId,sites,regions=[]}=magicMaterialPresentation(data,game,m.id);
       return el('li',{},materialIcon(iconId),
         el('div',{class:'stone-material'},label,
           m.owned!==m.ownedActual&&note('換算後（現物 '+m.ownedActual+'）'),
+          regions.map(r=>note('入手地域：'+r.name+(r.unlocked?'':'（未解放地域）'))),
           sites.map(s=>note(s.name+'・'+s.enemyName))),
         el('span',{class:m.missing?'error':'stone-ok'},m.missing?'あと'+m.missing+'　':'',m.owned+' / '+m.qty));
     });
@@ -161,6 +163,7 @@ export function stoneWorkshop(data,session,state,refresh) {
           select('効果',[['','全効果'],...Array.from(new Set(effects.map(f=>f.category)),c=>[c,c])],state.category??'',filter('category'))),
         selected?[tiles,pager]:note('条件に合う魔石がありません。')),selected&&detail,
       el('details',{class:'panel'},el('summary',{},'魔石の集め方・装着容量'),
+        note('初めて対象★のメインダンジョンから町へ帰ると、新しい魔石レシピが解放されます。'),
         note('原石は踏破・賞金首報酬、刻印石は戦闘・踏破、固有素材と触媒は対象の敵の討伐で入手。'),
         note('下級原石3個で中級1個、中級5個で上級1個。制作時に下位から自動変換します。'),
         note('パーティーの「装備」→「魔石」で装着します。主武器や容量を問わず制作できます。'),
