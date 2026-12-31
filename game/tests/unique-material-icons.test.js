@@ -6,31 +6,56 @@ import { MAGIC_STONE_RECIPES as recipes } from '../js/magic-stone-recipe-data.js
 import { materialIcon, materialIconKey, spriteIcon } from '../js/ui/item-icons.js';
 import { magicMaterialPresentation } from '../js/ui/magic-material-disclosure.js';
 
-test('固有素材233件は等級の点や光条を付けず、モチーフごとに49枠を共有する', t => {
+test('固有素材233件のうち魔晶・霊核・秘晶130件は個別絵を使い、全件で等級の点や光条を付けない', t => {
   const png = readFileSync(new URL('../art/items/unique-materials.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 7 * 64);
   assert.equal(png.readUInt32BE(20), 7 * 64);
+  const crystals = readFileSync(new URL('../art/items/unique-crystals.png', import.meta.url));
+  assert.equal(crystals.readUInt32BE(16), 13 * 64);
+  assert.equal(crystals.readUInt32BE(20), 10 * 64);
   const original = globalThis.document;
   t.after(() => { globalThis.document = original; });
   globalThis.document = {createElement: () => ({setAttribute(k, v) { this[k] = v; }})};
   const positions = new Map(), materialIds = new Set();
+  const crystalSlots = new Set();
+  const counts = {魔晶: 0, 霊核: 0, 秘晶: 0};
+  const samples = new Map([
+    ['ニクテルの魔晶', 0], ['鉄牙のボルガの霊核', 24], ['ゼオンの魔晶', 48],
+    ['虚面のゼルナの霊核', 81], ['朽門の騎士の秘晶', 84], ['戦王アーヴェルの秘晶', 129],
+  ]);
   for (const row of materials) {
     const {id, name} = row;
     const motif = name.split('の').at(-1);
     const icon = materialIcon(row);
     assert.equal(materialIconKey(null, id), id);
     assert.equal(spriteIcon(materialIconKey(id)).style, icon.style);
-    assert.match(icon.style, /unique-materials\.png/);
     assert.equal(icon['data-item-icon'], id);
     assert.equal('data-material-tier' in icon, false, id);
     assert.equal('data-material-shine' in icon, false, id);
-    if (positions.has(motif)) assert.equal(positions.get(motif), icon.style, id);
-    positions.set(motif, icon.style);
+    if (Object.hasOwn(counts, motif)) {
+      counts[motif]++;
+      assert.match(icon.style, /unique-crystals\.png/);
+      assert.match(icon.style, /background-size:416px 320px/);
+      const [, x, y] = icon.style.match(/background-position:(-?\d+)px (-?\d+)px/);
+      const col = (0 - x) / 32, line = (0 - y) / 32;
+      assert.ok(Number.isInteger(col) && col >= 0 && col < 13, id);
+      assert.ok(Number.isInteger(line) && line >= 0 && line < 10, id);
+      const slot = line * 13 + col;
+      if (samples.has(name)) assert.equal(slot, samples.get(name), name);
+      assert.ok(!crystalSlots.has(slot), id);
+      crystalSlots.add(slot);
+    } else {
+      assert.match(icon.style, /unique-materials\.png/);
+      if (positions.has(motif)) assert.equal(positions.get(motif), icon.style, id);
+      positions.set(motif, icon.style);
+    }
     materialIds.add(id);
   }
   assert.equal(materialIds.size, 233);
-  assert.equal(positions.size, 49);
-  assert.equal(new Set(positions.values()).size, 49);
+  assert.deepEqual(counts, {魔晶: 57, 霊核: 27, 秘晶: 46});
+  assert.equal(crystalSlots.size, 130);
+  assert.equal(positions.size, 46);
+  assert.equal(new Set(positions.values()).size, 46);
   for (const {itemId, options} of recipes) {
     const ids = new Set(options.flat().map(m => m.id).filter(id => id.startsWith('ms_unique_')));
     for (const id of ids) assert.ok(materialIds.has(id), id);

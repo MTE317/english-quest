@@ -16,4 +16,6 @@ The transparent 320×288 RGBA atlas packs 89 native 32×32 cells (10 columns × 
 
 ## Enemy-specific crafting materials
 
-`unique-materials.png` packs the 49 approved B designs in a 7 × 7 transparent atlas with 64 px cells. The row-major list in `item-icons.js` matches the final noun after の in the material master. Materials with the same motif share the unmodified artwork regardless of grade or source rank. Recipe views use `magicMaterialPresentation` to show a generic icon until the material is known.
+`unique-crystals.png` contains 130 individual 64 px sprites in a transparent 13 × 10 atlas. The row-major enemy IDs in `item-icons.js` identify each 魔晶 (57), 霊核 (27) and 秘晶 (46) independently of grade and material order.
+
+`unique-materials.png` retains the 49 original 64 px sprites in a 7 × 7 atlas. The final noun after の selects the artwork for the other 44 special materials, the shared 討伐証 and 証片 icons, and the three generic crystal fallbacks. Recipe views use `magicMaterialPresentation` to show a generic icon until the material is known.
