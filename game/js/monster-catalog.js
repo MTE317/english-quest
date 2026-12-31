@@ -28,7 +28,7 @@ export function monsterBattleVisibility(data, game, enemy) {
 }
 
 /** 全種共通の討伐数。UIの未解放表示もこの値を使う。 */
-export const MONSTER_UNLOCK_THRESHOLDS = Object.freeze({ hp: 1, types: 1, elements: 2, statuses: 3, stats: 4, drops: 5 });
+export const MONSTER_UNLOCK_THRESHOLDS = Object.freeze({ hp: 1, types: 1, role: 1, elements: 2, statuses: 3, stats: 4, drops: 5 });
 
 export function monsterUnlocks(monster, defeats = 0, discovery = {}) {
   const t = MONSTER_UNLOCK_THRESHOLDS;
@@ -36,6 +36,7 @@ export function monsterUnlocks(monster, defeats = 0, discovery = {}) {
     elements: defeats >= t.elements || discovery.industryElements===true,
     hp: defeats >= t.hp || Boolean(discovery.hp || discovery.scanned),
     types: defeats >= t.types,
+    role: defeats >= t.role,
     statuses: defeats >= t.statuses || discovery.statuses===true,
     stats: defeats >= t.stats,
     drops: defeats >= t.drops,

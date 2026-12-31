@@ -1,4 +1,4 @@
-import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
+import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { enemyAffinityGroups, catalogAction } from '../monster-catalog-details.js?v=loot-search-1';
 
 import { observedMonsterActions, observedMonsterPassives, enemyAffinityDiscovery } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
@@ -16,7 +16,7 @@ export function battleEnemyDetail(data, game, enemy, round) {
     const action=catalogAction(data,skill);
     return {...action, attribute:action.element||'—'};
   });
-  return {count, hp:!!known.hp, mp:!!known.stats, types:!!known.types, allAffinities:!!known.elements,
+  return {count, hp:!!known.hp, mp:!!known.stats, types:!!known.types, role:!!known.role, allAffinities:!!known.elements,
     groups, statusGroups, statuses:!!known.statuses, actions,
     passives:observedMonsterPassives(game,enemy), mechanisms:visibleEnemyMechanics(enemy,round),
     specialPending:pendingEnemyMechanic(enemy), appearance:enemyAppearanceLabel(enemy),

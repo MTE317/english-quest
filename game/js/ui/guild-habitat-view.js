@@ -8,7 +8,7 @@ import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=loot
 import { regionName, worldNode } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { enemySpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=loot-search-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=loot-search-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-category-icons-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
@@ -113,7 +113,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
         : monster.icon);
       return el('li', {}, el('button', {type:'button',class:'habitat-slot',
         onclick:()=>{
-          render(details, monsterCatalogDetail(data,game,monster,{showKind:false, dungeonId:id}));
+          render(details, monsterCatalogDetail(data,game,monster,{dungeonId:id}));
           details.hidden=false;
           details.setAttribute('tabindex','-1');
           details.focus();

@@ -64,7 +64,7 @@ test('公開7ダンジョンの図鑑は127種を収録する', () => {
 
 test('全モンスターでボスと同じ討伐数を使い、5体で全情報が解放される', () => {
   const data = realGameData();
-  const expected = {hp:1, types:1, elements:2, statuses:3, stats:4, drops:5};
+  const expected = {hp:1, types:1, role:1, elements:2, statuses:3, stats:4, drops:5};
   assert.deepEqual(MONSTER_UNLOCK_THRESHOLDS, expected);
   for (const monster of data.monsters.values()) {
     for (const [key,count] of Object.entries(expected)) {
@@ -76,7 +76,7 @@ test('全モンスターでボスと同じ討伐数を使い、5体で全情報�
     assert.deepEqual(monsterBattleVisibility(data, game, {monsterId:monster.id}), {hp:true,mp:false,types:true});
     game.catalog.defeats[monster.id] = 4;
     assert.equal(monsterBattleVisibility(data, game, {monsterId:monster.id}).mp, true);
-    assert.deepEqual(monsterUnlocks(monster, 0, {hp:true, industryElements:true, statuses:true}), {elements:true,hp:true,types:false,statuses:true,stats:false,drops:false});
+    assert.deepEqual(monsterUnlocks(monster, 0, {hp:true, industryElements:true, statuses:true}), {elements:true,hp:true,types:false,role:false,statuses:true,stats:false,drops:false});
     assert.equal(monsterUnlocks(monster, 0, {scanned:true}).hp, true);
   }
 });
