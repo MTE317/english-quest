@@ -1,5 +1,5 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedSiteLootView } from './fixed-loot-view.js?v=enemy-redesign-runtime-3';
+import { fixedSiteLootView } from './fixed-loot-view.js?v=fixed-site-loot-ui-1';
 import { materialCleanupActive } from "../material-cleanup.js";
 import { affixV4Active } from '../affix-design-v4.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
