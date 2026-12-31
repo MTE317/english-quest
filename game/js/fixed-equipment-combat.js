@@ -119,7 +119,7 @@ export function fixedCommonWeaponPower(data,gear) {
 // Explicit personal magical attack IDs from the approved witch/necromancer
 // designs. Familiar commands, summons, status-only skills and healing excluded.
 const SCYTHE_MAGIC=new Set([
-  'V2-witch-A01','V2-witch-A03','V2-witch-A06','V2-witch-A08','V2-witch-A09',
+  'V2-witch-A01','V2-witch-A03','V2-witch-A06','V2-witch-A08','V2-witch-A09','V2-witch-A91',
   'V2-necromancer-A01','V2-necromancer-A03','V2-necromancer-A04','V2-necromancer-A05','V2-necromancer-A09','V2-necromancer-U01',
 ]);
 export const FIXED_SCYTHE_MAGIC_IDS=Object.freeze([...SCYTHE_MAGIC]);
