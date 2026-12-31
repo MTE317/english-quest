@@ -16,7 +16,10 @@ test('公開MAPの実際の技構成に35件の対象が存在し、補正が適
     const sites=data.worldRoutes.nodes.filter(n=>!n.pending&&n.habitat?.some(h=>h.id===id));
     const profiles=sites.flatMap(n=>catalogEnemyProfiles(data,monster,{id:n.id,star:n.rank,
       floors:Array.from({length:n.battles},(_,i)=>i+1)}));
-    const found=profiles.flatMap(p=>p.skills.map(skill=>({skill,enemy:p.enemy}))).filter(({skill})=>
+    // Shape-changing bosses keep the latter-half skill list in the real
+    // phase2Profile until the battle switches forms (e.g. E048 Kaized).
+    const found=profiles.flatMap(p=>[...p.skills,...(p.enemy.redesignSpecial?.phase2Profile?.skills??[])]
+      .map(skill=>({skill,enemy:p.enemy}))).filter(({skill})=>
       skill.name===name&&!skill.basic&&!skill.magic&&['attack','charge'].includes(skill.kind));
     assert.ok(found.length,key);
     for(const {skill,enemy} of found)assert.equal(fixedEnemySkillHitPoints(enemy,skill),points,key);
