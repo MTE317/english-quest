@@ -2,15 +2,15 @@ import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { stoneEffectText } from './stone-effect-text.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
-import { resistancePanel } from './gear-resistances.js?v=enemy-redesign-runtime-3';
-import { magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-3';
+import { resistancePanel } from './gear-resistances.js?v=loot-search-1';
+import { magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
-import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=enemy-redesign-runtime-3';
-import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
+import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=loot-search-1';
+import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=loot-search-1';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { readMagicStoneState } from '../magic-stone-state.js';
 import { itemIcon,materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
-import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
+import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
@@ -257,8 +257,8 @@ export function magicStoneCatalogView(data,session,state){
   };draw();return root;
 }
 
-import { sellGear, sellPrice } from '../town.js?v=enemy-redesign-runtime-3';
-import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../bulk-gear-selling.js?v=enemy-redesign-runtime-3';
+import { sellGear, sellPrice } from '../town.js?v=loot-search-1';
+import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../bulk-gear-selling.js?v=loot-search-1';
 export function fixedDisposalView(data,game,state,act){
   const root=el('section',{class:'panel'});
   const draw=()=>{

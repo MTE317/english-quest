@@ -311,6 +311,29 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
         img.width===32&&img.height===32&&img.src.endsWith('/'+file+'.png'),file));
     }
   }
+  // Exercise the production picker and its exact automatically chosen payment.
+  await page.evaluate(async ({key})=>{
+    const {loadGameData}=await import('./js/gamedata.js?v=enemy-redesign-runtime-3');
+    const {departureAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=exploration-icons-1');
+    const data=await loadGameData({includeFixedEquipmentCatalog:true});
+    const game=JSON.parse(localStorage.getItem(key)).game;
+    game.gold=100000;
+    game.storage.materials={ms_catalyst_blade:14,ms_catalyst_focus:6,ms_core_low:100};
+    const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+    const session={game,readOnly:false},state={adventureSelection:[]};
+    const render=()=>document.querySelector('#view').replaceChildren(departureAdventureV4(data,session,node,state,render).panel);
+    render();
+  },{key});
+  await page.getByRole('button',{name:'追加効果 枠1 空き枠に追加'}).click();
+  await page.getByLabel('追加効果の種類',{exact:true}).selectOption('loot_search');
+  assert.ok(await page.getByText('装備・敵固有素材のドロップ率 90%',{exact:true}).isVisible());
+  assert.ok(await page.getByText('戦利品探索：必要 10個 ／ 使用可能 12個（各素材を4個残し、多い順に自動消費）',{exact:true}).isVisible());
+  await page.getByRole('button',{name:'設定する',exact:true}).click();
+  assert.ok(await page.getByRole('button',{name:'追加効果 枠1 戦利品探索を変更'}).isVisible());
+  assert.equal(await page.locator('#view .adventure-v4-material').count(),2);
+  await page.getByRole('button',{name:'追加効果 枠2 空き枠に追加'}).click();
+  await page.getByLabel('追加効果の種類',{exact:true}).selectOption('loot_search');
+  assert.equal(await page.getByRole('button',{name:'設定する',exact:true}).isEnabled(),false);
   await overflow();
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');

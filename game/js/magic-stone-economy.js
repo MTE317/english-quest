@@ -1,3 +1,4 @@
+import { LOOT_SEARCH_RATE } from './loot-search.js?v=loot-search-1';
 import { PUBLIC_IMPRINT_SALE, PUBLIC_CORE_SALE, PUBLIC_JEWEL_SALE, PUBLIC_MAGIC_CRAFT_FEES, publicUniqueSale } from './public-gold-economy.js';
 // B-1〜3: magic-stone materials use their own live source tables and reward rules.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from './magic-stone-unique-data.js';
@@ -48,17 +49,17 @@ export const MAGIC_CORE_MATERIALS=Object.freeze(bands.map((band,i)=>material('ms
 export const MAGIC_UNIQUE_MATERIALS=Object.freeze(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>material(row.id,row.name,bands.indexOf(row.tier)+1,'敵固有の魔石制作素材','magic_unique',publicUniqueSale(row))));
 const uniqueByEnemy=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.enemyId,row]));
 export const magicUniqueSource=enemyId=>uniqueByEnemy.get(enemyId)??null;
-export function rollMagicUniqueMaterials(star,enemies,rng,{perEnemy=false}={}){
+export function rollMagicUniqueMaterials(star,enemies,rng,{perEnemy=false,lootSearch=false}={}){
  const result={},seen=new Set();
  for(const enemy of enemies){
   if(enemy.fled||enemy.hp>0&&!enemy.statuses?.petrify||!perEnemy&&seen.has(enemy.id))continue;seen.add(enemy.id);
   const row=magicUniqueSource(enemy.id);
-  if(row&&rng()<row.chance)result[row.id]=(result[row.id]??0)+1;
+  if(row&&rng()<(lootSearch?LOOT_SEARCH_RATE:row.chance))result[row.id]=(result[row.id]??0)+1;
  }
  return result;
 }
 export async function installMagicStoneEconomy(data){
- const { MAGIC_STONE_RECIPES }=await import('./magic-stone-recipe-data.js');
+ const { MAGIC_STONE_RECIPES }=await import('./magic-stone-recipe-data.js?v=loot-search-1');
  const { createMagicStoneRecipeCatalog }=await import('./magic-stone-transactions.js');
  data.materials=new Map([...data.materials].filter(([id])=>!isRetiredFixedMaterial(id)));
  for(const row of [...MAGIC_IMPRINT_MATERIALS,...MAGIC_CORE_MATERIALS,...MAGIC_UNIQUE_MATERIALS])data.materials.set(row.id,row);

@@ -1,4 +1,4 @@
-import { worldEconomyActive } from './world-economy.js';
+import { worldEconomyActive } from './world-economy.js?v=loot-search-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 
 export const STACK_SELL_RULES = Object.freeze({

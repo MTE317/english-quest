@@ -1,13 +1,13 @@
-import { installMaterialCleanup, materialAConfigured } from './material-cleanup.js';
+import { installMaterialCleanup, materialAConfigured } from './material-cleanup.js?v=loot-search-1';
 import { installWorldDifficulty } from './world-difficulty.js';
-import { installWorldEconomy } from './world-economy.js';
+import { installWorldEconomy } from './world-economy.js?v=loot-search-1';
 import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
 import { installRegion } from './world-expansion.js?v=enemy-redesign-runtime-3';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
 import { installArenaJobs } from './arena-jobs.js?v=inheritance-gates-2';
-import { installAdventureRewardsV4 } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-3';
-import { installChampionArena } from './arena-champions.js?v=enemy-redesign-runtime-3';
+import { installAdventureRewardsV4 } from './adventure-rewards-v4.js?v=loot-search-1';
+import { installChampionArena } from './arena-champions.js?v=loot-search-1';
 import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
 import {installEncounterStatPreview} from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 import { retireSeasonCalendar, ARCHIVED_SEASON_ROWS } from './season-calendar-retirement.js?v=enemy-redesign-runtime-3';
@@ -15,22 +15,22 @@ import { installStar1Encounters } from './world-star1-encounters.js?v=enemy-rede
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js?v=gear12-1';
 import { validateWeightRules } from './equipment-weight.js?v=gear12-1';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=gear12-1';
-import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=gear12-1';
-import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=enemy-redesign-runtime-3';
-import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=loot-search-1';
+import { validateDropRefresh, validateNamedDropBalance, validateBossRushCoverage, snapshotLegacyDropCraft } from './drop-refresh.js?v=loot-search-1';
+import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=loot-search-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=step9-save-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=gear12-1';
-import { installStartingEquipment } from './starter-equipment.js?v=enemy-redesign-runtime-3';
+import { installStartingEquipment } from './starter-equipment.js?v=loot-search-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=gear12-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=gear12-1';
+import { installMaterialCraftRecipes } from './craft-access.js?v=loot-search-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=loot-search-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=step9-debug-cleanup-1';
-import { installEssenceData } from './essences.js?v=gear12-1';
+import { installEssenceData } from './essences.js?v=loot-search-1';
 import { installWorldData } from './world-journey.js?v=enemy-redesign-runtime-3';
 import { installWorldDiscovery } from './world-discovery.js?v=exploration-3';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
@@ -700,14 +700,14 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
       // 公開版と明示プレビューの固定装備は、IDが一部重なる旧装備と別の辞書で管理する。
       if (includeFixedEquipmentCatalog) {
         const {loadFixedEquipmentCatalog} = await import('./fixed-equipment.js?v=fixed-equipment-v1');
-        const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=fixed-equipment-v1');
+        const {rollFixedEquipmentDrops} = await import('./fixed-equipment-drops.js?v=loot-search-1');
         const {buildFixedHpMpTable} = await import('./fixed-equipment-combat.js?v=fixed-equipment-combat-v1');
         data.fixedEquipmentCatalog = await loadFixedEquipmentCatalog();
         data.fixedEquipmentPublicRelease = fixedEquipmentPublicRelease;
         data.materials=new Map(data.materials);
-        const {FIXED_CATALYST_MATERIALS}=await import('./fixed-equipment-economy.js');
+        const {FIXED_CATALYST_MATERIALS}=await import('./fixed-equipment-economy.js?v=loot-search-1');
         for(const row of FIXED_CATALYST_MATERIALS)if(!data.materials.has(row.id))data.materials.set(row.id,row);
-        const {installMagicStoneEconomy}=await import('./magic-stone-economy.js');
+        const {installMagicStoneEconomy}=await import('./magic-stone-economy.js?v=loot-search-1');
         await installMagicStoneEconomy(data);
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);

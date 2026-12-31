@@ -1,16 +1,16 @@
-import { expansionLabels } from './skill-upgrade.js?v=enemy-redesign-runtime-3';
+import { expansionLabels } from './skill-upgrade.js?v=loot-search-1';
 import { skillConditions } from './skill-conditions.js?v=skill-fixed-1';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
-import { jobEffectRows } from './job-effect-rows.js?v=enemy-redesign-runtime-3';
+import { jobEffectRows } from './job-effect-rows.js?v=loot-search-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
-import { battleSkillMp } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
+import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=loot-search-1';
+import { battleSkillMp } from '../battle.js?v=loot-search-1';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
-import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
+import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=loot-search-1';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
-import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
-import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
-import { skillIcon } from './skill-icons.js?v=skill-icons-live-1';
+import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=loot-search-1';
+import { skillEffectCategory } from '../skill-display-order.js?v=loot-search-1';
+import { skillIcon } from './skill-icons.js?v=skill-icons-live-2';
 
 const stats = {
   luk: '運', mag: '魔力', crt: '会心率', crit_dmg: '会心ダメージ', counter_power: '反撃ダメージ',

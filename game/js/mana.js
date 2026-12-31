@@ -1,5 +1,5 @@
-import { materialAActive } from './material-economy-a.js';
-import { manaMaterialId } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { materialAActive } from './material-economy-a.js?v=loot-search-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=loot-search-1';
 import { materialPriority, tierPayment } from './material-payment.js?v=step9-debug-cleanup-1';
 
 export const MANA_RATIO = 5;

@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { gearDef, gearEffects } from '../character.js?v=enemy-redesign-runtime-3';
-import { effectiveSkill } from '../growth.js?v=enemy-redesign-runtime-3';
+import { gearDef, gearEffects } from '../character.js?v=loot-search-1';
+import { effectiveSkill } from '../growth.js?v=loot-search-1';
 import { design } from '../f2.js';
 import { fixedBattleWeaponType } from '../fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 

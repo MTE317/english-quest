@@ -1,7 +1,7 @@
 import { PUBLIC_STUDY_GOLD } from './public-gold-economy.js';
-import { magicStarImprints } from './magic-stone-economy.js';
-import { materialAActive, MATERIAL_A_CONFIG } from './material-economy-a.js';
-import { materialCleanupActive } from './material-cleanup.js';
+import { magicStarImprints } from './magic-stone-economy.js?v=loot-search-1';
+import { materialAActive, MATERIAL_A_CONFIG } from './material-economy-a.js?v=loot-search-1';
+import { materialCleanupActive } from './material-cleanup.js?v=loot-search-1';
 import { STONE_V3, equipStone, imprintStone, luckStone } from './adventure-stones-v3.js';
 import {essenceRefreshActive,essenceGradeId,studyEssenceWeights} from './essence-grades.js?v=essence-refresh-1';
 import {starStoneActive,starStoneId} from './workshop-materials.js?v=step9-debug-cleanup-1';

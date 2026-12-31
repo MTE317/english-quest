@@ -1,11 +1,11 @@
-import { compareResistances, resistancePanel } from './gear-resistances.js?v=enemy-redesign-runtime-3';
+import { compareResistances, resistancePanel } from './gear-resistances.js?v=loot-search-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { isFixedEquipmentGear } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=enemy-redesign-runtime-3';
+import { SLOTS, SLOT_LABEL, gearDef } from '../character.js?v=loot-search-1';
 import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { equipmentStatChanges, rarityOf, rarityLabel } from '../equipment-picker-model.js?v=enemy-redesign-runtime-3';
+import { equipmentStatChanges, rarityOf, rarityLabel } from '../equipment-picker-model.js?v=loot-search-1';
 
 const deltaText = row => {
   const delta = Math.round((row.to - row.from) * 100) / 100;

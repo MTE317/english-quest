@@ -44,8 +44,8 @@ test('all 738 approved recipe items, 233 live unique sources, all source materia
   slots[rank-1]+=unique.length;
   assert.deepEqual(opt,[
    {id:'ms_core_'+item.rank,qty:[5,15,25][rank-1]},
-   {id:'ms_imprint_'+item.effectId,qty:rank},
-   ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:Math.min(rank,2)}]),
+   {id:'ms_imprint_'+item.effectId,qty:[2,3,5][rank-1]},
+   ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:[2,4,6][rank-1]}]),
    ...sources.map(source=>({id:source.id,qty:1}))
   ]);
   for(const m of opt){assert.ok(data.materials.has(m.id));assert.ok(stackSellPrice(data,'material',m.id)>0);}

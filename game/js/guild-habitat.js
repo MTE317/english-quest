@@ -1,5 +1,5 @@
 import { knownWorldDungeons, worldNode } from './world-journey.js?v=enemy-redesign-runtime-3';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=gear12-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=loot-search-1';
 import { rareHabitatId } from './rare-species.js';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];

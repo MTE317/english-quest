@@ -1,10 +1,10 @@
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel, learnBlock, upgradeSkillBlock,
-  skillWeaponBlock, learnAndEquipSkill, upgradeSkill } from './growth.js?v=enemy-redesign-runtime-3';
+  skillWeaponBlock, learnAndEquipSkill, upgradeSkill } from './growth.js?v=loot-search-1';
 import { refreshSkillAvailable } from './skill-refresh.js';
-import { skillLoadoutKind, isSkillEquipped } from './ui/skill-presentation.js?v=enemy-redesign-runtime-3';
+import { skillLoadoutKind, isSkillEquipped } from './ui/skill-presentation.js?v=loot-search-1';
 import { skillSummary } from './skill-effects.js?v=skill-copy-2-skill-fixed-1';
-import { saveLoadout } from './skill-loadout.js?v=enemy-redesign-runtime-3';
-import { sortSkillLearning, skillEffectCategory } from './skill-display-order.js?v=skill-order-1';
+import { saveLoadout } from './skill-loadout.js?v=loot-search-1';
+import { sortSkillLearning, skillEffectCategory } from './skill-display-order.js?v=loot-search-1';
 
 // 画面の「全ジョブ」は本人が経験した職に限定。未公開職や別世代の技は表示しない。
 export function learningCatalog(data, member, job) {

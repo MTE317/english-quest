@@ -1,12 +1,12 @@
 import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { fixedGearSaleRaw, validateGearEconomyGeneration } from './fixed-equipment-economy.js';
+import { fixedGearSaleRaw, validateGearEconomyGeneration } from './fixed-equipment-economy.js?v=loot-search-1';
 import { affixV4Active } from './affix-design-v4.js';
 import { roundGold, roundEquipmentGold, assertShopBalances } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・各施設・取引。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { gearDef } from './character.js?v=enemy-redesign-runtime-3';
-import { addItem } from './loot.js?v=enemy-redesign-runtime-3';
+import { gearDef } from './character.js?v=loot-search-1';
+import { addItem } from './loot.js?v=loot-search-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
