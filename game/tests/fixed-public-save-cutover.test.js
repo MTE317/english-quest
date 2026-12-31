@@ -118,13 +118,13 @@ test('旧結晶を持つ既存セーブを読み込める。学習日記と覇�
     assert.equal(Object.values(materials).reduce((a,b)=>a+b),rank===12?6:3);
   }
 });
-test('新素材280種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
+test('新素材327種の開発用取得に旧強化・刻印石を混ぜない',async()=>{
   const {debugMaterialIds,applyTownDebugAction}=await import('../js/town-debug-actions.js');
-  assert.equal(data.materials.size,280);assert.ok(data.magicStoneRecipesV1.complete);
+  assert.equal(data.materials.size,327);assert.ok(data.magicStoneRecipesV1.complete);
   const normal=debugMaterialIds(data,'normal'),rare=debugMaterialIds(data,'rare');
   assert.ok([...data.materials.keys()].every(id=>!/^(star_luck_|exploration_crystal_)/.test(id)));
   assert.ok(normal.includes('ms_imprint_atk_hit'));
-  assert.equal(normal.length,74);assert.equal(rare.length,206);assert.equal(new Set([...normal,...rare]).size,280);
+  assert.equal(normal.length,74);assert.equal(rare.length,253);assert.equal(new Set([...normal,...rare]).size,327);
   const storage=new MemoryStorage(),s=new GameSession({storage});assert.ok(s.startNew(initial()));
   applyTownDebugAction(data,s,'materials');applyTownDebugAction(data,s,'rare');
   const r=new GameSession({storage});normalizeSessionGame(data,r);

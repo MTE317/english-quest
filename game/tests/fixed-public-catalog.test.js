@@ -38,7 +38,7 @@ function sessionFor(game) {
 
 test('固有素材は実際の遭遇地点と購入済みの発見地点を併記し、遭遇履歴には混ぜない',()=>{
   const multi=MAGIC_STONE_UNIQUE_MATERIALS.filter(row=>row.sites.length>1);
-  assert.equal(multi.length,26);
+  assert.equal(multi.length,30);
   for(const {id,enemyId,sites} of multi) {
     const game=fresh(), [observed,...others]=sites;
     game.worldJourney.seen=nodes.map(n=>n.key);

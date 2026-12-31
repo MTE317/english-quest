@@ -118,7 +118,7 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
   assert.deepEqual([...fetched].filter(file => blocked(file) || archivedRolls.includes(file)), []);
   assert.ok(!fetched.has('alchemy_recipes.csv'));
   assert.equal(data.fixedEquipmentCatalog.size, 1457);
-  assert.equal(data.materials.size, 280);
+  assert.equal(data.materials.size, 327);
   assert.equal(data.dungeons.size, 123);
   assert.equal(data.affixes.length, 0);
   assert.equal(data.enhanceRates.length, 0);
