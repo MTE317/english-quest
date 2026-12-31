@@ -25,12 +25,16 @@ export function publicEquipmentFocus(data,node,{kind,weaponStar,quality,enabled=
 }
 
 export function publicDepartureSelection(data,game,node,{mode,slots,budget,tough,progression}){
-  assert(['standard','none'].includes(mode));
+  assert(['standard','none','loot-search'].includes(mode));
   assert(Number.isInteger(slots)&&slots>=0&&slots<=ADVENTURE_SLOTS_V4.length);
   const ctx=adventureContextV4(data,game,node.id),chosen=[];
   assert(ctx.fixedEquipment);
   let quote=quoteAdventureEffectsV4(game,ctx,chosen);
   const limit=Math.min(game.gold*budget,game.gold-data.worldRoutes.expeditionFee);
+  if(mode==='loot-search'){
+    try {return {chosen:[{key:'loot_search'}],quote:quoteAdventureEffectsV4(game,ctx,[{key:'loot_search'}])};}
+    catch(e){if(!/不足/.test(e.message))throw e;return {chosen,quote};}
+  }
   if(mode==='none'||progression&&ctx.cleared&&game.gold<Math.max(12000,node.rank*2800))return {chosen,quote};
   const desired=[
     ...(ctx.hasDiscovery?[{key:'discovery'}]:[]),

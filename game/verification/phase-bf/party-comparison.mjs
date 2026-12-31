@@ -50,9 +50,9 @@ export function assignPartyJobs(data,game,ids){
   }
   assert.deepEqual(game.party.map(m=>m.job),ids);
 }
-export function validatePartyFixture(data,game,star,ids){
+export function validatePartyFixture(data,game,star,ids,quality=1){
   assert.deepEqual(game.party.map(m=>m.job),ids);
-  const lv=10*star-5,apAllocated=250*star,quality=1,uids=[],stoneUids=[];
+  const lv=10*star-5,apAllocated=250*star,uids=[],stoneUids=[];
   const members=game.party.map(m=>{
     assert.equal(m.lv,lv);assert(Number.isInteger(m.ap)&&m.ap>=0&&m.ap<=apAllocated);
     assert(availableJobs(data,game).some(j=>j.id===m.job));

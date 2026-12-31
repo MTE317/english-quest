@@ -27,6 +27,7 @@ import {partyModes,partyRoster,partyBuildFor,assignPartyJobs,validatePartyFixtur
 import {gearModes,buildGearVariant,validateGearTeam} from './gear-comparison.mjs';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
 import {rngFor} from '../../../sim/balance.mjs';
+import {itemShopStock,buyItem} from '../../js/town.js';
 
 const d=await loadPublicGameData();
 // Capture the release's departure versions once. These are isolated full-HP
@@ -52,6 +53,32 @@ assert(stars.length&&stars.every(s=>Number.isInteger(s)&&s>=1&&s<=12));
 const draws=+(process.env.DRAWS??4), mode=process.env.MODE??'matched', out=process.env.OUT;
 assert(Number.isInteger(draws)&&draws>0 && (out||process.env.FIXTURES_ONLY==='1'));
 assert(['matched','roles','pressure','jobs','gear','parties'].includes(mode));
+const quality=process.env.QUALITY===undefined?null:Number(process.env.QUALITY);
+assert(quality===null||Number.isInteger(quality)&&quality>=0&&quality<=3);
+assert(quality===null||!['gear','pressure'].includes(mode),'QUALITY is incompatible with built-in gear/pressure arms');
+const stoneOverride=process.env.STONES??'default';
+assert(['default','none','standard'].includes(stoneOverride));
+assert(stoneOverride==='default'||!['roles','gear'].includes(mode),'STONE override conflicts with paired arms');
+const salt=process.env.SEED_SALT??null; // preserve historical default seeds
+const caseSeed=(...parts)=>seedFor('phaseBF',...(salt===null?[]:[salt]),...parts);
+const supplySpec=process.env.SUPPLIES_JSON?JSON.parse(process.env.SUPPLIES_JSON):null;
+if(supplySpec!==null){
+ assert(typeof supplySpec==='object'&&!Array.isArray(supplySpec));
+ assert(Object.values(supplySpec).every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10),'supply quantities must be 0..10');
+}
+function setSupplies(g){
+ if(supplySpec===null)return;
+ // Explicitly synthetic fixed-kit purchase, not natural earned inventory.
+ // Reset only fixture stocks, debit the real shop price, report full kit.
+ const priceList=itemShopStock(d,g);
+ g.items={};
+ g.gold=100000000;
+ for(const [id,n] of Object.entries(supplySpec)){
+  assert(priceList.some(row=>row.item.id===id),'not currently sold: '+id);
+  if(n)assert.equal(buyItem(d,g,id,n),n);
+ }
+ g.fixtureSupplyCost=100000000-g.gold;
+}
 const jobIds=mode==='jobs'?substitutes(d,defaultPartySpecs(d)):[];
 if(process.env.PROBE_JOB)assert(jobIds.includes(process.env.PROBE_JOB));
 const customParty=process.env.PARTY_JOBS?.split(',').map(s=>s.trim())??null;
@@ -89,10 +116,10 @@ function prepare(star,jobId=null,control=null,roster=null){
     // A controlled all-at-star arm must not include free starter gear in its
     // recommendation candidate set. Current recommendations legitimately keep
     // unique/special low-star items in ordinary unrestricted play.
-    if(mode==='gear'||mode==='parties'){m.equip={};m.equipmentLocks={};}
+    if(mode==='gear'||mode==='parties'||quality!==null){m.equip={};m.equipmentLocks={};}
     // Reset recommendation candidates per member: independently allocated real items, distinct minted UIDs.
     g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,
-      models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:mode==='pressure'?0:1}))));
+      models.flatMap(x=>Array.from({length:x.category==='accessory'?2:1},()=>({id:x.id,quality:quality??(mode==='pressure'?0:1)}))));
     equipRecommended(d,g,m,{targetStar:gearStar});assert(m.equip.weapon);
     for(const [slot,x] of Object.entries(m.equip))if(x){assert(isFixedEquipmentGear(x));const def=gearDef(d,x);assert(m.lv>=equipmentRequiredLevel(def,d));assert(canEquip(d,m,slot,x).ok,`${star}:${m.job}:${slot}`);}
     assert(equipmentWeight(d,m)?.ok);m.hp=maxHp(d,m);m.mp=maxMp(d,m);
@@ -117,6 +144,8 @@ function stoneIds(mode,star,i){
  return {balanced,pressure:balanced,physical,magic,defense,healing,status}[mode][i].map(id=>{assert(catalog.effect(id),id);return id;});
 }
 function kit(g,star,mode,party=false){
+ if(stoneOverride==='none'){g.magicStoneV1=emptyMagicStoneState();return g;}
+ if(stoneOverride==='standard')mode='balanced';
  const rank=star<5?'low':star<9?'mid':'high', stones=emptyMagicStoneState();
  g.party.forEach((m,i)=>{
   const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
@@ -150,16 +179,16 @@ function roster(star){
   for(let i=0;i<draws;i++){
    if(ordinary.length){
     const row=ordinary[i%ordinary.length];
-    const seed=seedFor('phaseBF',n.id,row.floor,i,'field');
+    const seed=caseSeed(n.id,row.floor,i,'field');
     const enemies=makeEncounter(data,n.id,row.floor,rngFor(seed),{rowOverride:row});result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
    for(const row of fixed){
-    const seed=seedFor('phaseBF',n.id,row.floor,i,'fixed');
+    const seed=caseSeed(n.id,row.floor,i,'fixed');
     const enemies=makeEncounter(data,n.id,row.floor,rngFor(seed),{rowOverride:row});result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
    for(const option of n.bounties??[]){
     const row=floorRow(d,n.id,option.floors[i%option.floors.length]);
-    const seed=seedFor('phaseBF',n.id,row.floor,i,'bounty',option.id);
+    const seed=caseSeed(n.id,row.floor,i,'bounty',option.id);
     const enemies=makeWorldBountyOffer(data,n.id,row,option,'all',rngFor(seed)).enemies;
     result.push({n,row,seed,trial:i,enemies,role:roleOf(enemies)});
    }
@@ -208,11 +237,12 @@ for(const star of stars){
      mode==='jobs'&&m!=='balanced'?kit(prepare(star,m,base),star,'balanced'):
      kit(structuredClone(base),star,m);
    assert(team,`missing frozen fixture ${star}/${m}`);
+   setSupplies(team);
    for(const p of team.party){p.hp=maxHp(d,p);p.mp=maxMp(d,p);assert(equipmentWeight(d,p).ok);}
    return [m,team];
  }));
  const comparisons=mode==='gear'?new Map([...teams].map(([m,g])=>[m,validateGearTeam(d,g,star,m,teams.get('standard'))])):null;
- const partyComparisons=mode==='parties'?new Map([...teams].map(([m,g])=>[m,validatePartyFixture(d,g,star,partyRosters.get(m))])):null;
+ const partyComparisons=mode==='parties'?new Map([...teams].map(([m,g])=>[m,validatePartyFixture(d,g,star,partyRosters.get(m),quality??1)])):null;
  const authored=roster(star), cases=mode==='matched'&&process.env.REPRESENTATIVE!=='1'?authored:selectedForRoles(authored);
  for(const [m,g] of teams){if(process.env.KITS)appendFileSync(process.env.KITS,JSON.stringify({star,mode:m,fixture:snapshot(g),...(comparisons?{gearComparison:comparisons.get(m)}:{}),...(partyComparisons?{partyComparison:partyComparisons.get(m)}:{})})+'\n');if(process.env.FIXTURE_OUTPUT)appendFileSync(process.env.FIXTURE_OUTPUT,JSON.stringify({star,mode:m,game:g})+'\n');}
  if(process.env.FIXTURES_ONLY==='1')continue;
@@ -237,7 +267,7 @@ for(const star of stars){
    const individualPlacements=b.enemies.filter(e=>e.redesignIndividual).map(e=>({monsterId:e.monsterId,id:e.redesignIndividual}));
    assert(bossPlacements.every(e=>context.enemyBossReleaseIds.includes(e.id)));
    assert(individualPlacements.every(e=>context.enemyIndividualReleaseIds.includes(e.id)));
-   if(m!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
+   if(m!=='none'&&stoneOverride!=='none')assert.equal(b.magicStoneLoadouts?.length,6);
    let incoming=0, outgoing=0, incomingEnemy=0, actionCounts={},skillUseCounts={},verifiedSkillUseCounts={};
    const slotTelemetry=g.party.map((member,slot)=>({slot,job:member.job,actionCounts:{},skillUseCounts:{},verifiedSkillUseCounts:{},incoming:0,incomingEnemy:0,outgoing:0}));
    const bump=(counts,key)=>{counts[key]=(counts[key]??0)+1;};
@@ -266,7 +296,7 @@ for(const star of stars){
    assert(slotTelemetry.reduce((n,s)=>n+s.incoming,0)<=incoming);
    assert(slotTelemetry.reduce((n,s)=>n+s.incomingEnemy,0)<=incomingEnemy);
    assert.equal(slotTelemetry.reduce((n,s)=>n+Object.values(s.actionCounts).reduce((a,v)=>a+v,0),0),r.questions-r.blocked);
-   const row={star,enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
+   const row={star,fixtureOptions:{quality,stones:stoneOverride,salt,supplies:supplySpec,supplyCost:g.fixtureSupplyCost??null},enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
      enemyBossRevision:context.enemyBossRevision,bossPlacements,individualPlacements,
      enemyBossReleaseIds:context.enemyBossReleaseIds,enemyIndividualReleaseIds:context.enemyIndividualReleaseIds,
      ordinaryProfiles,...(comparisons?{gearComparison:comparisons.get(m)}:{}),...(partyComparisons?{partyComparison:partyComparisons.get(m)}:{}),role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts,skillUseCounts,verifiedSkillUseCounts,slotTelemetry};

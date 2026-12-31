@@ -133,3 +133,17 @@ test('現行の自然進行は帰還済み★で解放した魔石だけを制�
  }
  for(const item of candidates)assert.doesNotThrow(()=>quoteMagicStoneCraft(g,context,{itemId:item.itemId,recipeIndex:0,qty:1}));
 });
+
+test('戦利品探索の自然進行方策は実在庫のみを見積り、素材不足なら未使用',async()=>{
+ const {LOOT_SEARCH_MATERIAL_IDS,lootSearchCost}=await import('../js/loot-search.js');
+ const g=fresh();
+ const mode={...policy,mode:'loot-search'};
+ assert.deepEqual(publicDepartureSelection(d,g,node,mode).chosen,[]);
+ const id=LOOT_SEARCH_MATERIAL_IDS[0];g.storage.materials[id]=14;
+ const before=structuredClone(g);
+ const result=publicDepartureSelection(d,g,node,mode);
+ assert.deepEqual(result.chosen,[{key:'loot_search'}]);
+ assert.equal(result.quote.gold,0);
+ assert.equal(result.quote.materials[id],lootSearchCost(1));
+ assert.deepEqual(g,before);
+});
