@@ -6,7 +6,7 @@ import {publicDepartureSelection,publicEquipmentFocus,campaignFocusMode,campaign
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier} from '../step2-simulation/policy.mjs';
+import {getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier,xpBlockedRiskPool} from '../step2-simulation/policy.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync,readFileSync,existsSync,renameSync,mkdirSync} from 'node:fs';
 import {loadLiveData,loadLiveLearning,loadPublicAdventureData} from '../difficulty-design/live-data.mjs';
@@ -95,7 +95,7 @@ class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){th
 const saveStore=new Storage(),learnStorage=new Storage();
 const session=new GameSession({storage:saveStore,now:()=>1700000000000});
 let learnStore;
-let discoveryProgress=null;const discoveryStallTrips=p.stallTrips;
+let discoveryProgress=null,zeroXpStreak=0;const discoveryStallTrips=p.stallTrips;
 let trip=0,losses={},cooldowns={},last={},jobProbe=null,branchLineage=null,totals={battles:0,wins:0,defeats:0,retreats:0,clears:0,questions:0,correct:0,lootGold:0,shop:0,enhance:0,effects:0,habitat:0,claims:0,sales:0,gearLoot:0,dismantled:0,enhancements:0,paidEffects:0,materialLoot:{},materialSpend:{},materialDelta:{},itemUse:{},effectCounts:{}};
 if(checkpoint&&existsSync(checkpoint)){
  const saved=JSON.parse(readFileSync(checkpoint,'utf8'));
@@ -123,6 +123,7 @@ if(checkpoint&&existsSync(checkpoint)){
  }else assert.deepEqual(saved.config,config,'checkpoint policy, accuracy, seed or runner mismatch');
  if(process.env.AUDIT_RESUME_SAME_ENGINE!=='1')assert.equal(saved.baselineSHA,SHA,'checkpoint engine mismatch');
  ({trip,losses,cooldowns,last,totals,discoveryProgress}=saved);
+ zeroXpStreak=saved.zeroXpStreak??0;
  jobProbe=null;branchLineage=capRepair?{fromTrip:saved.trip,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only hardcoded rankCap 3 repaired to 12'}:process.env.AUDIT_RESUME_SAME_ENGINE==='1'?{fromTrip:saved.trip,sourceBaseline:saved.baselineSHA,oldRunner:saved.config.runnerSHA,newRunner:config.runnerSHA,change:'verification-only zero-XP frontier recovery; original game engine and policy config verified'}:saved.branchLineage??null;
  assert(session.startNew(saved.game));learnStorage.m=new Map(saved.learning);
 }else assert(session.startNew(createNewGame(d,defaultPartySpecs(d))));
@@ -333,7 +334,12 @@ function siteChoice(g){
      const target=boss?Math.max(nodeLv.get(node.id),...fixed.map(id=>placedLevel(node,id))):nodeLv.get(node.id);
      return target<=avg+(boss?1:0);
    });
-   if(lowerRisk.length)candidates=lowerRisk;
+   if(lowerRisk.length)candidates=xpBlockedRiskPool(p,{
+     stalled:trip-discoveryProgress.trip>=p.stallTrips,
+     funded:g.gold>=Math.max(8000,maxClear*2500),level:avg,candidates,lowerRisk,zeroXpStreak,
+     canGainXp:({node})=>g.party.some(m=>evaluate(nativeOverlevelFormula,{Lv:m.lv,enemyLv:highestPlacedLevel(node)})>0),
+     targetLevel:({node})=>fixedTarget(node)
+   });
  }
  // If ordinary progress has stalled for twelve completed trips and no next
  // star is legally eligible, spend some effort exploring actual known exits.
@@ -418,7 +424,7 @@ function refreshBossEffect(){
 }
 function persist(){
  assert(learnStore.flush());assert.equal(totalLearning(),totals.questions);assertCurrent(session.game);
- const snapshot=()=>({baselineSHA:SHA,config,trip,losses,cooldowns,last,totals,discoveryProgress,learning:[...learnStorage.m],game:session.game});
+ const snapshot=()=>({baselineSHA:SHA,config,trip,losses,cooldowns,last,totals,discoveryProgress,zeroXpStreak,learning:[...learnStorage.m],game:session.game});
  if(checkpoint){const tmp=`${checkpoint}.tmp`;writeFileSync(tmp,JSON.stringify(snapshot()));renameSync(tmp,checkpoint);}
  // Store only actually cleared gate sites, not pretend that a later gate
  // also grants prerequisite arena victories. Separate arena runs must admit
@@ -574,6 +580,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  const apRetained=finalAp-firstAp+apSpent;
  const apRolledBack=awardedAp-apRetained;
  assert(apRetained>=0&&apRolledBack>=0,'AP収支が一致しません');
+ zeroXpStreak=outcome==='clear'&&((totals.awardedXp??0)-(firstTotals.awardedXp??0))===0?zeroXpStreak+1:0;
  console.log(JSON.stringify({type:'trip',baselineSHA:SHA,runnerSHA,retreatCause,bountyPolicy,bountyChoices,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,focus,focusMode,departureFee:d.worldRoutes.expeditionFee,apSpent,apRetained,apRolledBack,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp,wiped,retainedGear,returnedMaterials,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims,magicSpend:(totals.magicSpend??0)-(firstTotals.magicSpend??0),magicCrafted:(totals.magicCrafted??0)-(firstTotals.magicCrafted??0)},itemUse:used,materialDelta:matDelta,...s}));
  persist();
  if(campaignStopSatisfied(s,stopTarget))break;

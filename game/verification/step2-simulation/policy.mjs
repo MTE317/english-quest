@@ -42,3 +42,14 @@ export function xpBlockedFrontier(p,{ready,maxClear,level,candidates,canGainXp,t
  if(!lower.length||lower.some(canGainXp))return [];
  return candidates.filter(x=>x.node.rank===maxClear+1&&targetLevel(x)<=level+5);
 }
+
+// Once the conservative pool has no native XP left, do not farm that pool
+// forever while a nearby, legal route can still award XP. This is simulation
+// policy only; admission, rewards, recovery, and combat remain native.
+export function xpBlockedRiskPool(p,{stalled,funded,level,candidates,lowerRisk,canGainXp,targetLevel,zeroXpStreak=0}) {
+ if(p.routePrep!=='progressive'||!stalled||!funded||!lowerRisk.length)return lowerRisk;
+ const confirmed=zeroXpStreak>=p.stallTrips;
+ if(!confirmed&&lowerRisk.some(canGainXp))return lowerRisk;
+ const viable=candidates.filter(x=>!lowerRisk.includes(x)&&targetLevel(x)<=level+5&&(confirmed||canGainXp(x)));
+ return viable.length?viable:lowerRisk;
+}

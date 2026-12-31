@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PROFILE_NAMES,ACCURACIES,getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier,choiceAllowed} from '../verification/step2-simulation/policy.mjs';
+import {PROFILE_NAMES,ACCURACIES,getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier,xpBlockedRiskPool,choiceAllowed} from '../verification/step2-simulation/policy.mjs';
 
 test('STEP2 defines four distinct frozen policies and four independent answer rates',()=>{
  assert.deepEqual(PROFILE_NAMES,['beginner','standard','advanced','completionist']);
@@ -71,4 +71,16 @@ test('progressive policy probes a legal next star if all eligible lower routes y
  assert.deepEqual(xpBlockedFrontier(p,{...state,canGainXp:()=>true}),[]);
  assert.deepEqual(xpBlockedFrontier(p,{...state,candidates:[lower,far,later]}),[]);
  assert.deepEqual(xpBlockedFrontier(getPolicy('standard'),state),[]);
+});
+
+test('stalled progressive policy escapes zero-XP conservative pool using nearby legal candidates',()=>{
+ const safe={node:{rank:6},xp:false,target:60},near={node:{rank:7},xp:true,target:69},far={node:{rank:8},xp:true,target:81};
+ const p=getPolicy('advanced'), state={stalled:true,funded:true,level:64,candidates:[safe,near,far],lowerRisk:[safe],canGainXp:x=>x.xp,targetLevel:x=>x.target};
+ assert.deepEqual(xpBlockedRiskPool(p,state),[near]);
+ assert.deepEqual(xpBlockedRiskPool(p,{...state,stalled:false}),[safe]);
+ assert.deepEqual(xpBlockedRiskPool(p,{...state,funded:false}),[safe]);
+ assert.deepEqual(xpBlockedRiskPool(p,{...state,canGainXp:()=>true}),[safe]);
+ assert.deepEqual(xpBlockedRiskPool(p,{...state,canGainXp:()=>true,zeroXpStreak:p.stallTrips}),[near]);
+ assert.deepEqual(xpBlockedRiskPool(p,{...state,candidates:[safe,far]}),[safe]);
+ assert.deepEqual(xpBlockedRiskPool(getPolicy('standard'),state),[safe]);
 });
