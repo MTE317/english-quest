@@ -17,10 +17,10 @@ const detail=(count,affinities={},subject=enemy)=>battleEnemyDetail(data,{catalo
 
 test('初遭遇・1体・2体・4体の開示境界は図鑑と同じ',()=>{
   const zero=detail(0);
-  assert.equal(zero.hp,false);assert.equal(zero.mp,false);assert.equal(zero.types,false);
+  assert.equal(zero.hp,false);assert.equal(zero.mp,false);assert.equal(zero.types,false);assert.equal(zero.role,false);
   assert.deepEqual(zero.actions,[]);assert.ok(Object.values(zero.groups).every(g=>!g.length));
   const one=detail(1);
-  assert.equal(one.hp,true);assert.equal(one.types,true);assert.equal(one.mp,false);
+  assert.equal(one.hp,true);assert.equal(one.types,true);assert.equal(one.role,true);assert.equal(one.mp,false);
   assert.deepEqual(one.actions,[]);
   assert.equal(one.allAffinities,false);
   const two=detail(2);
@@ -33,7 +33,7 @@ test('初遭遇・1体・2体・4体の開示境界は図鑑と同じ',()=>{
 });
 test('戦闘で判明した属性と調査HPは先行表示するが技は先行開示しない',()=>{
   const found=detail(0,{elements:['pierce'],hp:true,scanned:true});
-  assert.equal(found.hp,true);
+  assert.equal(found.hp,true);assert.equal(found.role,false);
   assert.deepEqual(found.groups.resist,['刺突']);assert.deepEqual(found.groups.weak,['斬撃']);
   assert.deepEqual(found.groups.strongWeak,['炎']);assert.deepEqual(found.groups.normal,[]);
   assert.deepEqual(found.actions,[]);

@@ -1,8 +1,10 @@
-import { monsterNameParts } from '../js/ui/monster-type-icons.js';
+import { monsterNameParts, monsterCategory } from '../js/ui/monster-type-icons.js';
 import { battleEnemyDetail } from '../js/ui/battle-enemy-detail.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { currentMonsterRole } from '../js/enemy-placement-role.js';
+import { makeRare } from '../js/rare-species.js';
 import { catalogMonsters } from '../js/monster-catalog.js';
 import { enemySpriteUrl, monsterSpriteUrl } from '../js/ui/enemy-sprite.js';
 import { monsterCatalogDetail, monsterCatalogView } from '../js/ui/monster-catalog-view.js';
@@ -65,12 +67,15 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
   assert.equal(portrait.children.length, 0);
 
   const types = list => list.map(n=>n.attrs['data-monster-type']).filter(Boolean);
+  const roles = list => list.map(n=>n.attrs['data-monster-role']).filter(Boolean);
   assert.deepEqual(types(nodes), []); // Seen, not yet defeated.
+  assert.deepEqual(roles(nodes), []);
   const enemy = {...data.monsters.get('slime'), monsterId:'slime', types:['amorphous','beast']};
   for (const count of [0,1]) {
     const detail = battleEnemyDetail(data, {catalog:{defeats:{slime:count}}}, enemy);
     const parts = monsterNameParts(data, enemy, detail).filter(Boolean);
-    assert.equal(parts[0].textContent, enemy.name);
+    assert.equal(parts[count ? 1 : 0].textContent, enemy.name);
+    assert.deepEqual(roles(parts.flatMap(descendants)), count ? ['normal'] : []);
     assert.deepEqual(types(parts.flatMap(descendants)), count ? enemy.types : []);
   }
   const atlas = readFileSync(new URL('../art/items/monster-types.png', import.meta.url));
@@ -85,16 +90,20 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
     const all = descendants(monsterCatalogView(data, {catalog:book}, {}));
     assert.deepEqual(types(all), m.types, m.name);
     const title = all.find(n=>n.className==='catalog-monster-title');
-    assert.equal(title.children[0].textContent, m.name);
-    assert.deepEqual(types(descendants(title.children[1])), m.types);
+    assert.equal(title.children[0].attrs['data-monster-role'], monsterCategory(data,m));
+    assert.equal(title.children[1].textContent, m.name);
+    assert.deepEqual(types(descendants(title.children[2])), m.types);
     const site = data.worldRoutes.nodes.find(n=>n.habitat?.some(entry=>entry.id===m.id));
     if (site) {
       const [header] = monsterCatalogDetail(data, {catalog:book}, m, {showKind:false, dungeonId:site.id});
       const heading = descendants(header).find(n=>n.tag==='h2');
       assert.deepEqual(types(descendants(heading)), m.types);
+      assert.deepEqual(roles(descendants(heading)), [monsterCategory(data,m)]);
     }
     const button = all.find(n=>n.attrs['aria-pressed']==='true' && n.tag==='button');
     assert.deepEqual(types(descendants(button)), []);
+    assert.deepEqual(roles(descendants(button)), [monsterCategory(data,m)]);
+    assert.ok(button.attrs['aria-label'].includes(title.children[0].attrs.alt));
     for (const n of all.filter(n=>n.attrs['data-monster-type'])) {
       assert.ok(button.attrs['aria-label'].includes(n.attrs.title));
       positions.add(n.attrs.style);
@@ -102,4 +111,34 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
     }
   }
   assert.equal(positions.size,18);
+
+  // Current placement classifications, including rare catalog and encounter objects,
+  // midbosses, bounty monsters, arena bosses and previously defeated save records.
+  const expectedRoles = ['normal','strong','midboss','boss','rare','bounty'];
+  const roleSamples = new Map();
+  for (const m of monsters) {
+    const expected = m.isRare ? 'rare' : currentMonsterRole(data,m.id);
+    assert.equal(monsterCategory(data,m),expected,m.id);
+    if(!roleSamples.has(expected)) roleSamples.set(expected,m);
+  }
+  for (const role of expectedRoles) {
+    const m=roleSamples.get(role);
+    assert.ok(m,role);
+    const asset=readFileSync(new URL('../art/items/enemy-roles/'+role+'.png',import.meta.url));
+    assert.deepEqual([asset.readUInt32BE(16),asset.readUInt32BE(20),asset[25]], [64,64,6]);
+    const actualEnemy=m.isRare?makeRare(m.dungeons[0]):{...m,monsterId:m.id,boss:m.isBoss,bounty:role==='bounty'};
+    for (const count of [0,1,5]) {
+      const game={catalog:{monsters:[m.id],defeats:{[m.id]:count}}};
+      const view=descendants(monsterCatalogView(data,game,{}));
+      assert.deepEqual(roles(view),count?[role,role]:[],m.id);
+      const parts=monsterNameParts(data,actualEnemy,battleEnemyDetail(data,game,actualEnemy)).filter(Boolean);
+      assert.deepEqual(roles(parts.flatMap(descendants)),count?[role]:[],m.id);
+      if(count) {
+        assert.equal(parts[0].attrs.src.endsWith('/'+role+'.png'),true);
+        assert.equal(parts[1].textContent,actualEnemy.name);
+      }
+    }
+  }
+  const derived={...enemy,redesignDerived:true};
+  assert.deepEqual(roles(monsterNameParts(data,derived,battleEnemyDetail(data,{catalog:{defeats:{slime:5}}},derived)).filter(Boolean).flatMap(descendants)),[]);
 });
