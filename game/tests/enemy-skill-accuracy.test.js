@@ -102,7 +102,7 @@ test('図鑑は観測後に固定補正を表示し、旧観測・条件付き�
   learnMonsterAction(g,z,pierce);
   assert.equal(observedMonsterActions(g,z).length,1);
   assert.equal(observedMonsterActions(g,z)[0].observedConditionalHitPoints,10);
-  assert.equal(enemyHitPointsLabel(-10),'−10pt');
-  assert.equal(enemyHitPointsLabel(20),'＋20pt');
+  assert.equal(enemyHitPointsLabel(-10),'−10%');
+  assert.equal(enemyHitPointsLabel(20),'＋20%');
   assert.equal(enemyHitPointsLabel(0),'');
 });

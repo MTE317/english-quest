@@ -173,7 +173,7 @@ test('詳細と強化比較は効果の単位・対象・固定HP・条件を区
   assert.equal(read('apothecary-A09').rows.次の召喚の倍率, undefined);
   assert.equal(read('alchemist-A05').rows.基本持続, '解除されるまで');
   assert.equal(read('pirate-A04').rows['初巡の弱体基本成功率'], '90%');
-  assert.equal(read('gladiator-P02').rows.命中, '+8pt');
+  assert.equal(read('gladiator-P02').rows.命中, '+8%');
   assert.equal(read('shrine_maiden-P02').rows.異常耐性, '+10pt');
   assert.equal(read('warrior-A02').rows.対象の選択, '1〜4体を選択');
   assert.match(read('warrior-A02').description, /選んだ敵/);

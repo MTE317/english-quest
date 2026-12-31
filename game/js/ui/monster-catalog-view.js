@@ -1,3 +1,4 @@
+import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { magicUniqueSource } from '../magic-stone-economy.js?v=loot-search-1';
@@ -64,7 +65,7 @@ function observedPassiveSection(game,monster) {
   const passives=observedMonsterPassives(game,monster);
   if(!passives.length)return null;
   return section('確認した特殊能力',el('ul',{class:'catalog-action-list'},passives.map(p=>
-    el('li',{},el('strong',{},p.name),p.description?el('small',{},p.description):null))),
+    el('li',{},el('strong',{},p.name),p.description?el('small',{},displayEffectText(p.description)):null))),
     note('戦闘で実際に確認した効果のみを表示します。'));
 }
 const dropRows=items=>items.length?el('ul',{class:'catalog-drop-list'},items.map(({name,detail,chance,id})=>
@@ -115,7 +116,7 @@ function rareDetail(data,game,monster,dungeonId) {
           .map((name,i)=>({name,chance:weights[i+3]/100})))];
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),
-      known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd],['回避率',rate(e.evasion)]]) : locked('stats'),
+      known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd],['回避率',displayPercent(e.evasion)]]) : locked('stats'),
       el('h4',{},'討伐報酬'),known.drops?[prize,fixedEquipmentRun(game)?null:stoneProfileView(data,id,true)]:locked('drops'))];
   });
   return [
@@ -195,7 +196,7 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
       ?makeEnemy(data,monster.id,{lv:monster.fixedStats?.level??1,boss:monster.isBoss}).evasion:undefined);
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
       ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label)),
-      ['回避率',known.stats?(Number.isFinite(evasion)?rate(evasion):'—'):waiting(count,threshold.stats)]]);
+      ['回避率',known.stats?(Number.isFinite(evasion)?displayPercent(evasion):'—'):waiting(count,threshold.stats)]]);
     const dropInfo=known.drops&&site?dropRefreshMonsterInfo(data,game,monster,site.id):null;
     const refresh=data.balance?.loot_refresh?.active===true;
     const loot=known.drops&&!refresh?monsterLootSummary(data,monster,dungeonId):null;

@@ -112,7 +112,7 @@ test('転職後に現職スキルを優先すると所持済みの対応武器�
   const rows = equipmentStatChanges(live, structuredClone(beforeRecommendation), structuredClone(member), { roundAttack: true });
   assert.ok(rows.length > 0);
   for (const row of rows) {
-    const displayed = (stats, attack) => row.unit === '%' ? Math.round(stats[row.id] * 1000) / 10
+    const displayed = (stats, attack) => row.unit === '%' ? Math.round(stats[row.id] * 100)
       : Object.hasOwn(attack, row.id) ? Math.round(attack[row.id]) : Math.round(stats[row.id] * 100) / 100;
     assert.equal(row.from, displayed(beforeStats, beforeAttack), row.id);
     assert.equal(row.to, displayed(afterStats, afterAttack), row.id);

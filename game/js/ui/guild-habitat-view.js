@@ -11,7 +11,7 @@ import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.j
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-category-icons-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
-import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
+import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 

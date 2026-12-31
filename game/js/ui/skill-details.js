@@ -1,3 +1,4 @@
+import { displayPercent as percent, displayMultiplier as multiplier, displaySignedPoints, displayEffectText } from '../ui-number-format.js';
 import { expansionLabels } from './skill-upgrade.js?v=loot-search-1';
 import { skillConditions } from './skill-conditions.js?v=skill-fixed-1';
 import {design, RACE_PASSIVE_CAP} from '../f2.js';
@@ -17,18 +18,16 @@ const stats = {
   hp: '最大HP', mp: '最大MP', str: '力', def: '防御力', res: '魔法防御力',
   mnd: '精神力', spd: '素早さ', dex: '器用さ', healp: '回復量', eva: '回避率', accuracy: '命中率',
 };
-const percent = rate => Number((rate * 100).toFixed(3)) + '%';
-const multiplier = value => Number(value.toFixed(5)) + '倍';
 
 // 未習得なら習得直後、習得済みなら実際に発動する性能。強化画面のLv1比とは区別する。
 export function skillDetails(data, member, skill, battle = null) {
   const current = effectiveSkill(data, member, skill);
   const e = current.effect, r = e.rules ?? {};
   const rows = [];
-  const add = (label, value, tone = '') => rows.push({ label, value: String(value), tone });
+  const add = (label, value, tone = '') => rows.push({ label, value: displayEffectText(value), tone });
   function change(label, rate, unit = '%', cost = false) {
     if (!rate) return;
-    const signed = (rate > 0 ? '+' : '') + Number((rate * 100).toFixed(3)) + unit;
+    const signed = displaySignedPoints(rate * 100, unit === 'pt' && /命中|会心(?!ダメージ)/.test(label) ? '%' : unit);
     add(label, signed, cost ? 'loss' : 'gain');
   }
   function statChanges(values, prefix = '', debuff = false) {
@@ -60,7 +59,7 @@ export function skillDetails(data, member, skill, battle = null) {
   change('会心率', e.crt, 'pt');
   if(typeof r.expansion==='number'){
     const v=r.expansion;
-    add(expansionLabels[current.job],current.job==='thief'?('+'+v+'pt'):
+    add(expansionLabels[current.job],current.job==='thief'?displaySignedPoints(v):
       ['gambler','white_mage','paladin'].includes(current.job)?multiplier(v):percent(v));
   }else if(r.expansion&&current.kind==='passive'){
     const fixed={monk:'通常攻撃1回',dark_knight:'軽減25% ／ 回復量−25%',astrologer:'追加MP2 ／ HP50%以下・90%以上',alchemist:'複合強化＋30%'};
@@ -68,7 +67,7 @@ export function skillDetails(data, member, skill, battle = null) {
   }
   if(r.thirdPower)add('反復三段階',multiplier(r.thirdPower));
   if(r.sleepPower)add('睡眠時の威力',multiplier(r.sleepPower));
-  if(e.hitPoints)add('命中補正',e.hitPoints.map(v=>(v>0?'＋':v===0?'±':'')+v+'pt').join(' ／ '));
+  if(e.hitPoints)add('命中補正',e.hitPoints.map(v=>displaySignedPoints(v, '%', { zeroSign:'±', plus:'＋' })).join(' ／ '));
   else change('命中率', e.accuracy, 'pt');
   if(current.id==='V2-gunner-A09')add('未行動時の威力',multiplier(e.m*r.skill_multiplier_when.m)+'（同条件は最大のみ）');
   if(current.id==='V2-ninja-A02'&&r.substitute?.save)add('影替わりで回避後','直後の風遁・霧遁のMP−20%');
@@ -177,9 +176,9 @@ export function skillDetails(data, member, skill, battle = null) {
   if (plan) f2Details(data, current, {add, change});
   const conditions = [];
   const { extra, cures } = plan ? skillConditions(data, current, battle, {
-    add: (label, value) => conditions.push({ label, value }), percent,
+    add: (label, value) => conditions.push({ label, value: displayEffectText(value) }), percent,
   }) : { extra: [], cures: [] };
-  return { rows, conditions, extra, cures, status: hasStatus, description, reference: healingSkillReference(data, current, battle) };
+  return { rows, conditions, extra:extra.map(displayEffectText), cures, status: hasStatus, description, reference: healingSkillReference(data, current, battle) };
 }
 
 function valuesSection(title, rows) {

@@ -76,7 +76,7 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
     assert.doesNotMatch(detail.textContent,/引きの平均|共通：|固定：/);
     assert.ok(nodes(detail).some(n=>n.tag==='strong' && n.textContent==='DEF +4'));
     assert.match(detail.textContent,/STR \+2/);
-    assert.match(detail.textContent,/会心率 \+1\.3%/);
+    assert.match(detail.textContent,/会心率 \+1%/);
 
     const game=makeGame(1000); game.storage.gear[0].locked=true;
     const before=structuredClone(game),state={mode:'gear'};

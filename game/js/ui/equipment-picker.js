@@ -117,7 +117,7 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
           projection.rows.length?comparisonTable(projection.rows.map(row=>{
             const delta=amount(row.to-row.from);
             return {label:row.label,from:row.from+row.unit,to:row.to+row.unit,
-              note:`${delta>0?'+':''}${delta}${row.unit==='%'?'ポイント':''}`,tone:delta>0?'gain':'loss'};
+              note:`${delta>0?'+':''}${delta}${row.unit==='%'? (/(?:命中|会心)/.test(row.label)?'%':'ポイント'):''}`,tone:delta>0?'gain':'loss'};
           }),['変更前','変更後']):el('p',{},'能力値の変化なし'),
           projection.skills.map(skill=>el('p',{class:skill.to?'equipment-warning':'gain'},
             `${skill.name}：${skill.from?'使用・発動不可':'有効'} → ${skill.to?'使用・発動不可（'+skill.to+'）':'有効'}`,

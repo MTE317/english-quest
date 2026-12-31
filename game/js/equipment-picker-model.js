@@ -1,3 +1,4 @@
+import { roundDisplay } from './ui-number-format.js';
 import { isAffixV4Gear } from './affix-design-v4.js';
 import { equippedUltimateIds } from './ultimate-slots.js?v=ultimate-rarity-2';
 import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js?v=gear12-1';
@@ -101,7 +102,7 @@ export function equipmentStatChanges(data, beforeMember, afterMember, { roundAtt
     ['crit','会心率'],['evasion','回避率'],['statusResist','状態異常耐性']];
   return keys.map(([id,label])=>{
     const percent = ['crit','evasion','statusResist'].includes(id);
-    const display = value => percent ? equipmentPercentDisplay(value * 100)
+    const display = value => percent ? roundDisplay(value * 100)
       : roundAttack && modern && attackRows.some(([key]) => key === id) ? Math.round(value) : round(value);
     return {id,label,from:display(before[id]),to:display(after[id]),unit:percent?'%':''};
   }).filter(row=>row.from!==row.to);

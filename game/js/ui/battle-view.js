@@ -1,3 +1,4 @@
+import { displaySignedPoints } from '../ui-number-format.js';
 import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
 import { openSkillDetails } from './skill-details.js?v=skill-icons-live-2';
@@ -23,7 +24,7 @@ import { maxHp, maxMp } from '../character.js?v=loot-search-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
-import { monsterBattleVisibility } from '../monster-catalog.js?v=job-arena-1';
+import { monsterBattleVisibility } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-category-icons-1';
 import { visibleEnemyMechanics, pendingEnemyMechanic, enemyAppearanceLabel, enemyFieldLayout } from './enemy-redesign-view.js?v=enemy-redesign-runtime-1';
 import { affinityView } from './enemy-affinity-view.js?v=loot-search-1';
@@ -119,8 +120,7 @@ function buffText(data, key, value) {
     : name.startsWith('odmg:') ? ({physical:'物理与ダメージ',magic:'魔法与ダメージ',weak:'弱点与ダメージ'}[name.slice(5)] ?? name)
     : BUFF_NAMES[name] ?? name;
   if (name === 'barrier') return `${label} ${Math.round(value)} HP`;
-  const number = Math.round((down ? -value : value) * 1000) / 10;
-  return `${label} ${number > 0 ? '+' : ''}${number}%`;
+  return `${label} ${displaySignedPoints((down ? -value : value) * 100)}`;
 }
 
 export function allyEffectEntries(data, game, battle, index) {
@@ -170,26 +170,26 @@ export function allyEffectEntries(data, game, battle, index) {
     if (effect.nextHpCost) values.push(`次のスキルのHP消費 -${Math.round((1 - effect.nextHpCost.rate) * 100)}%・残り1回`);
     if (effect.lifesteal) values.push(`HP吸収 ${Math.round(effect.lifesteal * 100)}%`);
     if (effect.weaponDamage) values.push(`武器ダメージ +${Math.round(effect.weaponDamage * 100)}%`);
-    if (effect.nextAccuracy) values.push(`次の通常武器技の命中 +${Math.round(effect.nextAccuracy.rate*100)}ポイント`);
+    if (effect.nextAccuracy) values.push(`次の通常武器技の命中 +${Math.round(effect.nextAccuracy.rate*100)}%`);
     if (effect.nextTargetDamage && battle.enemies[effect.nextTargetDamage.target]?.hp>0) values.push(`対象 ${battle.enemies[effect.nextTargetDamage.target].name}・暗闇／恐怖／束縛なら次の通常武器技を強化`);
     if (effect.nextMarkedIgnore && ally.mark?.remaining>0 && battle.enemies[ally.mark.target]?.hp>0) values.push(`標的 ${battle.enemies[ally.mark.target].name}・次の通常武器技が防御を貫く`);
     if (effect.nextJumpDamage) values.push('次の跳躍の着地攻撃を強化');
     if (effect.markedPartyDamage && battle.enemies[effect.markedPartyDamage.target]?.hp>0) values.push(`対象 ${battle.enemies[effect.markedPartyDamage.target].name}への通常攻撃・技能を強化`);
-    if (effect.targetCrit && battle.enemies[effect.targetCrit.target]?.hp>0) values.push(`対象 ${battle.enemies[effect.targetCrit.target].name}・HP${Math.round(effect.targetCrit.threshold*100)}%以下で次の通常武器技の会心 +${Math.round(effect.targetCrit.rate*100)}ポイント`);
+    if (effect.targetCrit && battle.enemies[effect.targetCrit.target]?.hp>0) values.push(`対象 ${battle.enemies[effect.targetCrit.target].name}・HP${Math.round(effect.targetCrit.threshold*100)}%以下で次の通常武器技の会心 +${Math.round(effect.targetCrit.rate*100)}%`);
     if (effect.nextMagicEcho) values.push('次の通常攻撃魔法で主対象に追撃1回');
     if (effect.qigongDamage) values.push(`気功ダメージ +${Math.round(effect.qigongDamage*100)}%`);
     if (effect.cloneEvasion) values.push(`分身の回避補助 +${Math.round(effect.cloneEvasion*100)}ポイント`);
     if (effect.magicDamage) values.push(`${effect.magicDamage.elements.map(id=>data.elements.get(id)?.name??id).join('・')}の通常攻撃魔法 +${Math.round(effect.magicDamage.rate*100)}%`);
     if (effect.momentum) values.push(`次の武器技ダメージ +${Math.round(effect.momentum.rate*100)}%`);
-    if (effect.gunAccuracy) values.push(`次の銃技命中 +${Math.round(effect.gunAccuracy*100)}ポイント`);
-    if (effect.gunCrit) values.push(`次の銃技会心 +${Math.round(effect.gunCrit*100)}ポイント`);
+    if (effect.gunAccuracy) values.push(`次の銃技命中 +${Math.round(effect.gunAccuracy*100)}%`);
+    if (effect.gunCrit) values.push(`次の銃技会心 +${Math.round(effect.gunCrit*100)}%`);
     if (effect.enchantGuard) values.push(`${data.elements.get(effect.enchantGuard.element)?.name??effect.enchantGuard.element}攻撃軽減 ${Math.round(effect.enchantGuard.rate*100)}%`);
     if (effect.switchMp) values.push(`次の付与対応技MP -${Math.round(effect.switchMp.rate*100)}%`);
     if (effect.enchantWeaponDamage) values.push(`付与対応技ダメージ +${Math.round(effect.enchantWeaponDamage*100)}%`);
     if (effect.fieldGuard) values.push(`${data.elements.get(effect.fieldGuard.element)?.name??effect.fieldGuard.element}の被害 -${Math.round(effect.fieldGuard.rate*100)}%`);
     if(effect.industryWeak)values.push(`判明した弱点への攻撃 +${Math.round(effect.industryWeak*100)}%`);
     if(effect.industrySpecies)values.push(`分析対象への攻撃 +${Math.round(effect.industrySpecies.rate*100)}%`);
-    if(effect.industryAccuracy)values.push(`分析対象への命中 +${Math.round(effect.industryAccuracy.rate*100)}pt`);
+    if(effect.industryAccuracy)values.push(`分析対象への命中 +${Math.round(effect.industryAccuracy.rate*100)}%`);
     if(effect.sovereignWeaponDamage)values.push(`武器ダメージ +${Math.round(effect.sovereignWeaponDamage*100)}%`);
     if(effect.sovereignMagicMp)values.push(`魔法MP消費 -${Math.round(effect.sovereignMagicMp*100)}%`);
     if(effect.sovereignHealReceived)values.push(`受ける回復量 +${Math.round(effect.sovereignHealReceived*100)}%`);
@@ -265,7 +265,7 @@ export function allyEffectEntries(data, game, battle, index) {
   if(member.hp>0 && ally.strategistUltimate)ongoing.push(entry(`天下布陣：攻撃${ally.strategistUltimate.damage!=null?'待機中':'使用済み'}・防護${ally.strategistUltimate.guard!=null?'待機中':'使用済み'}${duration(ally.strategistUltimate.remaining)}`));
   if(member.hp>0 && ally.comebackTickets>0)ongoing.push(entry(`再起札 ${ally.comebackTickets}/2`));
   if(member.hp>0 && ally.insurance)ongoing.push(entry(`保険札：失敗倍率 +${ally.insurance.rate.toFixed(2)}${duration(ally.insurance.remaining)}`));
-  if(member.hp>0 && ally.winCrit)ongoing.push(entry(`勝ちの勢い：次の堅実な攻撃 会心 +${Math.round(ally.winCrit.rate*100)}ポイント${duration(ally.winCrit.remaining)}`));
+  if(member.hp>0 && ally.winCrit)ongoing.push(entry(`勝ちの勢い：次の堅実な攻撃 会心 +${Math.round(ally.winCrit.rate*100)}%${duration(ally.winCrit.remaining)}`));
   if(member.hp>0 && (member.job==='merchant'||ally.supply>0))ongoing.push(entry(`補給札 ${ally.supply??0}/3`));
   if(member.hp>0 && ally.dish)ongoing.push(entry(`料理：${{meat:'肉',vegetable:'野菜',soup:'スープ'}[ally.dish.taste]}・${ally.dish.preparing?'仕込み中':'完成'}・残り${ally.dish.portions}取り分${duration(ally.dish.remaining)}`));
   if(member.hp>0 && ally.relic)ongoing.push(entry(`遺物：${ally.relic.mode==='attack'?'攻撃型':'防護型'}・エネルギー${ally.relic.energy}/2${duration(ally.relic.remaining)}`));

@@ -1,3 +1,4 @@
+import { roundDisplay } from '../js/ui-number-format.js';
 import { isFixedEquipmentGear } from '../js/fixed-equipment.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +21,7 @@ const statContext = () => vm.createContext({isFixedEquipmentGear,
   DEX_COMBAT: 'dex', memberCombatGeneration: () => 'dex',
   playerStatKeys: () => ['hp', 'mp', 'str', 'mnd', 'def'],
   activeHealingGeneration: () => true, STAT_LABEL: { str: 'STR', mnd: 'MND', def: 'DEF' },
-  equipmentPercentDisplay: value => Math.round(value * 10) / 10,
+  roundDisplay,
   round: value => Math.round(value * 100) / 100,
 });
 const before = {
@@ -43,7 +44,7 @@ test('おまかせ装備は能力画面と同じ丸め・最大HP・％の差分
   assert.deepEqual(row('normal'), { id: 'normal', label: '攻撃力', from: 33, to: 54, unit: '' });
   assert.deepEqual(row('hp'), { id: 'hp', label: '最大HP', from: 100, to: 124, unit: '' });
   assert.deepEqual(row('def'), { id: 'def', label: 'DEF', from: 15, to: 12, unit: '' });
-  assert.deepEqual(row('crit'), { id: 'crit', label: '会心率', from: 7.5, to: 9.2, unit: '%' });
+  assert.deepEqual(row('crit'), { id: 'crit', label: '会心率', from: 8, to: 9, unit: '%' });
   assert.ok(!rows.some(r => ['mp', 'heal', 'subNormal'].includes(r.id)));
   assert.equal(ctx.equipmentStatChanges({}, before, before).length, 0);
   assert.ok(ctx.equipmentStatChanges({}, before, after).some(r => r.id === 'heal'), '手動比較の精度は維持する');
@@ -97,7 +98,7 @@ test('候補確認・キャンセル・保存失敗・適用結果・スクロ�
     assert.match(dialog.textContent, /おまかせ装備の確認/);
     assert.doesNotMatch(dialog.textContent, /対象★|Lvから推定|直接攻撃補正|被ダメージ補正|★不足|補正悪化|回復魔法の威力には攻撃補正/);
     assert.match(dialog.textContent, /最大HP100124\+24/);
-    assert.match(dialog.textContent, /7\.5%9\.2%\+1\.7%/);
+    assert.match(dialog.textContent, /8%9%\+1%/);
     assert.match(dialog.textContent, /DEF1512-3/);
     assert.ok(all(dialog).some(node => node.textContent === '-3' && node.className === 'loss'));
     assert.ok(all(dialog).some(node => node.textContent === '+24' && node.className === 'gain'));

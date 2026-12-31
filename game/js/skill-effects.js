@@ -1,3 +1,4 @@
+import { displayEffectText } from './ui-number-format.js';
 import { skillSummaries } from './skill-summaries.js?v=skill-fixed-1';
 import { enemyStatusDuration } from './status-balance.js';
 import {design} from './f2.js';
@@ -215,11 +216,11 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
     else description+=` ${channel==='buff'?'強化':'弱体'}：${label}。`;
   }
   const targets = skillCureStatuses(data, skill).map(status => status.name);
-  if (!targets.length) return description;
+  if (!targets.length) return displayEffectText(description);
   const text = description.replace(/一般状態異常|一般異常/g, '状態異常');
   const list = targets.join('・');
-  if (text.includes(list) || (targets.length === 2 && text.includes(targets.join('か')))) return text;
-  return `${text} 治療対象：${list}。`;
+  if (text.includes(list) || (targets.length === 2 && text.includes(targets.join('か')))) return displayEffectText(text);
+  return displayEffectText(`${text} 治療対象：${list}。`);
 }
 
 
@@ -230,9 +231,9 @@ export function skillSummary(data, skill, level = skill.level ?? 1, battle = nul
   const slayer = design(skill)?.slayer;
   if (slayer) {
     const names = slayer.types.map(id => data.monsterTypes.get(id).name).join('・');
-    return text + names + 'に特効。';
+    return displayEffectText(text + names + 'に特効。');
   }
   // 持続を延ばすパッシブは強化で最大MP上昇も得る。
-  if (skill.effect?.mod?.mp && !text.includes('最大MP')) return text + '最大MPも上がる。';
-  return text;
+  if (skill.effect?.mod?.mp && !text.includes('最大MP')) return displayEffectText(text + '最大MPも上がる。');
+  return displayEffectText(text);
 }

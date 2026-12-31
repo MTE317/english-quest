@@ -1,3 +1,4 @@
+import { displayEffectText } from '../ui-number-format.js';
 import { definitionWeight, usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { intrinsicEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
@@ -6,12 +7,13 @@ import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { aptitudeGrade, aptitudeMul, gearFixedEffects } from '../character.js?v=loot-search-1';
 
 export function equipmentEffectLine({ label, amount, note }, { fixed = false, prefix = '', hideLabel = false, original, rating } = {}) {
+  const visibleAmount = amount && displayEffectText(/命中|会心率/.test(label) ? String(amount).replace(/(?:pt|ポイント)$/, '%') : amount);
   const detail = [note, original == null ? '' : `元の数値 ${original}`].filter(Boolean).join(' ／ ');
   return el(fixed ? 'strong' : 'span', { class: 'equipment-effect-line' },
     el('span', { class: 'equipment-effect-label' }, prefix, hideLabel && amount ? null : label, amount ? ' ' : null),
     amount ? el('span', { class: 'equipment-effect-amount', 'data-rarity': rating?.id, title: rating?.label },
-      amount, rating ? el('span', { class: 'equipment-effect-rating' }, `（${rating.label}）`) : null) : null,
-    detail ? el('small', { class: 'equipment-effect-note' }, `（${detail}）`) : null);
+      visibleAmount, rating ? el('span', { class: 'equipment-effect-rating' }, `（${rating.label}）`) : null) : null,
+    detail ? el('small', { class: 'equipment-effect-note' }, `（${displayEffectText(detail)}）`) : null);
 }
 
 export function intrinsicEffectLines(data, def, gear = null, member = null) {
