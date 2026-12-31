@@ -32,6 +32,7 @@ def outputs(root):
             effect['fixed_magic_bonus'] = revision['fixedMagicBonus']
         if effect['id'] == 'pursuit_lock':
             effect['effect'] = revision['lockEffect']
+    master['rules'].pop('direct_damage_additive_cap')
     master['effects'] = kept
     unlock = {}
     for star, targets in patch['unlock'].items():
