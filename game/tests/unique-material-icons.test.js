@@ -6,36 +6,35 @@ import { MAGIC_STONE_RECIPES as recipes } from '../js/magic-stone-recipe-data.js
 import { materialIcon, materialIconKey, spriteIcon } from '../js/ui/item-icons.js';
 import { magicMaterialPresentation } from '../js/ui/magic-material-disclosure.js';
 
-test('固有素材233件は49枠を共有し、等級と光条で60通りを描き分ける', t => {
+test('固有素材233件は等級の点や光条を付けず、モチーフごとに49枠を共有する', t => {
   const png = readFileSync(new URL('../art/items/unique-materials.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 7 * 64);
   assert.equal(png.readUInt32BE(20), 7 * 64);
   const original = globalThis.document;
   t.after(() => { globalThis.document = original; });
   globalThis.document = {createElement: () => ({setAttribute(k, v) { this[k] = v; }})};
-  const positions = new Map(), appearances = new Map();
+  const positions = new Map(), materialIds = new Set();
   for (const row of materials) {
-    const {id, name, tier, minStar} = row;
+    const {id, name} = row;
     const motif = name.split('の').at(-1);
     const icon = materialIcon(row);
     assert.equal(materialIconKey(null, id), id);
     assert.equal(spriteIcon(materialIconKey(id)).style, icon.style);
     assert.match(icon.style, /unique-materials\.png/);
-    assert.equal(icon['data-material-tier'], tier);
-    const shine = minStar >= 11 && ['魔晶', '秘晶'].includes(motif);
-    assert.equal('data-material-shine' in icon, shine, id);
+    assert.equal(icon['data-item-icon'], id);
+    assert.equal('data-material-tier' in icon, false, id);
+    assert.equal('data-material-shine' in icon, false, id);
     if (positions.has(motif)) assert.equal(positions.get(motif), icon.style, id);
     positions.set(motif, icon.style);
-    appearances.set(id, [icon.style, tier, shine].join('|'));
+    materialIds.add(id);
   }
-  assert.equal(appearances.size, 233);
+  assert.equal(materialIds.size, 233);
   assert.equal(positions.size, 49);
   assert.equal(new Set(positions.values()).size, 49);
-  assert.equal(new Set(appearances.values()).size, 60);
   for (const {itemId, options} of recipes) {
     const ids = new Set(options.flat().map(m => m.id).filter(id => id.startsWith('ms_unique_')));
-    for (const id of ids) assert.ok(appearances.has(id), id);
-    // 同じ素材モチーフ・等級のアイコンは共有可。素材IDと名称で区別する。
+    for (const id of ids) assert.ok(materialIds.has(id), id);
+    // 同じ素材モチーフのアイコンは共有可。素材IDと名称で区別する。
     assert.equal(new Set(materials.filter(m=>ids.has(m.id)).map(m=>m.name)).size, ids.size, itemId);
   }
   assert.equal(materialIconKey('ms_unique_low_unknown'), 'material');

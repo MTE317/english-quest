@@ -122,33 +122,27 @@ const uniqueSprites = [
   '古巨骨', '焔章', '氷章', '雷章', '氷刻紋', '不滅紋', '封印片',
   '武王槌', '武王刃', '戦将刃', '墓刃片', '骸盾片', '猛菌冠', '光冠',
 ];
-const uniqueIcons = new Map();
-for (const {id, name, tier, minStar} of MAGIC_STONE_UNIQUE_MATERIALS) {
+const uniqueSpriteIndices = new Map();
+for (const {id, name} of MAGIC_STONE_UNIQUE_MATERIALS) {
   const motif = name.slice(name.lastIndexOf('の') + 1);
   const index = uniqueSprites.indexOf(motif);
-  if (index < 0) continue;
-  // 代替レシピで上級結晶が重なるため、入手先の最低★が11以上なら光条を追加する。
-  const shine = tier === 'high' && minStar >= 11 && (motif === '秘晶' || motif === '魔晶');
-  uniqueIcons.set(id, {index, tier, shine});
+  if (index >= 0) uniqueSpriteIndices.set(id, index);
 }
 
 function spriteSheet(key) {
-  if (uniqueIcons.has(key)) return [uniqueAtlas, uniqueSprites, 7, 7];
+  if (uniqueSpriteIndices.has(key)) return [uniqueAtlas, uniqueSprites, 7, 7];
   if (coreSprites.includes(key)) return [coreAtlas, coreSprites, 3, 1];
   if (MATERIAL_SPRITES.includes(key)) return [materialAtlas, MATERIAL_SPRITES, MATERIAL_ATLAS_COLUMNS, MATERIAL_ATLAS_ROWS];
   return [atlas, ITEM_SPRITES, 8, 6];
 }
 
 export function spriteIcon(key, className = 'equipment-icon') {
-  const unique = uniqueIcons.get(key);
   const [sheet, keys, columns, rows] = spriteSheet(key);
-  const index = unique?.index ?? keys.indexOf(key);
+  const index = uniqueSpriteIndices.get(key) ?? keys.indexOf(key);
   if (index < 0) return null;
   return el('span', {
     class: className + ' item-pixel-icon',
     'data-item-icon': key,
-    'data-material-tier': unique?.tier,
-    'data-material-shine': unique?.shine,
     'aria-hidden': 'true',
     style: 'display:inline-block;width:32px;height:32px;min-width:32px;flex:0 0 32px;vertical-align:middle;image-rendering:pixelated;background-image:url("' + sheet.href + '");background-repeat:no-repeat;background-size:' + (columns*32) + 'px ' + (rows*32) + 'px;background-position:' +
       (-32 * (index % columns)) + 'px ' + (-32 * Math.floor(index / columns)) + 'px;',
@@ -178,7 +172,7 @@ export function materialIconKey(material, fallbackId = '') {
     const candidate='imprint_stone_'+family.replace(/^elem_/,'element_').replace(/^phys_/,'element_');
     return MATERIAL_SPRITES.includes(candidate)?candidate:'imprint-stone';
   }
-  if (id.startsWith('ms_unique_')) return uniqueIcons.has(id) ? id : 'material';
+  if (id.startsWith('ms_unique_')) return uniqueSpriteIndices.has(id) ? id : 'material';
   if (id.startsWith('equipment_stone_')) return 'equipment-magic-stone';
   if (id.startsWith('imprint_stone_')) return 'imprint-stone';
   if (id.startsWith('adventure_jewel_')) return 'adventure-jewel';

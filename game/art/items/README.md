@@ -16,4 +16,4 @@ The transparent 320×288 RGBA atlas packs 89 native 32×32 cells (10 columns × 
 
 ## Enemy-specific crafting materials
 
-`unique-materials.png` packs the 49 approved B designs in a 7 × 7 transparent atlas with 64 px cells. The row-major list in `item-icons.js` matches the final noun after の in the material master. The 186 IDs share artwork across enemies. The common stylesheet adds one to three dots for grade and a white glint on high-grade 秘晶 and 魔晶 with a minimum source rank of ★11 or higher. These overlays yield 60 visual variants. Recipe views use `magicMaterialPresentation` so undisclosed ingredients keep the generic icon without marks.
+`unique-materials.png` packs the 49 approved B designs in a 7 × 7 transparent atlas with 64 px cells. The row-major list in `item-icons.js` matches the final noun after の in the material master. Materials with the same motif share the unmodified artwork regardless of grade or source rank. Recipe views use `magicMaterialPresentation` to show a generic icon until the material is known.

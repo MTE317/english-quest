@@ -215,30 +215,3 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
 .affinity-rate { font-size:.92em; font-variant-numeric:tabular-nums; }
 .affinity-names { display:flex; flex-wrap:wrap; gap:2px .75em; overflow-wrap:anywhere; }
 .affinity-row[data-affinity="normal"] { color:var(--muted); }
-
-/* 敵固有素材。右下に下級・中級・上級の順に1～3点を重ねる。 */
-.item-pixel-icon[data-material-tier] { position:relative; }
-.item-pixel-icon[data-material-tier]::after {
-  content:"";
-  position:absolute;
-  bottom:0;
-  right:0;
-  width:5px;
-  height:5px;
-  border:1px solid #081322;
-  box-sizing:content-box;
-  border-radius:5px;
-  background:#081322 radial-gradient(circle, #ffda8a 1.6px, transparent 1.9px) left center / 5px 5px repeat-x;
-}
-.item-pixel-icon[data-material-tier="mid"]::after { width:10px; }
-.item-pixel-icon[data-material-tier="high"]::after { width:15px; }
-.item-pixel-icon[data-material-shine]::before {
-  content:"";
-  position:absolute;
-  left:49%;
-  top:21%;
-  width:30%;
-  height:34%;
-  background:white;
-  clip-path:polygon(50% 0,60% 37%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 37%);
-}
