@@ -299,7 +299,14 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
       && !game.unlockedJobs.includes(job.id)) game.unlockedJobs.push(job.id);
     game.templeUnlockVersion = 1;
   }
-  migrateRankFacilities(data, game);
+  if (data.fixedEquipmentPublicRelease) {
+    // Public fixed-equipment saves no longer use facility-rank migrations.
+    // Do not create a retired alchemy facility or a migration marker anew.
+    game.facilities ??= {};
+    for (const id of ['alchemy', 'weapon_workshop', 'armor_workshop', 'accessory_workshop',
+      'equipment_shop', 'warehouse', 'inn']) delete game.facilities[id];
+    delete game.rankFacilityVersion;
+  } else migrateRankFacilities(data, game);
   if (data.ranks?.length) {
     game.rank = game.rank ?? data.ranks[0].id;
     game.rankPoints = game.rankPoints ?? 0;
@@ -308,7 +315,11 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (data.backpackTiers?.length) game.backpackTier ??= data.backpackTiers[0].tier;
   else delete game.backpackTier;
   game.facilities = game.facilities ?? {};
-  for (const f of data.facilities ?? []) game.facilities[f.id] = game.facilities[f.id] ?? 1;
+  for (const f of data.facilities ?? []) {
+    // The historical facilities master is also used by comparison fixtures.
+    if (data.fixedEquipmentPublicRelease && f.id === 'alchemy') continue;
+    game.facilities[f.id] = game.facilities[f.id] ?? 1;
+  }
   game.cleared = game.cleared ?? {};
   game.notices ??= [];
   if (data.ranks?.length) {
