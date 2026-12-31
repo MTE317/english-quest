@@ -17,8 +17,8 @@ export function fixedVictoryRole(defeatedRoles) {
   }
   return rank<0?null:roles[rank];
 }
-export const DROP_REVISION = 7;
-export const hasIndividualDropRevision = revision => revision === 6 || revision === DROP_REVISION;
+export const DROP_REVISION = 8;
+export const hasIndividualDropRevision = revision => revision === 6 || revision === 7 || revision === DROP_REVISION;
 export const hasGroupDropRevision = revision => revision === 4 || revision === 5 || hasIndividualDropRevision(revision);
 
 export function fixedSiteForNode(star,siteId) {
