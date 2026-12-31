@@ -1,3 +1,5 @@
+import { fixedEnemySkillHitPoints, conditionalEnemySkillHitPoints } from './enemy-skill-accuracy.js';
+
 export function encounterMonsters(game, enemies) {
   enemies = enemies.filter(enemy=>!enemy.redesignDerived);
   const catalog = (game.catalog ??= {});
@@ -115,12 +117,31 @@ export function learnMonsterAction(game, enemy, skill) {
   };
   const actions=enemy.redesignDerived?(enemy.redesignObservedActions??=[]):((game.catalog.observedActions??={})[enemy.monsterId]??=[]);
   const key = JSON.stringify(action);
-  if (!actions.some(known => JSON.stringify(known) === key)) actions.push(action);
+  // Conditional accuracy is only disclosed when a boosted execution was observed.
+  // Store it on the same observed action rather than adding duplicate rows.
+  const existing = actions.find(known => {
+    if (!known || typeof known !== 'object') return false;
+    const { observedConditionalHitPoints, ...plain } = known;
+    return JSON.stringify(plain) === key;
+  });
+  const conditional = conditionalEnemySkillHitPoints(skill);
+  if (existing) {
+    if (conditional) existing.observedConditionalHitPoints = conditional;
+  } else {
+    if (conditional) action.observedConditionalHitPoints = conditional;
+    actions.push(action);
+  }
 }
 
 /** 討伐数・技マスターではなく、実際の観測記録を参照する。 */
 export function observedMonsterActions(game, monster) {
-  return (monster.redesignDerived?monster.redesignObservedActions:game.catalog?.observedActions?.[monster.monsterId??monster.id])??[];
+  const actions = (monster.redesignDerived?monster.redesignObservedActions:game.catalog?.observedActions?.[monster.monsterId??monster.id])??[];
+  // Fixed points come from the current skill master, including for actions
+  // observed in older saves. No unobserved action is added to the catalog.
+  return actions.map(action => {
+    const accuracyPoints = fixedEnemySkillHitPoints(monster, action);
+    return accuracyPoints ? {...action, accuracyPoints} : action;
+  });
 }
 
 // 効果が実際に発動した時だけ記録する。未発動の能力一覧や発動条件は保存しない。

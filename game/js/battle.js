@@ -17,6 +17,7 @@ import {initEnemyPassives,passiveStat,passiveBeforeRound,passiveBeforeEnemyActio
   passiveCoverTarget,passiveCoverFactor,passiveEnemyPriority,passiveAfterEnemySkill,passiveEnemyEvaded,passiveExtraSlot,passiveEnemySkillAllowed,passiveForcedChoice,passiveEnemyActionBlocked,passiveEnemySkillVariant,passiveEnemyTarget,passiveEndRound,passiveActionCount,passiveSlotSkill} from './enemy-redesign-passives.js?v=enemy-redesign-runtime-3';
 import {applyEnemyProfile} from './enemy-profile-v1.js';
 import { enemyAccuracy } from './enemy-accuracy-v6.js';
+import { enemySkillHitBonus, enemyAttackMissRates } from './enemy-skill-accuracy.js';
 import { effectiveEvasion, sweepMultiplier, weaponAccuracy } from './weapon-combat-v6.js';
 import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, convertMagicStoneParts,
   stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempts, takeMatchingProcRate, combineStoneStatusRate, DOT_IDS } from './magic-stone-combat.js';
@@ -5591,7 +5592,8 @@ function endEnemyRedesignAction(data,game,b) {
       if(!source||!target||target.hp<=0||source.hp<=0&&!options.death)return;
       const stats=battleStats(data,game,b,actor);
       if(!magic&&source.statuses?.blind&&chance(b,statusValueFor(data,'blind','enemy')))return;
-      if(chance(b,effectiveEvasion(stats.evasion,magic?0:source.physicalHit??0,f(data,'evasion_cap'))))return;
+      // 反撃は固有の技を使わないため、命中補正なし。
+      if(chance(b,effectiveEvasion(stats.evasion,0,f(data,'evasion_cap'))))return;
       const el=options.element??(magic?'none':source.attackElement??'none');
       const armorStar=slot=>target.equip?.[slot]?gearDef(data,target.equip[slot])?.star:1;
       const armorFactor=source.gearGapStar?armorStarFactor(source.gearGapStar,armorStar('body'),armorStar('head'),armorStar('arm')):1;
@@ -6061,8 +6063,19 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     if (shadow.substitute) {log(b,`${target.name}は影替わりで攻撃を防いだ`);continue;}
     if (!sureHit && !magic && enemy.statuses.blind && chance(b, statusValueFor(data,'blind','enemy'))) { log(b, `${enemy.name}の攻撃ははずれた`); if(redesigned)recordIndividualExtraEnemyHit(b,e,skill,t,{landed:false,evaded:false});continue; }
     for(const [k,v] of Object.entries(ta.masterEffects))if(v.f2==='V2-assassin-A07')delete ta.masterEffects[k];
-    if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, effectiveEvasion(ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e),
-        magic ? 0 : (enemy.physicalHit??0)+(skill?.physicalHitBonus??0), f(data, 'evasion_cap')))) {
+    const canEvade = !sureHit && !has(ta, 'noevade_noflee', data);
+    const hitBonus = sureHit ? 0 : enemySkillHitBonus(enemy, skill, magic);
+    const missRates = enemyAttackMissRates(canEvade
+      ? ts.evasion + (ta.decoy?.hp>0?ruleNumber(data,target,'f2Decoy'):0) + targetedEvasion(b, t, e) + shadow.evasion + tacticsEvasion(b,t,e)
+      : 0, hitBonus, f(data, 'evasion_cap'));
+    // 拘束等で回避できなくても、大振りの技固有の空振りは起こりうる。必中は従来どおり両方を無視。
+    const avoidRoll = !sureHit && (canEvade || missRates.miss > 0) ? rand(b) : 1;
+    if (avoidRoll < missRates.miss) {
+      log(b, `${enemy.name}の攻撃ははずれた`);
+      if(redesigned){recordRedesignEnemyHit(b,e,skill,t,{landed:false,damage:0});recordIndividualExtraEnemyHit(b,e,skill,t,{landed:false,damage:0,evaded:false});}
+      continue;
+    }
+    if (avoidRoll < missRates.total) {
       log(b, `${target.name}はひらりとかわした`);
       if(redesigned){recordRedesignEnemyHit(b,e,skill,t,{landed:false,damage:0});recordIndividualExtraEnemyHit(b,e,skill,t,{landed:false,damage:0,evaded:true});}
       recordEvasion(b, t);

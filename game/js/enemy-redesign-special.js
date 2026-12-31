@@ -171,7 +171,7 @@ function spawn(b,parent,preset,{hp,mp=0,originals=[],derived='summon',own=false}
    monsterId:p.monsterId,name:preset.name,icon:preset.icon??p.icon, lv:p.lv,star:p.star,
    boss:false,bounty:false,hp,maxHp:hp,mp,maxMp:mp,str:p.str,mag:p.mag,def:p.def,res:p.res,spd:p.spd,
    statuses:{},buffs:{},debuffs:{},statusHits:{},statusAffinity:clone(p.statusAffinity??{}),types:clone(p.types??[]),
-   ...weak(...(preset.weakness?[preset.weakness]:[])), evasion:0,physicalHit:0,
+   ...weak(...(preset.weakness?[preset.weakness]:[])), evasion:0,
    ...(preset.profile?{skillProfile:clone(preset.profile)}:{}),actionCount:preset.actionCount??1,
    redesignDerived:derived,redesignNoReward:true,redesignSpecialOriginals:originals,
    redesignSpecialBornRound:b.round,redesignAppearance:{name:preset.name,kind:derived},

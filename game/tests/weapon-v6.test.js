@@ -42,7 +42,7 @@ test('V6 has 16 kinds, 101 final series and the approved irregular release sched
 test('enemy placement, grassland and accuracy limits include negative modifiers after the evasion cap',()=>{
   const dragonfly=makeEnemy(data,'wisp_dragonfly',{dungeonId:'map2_sluice_ruins'});
   assert.equal(dragonfly.evasion,.04);
-  assert.equal(dragonfly.physicalHit,-.01);
+  assert.equal(dragonfly.physicalHit,undefined); // enemy-specific accuracy was retired by plan B
   assert.equal(enemyAccuracy('map1_bounty_oberon',1,'map1_grassland').evasion,0);
   assert.equal(enemyAccuracy('map1_bounty_oberon',1,null).evasion,.03);
   assert.equal(effectiveEvasion(.75,.12,.6),.48);
