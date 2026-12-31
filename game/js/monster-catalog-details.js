@@ -1,3 +1,4 @@
+import { enemyHitPointsLabel } from './enemy-skill-accuracy.js';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-3';
 import { knownMonsterAffinities } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
@@ -75,7 +76,11 @@ export function catalogAction(data, skill) {
   const statuses=[...new Set([...(skill.ailments??[]).map(a=>a.id),skill.status].filter(Boolean))]
     .map(id=>data.statusEffects?.get(id)?.name??id);
   const statName={str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'}[skill.stat];
-  const effect=statName && ['buff','debuff'].includes(skill.kind) ? statName+(skill.kind==='buff'?'上昇':'低下') : '';
+  const statEffect=statName && ['buff','debuff'].includes(skill.kind) ? statName+(skill.kind==='buff'?'上昇':'低下') : '';
+  const accuracy=enemyHitPointsLabel(skill.accuracyPoints);
+  const conditional=enemyHitPointsLabel(skill.observedConditionalHitPoints);
+  const effect=[statEffect,attack&&!skill.magic&&accuracy?'命中補正'+accuracy:'',
+    attack&&!skill.magic&&conditional?'条件付き命中補正'+conditional:''].filter(Boolean).join('・');
   return {name:skill.name, basic:!!skill.basic, type:attack?(skill.legacyMagicRate>0?(skill.legacyMagicRate>=1?'魔法':'物理・魔法'):skill.magic?'魔法':'物理'):'',
     kind:kinds[skill.kind]??'特殊行動',target,element,statuses,effect};
 }
