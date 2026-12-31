@@ -221,7 +221,7 @@ async function main(paths) {
   print({type:'manifest',...baseline,mode:'earned-only',sources:sources.map(c=>c.source),accuracies,trials,retries,
     caveat:'independent checkpoint replays, not a full campaign; answer correctness seeded within actually earned review pool; no checkpoint writes'});
   for(const target of JOB_ARENA_TIERS){
-    const c=sources.find(c=>(c.row.game.cleared?.[target.gateSiteId]??0)>0||(c.row.game.jobArenaClears?.[target.id]??0)>0);
+    const c=sources.find(c=>arenaGateStatus(c.row.game,target.id)?.bossDefeated||arenaGateStatus(c.row.game,target.id)?.cleared);
     if(!c){print({type:'unavailable',kind:'job',tier:target.id,reason:'no source checkpoint earned required site clear'});continue;}
     for(const accuracy of accuracies)for(let trial=0;trial<trials;trial++){
       const f=openArenaFixture(data,lex,c);

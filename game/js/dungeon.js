@@ -7,7 +7,7 @@ import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMateria
 import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
 import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
-import { queueArenaUnlockNotice } from './arena-jobs.js?v=champion-combat-2';
+import { queueArenaUnlockNotice } from './arena-jobs.js?v=inheritance-gates-2';
 import { addRareEncounter, rareSpeciesEnabled } from './rare-species.js';
 import { dropRefreshRole } from './drop-refresh.js?v=enemy-redesign-runtime-3';
 import {activeEnemyConceptRevision} from './enemy-concepts.js';
