@@ -49,11 +49,11 @@ const grassland = 'map1_grassland';
       await restore(game);
       await page.goto(guild);
       const area = page.getByRole('region', { name: 'ダンジョン情報' });
-      const dungeon = area.getByLabel('ダンジョン情報のダンジョン');
+      const dungeon = area.getByRole('group', { name: 'ダンジョン情報のダンジョン' });
       const list = area.getByRole('list', { name: '生息モンスター一覧' });
       const buy = area.getByRole('button', { name: 'ダンジョン情報を購入する（150 G）', exact: true });
       await buy.waitFor();
-      assert.deepEqual(await dungeon.locator('option').allTextContents(), ['川沿いの草原']);
+      assert.deepEqual(await dungeon.getByRole('button').allTextContents(), ['川沿いの草原未購入']);
       assert.equal(await area.locator('.habitat-summary').count(), 0);
       await buy.tap();
       await area.getByText('全3階', { exact: true }).waitFor();
@@ -86,7 +86,7 @@ const grassland = 'map1_grassland';
       const detail = area.getByRole('region', { name: 'モンスター図鑑の詳細' });
       assert.match(await detail.innerText(), /未解放/);
       assert.match(await list.innerText(), /冬・対象季節(?!外)/);
-      await dungeon.selectOption('map1_well');
+      await dungeon.locator('[data-dungeon-id=map1_well]').tap();
       await area.getByText('討伐レシピ 4/9', { exact: true }).waitFor();
       await slime.waitFor();
       assert.doesNotMatch(await list.innerText(), /ボス|賞金首|階層/);
@@ -133,3 +133,4 @@ const grassland = 'map1_grassland';
     await browser.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+

@@ -6,7 +6,7 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
 import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
-import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js';
+import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js?v=enemy-redesign-runtime-3';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
