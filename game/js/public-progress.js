@@ -1,9 +1,9 @@
 // 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
-import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js';
-import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
+import { validateFocus } from './fixed-equipment-drops.js?v=loot-search-1';
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
-import { computeStats, offhandWeapon } from './character.js?v=enemy-redesign-runtime-3';
+import { computeStats, offhandWeapon } from './character.js?v=loot-search-1';
 import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1-skill-fixed-1';
 import { assertMagicStoneRecipeProgress } from './magic-stone-unlocks.js';

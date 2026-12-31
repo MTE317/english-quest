@@ -1,7 +1,7 @@
-import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { gearRarity } from './equipment-scaling.js?v=rarity-release-1';
-import { sellPrice } from './town.js?v=enemy-redesign-runtime-3';
+import { sellPrice } from './town.js?v=loot-search-1';
 
 /** 所持品のみ。★・レアリティの両方が一致し、装備中と保護対象を除く。 */
 export function bulkSellTargets(data, game, { stars = [], rarities = [], qualities = [], includeEnhanced = false } = {}) {

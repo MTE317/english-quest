@@ -1,8 +1,8 @@
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillRestRecovery } from './skill-rulebook.js?v=mnd-healing-1';
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
-import { passiveRules, grantMasterEffect } from './job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
-import { maxHp, maxMp } from './character.js?v=enemy-redesign-runtime-3';
+import { passiveRules, grantMasterEffect } from './job-combat.js?v=loot-search-1';
+import { maxHp, maxMp } from './character.js?v=loot-search-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary?.level??0;
 const value=(list,level)=>list[Math.min(level-1,list.length-1)];

@@ -2,15 +2,15 @@ import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=unique-trophies-1';
-import { loadGameData } from '../gamedata.js?v=inheritance-gates-2';
+import { loadGameData } from '../gamedata.js?v=loot-search-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';
-import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-3';
+import { GameSession } from '../save.js?v=loot-search-1';
+import { normalizeSessionGame } from '../game-state.js?v=loot-search-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=perf-step8-1';
+  studyBuckets, bucketStart, studyRewardLabel, studyMaterialKinds, studyMaterialRange, studyGradeWeights } from '../study-journal.js?v=loot-search-1';
 
 const view = document.getElementById('view');
 const session = new GameSession({storage:safeStorage()});

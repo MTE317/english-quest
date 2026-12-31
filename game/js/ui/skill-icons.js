@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { gearDef, gearEffects } from '../character.js?v=enemy-redesign-runtime-3';
+import { gearDef, gearEffects } from '../character.js?v=loot-search-1';
 
 export const PHYSICAL_SKILL_ELEMENTS = Object.freeze(['slash', 'blunt', 'pierce']);
 export const MAGIC_SKILL_ELEMENTS = Object.freeze(['fire', 'ice', 'wind', 'earth', 'thunder', 'water', 'light', 'dark', 'none']);

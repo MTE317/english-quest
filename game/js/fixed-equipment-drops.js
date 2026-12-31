@@ -1,3 +1,4 @@
+import { LOOT_SEARCH_RATE } from './loot-search.js?v=loot-search-1';
 import { WEAPON_GROUPS } from './fixed-equipment-groups.js';
 import { siteDropGroups } from './fixed-drop-sites.js';
 import { matchesDropFocus as matches } from './fixed-equipment-focus.js';
@@ -166,9 +167,9 @@ export function fixedQualityDistribution(star,role,boost=false,previous=false) {
  * quantity/quality are already-paid snapshot options, not purchase APIs.
  * The function returns immutable-value descriptors; mint exactly once at settlement. */
 export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
-  const {star,role,quantity=false,quality=false} = options;
+  const {star,role,quantity=false,quality=false,lootSearch=false} = options;
   requireCatalog(catalog);validateEquipmentStar(star);requireRole(role);
-  if(typeof quantity!=='boolean'||typeof quality!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
+  if(typeof quantity!=='boolean'||typeof quality!=='boolean'||typeof lootSearch!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
   const opts=dropOptions(catalog,star,options);
   const {previous,legacy}=opts;
   const same=normalizeRows(catalog,star,opts);
@@ -188,7 +189,7 @@ export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
   if(independent){
     const trials=options.trialRevision===5?REVISION_5_DROP_TRIALS:options.trialRevision===6?REVISION_6_DROP_TRIALS:options.trialRevision===7?REVISION_7_DROP_TRIALS:FIXED_DROP_TRIALS;
     const [attempts,chance]=trials[role];
-    for(let i=0;i<attempts;i++) if(uniform(rng)<chance) award();
+    for(let i=0;i<attempts;i++) if(uniform(rng)<(lootSearch?LOOT_SEARCH_RATE:chance)) award();
   } else {
     const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];
     const count=previous

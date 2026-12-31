@@ -1,11 +1,11 @@
 import { materialIcon, spriteIcon } from './item-icons.js?v=unique-trophies-1';
-import { catalystSources } from '../fixed-equipment-economy.js';
-import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js';
+import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
+import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { materialASite, jewelId } from '../material-economy-a.js';
+import { materialASite, jewelId } from '../material-economy-a.js?v=loot-search-1';
 import { siteDropLabel } from '../fixed-drop-sites.js';
-import { fixedDropDistribution } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
-import { guildHabitatOffers } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
+import { fixedDropDistribution } from '../fixed-equipment-drops.js?v=loot-search-1';
+import { guildHabitatOffers } from '../guild-habitat.js?v=loot-search-1';
 const label={weapon:'武器',armor:'防具',gear:'装具',shield:'盾',cloak:'マント',accessory:'アクセサリー'};
 const sprites={weapon:'sword',armor:'medium-body',gear:'accessory',shield:'shield',cloak:'cloak',accessory:'accessory'};
 const percent=rate=>Number((rate*100).toFixed(1))+'%';

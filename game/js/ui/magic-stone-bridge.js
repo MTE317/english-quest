@@ -1,7 +1,7 @@
 // 工房とパーティー画面の見積もり・確定には同じ町取引の判定を使う。
 import { magicStoneCatalog, magicStoneCapacity, nextMagicStoneCapacityLevel } from '../magic-stone-catalog.js';
 import { assertMagicStoneState, readMagicStoneState } from '../magic-stone-state.js';
-import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
+import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
 import { planMagicStoneCommand } from '../magic-stone-transactions.js';
 
 const fieldsByType = Object.freeze({

@@ -1,10 +1,10 @@
-import { materialCleanupActive } from "./material-cleanup.js";
-import { worldEconomyActive } from './world-economy.js';
-import { manaPlan } from './mana.js?v=step9-debug-cleanup-1';
+import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
+import { worldEconomyActive } from './world-economy.js?v=loot-search-1';
+import { manaPlan } from './mana.js?v=loot-search-1';
 import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
 import { JOB_ARENA_TIERS, arenaJobsActive } from './arena-jobs.js?v=inheritance-gates-2';
 import { hasVisitedJob } from './ap.js?v=step9-save-1';
-import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { manaMaterialId, DROP_REFRESH_MAX_STAR } from './drop-refresh-materials.js?v=loot-search-1';
 import { essenceGrade, essenceGradeId, essenceGradeNames } from './essence-grades.js?v=essence-refresh-1';
 
 // 消費数と等級は解放した階級で固定。職ごとにどちらか一方を選べる。

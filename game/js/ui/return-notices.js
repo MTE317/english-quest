@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { JOB_ARENA_NAME, pendingArenaUnlockTiers } from '../arena-jobs.js?v=inheritance-gates-2';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=gear12-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=loot-search-1';
 import { pendingMagicStoneRecipeNotice } from '../magic-stone-unlocks.js';
 
 export function showReturnNotices(view, data, session) {

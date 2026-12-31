@@ -1,6 +1,6 @@
 import { siteDropGroups } from './fixed-drop-sites.js';
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
+import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=loot-search-1';
 import { matchesDropFocus } from './fixed-equipment-focus.js';
 import { dungeonProfileV4 } from './affix-design-v4.js';
 
@@ -77,12 +77,12 @@ export function rollFixedRareEquipment(catalog,star,rng,oldPool=false,legacy=old
   };
   return Array.from({length:3},()=>({id:pick(models,r=>r.probability).id,quality:pick([0,1,2,3],q=>weights[q])}));
 }
-export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,defeatedRoles,rng,{rareEquipment=false}={}) {
+export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,defeatedRoles,rng,{rareEquipment=false,lootSearch=false}={}) {
   const roles=Array.isArray(defeatedRoles)?defeatedRoles:defeatedRoles===null?[]:[defeatedRoles];
   const highest=fixedVictoryRole(roles);
   const options=fixedDropOptionsForRun(run,siteId,star,highest);
   const targets=hasIndividualDropRevision(run.fixedEquipmentDropSite.revision)?roles:highest===null?[]:[highest];
-  return [...targets.flatMap(role=>rollFixedEquipmentDrops(catalog,{...options,role},rng)),
+  return [...targets.flatMap(role=>rollFixedEquipmentDrops(catalog,{...options,role,lootSearch:lootSearch&&hasIndividualDropRevision(run.fixedEquipmentDropSite.revision)},rng)),
     ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool,options.legacy):[])];
 }
 export function assertFixedParty(data,game,run=null) {

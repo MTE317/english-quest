@@ -1,17 +1,17 @@
-import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 // 旧装備世代の検証用。固定装備の処分は道具屋の売却に統一。
-import { materialAActive } from './material-economy-a.js';
+import { materialAActive } from './material-economy-a.js?v=loot-search-1';
 import { stoneV3Active, stoneSalvageRolls, pickStone } from './adventure-stones-v3.js';
-import { enhancementMana } from './mana.js?v=step9-debug-cleanup-1';
+import { enhancementMana } from './mana.js?v=loot-search-1';
 import { samePayment } from './material-payment.js?v=step9-debug-cleanup-1';
 import { definitionForInstance } from './individual-equipment.js?v=gear12-1';
 import { QUALITY_CRYSTALS } from './rarity-items.js?v=affix-transfer-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { isAffixV4Gear, affixV4Active } from './affix-design-v4.js';
-import { starLuckCrystalId } from './adventure-effects-v4.js?v=enemy-redesign-runtime-3';
-import { STAR_LUCK_DISMANTLE_CHANCE } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-3';
-import { equipmentPerformance } from './character.js?v=enemy-redesign-runtime-3';
+import { starLuckCrystalId } from './adventure-effects-v4.js?v=loot-search-1';
+import { STAR_LUCK_DISMANTLE_CHANCE } from './adventure-rewards-v4.js?v=loot-search-1';
+import { equipmentPerformance } from './character.js?v=loot-search-1';
 import { workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';

@@ -1,4 +1,4 @@
-import { materialCleanupActive, CLEANUP_GOLD_BY_STAR } from './material-cleanup.js';
+import { materialCleanupActive, CLEANUP_GOLD_BY_STAR } from './material-cleanup.js?v=loot-search-1';
 // Published economic contract: no route-template income multipliers or old ranks.
 import { currentEncounterRole } from './enemy-placement-role.js';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';

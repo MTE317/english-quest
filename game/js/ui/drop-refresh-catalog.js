@@ -1,17 +1,17 @@
-import { materialAActive, materialASite, jewelId } from '../material-economy-a.js';
+import { materialAActive, materialASite, jewelId } from '../material-economy-a.js?v=loot-search-1';
 import { stoneV3Active, siteStoneProfile, enemyStoneProfile, STONE_V3, equipStone, imprintStone } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';
 import { DUNGEON_LOOT_CATEGORIES, dungeonLootProfile, dungeonLootCategoryWeight, dungeonThemeLabel } from '../dungeon-loot-profile.js';
-import { dropMintDefinition } from '../drop-refresh-lineup.js?v=gear12-1';
+import { dropMintDefinition } from '../drop-refresh-lineup.js?v=loot-search-1';
 import { namedDropRate } from '../drop-refresh-named.js?v=gear12-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ultimate-rarity-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { spriteIcon, materialIconKey } from './item-icons.js?v=unique-trophies-1';
 import { statusIconId } from './effect-icons.js?v=step9-debug-cleanup-1';
-import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=enemy-redesign-runtime-3';
-import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=step9-debug-cleanup-1';
+import { bossRushCommon, dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=loot-search-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=loot-search-1';
 
 const CATEGORY_LABELS = DUNGEON_LOOT_CATEGORIES;
 const fmtRate = value => (Math.round(value * 1000) / 10) + '%';
