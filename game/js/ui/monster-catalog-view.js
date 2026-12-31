@@ -1,12 +1,8 @@
 import { monsterNameParts } from './monster-type-icons.js';
-import { hasGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
-import { catalystSources, CATALYST_CHANCE, FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js';
-import { currentMonsterRole } from '../enemy-placement-role.js';
+import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js';
 import { magicUniqueSource } from '../magic-stone-economy.js';
 import { rareMaterialImprints } from '../material-economy-a.js';
-import { FIXED_DROP_TRIALS } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedSiteLootView } from './fixed-loot-view.js?v=fixed-site-loot-ui-2';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { makeRare } from '../rare-species.js';
@@ -16,14 +12,14 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-3';
-import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-redesign-runtime-3';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=monster-disclosure-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp, makeEnemy } from '../battle.js?v=enemy-redesign-runtime-3';
 import { affinityView } from './enemy-affinity-view.js?v=enemy-redesign-runtime-3';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
-import { observedMonsterActions, observedMonsterPassives } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
+import { observedMonsterPassives } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 
@@ -83,6 +79,19 @@ function actionRows(data,skills) {
   })):note('？？？（技を確認すると解放）');
 }
 
+function actionSection(data,game,monster,profiles=[]) {
+  const count=game.catalog?.defeats?.[monster.id]??0;
+  const threshold=MONSTER_UNLOCK_THRESHOLDS.drops;
+  return section('攻撃・使用する技',actionRows(data,catalogMonsterActions(data,game,monster,profiles)),
+    count<threshold?note('未確認の技は討伐'+threshold+'体で解放（'+count+'/'+threshold+'）'):null);
+}
+
+function uniqueDropSection(game,monster,known,locked) {
+  const unique=known.drops&&!monster.arenaOnly?magicUniqueSource(monster.id):null;
+  return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):
+    dropRows(unique?[{id:unique.id,name:unique.name,chance:unique.chance}]:[]));
+}
+
 function rareDetail(data,game,monster,dungeonId) {
   const id=monster.id, book=game.catalog, count=book.defeats?.[id]??0;
   const known=monsterUnlocks(monster,count,book.affinities?.[id]);
@@ -116,8 +125,7 @@ function rareDetail(data,game,monster,dungeonId) {
       section('遭遇記録',pairs([['遭遇',book.rareEncounters?.[id]??0],['討伐',count],['逃走',book.rareEscapes?.[id]??0]]),
         note('逃走は敵が逃げた回数です。報酬は倒して戦闘に勝つと獲得できます。')),
       visits,
-      section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
-        note('未確認の技は表示されません。')),
+      actionSection(data,game,monster),
       observedPassiveSection(game,monster),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')))
@@ -203,8 +211,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
         site&&count>=1?note(site.name+(site.observed?'':'（参考情報・この地点の遭遇記録なし）')):null,
         !site?note(monster.arenaOnly?'闘技場':'地点記録なし・基礎値の参考表示'):null),
       section('基礎能力',basic,note('通常個体の基礎値。強敵補正・戦闘中の変化を除く。')),
-      section('攻撃・使用する技',actionRows(data,observedMonsterActions(game,monster)),
-        note('未確認の技は表示されません。')),
+      actionSection(data,game,monster,profiles),
       observedPassiveSection(game,monster),
       section('属性相性',affinityView(data,groups,known.elements,'element'),known.elements?null:locked('elements')),
       section('状態異常相性',known.statuses?affinityView(data,statusGroups,true,'status'):locked('statuses')),
@@ -214,16 +221,12 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
         known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。各仲間のLv・装備・回答条件によって実際の獲得量は変動。') : null),
-      section('ドロップアイテム',fixedEquipmentRun(game)&&!monster.arenaOnly&&known.drops&&site?[hasGuildHabitat(game,site.id)?fixedSiteLootView(data,site.id):note('地点別の素材候補はギルドでダンジョン情報を購入すると確認できます。'),
-          ...(()=>{const trial=FIXED_DROP_TRIALS[currentMonsterRole(data,monster.id)];return trial?[note('装備：'+pct(trial[1])+' × '+trial[0]+'回（敵1体ごと）')]:[];})(),
-          ...(monster.isRare?[]:catalystSources(monster.types)).map(id=>
-            note(data.materials.get(id).name+'（'+pct(CATALYST_CHANCE[currentMonsterRole(data,monster.id)])+'・敵1体ごと）')),
-          ...(()=>{const unique=magicUniqueSource(monster.id,site.star);return unique&&(site.observed||hasGuildHabitat(game,site.id))&&unique.sites.includes(site.id)?[note([materialIcon(unique.id),'敵固有素材：'+unique.name+'（'+pct(unique.chance)+'・敵1体ごと）'])]:[];})()]:monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+      fixedEquipmentRun(game)?uniqueDropSection(game,monster,known,locked):section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
       !fixedEquipmentRun(game)&&known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,
       fixedEquipmentRun(game)?null:section('固有装備',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別の固有装備は未確認です。'):dropRows(namedRows)),
-      known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
+      !fixedEquipmentRun(game)&&known.drops&&!refresh&&loot?section('通常素材の変換先',revealedEssenceDrops(data,game,monster,loot).filter(r=>r.material).map(({material,essence})=>note(material.name+' → '+essence.name))):null
     );
   }
   draw(sites[0]);
