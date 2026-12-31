@@ -7,7 +7,7 @@ import {MemoryStorage} from './helpers.js';
 import {startRun,updateAdventureCombatV4} from '../js/dungeon.js';
 import {adventureContextV4,quoteAdventureEffectsV4} from '../js/adventure-effects-v4.js';
 import {jewelPayment} from '../js/material-economy-a.js';
-import {publicEquipmentFocus,publicDepartureSelection,campaignStopSatisfied,observedArenaGates,bountyDecision} from '../verification/magic-b7/public-campaign-policy.mjs';
+import {publicEquipmentFocus,campaignFocusMode,publicDepartureSelection,campaignStopSatisfied,observedArenaGates,bountyDecision} from '../verification/magic-b7/public-campaign-policy.mjs';
 import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {matchesDropFocus} from '../js/fixed-equipment-focus.js';
 
@@ -16,7 +16,7 @@ const node=d.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
 const fresh=()=>createNewGame(d,defaultPartySpecs(d));
 const policy={mode:'standard',slots:3,budget:.2,tough:true,progression:false};
 
-test('自然進行の無料装備絞り込みは有償3枠と独立し、実★だけの合法対象を選ぶ',()=>{
+test('旧装備絞り込み比較用ヘルパーは実★だけの合法対象を選ぶ',()=>{
  const g=fresh();
  for(const star of Array.from({length:12},(_,i)=>i+1)){
   const site=d.worldRoutes.nodes.find(n=>n.rank===star&&!n.pending);
@@ -32,6 +32,15 @@ test('自然進行の無料装備絞り込みは有償3枠と独立し、実★�
  assert.deepEqual(none.chosen,[]);
  assert.deepEqual(none.quote.materials,{});
  assert.equal(none.quote.gold,0);
+});
+
+test('現行公開版の自然進行は廃止済み装備絞り込みを要求しない',()=>{
+ const live={publicCampaign:true,fixedRelease:true};
+ assert.equal(campaignFocusMode(live),'none');
+ assert.equal(campaignFocusMode({...live,requested:'none'}),'none');
+ assert.throws(()=>campaignFocusMode({...live,requested:'auto'}),/廃止済み/);
+ // Historical verification policy remains available in a non-public fixture.
+ assert.equal(campaignFocusMode({publicCampaign:false,fixedRelease:true}),'auto');
 });
 
 test('公開版の追加効果だけを既存素材・残金で見積り、出発時に一度だけ支払い固定する',()=>{

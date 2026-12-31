@@ -56,13 +56,14 @@ python $dir/bundle.py raw-output-directory results-directory
 以前の保存済み結果は再計算しない。新規系列を作る。
 
 ```sh
-PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none FOCUS=auto \
+PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 EFFECTS=none FOCUS=none \
   STOP_TARGET=map20-main MAX_TRIPS=220 CHECKPOINT=/tmp/campaign-new.json \
   ARENA_CHECKPOINT_DIR=/tmp/campaign-new-gates \
   node game/verification/magic-b7/campaign.mjs .9 seedA > /tmp/campaign-new.jsonl
 ```
 
-`FOCUS=auto` は弱い武器を無料で絞る条件（当★で非法なら武器カテゴリ）。`FOCUS=none` は絞り込みなし。
+現行公開版では出発前の無料絞り込みが廃止されたため、`FOCUS=none` のみ（既定値）。
+旧 `FOCUS=auto` は当時のコミット／非公開の比較条件に限り、現行公開版の自然進行には使用できない。
 有償効果は `EFFECTS=none` と `standard` で独立比較する。standard は現行の探索/戦闘効果だけを
 実在庫・予算・1～3枠で選ぶ（発見、攻勢、魔物、賞金首の順。不要・不足時は選ばない）。
 新仕様で廃止された有償装備絞り込み、品質指定、途中購入は実行しない。

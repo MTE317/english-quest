@@ -2,7 +2,7 @@
 // settlement, earned AP, purchased consumables and stock-only gear operations.
 // No level, gear, unlock or material injection. Policy is deterministic and
 // imperfect, not an optimal playthrough. Fixed starting party throughout.
-import {publicDepartureSelection,publicEquipmentFocus,campaignStopSatisfied,observedArenaGates,bountyDecision} from './public-campaign-policy.mjs';
+import {publicDepartureSelection,publicEquipmentFocus,campaignFocusMode,campaignStopSatisfied,observedArenaGates,bountyDecision} from './public-campaign-policy.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -82,8 +82,7 @@ const effectMode=process.env.EFFECTS??'standard';
 assert(['standard','none'].includes(effectMode));
 const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget=process.env.STOP_TARGET??(adventure?'map20-main':fixedRelease?'first-regional-3':'map20-main');
 assert(['map20-main','first-regional-3','first-regional-12'].includes(stopTarget));
-const focusMode=process.env.FOCUS??(fixedRelease?'auto':'none');
-assert(['auto','none'].includes(focusMode)&&(!fixedRelease?focusMode==='none':true));
+const focusMode=campaignFocusMode({publicCampaign:Boolean(adventure),fixedRelease,requested:process.env.FOCUS});
 const routeCap=Number(process.env.ROUTE_CAP??(stopTarget==='first-regional-3'?3:12));
 assert(Number.isInteger(routeCap)&&routeCap>=1&&routeCap<=12);
 const bountyPolicy=process.env.BOUNTY_POLICY??'all';
