@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
 import { magicStoneContext } from '../js/magic-stone-town.js';
 import { readTownStoneView } from '../js/ui/magic-stone-bridge.js';
-import { inventoryRows, recipeRows, stoneEffectText, stoneEquipment } from '../js/ui/stone-view.js';
+import { inventoryRows, recipeRows, stoneEffectText, stoneEquipment, stoneWorkshop } from '../js/ui/stone-view.js';
 
 const data=await loadPublicGameData();
 const start=()=>createNewGame(data,defaultPartySpecs(data));
@@ -65,7 +65,7 @@ test('同じ魔石を全所有分で集約し、各UID・装着先・未装着�
   assert.deepEqual(game,before);
 });
 
-test('遠征中・読み取り専用は所持品と装備中の閲覧だけを許可',t=>{
+function mockDocument(t){
   class Mock {
     constructor(tag){this.tag=tag;this.attrs={};this.children=[];this.events={};}
     append(...xs){this.children.push(...xs);}
@@ -76,9 +76,44 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
     all(){return [this,...this.children.flatMap(x=>x instanceof Mock?x.all():[])];}
   }
   const {document,Node}=globalThis;
-  globalThis.document={createElement:tag=>new Mock(tag),createTextNode:()=>new Mock('text')};
+  globalThis.document={createElement:tag=>new Mock(tag),createTextNode:text=>Object.assign(new Mock('text'),{textContent:text})};
   globalThis.Node=Mock;
   t.after(()=>Object.assign(globalThis,{document,Node}));
+}
+
+test('魔石制作は全武器系統を初期表示し、手動の絞り込みを再描画後も維持する',t=>{
+  mockDocument(t);
+  const game=start(),state={};
+  game.magicStoneRecipeProgress={star:12,pendingFrom:null};
+  const before=structuredClone(game);
+  const context=magicStoneContext(data,game);
+  const draw=()=>stoneWorkshop(data,{game},state,()=>{});
+  const selector=(view,label)=>view.all().find(n=>n.tag==='select'&&n.attrs['aria-label']===label);
+  const selected=(view,label)=>selector(view,label).children.find(n=>'selected' in n.attrs).attrs.value;
+  const count=(view,group)=>{
+    const expected=recipeRows(game,context,{group,rank:'low'}).length;
+    assert.ok(view.all().some(n=>n.textContent===expected+'件'));
+  };
+  let view=draw();
+  assert.equal(state.group,'');
+  assert.equal(selected(view,'武器系統'),'');
+  assert.equal(selected(view,'魔石の等級'),'low');
+  count(view,'');
+  selector(view,'武器系統').events.change({target:{value:'blade'}});
+  assert.equal(selected(view,'武器系統'),'blade');
+  count(view,'blade');
+  view=draw();
+  assert.equal(selected(view,'武器系統'),'blade');
+  count(view,'blade');
+  selector(view,'武器系統').events.change({target:{value:''}});
+  view=draw();
+  assert.equal(selected(view,'武器系統'),'');
+  count(view,'');
+  assert.deepEqual(game,before);
+});
+
+test('遠征中・読み取り専用は所持品と装備中の閲覧だけを許可',t=>{
+  mockDocument(t);
   const game=fixture();
   for(const flags of [{inDungeon:true},{readOnly:true},{}]){
     for(const [i,state] of [[0,{}],[1,{slot:0}]]){
