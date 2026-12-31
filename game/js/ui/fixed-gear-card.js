@@ -1,3 +1,4 @@
+import { displayEffectText, displaySignedPoints, displayPercentPoints } from '../ui-number-format.js';
 import { FOCUS_LABELS,focusSubtype } from '../fixed-equipment-focus.js';
 import { sweepingProcText } from './stone-effect-text.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
@@ -9,7 +10,6 @@ const labels = {
   hp:'最大HP', mp:'最大MP', str:'筋力', dex:'器用さ', mag:'魔力', mnd:'精神',
   def:'物理防御', res:'魔法防御', spd:'行動速度', luk:'運',
 };
-const signed = n => (n > 0 ? '+' : '') + Number(n.toFixed(2));
 const span = (cls, ...content) => el('span', { class:cls }, ...content);
 
 export const fixedDisplayName = name => name.replace(/（[12]手）/g, '');
@@ -54,7 +54,7 @@ function resistances(values, name, status=false) {
   }
   return [...groups].map(([value, names]) => {
     const subject = names.join('・') + (status ? 'の付与率' : 'ダメージ');
-    return [subject, Math.abs(value) + '%' + (value < 0 ? '増加' : '軽減'), value];
+    return [subject, displayPercentPoints(Math.abs(value)) + (value < 0 ? '増加' : '軽減'), value];
   });
 }
 
@@ -67,12 +67,12 @@ function traits(data, g) {
     if (refs.length) rows.push(['威力に影響', refs.join(' ＋ ')]);
   }
   for (const [key,n] of [['行動速度',f.spd_pct],['命中率',f.hit_pp],['会心率',f.crit_pp],['回避率',f.eva_pp]]) {
-    if (n) rows.push([key, signed(n) + '%', n]);
+    if (n) rows.push([key, displaySignedPoints(n), n]);
   }
   if (g.slot === 'weapon') {
     const spread = f.variance_pct ?? 5;
-    rows.push(['威力の振れ幅', spread ? '±' + spread + '%' : '固定']);
-    if (f.hit_pp < 0) rows.push(['命中上限', (100 + f.hit_pp / 2) + '%']);
+    rows.push(['威力の振れ幅', spread ? '±' + displayPercentPoints(spread) : '固定']);
+    if (f.hit_pp < 0) rows.push(['命中上限', displayPercentPoints(100 + f.hit_pp / 2)]);
     if (f.normal_all_pct) {
       rows.push(['通常攻撃', '敵全体に各65%（合計最大165%）'], ['状態異常魔石', sweepingProcText]);
     }
@@ -80,7 +80,7 @@ function traits(data, g) {
   rows.push(...resistances(f.element_resist_pp, k => attribute(data,k)),
     ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, true));
   for (const [key,n] of Object.entries(f.stat_penalty_pct ?? {})) {
-    if (n) rows.push([labels[key], signed(n) + '%', n]);
+    if (n) rows.push([labels[key], displaySignedPoints(n), n]);
   }
   return rows;
 }
@@ -99,5 +99,5 @@ export function fixedGearDetails(data, g, { heading = true, versions, count } = 
         el('dt', {}, labels[key]), el('dd', {}, g.base[key])))),
     rows.length > 0 && el('dl', { class:'fg-traits' }, rows.map(([key,text,value]) =>
       el('div', {}, el('dt', {}, key), el('dd', { class:value > 0 ? 'fg-up' : value < 0 ? 'fg-down' : '' }, text)))),
-    g.specialLines?.map(line => el('div', { class:'fg-special' }, line)));
+    g.specialLines?.map(line => el('div', { class:'fg-special' }, displayEffectText(line))));
 }

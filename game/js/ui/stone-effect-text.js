@@ -1,3 +1,4 @@
+import { displayEffectText, displayPercentPoints } from '../ui-number-format.js';
 import { magicStoneCatalog as catalog } from '../magic-stone-catalog.js';
 
 // 全体通常攻撃の武器詳細でのみ使用する補足。
@@ -24,10 +25,10 @@ const labels = {
 
 // 効果の種類と実際の数値のみを各魔石画面で共通表示する。
 export function stoneEffectText(x) {
-  const f=catalog.effect(x.effectId), amount=x.value+(x.unit==='倍率'?'倍':x.unit);
+  const f=catalog.effect(x.effectId), amount=x.effectId==='atk_hit' ? displayPercentPoints(x.value) : displayEffectText(x.value+(x.unit==='倍率'?'倍':x.unit));
   if(x.exclusive==='element')return [
     '武器属性の'+amount+'を'+f.name+'に変換',
-    '固定物理の'+x.fixedPhysical+'%を'+f.name+'に変換／武器技・固定魔法の元の'+f.name+'属性ダメージ +'+x.fixedMagicBonus+'%'
+    '固定物理の'+displayPercentPoints(x.fixedPhysical)+'を'+f.name+'に変換／武器技・固定魔法の元の'+f.name+'属性ダメージ +'+displayPercentPoints(x.fixedMagicBonus)
   ];
   if(x.exclusive==='proc')return [f.name+'の追加付与率 '+amount];
   if(x.exclusive==='race')return [f.name.replace(/狩り$/,'')+'への直接ダメージ +'+amount];

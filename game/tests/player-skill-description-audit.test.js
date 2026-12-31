@@ -1,3 +1,4 @@
+import { displayEffectText } from '../js/ui-number-format.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
@@ -70,7 +71,7 @@ for(const [key,check] of Object.entries(checks))test(key+' の具体的な威力
     const s=effectiveSkill(data,g.party[0],skill,{level});
     const description=describeSkillForUI(data,s,level);
     for(const fragment of check(s.effect,s.effect.rules?.expansion))
-      assert.ok(description.includes(fragment),level+': '+fragment+' ≠ '+description);
+      assert.ok(description.includes(displayEffectText(fragment)),level+': '+fragment+' ≠ '+description);
   }
 });
 

@@ -1,3 +1,4 @@
+import { displayMultiplier } from '../js/ui-number-format.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -204,7 +205,12 @@ test('全50職の詳細は本人の発動時の性能だけを表示し、未習
       assert.ok(rows.every(row => row.label && row.value), s.id);
       assert.equal(new Set(rows.map(row => row.label)).size, rows.length, s.id);
       if (level === 1) assert.deepEqual(rows, previous, s.id);
-      if (level > 1) assert.notDeepEqual(rows, previous, s.id + ' Lv' + level);
+      if (level > 1 && JSON.stringify(rows) === JSON.stringify(previous)) {
+        const prior = {...member, skillLevels:{[s.id]:level-1}};
+        const upgrade = upgradePreview(data, prior, s);
+        assert.ok(upgrade.rows.some(r=>r.after.includes('微増')||r.after.includes('微減')), s.id+' Lv'+level);
+      }
+      for (const {value} of rows) assert.doesNotMatch(value, /\d+\.\d+%|\d+\.\d{3,}倍|\d+\.\d+pt/, s.id+' Lv'+level);
       previous = rows;
       assert.deepEqual(member, before);
     }
@@ -216,7 +222,7 @@ test('基礎威力・連撃・装備とパッシブ補正後の消費MPを数値
   const member = fresh().party[0];
   const attack = lookup('warrior-A01'), save = lookup('warrior-P01');
   const values = skill => Object.fromEntries(skillDetails(data, member, skill).rows.map(r => [r.label, r.value]));
-  const affinity={ '命中補正':'±0pt', '属性の扱い':'物理固定・斬撃','得意武器':'剣・大剣・斧 100% ／ その他 90%'};
+  const affinity={ '命中補正':'±0%', '属性の扱い':'物理固定・斬撃','得意武器':'剣・大剣・斧 100% ／ その他 90%'};
   assert.deepEqual(values(attack), { 基礎威力:'1.2倍', 消費MP:'5', ...affinity });
   member.lv = 10;
   member.learned = [attack.id,save.id];
@@ -343,7 +349,7 @@ test('報復の一撃の護衛中・護衛直後の表示倍率は実戦の加�
     const actual=effectiveSkill(data,m,s);
     const values=Object.fromEntries(skillDetails(data,m,s).rows.map(r=>[r.label,r.value]));
     const neutral=masterDamageBonus(data,g,b,0,0,actual);
-    const value=bonus=>Number((actual.effect.m*(1+bonus-neutral)).toFixed(5))+'倍';
+    const value=bonus=>displayMultiplier(actual.effect.m*(1+bonus-neutral));
     b.allies[0].masterCover={remaining:2,targetIndex:1};
     assert.equal(values.護衛中の基礎威力,value(masterDamageBonus(data,g,b,0,0,actual)),s.id+' Lv'+level);
     delete b.allies[0].masterCover;
@@ -362,5 +368,5 @@ test('別の武器技直後の連携は同じ敵への弱体と別の敵への�
   const s=lookup('monk-A06'),m=fresh().party[0];
   const values=Object.fromEntries(skillDetails(data,m,s).rows.map(r=>[r.label,r.value]));
   assert.equal(values['別の武器技直後・同じ敵の素早さ'],'-10%');
-  assert.equal(values['別の武器技直後・別の敵への命中率'],'+10pt');
+  assert.equal(values['別の武器技直後・別の敵への命中率'],'+10%');
 });

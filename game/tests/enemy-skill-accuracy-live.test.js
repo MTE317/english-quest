@@ -55,7 +55,7 @@ test('実戦：回避不能な相手にも大振りは空振りし、通常攻�
     if(b.log.some(s=>s.includes('攻撃ははずれた')))misses++;
     assert.ok(!b.log.some(s=>s.includes('ひらりとかわした')||s.includes('回避反撃！')));
     const action=observedMonsterActions(game,e).find(a=>a.name==='力まかせの一撃');
-    assert.equal(catalogAction(data,action).effect,'命中補正−10pt');
+    assert.equal(catalogAction(data,action).effect,'命中補正−10%');
     const normal=boundAttack(seed,'通常攻撃',true);
     assert.ok(!normal.b.log.some(s=>s.includes('攻撃ははずれた')||s.includes('ひらりとかわした')));
     const ordinary=observedMonsterActions(normal.game,normal.e).find(a=>a.name==='通常攻撃');

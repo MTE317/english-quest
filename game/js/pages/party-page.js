@@ -1,3 +1,4 @@
+import { displayPercent as pct } from '../ui-number-format.js';
 import { stoneEquipment } from '../ui/stone-view.js?v=stone-inventory-1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=loot-search-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=loot-search-1';
@@ -102,7 +103,6 @@ function showStorage() {
   })));
 }
 
-const pct = (x) => `${Math.round(x * 1000) / 10}%`;
 const jobName = (id) => data.jobsById.get(id)?.name ?? id;
 
 // ---------------- キャラメイク（仮） ----------------

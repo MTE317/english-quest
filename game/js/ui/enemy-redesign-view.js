@@ -1,3 +1,4 @@
+import { displayEffectText } from '../ui-number-format.js';
 // 戦闘側が実際に発動・公開した情報のみを表示する。
 // パッシブの割当表・特殊行動マスターを参照して先読みしない。
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
@@ -9,7 +10,7 @@ export function visibleEnemyMechanics(enemy, round) {
     if (!state || !nonempty(state.label) ||
         Number.isFinite(round) && Number.isFinite(state.expiresRound) && state.expiresRound < round) return [];
     return [{label:state.label,
-      description:nonempty(state.description) ? state.description : '',
+      description:nonempty(state.description) ? displayEffectText(state.description) : '',
       remaining:Number.isFinite(round) && Number.isFinite(state.expiresRound)
         ? Math.max(1, state.expiresRound-round+1) : null,
       count:Number.isFinite(state.count) && state.count >= 0 ? state.count : null}];

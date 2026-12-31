@@ -1,3 +1,4 @@
+import { displayPercent as percent, displayPercentPoints, displayMultiplier } from '../ui-number-format.js';
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=loot-search-1';
 import { skillMp } from '../battle.js?v=loot-search-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
@@ -72,9 +73,6 @@ export function* skillEffectMetrics(skill) {
   }
 }
 
-function percent(rate) {
-  return Number((rate * 100).toFixed(3)) + '%';
-}
 
 export function upgradePreview(data, member, skill) {
   const level = learnedSkillLevel(member, skill);
@@ -96,11 +94,13 @@ export function upgradePreview(data, member, skill) {
     const label = labelFor(key, nextSkill);
     if (!label) continue;
     const index = relative.has(key) && first.get(key);
-    const format = value => key==='expansion'&&skill.job==='thief'?value+'pt':key === 'selected_normal_crit' ? '+' + value + '倍'
-      : ['f2Hit', 'f2Resist'].includes(key) ? percent(value).replace('%', 'pt')
+    const format = value => key==='expansion'&&skill.job==='thief'?displayPercentPoints(value):key === 'selected_normal_crit' ? '+' + displayMultiplier(value)
+      : key === 'f2Resist' ? percent(value).replace('%', 'pt')
       : units[key] ? Math.floor(value) + units[key] : percent(index ? value / index : value);
-    const before = format(a), improved = format(b);
-    if (before === improved) continue;
+    const before = format(a);
+    let improved = format(b);
+    // 表示桁数内で同じでも実際の強化があれば隠さない。
+    if (before === improved) improved += b > a ? '（微増）' : '（微減）';
     indexed ||= Boolean(index);
     mpRate ||= label.includes('MP軽減');
     rows.push({ label: label + (index ? '※' : ''), before, after: improved });

@@ -1,3 +1,4 @@
+import { displaySignedPoints } from './ui-number-format.js';
 import { effectiveEvasion } from './weapon-combat-v6.js';
 
 // B案 (2026-12-31): fixed percentage points, only these 35 authored skills.
@@ -80,5 +81,5 @@ export function enemyAttackMissRates(evasion, hitBonus, cap) {
 
 export function enemyHitPointsLabel(points) {
   return Number.isFinite(points) && points !== 0
-    ? (points > 0 ? '＋' : '−') + Math.abs(points) + 'pt' : '';
+    ? displaySignedPoints(points, '%', { plus:'＋', minus:'−' }) : '';
 }

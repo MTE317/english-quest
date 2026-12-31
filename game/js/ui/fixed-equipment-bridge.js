@@ -1,3 +1,4 @@
+import { roundDisplay } from '../ui-number-format.js';
 import { compareResistances } from './gear-resistances.js?v=loot-search-1';
 // The fixed-generation catalog and character engine
 // are the only authority. No migration, minting, persistence, or live mutation.
@@ -60,7 +61,8 @@ export function fixedInventoryForSlot(data,game,memberId,slot) {
 const round=n=>Math.round(n*100)/100;
 function comparisonRow(label,from,to,{unit='',higher=true,neutral=false}={}){
   if(!Number.isFinite(from)||!Number.isFinite(to))throw Error('比較能力値を確認できません：'+label);
-  const a=round(from),b=round(to),delta=round(b-a);
+  const format=unit==='%' ? roundDisplay : round;
+  const a=format(from),b=format(to),delta=format(b-a);
   return {label,from:a+unit,to:b+unit,delta:delta===0?'':(delta>0?'+':'')+delta+unit,
     tone:neutral||delta===0?'':((delta>0)===higher?'gain':'loss')};
 }
