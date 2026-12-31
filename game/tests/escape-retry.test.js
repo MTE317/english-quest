@@ -5,7 +5,7 @@ import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-stat
 import { GameSession } from '../js/save.js';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {formationKey,chooseAuthoredFormation} from '../js/encounter-shared.js';
-import { startRun, startNextBattle, afterBattle, chooseWorldExit, returnToTown } from '../js/dungeon.js';
+import { startRun, startNextBattle, afterBattle, chooseWorldExit, returnToTown, chooseWorldBounty, discardBountyRetry, flushPendingLoot } from '../js/dungeon.js';
 
 const world = realGameData({ world: true });
 const legacy = realGameData();
@@ -235,4 +235,84 @@ test('現行固定戦は再抽選対象外で逃走後も同じ編成を全回�
   assert.equal(s.run.retryFormation,undefined);
   startNextBattle(live,s);
   assert.deepEqual(s.run.battle.enemies,original);
+});
+
+// The actual current public bounty placement, not an injected enemy group.
+function liveBountyFixture() {
+  for (const seed of [1980,5000,10000,100000,123456,789012,456789,987654,20261229]) {
+    const storage=new MemoryStorage(), session=new GameSession({storage});
+    session.startNew(createNewGame(live,defaultPartySpecs(live)));
+    startRun(live,session,{dungeonId:'map1_grassland',seed,stoneId:'00'});
+    if(!session.run.bounty?.optional)continue;
+    while(session.run.floor<session.run.bounty.floor) {
+      win(live,session);
+      flushPendingLoot(live,session);
+    }
+    startNextBattle(live,session);
+    assert.equal(session.run.state,'bounty_choice');
+    return {session,storage};
+  }
+  assert.fail('賞金首の出現シードがない');
+}
+
+test('現行賞金首から逃走すると同じ戦闘枠で通常敵の再抽選に戻り、再読込でも賞金首を再提示しない',()=>{
+  let {session,storage}=liveBountyFixture();
+  assert.ok(live.currentBattleOnly);
+  const offer=structuredClone(session.run.bountyEncounter);
+  const id=session.run.bounty.id, {floor,battleIndex}=session.run;
+  chooseWorldBounty(live,session,'challenge',offer.instanceId);
+  const before=structuredClone({earned:session.run.earned,backpack:session.run.backpack});
+  const bounty=session.run.battle.enemies.find(e=>e.bounty);
+  assert.ok(bounty);
+  bounty.hp=0; // 部分討伐でも、逃走は報酬・討伐加算なし。
+  session.game.party[0].hp=5;
+  assert.equal(flee(live,session).loot,null);
+  assert.equal(session.run.state,'ready');
+  assert.equal(session.run.bounty,undefined);
+  assert.equal(session.run.bountyEncounter,undefined);
+  assert.ok(session.run.presentedBounties.includes(id));
+  assert.equal(session.game.catalog.defeats?.[id]??0,0);
+  assert.deepEqual(session.run.earned,before.earned);
+  assert.deepEqual(session.run.backpack,before.backpack);
+  let previous;
+  for(let attempt=0;attempt<5;attempt++) {
+    session=new GameSession({storage});
+    session.load(live);
+    assert.equal(session.run.floor,floor);
+    assert.equal(session.run.battleIndex,battleIndex);
+    assert.equal(session.game.party[0].hp,5);
+    assert.throws(()=>chooseWorldBounty(live,session,'challenge',offer.instanceId),/賞金首を選べません/);
+    const rng=session.run.rng;
+    startNextBattle(live,session);
+    assert.notEqual(session.run.rng,rng);
+    assert.ok(session.run.battle.enemies.every(e=>!e.bounty));
+    const row=session.run.route.find(row=>row.floor===floor);
+    const key=formationKey(row.worldEncounter.formation.patterns.find(p=>p.id===session.run.battle.enemies[0].formationId).enemies);
+    assert.notEqual(key,previous);
+    previous=key;
+    flee(live,session);
+  }
+  win(live,session);
+  if(floor===session.run.route.length)assert.equal(session.run.cleared,true);
+  else assert.equal(session.run.floor,floor+1);
+});
+
+for (const state of ['retry','challenge']) test('旧賞金首再戦セーブを通常抽選に戻す: '+state,()=>{
+  let {session,storage}=liveBountyFixture();
+  const instance=session.run.bountyEncounter.instanceId;
+  session.updateRun(run=>{
+    run.bounty.state=run.bountyEncounter.state=state;
+    run.state=state==='retry'?'bounty_choice':'ready';
+  });
+  session=new GameSession({storage});
+  if(state==='retry') {
+    assert.throws(()=>chooseWorldBounty(live,session,'challenge',instance),/賞金首を選べません/);
+    // Same transaction used by the public page to show the recovery screen.
+    assert.equal(session.updateRun(discardBountyRetry),true);
+    assert.equal(session.run.state,'ready');
+  }
+  startNextBattle(live,session);
+  assert.equal(session.run.bounty,undefined);
+  assert.equal(session.run.bountyEncounter,undefined);
+  assert.ok(session.run.battle.enemies.every(e=>!e.bounty));
 });

@@ -656,11 +656,28 @@ export function isBossBattle(data, run) {
   return !run.training && row.lastBattleIsBoss && run.battleIndex === row.battles - 1;
 }
 
+// 逃走済みの賞金首は提示済みのまま、その戦闘枠の通常抽選に戻す。
+function discardFledBounty(run) {
+  delete run.bounty;
+  delete run.bountyEncounter;
+  delete run.rareSlot;
+  run.state='ready';
+}
+
+// 旧版で逃走直後（または準備画面）に保存した遠征も同じ仕様で再開する。
+export function discardBountyRetry(run) {
+  if (run.battle) return false;
+  const state=run.bountyEncounter?.state;
+  if (!(state==='retry'||(state==='challenge'&&run.state==='ready'))) return false;
+  discardFledBounty(run);
+  return true;
+}
+
 /** 賞金首の選択は例外なくセーブ上の現在の表示を消費する。 */
 export function chooseWorldBounty(data,session,choice,instanceId) {
   if (!['challenge','skip'].includes(choice)) throw new Error('賞金首の選択が不正です');
   const run=session.run;
-  if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle) throw new Error('賞金首を選べません');
+  if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle||(data.currentBattleOnly&&run.bountyEncounter?.state!=='offered')) throw new Error('賞金首を選べません');
   return session.updateRun((r,game)=>{
     pinEnemyStatsForSite(data, r, worldNode(data, r.dungeonId));
     const battleData = worldDataForRun(data, r);
@@ -674,6 +691,7 @@ export function chooseWorldBounty(data,session,choice,instanceId) {
 /** 次の戦闘を始める（敵・乱数・観測記録を一度の保存で確定） */
 export function startNextBattle(data, session) {
   return session.updateRun((run,game)=>{
+    if(data.currentBattleOnly)discardBountyRetry(run);
     pinEnemyStatsForSite(data, run, worldNode(data, run.dungeonId));
     return prepareNextBattle(worldDataForRun(data, run), run, game);
   });
@@ -699,8 +717,10 @@ function prepareNextBattle(data, run, game) {
     return null;
   }
   const bountyFight=scheduled?.optional && run.bountyEncounter?.state==='challenge';
+  const row=runFloorRow(data,run);
+  const fixedBattle=Boolean(row.worldFixedEncounter);
   const saved = run.bossEncounter;
-  const retryBoss = saved?.dungeonId === run.dungeonId && saved.floor === run.floor
+  const retryBoss = (!data.currentBattleOnly||fixedBattle) && saved?.dungeonId === run.dungeonId && saved.floor === run.floor
     && saved.battleIndex === run.battleIndex;
   const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty,
@@ -728,7 +748,7 @@ function prepareNextBattle(data, run, game) {
   }
   if (!retryBoss && !bountyFight) {
     // 戦闘開始時の効果を適用する前に保存し、中ボス・ボスと取り巻きを初期状態で再戦する。
-    if (enemies.some(enemy => enemy.boss && !enemy.bounty)) {
+    if (data.currentBattleOnly ? fixedBattle : enemies.some(enemy => enemy.boss && !enemy.bounty)) {
       run.bossEncounter = { dungeonId: run.dungeonId, floor: run.floor, battleIndex: run.battleIndex,
         enemies: structuredClone(enemies) };
     } else delete run.bossEncounter;
@@ -1051,13 +1071,17 @@ export function afterBattle(data, session, updateTown) {
     if (b.result === 'fled') {
       recordMonsterDefeats(g,b.enemies.filter(e=>e.rare));
       // 逃走では階・戦闘番号を進めない。通常敵は次の開始時に再抽選し、ボスは保存した編成で再戦。
-      if (b.encounterKind==='bounty') {
+      if (data.currentBattleOnly && b.encounterKind==='bounty') {
+        discardFledBounty(run);
+      } else if (b.encounterKind==='bounty') {
+        // 歴史的な検証データだけは当時の再戦ルールを維持。
         run.bounty.state=run.bountyEncounter.state='retry';
         run.state='bounty_choice';
       } else {
         run.state='ready';
         const row=runFloorRow(data,run);
-        if (data.currentBattleOnly && !row.worldFixedEncounter && !run.bossEncounter) {
+        if (data.currentBattleOnly && !row.worldFixedEncounter) {
+          delete run.bossEncounter;
           const patterns=row.worldEncounter?.formation?.patterns;
           const previous=patterns?.find(p=>p.id===b.enemies[0]?.formationId);
           if (previous) run.retryFormation=formationKey(previous.enemies);
