@@ -14,7 +14,7 @@ import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from 
 import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
 import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';
 import { normalizeSessionGame } from '../game-state.js?v=enemy-redesign-runtime-3';
-import { seededRng } from '../dungeon.js?v=enemy-redesign-runtime-3';
+import { seededRng } from '../dungeon.js?v=random-equipment-drop-1';
 import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=enemy-redesign-runtime-3';

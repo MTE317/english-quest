@@ -60,7 +60,7 @@ async function checkAllJobDetails(page, warrior, state) {
     }
     return count;
   }, jobs);
-  assert.equal(checked, 885);
+  assert.equal(checked, 895); // STEP0–4 adds ten normal skills (PR #1045).
   assert.deepEqual((await state()).game.party[0], before);
   return checked;
 }
@@ -98,7 +98,7 @@ async function checkLearningFlow(page, warrior, state, width) {
   const order = () => page.locator('.sl-row').evaluateAll(rows => rows.map(row => row.dataset.skill));
   const before = await order();
   assert.equal(await page.locator('.learning [data-mode], .learning input[type="search"]').count(), 0);
-  assert.equal(before.length, 8);
+  assert.equal(before.length, 9); // 戦士に通常技能を1件追加（PR #1045）。
   assert.equal(await slash.locator('.sl-price b').textContent(), costs.slash + ' AP');
   assert.match(await slash.innerText(), /未習得/);
   await learn('A02');

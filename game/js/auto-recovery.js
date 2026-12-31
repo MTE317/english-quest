@@ -19,7 +19,7 @@ import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, acti
 import { maxHp, maxMp } from './character.js?v=enemy-redesign-runtime-3';
 import { effectiveSkill } from './growth.js?v=enemy-redesign-runtime-3';
 import { skillCuresPetrify } from './skill-cure-targets.js';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=enemy-redesign-runtime-3';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=random-equipment-drop-1';
 import { itemShopStock } from './town.js?v=enemy-redesign-runtime-3';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
