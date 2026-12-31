@@ -10,6 +10,8 @@ import {worldDataForRun} from '../js/world-journey.js';
 import {settleEnemySpecials,specialOnHpLoss} from '../js/enemy-redesign-special.js';
 import {bossRecordDirectPlayerHit,bossChargeResolutionSkill} from '../js/enemy-redesign-bosses.js';
 import {bossPlacements} from '../js/enemy-redesign-boss-data.js';
+import {observedMonsterActions} from '../js/monster-knowledge.js';
+import {catalogAction} from '../js/monster-catalog-details.js';
 
 const data=await loadPublicGameData();
 function start(id,{old=false,seed=117}={}){
@@ -150,6 +152,10 @@ test('E055 uses one non-damaging gravity action, then focuses the slowed target'
  assert.equal(e.mp,mp-3);
  const t=e.redesignExtraC.gravityTarget;
  assert.equal(b.allies[t].redesignGravitySpeedRound,3);
+ const action=catalogAction(data,observedMonsterActions(session.game,e).find(s=>s.kind==='speedDisrupt'));
+ assert.equal(action.kind,'弱体化');
+ assert.equal(action.target,'単体');
+ assert.equal(action.effect,'次の巡に行動が遅くなる');
  assert.deepEqual(act(2,1),['昇降塔の押槍']);
  assert.equal(e.redesignBossState.hits['昇降塔の押槍'].target,t);
  assert.equal(e.redesignBossState.records['昇降機の重力波'].count,1);

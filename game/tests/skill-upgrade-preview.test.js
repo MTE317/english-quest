@@ -9,6 +9,7 @@ import { actionOptions, createBattle, makeEnemy, nextTurn, setPending, resolvePe
 import { maxMp, maxHp } from '../js/character.js';
 import { skillMaxLevel, upgradeSkill, effectiveSkill } from '../js/growth.js';
 import { skillEquipmentBlock } from '../js/skill-equipment.js';
+import { masterDamageBonus } from '../js/job-combat.js';
 import { describeSkillForUI, skillSummary } from '../js/skill-effects.js';
 import { skillWeaponText } from '../js/ui/skill-presentation.js';
 import { openSkillDetails, skillDetails } from '../js/ui/skill-details.js';
@@ -89,7 +90,7 @@ function scenario(s, level=1, passive=null) {
     assert.equal(resolvePending(data,g,b,true)?.blocked,undefined,s.id);
     return 10000-b.enemies[0].hp;
   }
-  return {m,b,cast,reason:()=>actionOptions(data,g,b,0).skills[0].reason};
+  return {g,m,b,cast,reason:()=>actionOptions(data,g,b,0).skills[0].reason};
 }
 
 test('清めの光・浄化の雨の低燃費化と各人の治療数を戦闘で確認', () => {
@@ -333,4 +334,33 @@ test('戦闘中に詳細を開閉しても行動やMPは変わらず、元のボ
   } finally {
     Object.assign(globalThis,old);
   }
+});
+
+test('報復の一撃の護衛中・護衛直後の表示倍率は実戦の加算値と一致する', () => {
+  const s=lookup('knight-A08');
+  for (let level=1; level<=skillMaxLevel(s); level++) {
+    const {g,m,b}=scenario(s,level);
+    const actual=effectiveSkill(data,m,s);
+    const values=Object.fromEntries(skillDetails(data,m,s).rows.map(r=>[r.label,r.value]));
+    const neutral=masterDamageBonus(data,g,b,0,0,actual);
+    const value=bonus=>Number((actual.effect.m*(1+bonus-neutral)).toFixed(5))+'倍';
+    b.allies[0].masterCover={remaining:2,targetIndex:1};
+    assert.equal(values.護衛中の基礎威力,value(masterDamageBonus(data,g,b,0,0,actual)),s.id+' Lv'+level);
+    delete b.allies[0].masterCover;
+    b.allies[0].lastCoverClock=b.actionClock;
+    assert.equal(values.護衛直後の基礎威力,value(masterDamageBonus(data,g,b,0,0,actual)),s.id+' Lv'+level);
+    b.allies[0].masterCover={remaining:2,targetIndex:1};
+    assert.equal(value(masterDamageBonus(data,g,b,0,0,actual)),
+      Math.max(parseFloat(values.護衛中の基礎威力),parseFloat(values.護衛直後の基礎威力))+'倍');
+  }
+  const plain=scenario(s),guard=scenario(s);
+  guard.b.allies[0].masterCover={remaining:2,targetIndex:1};
+  assert.ok(guard.cast()>plain.cast(),'護衛中の補正が実戦でも適用される');
+});
+
+test('別の武器技直後の連携は同じ敵への弱体と別の敵への命中を分けて表示する',()=>{
+  const s=lookup('monk-A06'),m=fresh().party[0];
+  const values=Object.fromEntries(skillDetails(data,m,s).rows.map(r=>[r.label,r.value]));
+  assert.equal(values['別の武器技直後・同じ敵の素早さ'],'-10%');
+  assert.equal(values['別の武器技直後・別の敵への命中率'],'+10pt');
 });

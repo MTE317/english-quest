@@ -583,3 +583,53 @@ export function describeRefreshedSkill(data, skill, level) {
     : r.stagecraft?.lure ? '囮の展開が必要。' : '';
   return raw ? condition + rpgPlainText(raw) : null;
 }
+
+// The authored F2 detail was often a maximum-level design note. When it
+// contains exact numbers, substitute the resolved runtime coefficients instead
+// of implying that the maximum effect applies as soon as the skill is learned.
+export function describeF2Detail(skill, authored) {
+  const e = skill.effect ?? {}, r = e.rules ?? {}, v = r.expansion;
+  // A caller with an unresolved master lacks the final F2 coefficients; the
+  // normal UI passes effectiveSkill, so do not guess any numbers in that case.
+  if (!e.f2) return authored;
+  const n = x => String(Number(x.toFixed(6)));
+  const percent = x => n(x * 100) + '%';
+  const replace = (from, to) => authored.replace(from, to);
+  switch (skill.id) {
+    case 'V2-knight-P90': return replace('次に自分が受ける直接攻撃を20%', '次に自分が受ける直接攻撃を' + percent(v));
+    case 'V2-thief-A90': return replace('命中＋12pt', '命中＋' + v + 'pt');
+    case 'V2-white_mage-A90': return replace('最大段階の合計2.80倍を先に選んだ人へ1.68倍、次へ1.12倍',
+      '合計' + n(v) + '倍を先に選んだ人へ' + n(v * .6) + '倍、次へ' + n(v * .4) + '倍');
+    case 'V2-bard-P90': return replace('消費MPを25%', '消費MPを' + percent(v));
+    case 'V2-paladin-A90': return replace('0.90倍の加護', n(v) + '倍の加護');
+    case 'V2-berserker-A90': return replace('調整案の威力2.70倍', '威力' + n(e.m) + '倍');
+    case 'V2-samurai-A90': return replace('1.65倍の単体斬撃', n(e.m) + '倍の単体斬撃');
+    case 'V2-gladiator-A90': return replace('指名相手へ1.80倍', '指名相手へ' + n(e.m) + '倍');
+    case 'V2-warrior_monk-P90': return replace('各最大HPの4%', '各最大HPの' + percent(v));
+    case 'V2-ascetic-A90': return replace('二段目以降の被害を60%', '二段目以降の被害を' + percent(v));
+    case 'V2-executioner-P90': return replace('防御無視＋20pt', '防御無視＋' + n(v * 100) + 'pt');
+    case 'V2-assassin-A90': return authored.replace('単体刺突1.80倍', '単体刺突' + n(e.m) + '倍')
+      .replace('2.10倍に置き換え', n(r.sleepPower) + '倍に置き換え');
+    case 'V2-pirate-P90': return replace('消費MPを25%', '消費MPを' + percent(v));
+    case 'V2-spellblade-A90': return authored.replaceAll('1.20倍', n(e.m / 2) + '倍');
+    case 'V2-onmyoji-A90': return replace('各基礎50%', '各基礎' + percent(v));
+    case 'V2-puppeteer-A90': return replace('無属性2.85倍', '無属性' + n(e.m) + '倍');
+    case 'V2-dancer-A90': return authored.replaceAll('＋30%', '＋' + percent(v));
+    case 'V2-gambler-P90': return replace('成功時の倍率を1.25倍', '成功時の倍率を' + n(v) + '倍');
+    case 'V2-apothecary-A90': return replace('次回相当の70%', '次回相当の' + percent(v));
+    case 'V2-machinist-A90': return replace('打撃1.05倍を三発', '打撃' + n(e.m * e.hits[0]) + '倍を三発');
+    case 'V2-demon_lord-A90': return authored.replace('1.50倍に換算した', '基本威力' + n(e.m) + '倍に、換算した')
+      .replace('上限2.40倍', '上限' + n(e.m + .03 * 30) + '倍');
+    case 'V2-sword_saint-A90': return authored.replace('二段階で3.60倍、三段階で4.20倍', '二段階で' + n(e.m) + '倍、三段階で' + n(r.thirdPower) + '倍');
+    case 'V2-sage-A90': return replace('敵単体に1.35倍', '敵単体に' + n(e.m) + '倍');
+    case 'V2-saint-A90': return authored.replace('MP16を予約時に支払う', '予約時にMPを支払う（基本MP' + skill.mp + '）')
+      .replace('HP85%で蘇生', 'HP' + percent(v) + 'で蘇生');
+    case 'V2-overlord-P90': return replace('最大HP8%の障壁', '最大HP' + percent(v) + 'の障壁');
+    case 'V2-sword_saint-A02': return replace('剣・刀なら威力100%、ほかは90%',
+      '剣・刀なら威力' + percent(r.legendFirst.counter) + '、ほかは' + percent(r.legendFirst.counter * .9));
+    case 'V2-dancer-A03': return replace('基本成功率30%', '基本成功率' + percent(e.st[1]));
+    case 'V2-monk-A06': return replace('直前が別の武器技なら、成功時に素早さも下げる。',
+      '直前の別の武器技と同じ敵なら成功時に素早さも下げ、別の敵なら命中率が上がる。');
+    default: return authored;
+  }
+}

@@ -6,7 +6,7 @@ import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { skillCureStatuses } from './skill-cure-targets.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
-import { describeRefreshedSkill } from './skill-rpg-copy.js?v=skill-preview-1';
+import { describeRefreshedSkill, describeF2Detail } from './skill-rpg-copy.js?v=skill-preview-1';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
 const pct = (value) => `${Math.round(Number(value) * 1000) / 10}%`;
@@ -184,7 +184,7 @@ export function describeSkillForUI(data, skill, level = skill.level ?? 1, battle
   const proposed=design(skill);
   const current = Math.max(1, Math.floor(Number(level) || 1));
   let description = describeRefreshedSkill(data, skill, current) ?? revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
-  if (proposed?.detail) description = proposed.detail;
+  if (proposed) description = describeF2Detail(skill, proposed.detail ?? description);
   if (proposed?.slayer) {
     const {types, rate} = proposed.slayer;
     const names = types.map(id => data.monsterTypes.get(id).name).join('・');

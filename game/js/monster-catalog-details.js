@@ -67,7 +67,7 @@ export function catalogEnemyProfiles(data, monster, site) {
   return profiles;
 }
 
-const kinds={attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走',reflect:'反射',special:'特殊行動',cleanse:'状態異常解除'};
+const kinds={attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走',reflect:'反射',special:'特殊行動',cleanse:'状態異常解除',speedDisrupt:'弱体化'};
 const targets={all:'全体',self:'自身',otherEnemy:'敵側の味方1体',ally:'敵側の味方1体',enemySide:'敵側1体'};
 export function catalogAction(data, skill) {
   const attack=['attack','charge'].includes(skill.kind);
@@ -77,11 +77,14 @@ export function catalogAction(data, skill) {
     .map(id=>id==='none'?'無属性':data.elements.get(id)?.name??id).join('・') : '';
   const statuses=[...new Set([...(skill.ailments??[]).map(a=>a.id),skill.status].filter(Boolean))]
     .map(id=>data.statusEffects?.get(id)?.name??id);
-  const statName={str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'}[skill.stat];
+  const stats={str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'};
+  const statName=stats[skill.stat];
   const statEffect=statName && ['buff','debuff'].includes(skill.kind) ? statName+(skill.kind==='buff'?'上昇':'低下') : '';
   const accuracy=enemyHitPointsLabel(skill.accuracyPoints);
   const conditional=enemyHitPointsLabel(skill.observedConditionalHitPoints);
-  const effect=[statEffect,attack&&!skill.magic&&accuracy?'命中補正'+accuracy:'',
+  const down=stats[skill.targetDebuffStat??skill.targetDebuff?.stat];
+  const effect=[statEffect,down ? down+'低下' : '',
+    skill.kind==='speedDisrupt'?'次の巡に行動が遅くなる':'',attack&&!skill.magic&&accuracy?'命中補正'+accuracy:'',
     attack&&!skill.magic&&conditional?'条件付き命中補正'+conditional:''].filter(Boolean).join('・');
   return {name:skill.name, basic:!!skill.basic, type:attack?(skill.legacyMagicRate>0?(skill.legacyMagicRate>=1?'魔法':'物理・魔法'):skill.magic?'魔法':'物理'):'',
     kind:kinds[skill.kind]??'特殊行動',target,element,statuses,effect};

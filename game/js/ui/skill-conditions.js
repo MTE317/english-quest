@@ -16,7 +16,7 @@ const notes = {
   'warrior_monk-P90':'結界の祈りか合掌の備えを異なる仲間に続けた直後、槍を装備して単体武器技を当てる。',
   'ascetic-A90':'次の自分の行動までの最初の直接攻撃が対象。単発でも効果を消費する。',
   'executioner-P90':'同じ巡に仲間が仕留めた場合、次巡末までに別の敵を狙う単体物理技の初段に適用。',
-  'assassin-A90':'睡眠中は防御を40%無視する。攻撃後に睡眠は解除される。',
+  'assassin-A90':'睡眠中は防御を40%無視する。HPダメージを与えると睡眠が解除される。',
   'pirate-P90':'次巡末まで、1巡1回。次の仲間が攻撃技を選ばなければ失効する。',
   'spellblade-A90':'紋が必要。初段は紋属性、次は紋を解いて武器の属性で攻撃する。',
   'onmyoji-A90':'先に選んだ敵に封印、次の敵に沈黙を試みる。異なる敵2体が必要。',
@@ -47,6 +47,7 @@ const notes = {
   'knight-A08': '護衛中と護衛直後の両方に当てはまる場合は、高い方の威力を使う。',
   'knight-P05': '敵の攻撃による致命傷に対して戦闘中1回まで。',
   'monk-A05': '回避後の強化は次の武器技1回分。',
+  'monk-A06': '直前の別の武器技と同じ敵には弱体成功時に素早さも10%下げる。別の敵では素早さ低下の代わりに命中＋10ポイント。',
   'monk-P09': '自分で選んだ通常攻撃で主対象にダメージを与えたとき、同じ敵に1回追撃する。',
   'monk-P10': 'HPの支払いは連撃の回数にかかわらず1行動につき1回。',
   'thief-A09': '敵の強化を1つ、残り時間ごと奪う。',
@@ -167,7 +168,6 @@ const notes = {
   'demon_lord-A02': '使用直前のMPが75%以上なら闇属性部分の威力が20%上がる。',
   'demon_lord-P04': '補正前の消費MPが18以上の攻撃魔法が対象。',
   'demon_lord-P06': '追加で消費するMPは軽減できない。',
-  'sword_saint-A02': '斬撃で反撃する。剣・刀なら威力100%、ほかの武器では90%。',
   'sword_saint-P01': '連続使用による強化は最大3回分。',
   'sword_saint-P02': '主武器が剣か刀のとき、同じ武器技を続けて使った2回目から有効。',
   'sword_saint-P05': '軽減は自分の次の1行動まで。',
@@ -251,6 +251,10 @@ export function skillConditions(data, skill, battle, { add, percent }) {
   if (r.sovereign?.limit) add('攻撃回数の上限', r.sovereign.limit + '回');
   const extra = [];
   if (notes[key]) extra.push(notes[key]);
+  if (key === 'sword_saint-A02' && r.legendFirst?.counter != null) {
+    const m = r.legendFirst.counter;
+    extra.push('斬撃で反撃する。剣・刀なら基礎威力' + percent(m) + '、ほかの武器では' + percent(m * .9) + '。');
+  }
   const stage = r.stagecraft;
   if (stage?.puppetAttack || stage?.stance || stage?.guard || stage?.puppetShield || stage?.toggle || stage?.repair === 'puppet')
     extra.push('人形を出している間だけ使える。');

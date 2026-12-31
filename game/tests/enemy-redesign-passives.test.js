@@ -237,7 +237,16 @@ test('E133 専用指揮官の強化先は本人が召喚した兵のみ、初期
   const initial=e([]);
   const soldier=e([],{redesignDerived:true,redesignSummonEffect:'soldier',redesignSummoner:0});
   const other=e([],{redesignDerived:true,redesignSummonEffect:'soldier',redesignSummoner:1});
+  commander.monsterId='map18_rigva';
+  assert.equal(assignBossPassives(commander,'E133'),true);
+  assert.equal(commander.redesignPassives[0].description,'自身が召喚した兵の物攻・魔攻＋10%');
   const b=battle(commander,initial,soldier,other);
+  soldier.hp=0;
+  end(b);
+  assert.ok(!commander.redesignPassiveSeen?.includes('E03'),'no actual beneficiary');
+  soldier.hp=100;
+  end(b);
+  assert.ok(commander.redesignPassiveSeen.includes('E03'));
   assert.equal(passiveStat(b,commander,'str').buff,0);
   assert.equal(passiveStat(b,initial,'str').buff,0);
   assert.equal(passiveStat(b,soldier,'str').buff,.10);
@@ -251,4 +260,17 @@ test('同優先度の反応は主対象を優先し、異なる優先度は順�
   assert.deepEqual(log,[chosen]);
   assert.equal(first.redesignPassiveState.used.B01,undefined);
   assert.equal(chosen.redesignPassiveState.used.B01,1);
+});
+
+test('パッシブ説明が配置限定条件と実際の被／与ダメージ方向を区別する',()=>{
+  const boss=e([],{monsterId:'map8_cavalry',redesignBossPlacement:'E078'});
+  assert.equal(assignBossPassives(boss,'E078'),true);
+  assert.equal(boss.redesignPassives[0].description,'次の単体通常攻撃の与ダメージ＋20%');
+  const bt=battle(boss);
+  passiveStatusEnded(bt,boss,'sleep',{natural:true});
+  assert.equal(passiveAttackMultiplier(bt,boss,{...basic,basic:false}),1);
+  assert.equal(passiveAttackMultiplier(bt,boss,basic),1.2);
+  assert.equal(passiveDefinitions.E01.description,'同種族の仲間1体ごとに物攻＋8%（最大2体）');
+  assert.equal(passiveDefinitions.E02.description,'同種族の仲間1体ごとに物防・魔防＋6%（最大2体）');
+  assert.match(passiveDefinitions.K115.description,/次に受ける直撃＋10%/);
 });

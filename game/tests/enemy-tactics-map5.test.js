@@ -5,6 +5,8 @@ import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
 import {makeEnemy,createBattle,nextTurn,setPending,resolvePending,battleStats,masterCleanseEnemy} from '../js/battle.js';
 import {advanceRedesignPhase,redesignChoices} from '../js/enemy-actions-v2.js';
 import {maxHp} from '../js/character.js';
+import {observedMonsterActions,learnMonsterAction} from '../js/monster-knowledge.js';
+import {catalogAction} from '../js/monster-catalog-details.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle} from '../js/dungeon.js';
@@ -88,9 +90,17 @@ test('ヴェルティグのDEF・RES防護は片方だけ、アーコンのSPD�
   arkon.skillProfile.skills[0].targetDebuff.chance=1;arkon.mag=3;arkon.sureHit=true;
   const c=createBattle(d,g,{enemies:[arkon],seed:19});c.round=1;
   const old=g.party.map((_,i)=>battleStats(d,g,c,i).spd);
+  // Earlier observation before the secondary-effect metadata was retained.
+  const {targetDebuff:ignored,...oldSkill}=arkon.skillProfile.skills[0];
+  learnMonsterAction(g,arkon,oldSkill);
+  assert.equal(observedMonsterActions(g,arkon).length,1);
   assert.deepEqual(enemyAct(g,c),['重力圧']);
   const target=c.allies.findIndex(x=>Object.values(x.masterEffects??{}).some(e=>e.label==='素早さ低下'));
   assert.ok(target>=0);assert.ok(battleStats(d,g,c,target).spd<old[target]);
+  const records=observedMonsterActions(g,arkon);
+  assert.equal(records.length,1,'same technique observation enriched without duplicate');
+  assert.equal(catalogAction(d,records[0]).effect,'素早さ低下');
+  assert.equal(catalogAction(d,JSON.parse(JSON.stringify(records[0]))).effect,'素早さ低下');
   for(let i=0;i<3;i++){
     c.turn={side:'ally',i:target};
     setPending(c,{type:'redesignGuard'},{});resolvePending(d,g,c,true);

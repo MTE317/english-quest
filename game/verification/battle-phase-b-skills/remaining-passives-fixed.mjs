@@ -111,7 +111,8 @@ for(const level of [1,5]){
  row('hero','P04',level,base,on,'actual other-ally lethal rescue + ward','two sequential enemy direct lethal attacks');
 }
 function berserker(passive,level,weapon,skill){
- const f=fixture('berserker',passive,level);f.arm(weapon);
+ // Current accuracy can miss at seed 41. Use the paired landed seed so the test measures power, not hit probability.
+ const f=fixture('berserker',passive,level,930217);f.arm(weapon);
  const before=f.e.hp;f.use(skill);return before-f.e.hp;
 }
 for(const level of [1,5]){
