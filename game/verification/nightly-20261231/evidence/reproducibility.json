@@ -1,0 +1,112 @@
+{
+  "battleRows": 6,
+  "battleRawSha256": "67611626114405275bb2baf34dbbdd1f44dcb6a56eb44f42fe100e0afa8a832c",
+  "campaignTripRows": 3,
+  "campaignTripCanonicalSha256": "a658640318b5fc9a60317c925adaf93ccf73b2cad2938cac8f52b0723d08c84c",
+  "battleManifest": {
+    "version": 1,
+    "mode": "battle",
+    "kind": "synthetic_legal_fixed_kit",
+    "gitCommit": "a8309361e37299a4c74291ee0f1c88b30c677f30",
+    "fingerprint": {
+      "data": "0e0935cfc55c96a60f39511a483a5b642262b0f8",
+      "game/js": "0637e584d501d4c8d056c08d4675dd621f7a1f70",
+      "sim": "1d859e8a3e8d93bd5454048b824a486657bd4741",
+      "game/verification/difficulty-design": "86993f271005a28402dbbfb34bf83bd0e5ba9c51",
+      "game/verification/step8-natural": "32c9c45a06fa704a0e57b54be2366a158be4dd75"
+    },
+    "runnerHashes": {
+      "game/verification/nightly-20261231/suite.mjs": "fa2adabd347daa47f939f4f629e7c95a3e31deb4073c40af88fe603ae258a90f",
+      "game/verification/step2-simulation/replay-combat.mjs": "a08c3d8162ac5c82971247210d884a3ba0d0d6fd57d4f9e3a1dadd5dcc845764",
+      "game/verification/step2-simulation/policy.mjs": "47610a4f2d346d91e4f52b32e175c7dff3f4eb0626ae2b59d87137a7fa022716",
+      "game/verification/phase-bf/native-comparison.mjs": "604774a0857d55a030d07353fbfcef8384af953d5ec5a28161777977d238d94b",
+      "game/verification/phase-bf/gear-comparison.mjs": "22e36fd72f97e642e9ab56f277f6712054299c73d2e7064ef96ced11edac8532",
+      "game/verification/phase-bf/party-comparison.mjs": "8319951bebb22a89bb2e67666182a62d6748728d92da7b874a8faa5bf725584b",
+      "game/verification/magic-b7/campaign.mjs": "1f237f53398ba378ac3f2a41e3d04650fa101453bae35cad60e3b65802f1b9dc",
+      "game/verification/magic-b7/public-campaign-policy.mjs": "3ef7fcc631f462179e14a234f3eb9dfdc0332decc51e1c44549271e198043df5"
+    },
+    "node": "v24.24.0",
+    "config": {
+      "stars": [
+        1
+      ],
+      "runs": 1,
+      "accuracy": [
+        0.8
+      ],
+      "arm": "matched",
+      "quality": 0,
+      "stones": "none",
+      "supplies": {
+        "potion": 5,
+        "ether": 7,
+        "hi_revive_salts": 3
+      },
+      "jobs": null,
+      "scope": "representative",
+      "seed": "reproducibility"
+    },
+    "status": "complete",
+    "exitCode": 0
+  },
+  "campaignManifest": {
+    "version": 1,
+    "mode": "campaign",
+    "kind": "earned_natural_campaign",
+    "gitCommit": "a8309361e37299a4c74291ee0f1c88b30c677f30",
+    "fingerprint": {
+      "data": "0e0935cfc55c96a60f39511a483a5b642262b0f8",
+      "game/js": "0637e584d501d4c8d056c08d4675dd621f7a1f70",
+      "sim": "1d859e8a3e8d93bd5454048b824a486657bd4741",
+      "game/verification/difficulty-design": "86993f271005a28402dbbfb34bf83bd0e5ba9c51",
+      "game/verification/step8-natural": "32c9c45a06fa704a0e57b54be2366a158be4dd75"
+    },
+    "runnerHashes": {
+      "game/verification/nightly-20261231/suite.mjs": "fa2adabd347daa47f939f4f629e7c95a3e31deb4073c40af88fe603ae258a90f",
+      "game/verification/step2-simulation/replay-combat.mjs": "a08c3d8162ac5c82971247210d884a3ba0d0d6fd57d4f9e3a1dadd5dcc845764",
+      "game/verification/step2-simulation/policy.mjs": "47610a4f2d346d91e4f52b32e175c7dff3f4eb0626ae2b59d87137a7fa022716",
+      "game/verification/phase-bf/native-comparison.mjs": "604774a0857d55a030d07353fbfcef8384af953d5ec5a28161777977d238d94b",
+      "game/verification/phase-bf/gear-comparison.mjs": "22e36fd72f97e642e9ab56f277f6712054299c73d2e7064ef96ced11edac8532",
+      "game/verification/phase-bf/party-comparison.mjs": "8319951bebb22a89bb2e67666182a62d6748728d92da7b874a8faa5bf725584b",
+      "game/verification/magic-b7/campaign.mjs": "1f237f53398ba378ac3f2a41e3d04650fa101453bae35cad60e3b65802f1b9dc",
+      "game/verification/magic-b7/public-campaign-policy.mjs": "3ef7fcc631f462179e14a234f3eb9dfdc0332decc51e1c44549271e198043df5"
+    },
+    "node": "v24.24.0",
+    "config": {
+      "trips": 3,
+      "accuracy": 0.8,
+      "profile": "standard",
+      "effects": "none",
+      "bounty": "safe",
+      "maxBattles": 10000,
+      "routeCap": 12,
+      "seed": "reproducibility"
+    },
+    "status": "complete",
+    "exitCode": 0
+  },
+  "resume": "2 -> 3 trips; trip rows exactly same as uninterrupted 3, including actual items, rewards, learned skills and roster",
+  "masterCounts": {
+    "publicSites": 123,
+    "publicSiteByStar": [
+      7,
+      7,
+      10,
+      10,
+      15,
+      11,
+      12,
+      12,
+      11,
+      10,
+      9,
+      9
+    ],
+    "masterMonsterMapIncludingLegacy": 1674,
+    "jobs": 50,
+    "skills": 895,
+    "gear": 1457,
+    "magicStones": 738,
+    "materials": 327
+  }
+}

@@ -40,17 +40,18 @@ jobs:
       - name: Verify deterministic suite and paired arms
         env:
           STARS: ${{ matrix.stars }}
-          RUNS: ${{ github.event.inputs.runs || '1' }}
+          RUNS: ${{ github.event.inputs.runs || '3' }}
           SEED: ${{ github.event.inputs.seed || '391720' }}
         run: |
           set -euo pipefail
-          for spec in "q0-none 0 none" "q0-stones 0 standard" "q1-none 1 none"; do
+          for spec in "q0-none 0 none" "q0-stones 0 standard" "q1-none 1 none" "q3-none 3 none"; do
             read -r name quality stones <<< "$spec"
             node game/verification/nightly-20261231/suite.mjs battle --out "/tmp/$name" --stars "$STARS" --runs "$RUNS" --seed "$SEED" --accuracy .8,.95 --scope representative --quality "$quality" --stones "$stones" --supplies '{"potion":5,"ether":7,"hi_revive_salts":3}'
             node game/verification/nightly-20261231/summary.mjs "/tmp/$name" > "/tmp/$name/summary.json"
           done
           node game/verification/nightly-20261231/summary.mjs /tmp/q0-none /tmp/q0-stones > /tmp/q0-stones/paired.json
           node game/verification/nightly-20261231/summary.mjs /tmp/q0-none /tmp/q1-none > /tmp/q1-none/paired.json
+          node game/verification/nightly-20261231/summary.mjs /tmp/q0-none /tmp/q3-none > /tmp/q3-none/paired.json
       - name: Save evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,20 +60,27 @@ jobs:
           path: /tmp/q*-*/
           if-no-files-found: warn
   campaigns:
-    name: Natural campaign ${{ matrix.profile }}
+    name: Natural campaign ${{ matrix.label }}
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
         include:
-          - profile: beginner
+          - label: beginner
+            profile: beginner
             accuracy: '.65'
             effects: none
-          - profile: standard
+          - label: standard
+            profile: standard
             accuracy: '.8'
             effects: none
-          - profile: advanced
+          - label: advanced-loot-search
+            profile: advanced
             accuracy: '.95'
+            effects: loot-search
+          - label: standard-loot-search
+            profile: standard
+            accuracy: '.8'
             effects: loot-search
     runs-on: ubuntu-latest
     steps:
@@ -85,7 +93,7 @@ jobs:
           PROFILE: ${{ matrix.profile }}
           ACCURACY: ${{ matrix.accuracy }}
           EFFECTS: ${{ matrix.effects }}
-          TRIPS: ${{ github.event.inputs.trips || '8' }}
+          TRIPS: ${{ github.event.inputs.trips || '180' }}
           SEED: ${{ github.event.inputs.seed || '391720' }}
         run: |
           set -euo pipefail
@@ -95,6 +103,57 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: campaign-${{ matrix.profile }}
+          name: campaign-${{ matrix.label }}
           path: /tmp/night-${{ matrix.profile }}/
+          if-no-files-found: warn
+
+  all-sites:
+    name: All sites stars ${{ matrix.stars }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        stars: ['1,2,3','4,5,6','7,8,9','10,11,12']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Baseline all authored locations
+        env:
+          STARS: ${{ matrix.stars }}
+          SEED: ${{ github.event.inputs.seed || '391720' }}
+        run: |
+          node game/verification/nightly-20261231/suite.mjs battle --out /tmp/all-sites --stars "$STARS" --runs 2 --seed "$SEED" --accuracy .8 --scope all --quality 0 --stones none --supplies '{"potion":5,"ether":7,"hi_revive_salts":3}'
+          node game/verification/nightly-20261231/summary.mjs /tmp/all-sites > /tmp/all-sites/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-sites-${{ strategy.job-index }}
+          path: /tmp/all-sites/
+          if-no-files-found: warn
+  jobs:
+    name: Job substitution and party roles
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Distinct jobs / parties (synthetic legal kits)
+        run: |
+          set -euo pipefail
+          node game/verification/nightly-20261231/suite.mjs battle --out /tmp/jobs --stars 6 --mode jobs --runs 1 --seed 882270 --accuracy .8 --quality 1 --stones standard --supplies '{"hi_potion":5,"hi_ether":7,"hi_revive_salts":3}'
+          node game/verification/nightly-20261231/summary.mjs /tmp/jobs > /tmp/jobs/summary.json
+          node game/verification/nightly-20261231/suite.mjs battle --out /tmp/parties --stars 3,6,9,12 --mode parties --runs 1 --seed 882270 --accuracy .8 --quality 1 --stones standard --supplies '{"hi_potion":5,"hi_ether":7,"hi_revive_salts":3}'
+          node game/verification/nightly-20261231/summary.mjs /tmp/parties > /tmp/parties/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: job-and-party-roles
+          path: |
+            /tmp/jobs/
+            /tmp/parties/
           if-no-files-found: warn
