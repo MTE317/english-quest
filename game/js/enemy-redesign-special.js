@@ -287,6 +287,20 @@ export function settleEnemySpecials(b,{log=()=>{},actionId}={}) {
 function action(name,magic=false,mp=0,op='') {
  return {id:'special_'+op,kind:'special',name,magic,mp,cooldown:0,targets:'self',op};
 }
+// Catalog completion lists authored actions without running the battle dispatcher.
+export function catalogSpecialActions(enemy) {
+ const s=enemy.redesignSpecial;
+ if(!s)return [];
+ const actions=[];
+ if(s.placementId==='E127')actions.push(action('開門',false,0,'open'));
+ if(s.reflector?.stance)actions.push(action('反射の構え',false,4,'stance'));
+ if(s.kind==='summon')actions.push(action('召喚',s.magic,3,'summon'));
+ if(s.kind==='fusion')actions.push(action('時針同期',false,0,'fusionWarn'),action('合体',false,0,'fusion'));
+ if(s.kind==='predation')actions.push(action('捕食対象を呼ぶ',false,0,'food'),
+   action(s.placementId==='E095'?'養分吸収の印':'星核捕食の印',false,0,'predationWarn'),
+   action(s.placementId==='E095'?'養分吸収':'星核捕食',false,0,'predation'));
+ return actions;
+}
 export function specialActionChoice(b,index){
  const e=b.enemies[index],s=e?.redesignSpecial;
  if(!e||!active(e)||!b.enemySpecialState)return null;
