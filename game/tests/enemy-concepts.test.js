@@ -39,7 +39,7 @@ test('公開245種のうち67種を個別査定、通常・季節は変更しな
   assert.equal(ledger.length,67);
   assert.equal(decisions.size,67);
   assert.deepEqual(data.balance.enemy_action_counts,Object.fromEntries(ledger.filter(r=>r.actionCount>1).map(r=>[r.id,r.actionCount])));
-  assert.equal(activeEnemyConceptRevision(data),1);
+  assert.equal(activeEnemyConceptRevision(data),2);
   assert.equal(ledger.filter(r=>r.actionCount===2).length,47);
   assert.equal(ledger.filter(r=>r.actionCount===3).length,3);
   for(const r of review){
