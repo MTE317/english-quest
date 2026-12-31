@@ -2,7 +2,7 @@
 // settlement, earned AP, purchased consumables and stock-only gear operations.
 // No level, gear, unlock or material injection. Policy is deterministic and
 // imperfect, not an optimal playthrough. Fixed starting party throughout.
-import {publicDepartureSelection,publicEquipmentFocus,campaignFocusMode,campaignStopSatisfied,observedArenaGates,bountyDecision} from './public-campaign-policy.mjs';
+import {publicDepartureSelection,publicEquipmentFocus,campaignFocusMode,campaignStopSatisfied,observedArenaGates,bountyDecision,campaignCommonStoneRecipes} from './public-campaign-policy.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -239,7 +239,7 @@ function craftEarnedStone(){
  const g=session.game, ctx=magicStoneContext(d,g), before=materials(), oldGold=g.gold;
  for(const m of g.party){
   if(equippedMagicStones(g,m.id).length)continue;
-  for(const item of magicStoneCatalog.listItems().filter(x=>x.group==='all'&&x.cost===1&&(process.env.NEW_MAGIC==='1'||x.unlockStar<=ctx.star))){
+  for(const item of campaignCommonStoneRecipes(magicStoneCatalog,ctx,{newMagic:process.env.NEW_MAGIC==='1'})){
    const recipe=ctx.recipes.get(item.itemId);if(!recipe)continue;
    for(let i=0;i<recipe.options.length;i++){
     const q=quoteTownMagicStoneCraft(session,d,{itemId:item.itemId,recipeIndex:i,qty:1});

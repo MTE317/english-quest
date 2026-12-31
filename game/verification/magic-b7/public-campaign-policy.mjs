@@ -5,6 +5,7 @@ import {adventureContextV4,quoteAdventureEffectsV4,ADVENTURE_SLOTS_V4} from '../
 import {validateFocus} from '../../js/fixed-equipment-drops.js';
 import {matchesDropFocus} from '../../js/fixed-equipment-focus.js';
 import assert from 'node:assert/strict';
+import {magicStoneRecipeUnlocked} from '../../js/magic-stone-unlocks.js';
 import {JOB_ARENA_TIERS,arenaGateStatus} from '../../js/arena-jobs.js';
 import {CHAMPION_TIERS,championCanChallenge} from '../../js/arena-champions.js';
 
@@ -82,4 +83,12 @@ export function bountyDecision(mode,{star,party}){
   ];
   const reason=checks.find(([bad])=>bad)?.[1];
   return reason?{choice:'skip',reason}:{choice:'challenge',reason:'prepared'};
+}
+
+// The live recipe predicate is authoritative after #1062. Keep the historical
+// unlockStar filter only for legacy comparison contexts.
+export function campaignCommonStoneRecipes(catalog,context,{newMagic=false}={}){
+  return catalog.listItems().filter(item=>item.group==='all'&&item.cost===1
+    &&(newMagic||item.unlockStar<=context.star)
+    &&magicStoneRecipeUnlocked(context,context.recipes?.get(item.itemId)));
 }

@@ -7,7 +7,7 @@ import {MemoryStorage} from './helpers.js';
 import {startRun,updateAdventureCombatV4} from '../js/dungeon.js';
 import {adventureContextV4,quoteAdventureEffectsV4} from '../js/adventure-effects-v4.js';
 import {jewelPayment} from '../js/material-economy-a.js';
-import {publicEquipmentFocus,campaignFocusMode,publicDepartureSelection,campaignStopSatisfied,observedArenaGates,bountyDecision} from '../verification/magic-b7/public-campaign-policy.mjs';
+import {publicEquipmentFocus,campaignFocusMode,publicDepartureSelection,campaignStopSatisfied,observedArenaGates,bountyDecision,campaignCommonStoneRecipes} from '../verification/magic-b7/public-campaign-policy.mjs';
 import {JOB_ARENA_TIERS} from '../js/arena-jobs.js';
 import {matchesDropFocus} from '../js/fixed-equipment-focus.js';
 
@@ -115,4 +115,21 @@ test('賞金首の選択方策は自分の装備・消耗だけを見て事前�
  for(const p of party.slice(0,3))p.bodyStar=0;
  assert.equal(decide().reason,'body_star');
  assert.throws(()=>decide('unknown'));
+});
+
+test('現行の自然進行は帰還済み★で解放した魔石だけを制作見積りの候補にする',async()=>{
+ const {magicStoneCatalog}=await import('../js/magic-stone-catalog.js');
+ const {magicStoneContext}=await import('../js/magic-stone-town.js');
+ const {quoteMagicStoneCraft}=await import('../js/magic-stone-transactions.js');
+ const {magicStoneRecipeUnlocked}=await import('../js/magic-stone-unlocks.js');
+ const g=fresh(), context=magicStoneContext(d,g);
+ assert.equal(context.enforceRecipeProgress,true);
+ assert.equal(context.star,1);
+ const candidates=campaignCommonStoneRecipes(magicStoneCatalog,context,{newMagic:true});
+ const all=magicStoneCatalog.listItems().filter(x=>x.group==='all'&&x.cost===1);
+ assert.ok(candidates.length>0&&candidates.length<all.length);
+ for(const item of all){
+   assert.equal(candidates.includes(item),magicStoneRecipeUnlocked(context,context.recipes.get(item.itemId)));
+ }
+ for(const item of candidates)assert.doesNotThrow(()=>quoteMagicStoneCraft(g,context,{itemId:item.itemId,recipeIndex:0,qty:1}));
 });
