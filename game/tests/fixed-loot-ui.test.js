@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadPublicGameData} from '../verification/difficulty-design/live-data.mjs';
 import {fixedSiteLootView,fixedLootCatalogView} from '../js/ui/fixed-loot-view.js';
-import {fixedDropDistribution,FIXED_UPPER_STAR_CHANCE} from '../js/fixed-equipment-drops.js';
+import {fixedDropDistribution} from '../js/fixed-equipment-drops.js';
 import {materialASite,jewelId} from '../js/material-economy-a.js';
 import {magicCoreId,magicSiteImprints} from '../js/magic-stone-economy.js';
 import {catalystSources} from '../js/fixed-equipment-economy.js';
@@ -28,7 +28,7 @@ function dom(t){
 const byClass=(root,cls)=>root.all().filter(n=>String(n.className??'').split(' ').includes(cls));
 const percent=rate=>Number((rate*100).toFixed(1))+'%';
 
-test('全公開地点の装備割合・優遇・品質・素材候補を変更せずカード化する',t=>{
+test('全公開地点の装備割合・優遇・素材候補を変更せず、共通品質情報を表示しない',t=>{
   dom(t);
   assert.ok(nodes.length>0);
   for(const node of nodes){
@@ -50,10 +50,8 @@ test('全公開地点の装備割合・優遇・品質・素材候補を変更�
     }
     const favored=siteDropLabel(node.id);
     assert.ok(byClass(panel,'fixed-loot-favored')[0].textContent.includes(favored==='優遇なし'?'なし':favored));
-    const quality=byClass(panel,'fixed-loot-quality')[0].textContent;
-    assert.match(quality,/\+0〜\+3/);
-    assert.equal(quality.includes('次の★の装備'),node.rank<12);
-    if(node.rank<12)assert.ok(quality.includes(percent(FIXED_UPPER_STAR_CHANCE)));
+    assert.equal(byClass(panel,'fixed-loot-quality').length,0);
+    assert.doesNotMatch(panel.textContent,/装備品質|次の★の装備/);
     const groups=[
       ['触媒',node.habitat.flatMap(h=>catalystSources(data.monsters.get(h.id)?.types))],
       ['魔石原石・宝珠',[magicCoreId(node.rank),jewelId(materialASite(node.id).jewel)]],
