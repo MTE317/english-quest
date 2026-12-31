@@ -9,7 +9,7 @@ import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
 import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=enemy-redesign-runtime-3';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=enemy-redesign-runtime-3';
+import { confirmStoneOperation } from './new-equipment-view.js?v=inventory-tabs-1';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };
