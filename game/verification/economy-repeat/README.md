@@ -30,3 +30,37 @@ node --test game/tests/economy-repeat.test.js
 - スキル：得たAPをコピー上で安価な習得優先で使った実APIの結果。装着上限を考慮したスキル数／強化回数とAPを記録、攻略中の使用率ではない。
 - 資金：実精算の純G（初期配布を除く）、全所持装備の売値参考（全売却と装着の同時達成不可）、HP回復薬5・MP回復薬7・蘇生薬3を各★の推奨店売り段階で全補給する参考費用。購入消費はせず収益を減算しない。
 - 各★の結果は同じ地点に毎回踏破できた場合の比較であり、全★を通した資産累積、進行不能、適正レベルを意味しない。未測定の条件・少数seedの統計誤差は必ず区別する。
+
+## 星帯内の資源分散・比較の再現
+
+同じ★の複数地点を巡る条件（初回報酬は地点ごとに一度）。賞金首を挑戦する条件も分ける。
+
+```sh
+for star in $(seq 1 12); do
+  for bounty in skip challenge; do
+    ROUTE=rotate TRIALS=2 BOUNTY="$bounty" SEED=625802 \
+      node game/verification/economy-repeat/run.mjs "$star" > "/tmp/eco/rotation-$star-$bounty.jsonl"
+  done
+done
+```
+
+`ROUTE=single` が既定・地点単独、`ROUTE=rotate` は当該★の全地点を登録順に周回する。rotateを自然に到達できたとみなさず、全地点開放済みの条件付き踏破精算として扱う。資産は同じ★の一系列内でのみ継続する。
+
+```sh
+# 現行 vs #1087直前、および探索なし vs 有り（全ペアを厳密照合）
+node game/verification/economy-repeat/compare.mjs game/verification/economy-repeat/results/before.jsonl.gz game/verification/economy-repeat/results/current.jsonl.gz
+node game/verification/economy-repeat/compare.mjs game/verification/economy-repeat/results/current.jsonl.gz game/verification/economy-repeat/results/current.jsonl.gz none loot-search
+```
+
+`compare.mjs` は同一地点・★・周回・乱数・賞金首方策のペアが完全一致することを求める。異なる対象条件を暗黙に加算しない。
+
+再現用の `BASELINE_SHA`（省略時はcheckout SHA）は本体・マスター・共有検証依存のtreeがcheckoutと一致する別コミットを指定できる。測定記録へ実checkout、engineTrees、runnerSHAを追加済み。旧データの検証専用ローカルSHAは `results/manifest.json` の対応を確認し、魔石素材不足の見積再実行にだけ明示aliasを使用する（本体tree一致を必須とする）。
+
+```sh
+# 例：現行データの20周時点、魔石制作の不足種別。同じsource engineでのみ実行。
+SOURCE_SHAS=a8309361e37299a4c74291ee0f1c88b30c677f30,908c5461eecc369492c0af4c0d35e8ff0e926d43 \
+ SOURCE_SHA_ALIASES='{"908c5461eecc369492c0af4c0d35e8ff0e926d43":"4a7c1e203dc9669c1fed29a46f84ba1d7f4e4f4a"}' \
+ node game/verification/economy-repeat/material-gaps.mjs game/verification/economy-repeat/results/current.jsonl.gz
+```
+
+既存 `results/` の結果は時点固定の証跡。別コミットにおける同じseedのサンプル数・測定条件・本体treeが一致しない限り、旧データを最新mainの結果として扱わない。現行結果の詳細は [RESULTS.md](RESULTS.md) を参照。

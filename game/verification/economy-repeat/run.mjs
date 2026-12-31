@@ -3,6 +3,8 @@
 // released expedition API; only the battle outcome is injected. Never use on player saves.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {loadPublicGameData} from '../difficulty-design/live-data.mjs';
 import {GameSession} from '../../js/save.js';
@@ -17,9 +19,12 @@ import {seedFor} from '../step2-simulation/replay-combat.mjs';
 import {gearDistribution,coverage,craftPotential,skillPotential,restockQuote,diff,add,sum} from './model.mjs';
 
 const d=await loadPublicGameData(), root=fileURLToPath(new URL('../../../',import.meta.url));
-const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const productionPaths=['data','game/js'];
-assert.equal(execFileSync('git',['status','--porcelain','--',...productionPaths],{cwd:root,encoding:'utf8'}).trim(),'','dirty production dependencies');
+const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
+const checkoutSHA=git('rev-parse','HEAD'),sha=process.env.BASELINE_SHA??checkoutSHA;
+const productionPaths=['data','game/js','sim','game/verification/difficulty-design','game/verification/step2-simulation'];
+assert.equal(git('status','--porcelain','--',...productionPaths),'','dirty production dependencies');
+const engineTrees=Object.fromEntries(productionPaths.map(p=>{const tree=git('rev-parse',sha+':'+p);assert.equal(tree,git('rev-parse','HEAD:'+p),`baseline engine tree differs: ${p}`);return[p,tree];}));
+const runnerSHA=createHash('sha256').update(readFileSync(new URL('./run.mjs',import.meta.url))).update(readFileSync(new URL('./model.mjs',import.meta.url))).digest('hex');
 const positive=(value,name)=>{const n=Number(value);assert(Number.isSafeInteger(n)&&n>0,name);return n;};
 const stars=process.argv.slice(2).map(n=>positive(n,'star'));
 assert(stars.every(n=>n<=12),'star range');
@@ -31,9 +36,14 @@ const bounty=process.env.BOUNTY??'skip';assert(['skip','challenge'].includes(bou
 const computeAdvanced=process.env.SNAPSHOT_ANALYSIS!=='0';
 const sites=d.worldRoutes.nodes.filter(n=>!n.pending&&(!stars.length||stars.includes(n.rank))&&(!process.env.SITE||n.id===process.env.SITE));
 assert(sites.length,'no sites');
+const routeMode=process.env.ROUTE??'single';assert(['single','rotate'].includes(routeMode));
+assert(routeMode==='single'||!process.env.SITE,'ROTATE uses full star band');
+const series=routeMode==='single'?sites.map(site=>({id:site.id,rank:site.rank,route:[site]})):
+  [...new Set(sites.map(site=>site.rank))].map(rank=>({id:`star${rank}-rotation`,rank,route:sites.filter(site=>site.rank===rank)}));
 const initialStorage=()=>new MemoryStorage();
 function fixture(n){
   const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
+  assert.equal(g.storage.gear.length,0);assert.equal(sum(g.storage.materials),0);
   // Assumed reached site, independent from previous stars. Level is a synthetic
   // starting condition, not awarded EXP. No free materials, gear or extra G.
   for(const m of g.party){m.lv=n.rank*10-5;m.hp=maxHp(d,m);m.mp=maxMp(d,m);}
@@ -45,14 +55,16 @@ function fixture(n){
   return g;
 }
 const report=row=>console.log(JSON.stringify(row));
-for(const site of sites)for(let trial=0;trial<trials;trial++)for(const mode of modes){
+for(const band of series)for(let trial=0;trial<trials;trial++)for(const mode of modes){
   const session=new GameSession({storage:initialStorage(),now:()=>1700000000000});
-  assert(session.startNew(fixture(site)));
+  assert(session.startNew(fixture(band)));
   const initialGold=session.game.gold,initialUids=new Set(session.game.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(g=>g.uid)));
   const totals={battles:0,bountyBattles:0,lootSearchUses:0,lootSearchUnavailable:0,departureGold:0,experience:0,ap:0,grossEarnedGold:0,materialsEarned:{},materialsSpent:{}};
-  const seed0=seedFor('economy-repeat-v1',salt,site.id,trial),expectedClear=()=>session.game.cleared?.[site.id]??0;
+  const seed0=seedFor('economy-repeat-v1',salt,band.id,trial),visits={};
   for(let trip=1;trip<=Math.max(...checkpoints);trip++){
+    const site=band.route[(trip-1)%band.route.length];
     const seed=seedFor(seed0,trip),g=session.game;
+    add(visits,{[site.id]:1});
     const oldGold=g.gold,oldMats={...g.storage.materials};
     const ctx=adventureContextV4(d,g,site.id);
     const selection=[];
@@ -80,7 +92,7 @@ for(const site of sites)for(let trial=0;trial<trials;trial++)for(const mode of m
       totals.experience+=result.growth.reduce((n,m)=>n+m.xp,0);
       totals.ap+=result.growth.reduce((n,m)=>n+m.ap,0);
     }
-    assert.equal(expectedClear(),trip,site.id+' clear count');
+    assert.equal(session.game.cleared?.[site.id]??0,visits[site.id],site.id+' clear count');
     assert(!session.run,'return failed');
     totals.grossEarnedGold+=session.game.gold-oldGold+departureGold;
     add(totals.materialsEarned,diff(afterDeparture,session.game.storage.materials));
@@ -91,7 +103,7 @@ for(const site of sites)for(let trial=0;trial<trials;trial++)for(const mode of m
     if(!checkpoints.includes(trip))continue;
     const game=session.game,stock=game.storage.gear;
     const distribution=gearDistribution(d,stock),netGold=game.gold-initialGold,restock=restockQuote(d,game,site.rank);
-    report({kind:'conditional-repeat',baselineSHA:sha,site:site.id,star:site.rank,trial,seed0,mode,bounty,trip,seed,startingLevel:site.rank*10-5,initialGold,
+    report({kind:'conditional-repeat',baselineSHA:sha,checkoutSHA,engineTrees,runnerSHA,routeMode,site:band.id,siteVisits:{...visits},star:site.rank,trial,seed0,mode,bounty,trip,seed,startingLevel:site.rank*10-5,initialGold,
       level:game.party.map(m=>m.lv),apBalance:game.party.map(m=>m.ap),...totals,materialsBalance:materialBalance,
       materialsEarnedCount:sum(totals.materialsEarned),materialsSpentCount:sum(totals.materialsSpent),materialsBalanceCount:sum(materialBalance),
       gold:game.gold,netGold,restock,fullRestocksAffordable:restock.price>0?Math.floor(game.gold/restock.price):null,
