@@ -1,0 +1,69 @@
+name: Earned late-game continuation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/nightly-earned-continuation.yml'
+  workflow_dispatch:
+    inputs:
+      max_trips:
+        description: 'Continuation cumulative trip cap (source checkpoint at 180)'
+        required: true
+        default: '500'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continue:
+    name: Continue earned ${{ matrix.label }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: standard
+            profile: standard
+            accuracy: '.8'
+            effects: none
+          - label: standard-loot-search
+            profile: standard
+            accuracy: '.8'
+            effects: loot-search
+          - label: advanced-loot-search
+            profile: advanced
+            accuracy: '.95'
+            effects: loot-search
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source engine and runner (no checkpoint mutation)
+        uses: actions/checkout@v4
+        with:
+          ref: b49da52bfc92dfa111baca1ddfda48ab3a206c56
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download exact earned checkpoint and original raw evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: campaign-${{ matrix.label }}
+          run-id: 52985538825
+          github-token: ${{ github.token }}
+          path: /tmp/continuation
+      - name: Continue without grants or policy changes
+        env:
+          PROFILE: ${{ matrix.profile }}
+          ACCURACY: ${{ matrix.accuracy }}
+          EFFECTS: ${{ matrix.effects }}
+          LIMIT: ${{ github.event.inputs.max_trips || '500' }}
+        run: |
+          set -euo pipefail
+          sha256sum /tmp/continuation/checkpoint.json /tmp/continuation/raw.jsonl > /tmp/continuation/prefix.sha256
+          node game/verification/nightly-20261231/suite.mjs campaign --out /tmp/continuation --profile "$PROFILE" --accuracy "$ACCURACY" --effects "$EFFECTS" --seed 391720 --trips "$LIMIT" --resume yes --bounty safe
+          node game/verification/nightly-20261231/summary.mjs /tmp/continuation > /tmp/continuation/summary.json
+      - name: Preserve exact raw suffix and latest checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continued-${{ matrix.label }}
+          path: /tmp/continuation/
+          if-no-files-found: warn
