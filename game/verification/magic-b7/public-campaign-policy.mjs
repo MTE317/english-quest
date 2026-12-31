@@ -1,11 +1,19 @@
-// Verification policy adapters only. All offers, prices, payment and exact
-// focus eligibility come from the same public functions used by departure UI.
+// Verification policy adapters only. Offers, prices and payment come from
+// the public departure functions. Focus calculation is retained only for
+// historical fixtures; current public expeditions have no focus selection.
 import {adventureContextV4,quoteAdventureEffectsV4,ADVENTURE_SLOTS_V4} from '../../js/adventure-effects-v4.js';
 import {validateFocus} from '../../js/fixed-equipment-drops.js';
 import {matchesDropFocus} from '../../js/fixed-equipment-focus.js';
 import assert from 'node:assert/strict';
 import {JOB_ARENA_TIERS,arenaGateStatus} from '../../js/arena-jobs.js';
 import {CHAMPION_TIERS,championCanChallenge} from '../../js/arena-champions.js';
+
+export function campaignFocusMode({publicCampaign,fixedRelease,requested}){
+  const mode=requested??(publicCampaign?'none':fixedRelease?'auto':'none');
+  assert(['auto','none'].includes(mode)&&(!fixedRelease?mode==='none':true),'invalid equipment focus mode');
+  assert(!publicCampaign||mode==='none','公開版では装備絞り込みは廃止済みです。FOCUS=none を指定してください。');
+  return mode;
+}
 
 export function publicEquipmentFocus(data,node,{kind,weaponStar,quality,enabled=true}){
   if(!enabled)return null;

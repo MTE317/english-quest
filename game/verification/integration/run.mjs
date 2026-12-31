@@ -59,7 +59,7 @@ if (smoke || stage==='campaign') {
   for (const tag of (smoke ? ['a'] : ['a','b','c'])) for (const accuracy of (smoke ? [.9] : rates)) {
     const path = join(out,'campaign-'+tag+'-'+accuracy+'.jsonl');
     run('magic-b7/campaign.mjs',[accuracy,tag],{BASE_SHA:sha,PUBLIC_CAMPAIGN:'1',FIXED_RELEASE:'1',
-      NEW_MAGIC:'1',MAX_TRIPS:String(smoke?2:limit),STOP_TARGET:'map20-main',EFFECTS:'none',FOCUS:'auto',
+      NEW_MAGIC:'1',MAX_TRIPS:String(smoke?2:limit),STOP_TARGET:'map20-main',EFFECTS:'none',FOCUS:'none',
       ...(!smoke?{CHECKPOINT:join(out,'checkpoint-'+tag+'-'+accuracy+'.json'),ARENA_CHECKPOINT_DIR:join(out,'arena-checkpoints-'+tag+'-'+accuracy)}:{})},path);
     const result = summarizeTrips(read(path),sha,accuracy);
     trips.push(result);
