@@ -5,7 +5,7 @@ import { validateDungeonLootProfiles } from './dungeon-loot-profile.js';
 import { installRegion } from './world-expansion.js?v=enemy-redesign-runtime-3';
 import { installEarlyEncounterBalance } from './early-encounter-balance.js';
 import { validateEnemyActionCounts } from './enemy-action-order.js';
-import { installArenaJobs } from './arena-jobs.js?v=champion-combat-2';
+import { installArenaJobs } from './arena-jobs.js?v=inheritance-gates-2';
 import { installAdventureRewardsV4 } from './adventure-rewards-v4.js?v=enemy-redesign-runtime-3';
 import { installChampionArena } from './arena-champions.js?v=enemy-redesign-runtime-3';
 import { installAlchemyV2, retireAlchemyProducts } from './alchemy-v2.js?v=step9-save-1';
