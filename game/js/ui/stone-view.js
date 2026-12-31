@@ -3,14 +3,15 @@ export { stoneEffectText };
 import { magicStoneIcon } from './magic-stone-icon.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { magicStoneCatalog as catalog, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
-import { validateMagicStoneLoadout } from '../magic-stone-state.js';
+import { inventoryRows, filterInventoryRows, ownershipText, ownerText } from './stone-inventory-model.js';
+export { inventoryRows };
 import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
-import { readTownStoneView } from './magic-stone-bridge.js?v=loot-search-1';
+import { readTownStoneView } from './magic-stone-bridge.js?v=stone-inventory-1';
 import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=loot-search-1';
+import { confirmStoneOperation } from './new-equipment-view.js?v=stone-inventory-1';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };
@@ -54,15 +55,17 @@ function grid(entries,state,draw,onPick) {
     document.querySelector('.stone-detail .stone-overview')?.scrollIntoView({block:'nearest'});
   }
   for(const row of rows){
-    const {x,count,owner,status,ok}=row;
-    const label=owner?owner.name+'装備中':status;
-    const group=x.group==='all'||owner?'':groups[x.group].slice(0,2)+' ';
+    const {x,count,status,ok}=row;
+    const group=groups[x.group];
+    const stockLabel=row.loose ? '未装着 '+row.loose.length : status;
     tiles.append(btn([
       el('span',{class:'stone-rank '+x.rank},rankName(x)[0]),magicStoneIcon(x),
-      el('span',{class:'stone-count'},owner?(ok?'⇄':'－'):'×'+count),
-      el('strong',{},effect(x).name),el('small',{class:owner?'stone-owner':ok?'stone-ok':'muted'},group+label)
+      el('span',{class:'stone-count'},'×'+count),
+      el('strong',{},effect(x).name),el('small',{class:'muted'},group),
+      el('small',{class:ok?'stone-ok':'muted'},stockLabel),
+      row.loose&&el('small',{class:ok?'stone-ok':'muted'},status)
     ],()=>pick(row),false,{class:'stone-tile'+(ok?'':' unavailable'),'data-key':row.key,
-      'data-item':x.itemId,'aria-label':x.name+'、'+(owner?label+'、':'所持'+count+'個、')+status,
+      'data-item':x.itemId,'aria-label':x.name+'、'+(row.loose?ownershipText(row):'総所持 '+count+'個')+'、'+status,
       'aria-pressed':String(row===selected)}));
   }
   function jump(n){state.key=null;state.page=n;draw();}
@@ -134,8 +137,7 @@ function recipeDetail(data,session,context,entry,editable,refresh) {
 export function stoneWorkshop(data,session,state,refresh) {
   const root=el('section',{class:'stone-ui','aria-label':'魔石制作'});
   const context=magicStoneContext(data,session.game), stock=readTownStoneView(session,data);
-  const counts=new Map();
-  for(const s of stock.inventory)counts.set(s.itemId,(counts.get(s.itemId)??0)+1);
+  const counts=new Map(stock.ownership.map(row=>[row.key,row]));
   state.group??='blade';state.rank??='low';
   function filter(k){return v=>{state[k]=v;state.key=null;state.page=0;draw();};}
   function success(id,qty){
@@ -145,10 +147,13 @@ export function stoneWorkshop(data,session,state,refresh) {
   }
   function draw(){
     const rows=recipeRows(session.game,context,state);
-    for(const row of rows)row.count=counts.get(row.key)??0;
+    for(const row of rows){
+      const owned=counts.get(row.key);
+      Object.assign(row,{count:owned?.count??0,loose:owned?.loose??[],equipped:owned?.equipped??[]});
+    }
     const detail=el('section',{class:'panel stone-detail','aria-live':'polite'});
     function pick(row){
-      render(detail,overview(row.x),recipeDetail(data,session,context,row,stock.editable,success));
+      render(detail,overview(row.x),note(ownershipText(row)),row.equipped.length&&note('装着中：'+ownerText(row)),recipeDetail(data,session,context,row,stock.editable,success));
     }
     const {tiles,pager,selected}=grid(rows,state,draw,pick);
     if(selected)pick(selected);
@@ -173,38 +178,6 @@ export function stoneWorkshop(data,session,state,refresh) {
   return root;
 }
 
-function blocked(member,actual,s,slotIndex) {
-  if(slotIndex===undefined)return '装着枠が空いていません。';
-  if(member.hasUnknown)return '不明な魔石を先に解除してください。';
-  try{
-    validateMagicStoneLoadout([...member.slots,{...s,ownerMemberId:member.memberId,slotIndex}],
-      {level:actual.lv,group:member.weaponGroup});
-    return '';
-  }catch(error){return error.message;}
-}
-
-// Only loose copies may stack. Even identical equipped stones keep their owner's UID.
-export function inventoryRows(stock,party,member,slotIndex) {
-  const loose=new Map(), rows=[];
-  const actual=party.find(m=>m.id===member.memberId);
-  function add(s,owner){
-    const reason=blocked(member,actual,s,slotIndex);
-    const row={stone:s,key:s.uid,x:s.definition,owner,count:1,reason,ok:!reason,status:reason?'装着不可':'装着可'};
-    rows.push(row);
-    return row;
-  }
-  for(const s of stock.inventory){
-    if(loose.has(s.itemId))loose.get(s.itemId).count++;
-    else loose.set(s.itemId,add(s,null));
-  }
-  for(const other of stock.members){
-    if(other.memberId===member.memberId)continue;
-    const owner=party.find(m=>m.id===other.memberId);
-    for(const s of other.slots)if(s.definition)add(s,owner);
-  }
-  return rows.sort((a,b)=>Number(b.ok)-Number(a.ok)||a.x.itemId.localeCompare(b.x.itemId));
-}
-
 function transferDialog(row,source,target,actual) {
   return new Promise(resolve=>{
     const change=(name,m,delta)=>el('div',{},note(delta>0?'新しい装備者':'現在の装備者'),
@@ -225,63 +198,86 @@ export function stoneEquipment(data,session,actual,state,refresh) {
   const member=stock.members.find(m=>m.memberId===actual.id);
   const slots=Array.from({length:MAGIC_STONE_SLOTS},(_,i)=>member.slots.find(s=>s.slotIndex===i));
   const free=slots.indexOf(undefined);
-  const entries=inventoryRows(stock,session.game.party,member,free<0?undefined:free);
-  if(state.itemId){
-    const target=entries.find(r=>!r.owner&&r.x.itemId===state.itemId);
-    state.key=target?.key;
-    state.itemId=null;
-  }
   const root=el('section',{class:'stone-ui','aria-label':'魔石'});
+  // ItemId is stable across ownership changes and works for the workshop link.
+  if(state.itemId){state.key=state.itemId;state.itemId=null;}
   function draw(){
-    const slotIndex=state.empty!=null&&!slots[state.empty]?state.empty:free;
-    const rows=entries.filter(row=>!state.only||row.ok);
-    const detail=el('section',{class:'panel stone-detail','aria-live':'polite'});
     const selectedSlot=slots[state.slot];
+    const target=selectedSlot?state.slot:state.empty!=null&&!slots[state.empty]?state.empty:free;
+    const entries=inventoryRows(stock,session.game.party,member,target,selectedSlot?.uid);
+    const rows=filterInventoryRows(entries,state);
+    const detail=el('section',{class:'panel stone-detail','aria-live':'polite'});
     state.selectedItem=null;
     function pick(row){
-      const {x,stone,owner,reason}=row;
+      const {x,reason}=row;
       state.selectedItem=x.itemId;
-      const source=owner&&stock.members.find(m=>m.memberId===owner.id);
-      const type=owner?'transfer':'equip';
-      const fields=owner?{uid:stone.uid,from:owner.id,to:actual.id,slotIndex}:{uid:stone.uid,memberId:actual.id,slotIndex};
-      const action=()=>confirmStoneOperation(session,data,type,fields,x.name+'を'+actual.name+'に装着しますか？',
-        ()=>{state.empty=null;state.key=null;refresh();},undefined,null,
-        owner?()=>transferDialog(row,source,member,actual):undefined);
-      render(detail,overview(x),line(el('b',{},owner?owner.name+'装備中':'所持魔石 ×'+row.count),note(actual.name+'　容量 '+
-        member.usedKnownCapacity+' → '+(member.usedKnownCapacity+x.cost)+' / '+member.capacity)),
-        reason&&el('div',{class:'error'},reason),
-        btn('装着する',action,!stock.editable||!!reason,{class:'stone-action'}));
+      let choice=row.choices.find(s=>s.uid===state.sourceUid)??row.choices[0];
+      function paint(){
+        const from=choice?.ownerMemberId??null;
+        const label=selectedSlot?'付け替える':'装着する';
+        const next=member.usedKnownCapacity-(selectedSlot?.definition?.cost??0)+x.cost;
+        const action=()=>{
+          const type=selectedSlot?'replace':from===null?'equip':'transfer';
+          const fields=selectedSlot?{uid:choice.uid,from,memberId:actual.id,slotIndex:target,replaceUid:selectedSlot.uid}:
+            from===null?{uid:choice.uid,memberId:actual.id,slotIndex:target}:{uid:choice.uid,from,to:actual.id,slotIndex:target};
+          const description=(selectedSlot?actual.name+'の'+(selectedSlot.definition?.name??'不明な魔石')+'を所持品へ戻し、':'')+
+            (from!==null?choice.ownerName+'から移動して、':'')+x.name+'を'+actual.name+'に装着しますか？';
+          return confirmStoneOperation(session,data,type,fields,description,
+            ()=>{state.empty=null;state.slot=null;state.sourceUid=null;state.key=x.itemId;refresh();},undefined,null,
+            type==='transfer'?()=>transferDialog({...row,owner:{name:choice.ownerName}},
+              stock.members.find(m=>m.memberId===from),member,actual):undefined);
+        };
+        render(detail,overview(x),note(ownershipText(row)),
+          note('本人：'+row.self.length+'個 ／ 他の仲間：'+row.other.length+'個'),
+          row.equipped.length&&note('装着中：'+ownerText(row)),
+          row.choices.length>1&&select('魔石の移動元',row.choices.map(s=>[s.uid,s.ownerMemberId===null?'未装着（'+row.loose.length+'個）':s.ownerName+'装着中']),choice.uid,v=>{
+            choice=row.choices.find(s=>s.uid===v);state.sourceUid=v;paint();
+          }),
+          choice&&note('装着元：'+(from===null?'未装着':choice.ownerName+'装着中')),
+          choice&&line(note(actual.name+'　容量 '+member.usedKnownCapacity+' → '+next+' / '+member.capacity)),
+          reason&&el('div',{class:'error'},reason),
+          btn(label,action,!stock.editable||!!reason||!choice,{class:'stone-action'}));
+      }
+      paint();
     }
-    const {tiles,pager,selected}=grid(rows,state,draw,row=>{
-      if(selectedSlot){state.slot=null;draw();}else pick(row);
-    });
-    if(selectedSlot){
-      const s=selectedSlot;
-      render(detail,s.definition?overview(s.definition):note('不明な魔石（解除できます）'),
-        btn('解除する',()=>confirmStoneOperation(session,data,'unequip',{uid:s.uid},
-          actual.name+'から'+(s.definition?.name??'不明な魔石')+'を外して所持品に戻しますか？',
-          ()=>{state.slot=null;state.only=false;state.itemId=s.itemId;refresh();}),!stock.editable,{class:'stone-action'}));
-    }else if(selected)pick(selected);
+    const {tiles,pager,selected}=grid(rows,state,draw,row=>{state.sourceUid=null;pick(row);});
+    if(selected)pick(selected);
+    const setFilter=k=>value=>{state[k]=value;state.key=null;state.page=0;state.sourceUid=null;draw();};
+    const total=stock.ownership.reduce((n,r)=>n+r.count,0);
+    const loose=stock.ownership.reduce((n,r)=>n+r.loose.length,0);
+    const full=member.usedKnownCapacity>=member.capacity;
     render(root,
       !stock.editable&&note('冒険中・読み取り専用のときは装着を変更できません。'),
       el('div',{class:'panel'},
         line(el('b',{},'使用容量 '+member.usedKnownCapacity+' / '+member.capacity),
+          note('主武器：'+(groups[member.weaponGroup]??'未装備')),
           member.nextCapacityLevel!==null&&note('次の容量増加　Lv.'+member.nextCapacityLevel)),
         el('div',{class:'stone-meter'},Array.from({length:member.capacity},(_,i)=>el('i',{class:i<member.usedKnownCapacity?'used':''}))),
         member.usedKnownCapacity>member.capacity&&note('容量を超えています。魔石を解除してください。'),
-        line(el('b',{},'装着中'),note('選択して解除')),
-        el('div',{class:'stone-slots'},slots.map((s,i)=>btn(s?(s.definition?[magicStoneIcon(s.definition),effect(s.definition).name]:'不明'):'＋',()=>{
-          state.slot=s&&state.slot!==i?i:null;state.empty=s?null:i;
-          if(!s){state.only=true;state.key=null;state.page=0;}
-          draw();
-          if(state.slot!=null)root.querySelector('.stone-overview')?.scrollIntoView({block:'nearest'});
-        },false,{'aria-label':s?s.definition?.name??'不明な魔石':'空き枠 '+(i+1),
+        line(el('b',{},'装着中'),note('選択して解除・付け替え')),
+        el('div',{class:'stone-slots'},slots.map((s,i)=>btn(s?(s.definition?[magicStoneIcon(s.definition),effect(s.definition).name,
+          note(rankName(s.definition)+'・容量'+s.definition.cost),note(groups[s.definition.group])]:'不明'):full?'－':'＋',()=>{
+          state.slot=s&&state.slot!==i?i:null;state.empty=s?null:i;state.sourceUid=null;draw();
+        },!s&&full,{'aria-label':s?s.definition?.name??'不明な魔石':(full?'容量不足の空き枠 ':'空き枠 ')+(i+1),
           'aria-pressed':String(state.slot===i||state.empty===i)})))),
-      selectedSlot&&detail,
-      el('div',{class:'panel'},line(el('h3',{},'所持魔石'),note(rows.length+'件'),
-        check('装着可能のみ',state.only,v=>{state.only=v;state.slot=null;state.page=0;state.key=null;draw();})),
-        selected?[tiles,pager]:note(state.only?'装着できる魔石がありません。':'所持魔石がありません。')),
-      !selectedSlot&&selected&&detail,
+      selectedSlot&&el('section',{class:'panel stone-current'},selectedSlot.definition?overview(selectedSlot.definition):note('不明な魔石（解除できます）'),
+        note('付け替える魔石を下の一覧から選択できます。'),
+        btn('解除する',()=>confirmStoneOperation(session,data,'unequip',{uid:selectedSlot.uid},
+          actual.name+'から'+(selectedSlot.definition?.name??'不明な魔石')+'を外して所持品に戻しますか？',
+          ()=>{state.slot=null;state.empty=null;state.only=false;state.owner='';state.rank='';state.group='';state.category='';state.key=selectedSlot.itemId;refresh();}),
+          !stock.editable,{class:'stone-action'})),
+      el('div',{class:'panel'},line(el('h3',{},'所持魔石'),note('全'+total+'個 ／ 未装着'+loose+'個')),
+        el('div',{class:'stone-owner-filters',role:'group','aria-label':'魔石の所持状況'},
+          [['','すべて'],['loose','未装着'],['other','仲間が装着中'],['self','本人が装着中']].map(([id,label])=>
+            btn(label,()=>setFilter('owner')(id),false,{'aria-pressed':String((state.owner??'')===id)}))),
+        el('div',{class:'stone-filters'},
+          select('魔石の等級',[['','全等級'],...ranks.map(r=>[r.id,r.name])],state.rank??'',setFilter('rank')),
+          select('武器系統',[['','全武器系統'],...Object.entries(groups)],state.group??'',setFilter('group')),
+          select('効果',[['','全効果'],...Array.from(new Set(effects.map(f=>f.category)),c=>[c,c])],state.category??'',setFilter('category'))),
+        line(note(rows.length+'種類 ／ 全'+entries.length+'種類'),check('装着可能のみ',!!state.only,setFilter('only')),
+          btn('絞り込み解除',()=>{Object.assign(state,{only:false,owner:'',rank:'',group:'',category:'',key:null,page:0,sourceUid:null});draw();})),
+        selected?[tiles,pager]:note(entries.length?'条件に合う魔石がありません。絞り込みを解除してください。':'所持魔石がありません。')),
+      selected&&detail,
       stock.quarantined.length>0&&note('未対応の魔石 '+stock.quarantined.length+'個（装着不可・所持数は保持）'));
   }
   draw();

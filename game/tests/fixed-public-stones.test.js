@@ -243,3 +243,24 @@ test('賞金首45体の討伐素材は80%で1個。通常敵と強敵の個別�
   assert.deepEqual(counts,{'normal-20':20,'normal-25':5,'normal-30':12,'normal-35':25,'normal-40':1,'normal-55':1,
     'strong-35':2,'strong-45':25,'midboss-40':26,'boss-50':71,'bounty-80':45});
 });
+
+
+test('単一枠の付け替えはキャンセル・古い確認で保存せず、成功時に一括返却・移動する',async()=>{
+  const game=fresh(),[a,b]=game.party;
+  const old=give(game,'gem_all_support_mp_low',a),incoming=give(game,'gem_all_atk_hit_low',b);
+  const storage=seed(game),session=load(storage),before=storage.getItem(SAVE_KEY);
+  const bridge=createTownStoneBridge(session,data);
+  const fields={uid:incoming,from:b.id,memberId:a.id,slotIndex:0,replaceUid:old};
+  const cancelled=await bridge.prepare('replace',fields);
+  bridge.cancel();
+  await assert.rejects(bridge.confirm(cancelled),/古く/);
+  assert.equal(storage.getItem(SAVE_KEY),before);
+  await bridge.confirm(await bridge.prepare('replace',fields));
+  const state=load(storage).game.magicStoneV1;
+  assert.equal(state.revision,1);
+  assert.equal(state.instances.length,2);
+  assert.equal(state.instances.find(s=>s.uid===old).ownerMemberId,null);
+  assert.equal(state.instances.find(s=>s.uid===incoming).ownerMemberId,a.id);
+  assert.equal(state.instances.find(s=>s.uid===incoming).slotIndex,0);
+  assert.equal(load(storage).game.gold,game.gold);
+});

@@ -6,9 +6,9 @@ import { resistancePanel } from './gear-resistances.js?v=loot-search-1';
 import { magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=loot-search-1';
-import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=loot-search-1';
+import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=stone-inventory-1';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
-import { readMagicStoneState } from '../magic-stone-state.js';
+import { stoneOwnershipRows, ownershipText, ownerText } from './stone-inventory-model.js';
 import { itemIcon,materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
 import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
@@ -95,7 +95,7 @@ function materialCategory(id) {
 }
 
 // Display-only projection. Jewels live in storage.materials but belong to the
-// tools tab; unequipped magic stones belong to the equipment tab.
+// tools tab; all owned magic stones belong to the equipment tab.
 export function fixedStockRows(data,game) {
   const materials=[],items=[],stones=[],retired=[];
   const materialStock=game.storage.materials??{};
@@ -126,20 +126,13 @@ export function fixedStockRows(data,game) {
   };
   for (const [id,def] of data.items) addItem(id,def);
   for (const id of Object.keys(toolStock).filter(id=>!data.items.has(id)).sort()) addItem(id,null);
-  const stoneCounts=new Map();
-  for (const instance of readMagicStoneState(game).instances) {
-    if (instance.ownerMemberId!==null) continue;
-    stoneCounts.set(instance.itemId,(stoneCounts.get(instance.itemId)??0)+1);
-  }
-  const addStone=(id,def)=>{
-    const count=stoneCounts.get(id);
-    if (!count) return;
+  for(const row of stoneOwnershipRows(game).sort((a,b)=>a.key.localeCompare(b.key))){
+    const def=row.x,id=row.key;
     const effects=def?stoneEffectText(def):['未対応の魔石（装着不可）'];
-    stones.push({id:'stone:'+id,name:def?.name??'未対応の魔石',count,category:'stone',icon:()=>magicStoneIcon(def),
-      description:effects[0],extra:[def&&'消費容量 '+def.cost,effects[1]].filter(Boolean)});
-  };
-  for (const def of magicStoneCatalog.listItems()) addStone(def.itemId,def);
-  for (const id of [...stoneCounts.keys()].filter(id=>!magicStoneCatalog.item(id)).sort()) addStone(id,null);
+    stones.push({id:'stone:'+id,name:def?.name??'未対応の魔石',count:row.count,category:'stone',icon:()=>magicStoneIcon(def),
+      description:effects[0],extra:[def&&'消費容量 '+def.cost,effects[1],ownershipText(row),
+        row.equipped.length&&'装着中：'+ownerText(row)].filter(Boolean)});
+  }
   return {materials,items:[...consumables,...items],stones};
 }
 
@@ -195,9 +188,13 @@ export function fixedStorageView(data,game,state,onProtect){
     let body;
     if (tab==='gear' && view.category!=='stone') {
       const visibleGear=gear.filter(g=>!view.category||(view.category==='armor'? !['weapon','accessory'].includes(g.slot):g.slot===view.category));
-      body=visibleGear.length?gearPage(draw,visibleGear,view,g=>gearTile(data,g,{inspect:()=>({
+      const gearBody=visibleGear.length?gearPage(draw,visibleGear,view,g=>gearTile(data,g,{inspect:()=>({
         action:onProtect&&{label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
       })})):note('この種類の所持品はありません。');
+      // All equipment includes stones; keep its pagination independent of gear and the dedicated filter.
+      body=view.category?gearBody:[
+        el('h4',{},'武具'),gearBody,el('h4',{},'魔石'),stockGrid(stock.stones,view.allStones??={},draw)
+      ];
     } else {
       const rows=tab==='gear'?stock.stones:entries.filter(entry=>!view.category||entry.category===view.category);
       body=stockGrid(rows,view,draw);
