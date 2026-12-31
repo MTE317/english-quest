@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
 import { magicStoneContext } from '../js/magic-stone-town.js';
 import { readTownStoneView } from '../js/ui/magic-stone-bridge.js';
 import { inventoryRows, recipeRows, stoneEffectText, stoneEquipment } from '../js/ui/stone-view.js';
@@ -21,7 +22,7 @@ test('工房は全738品・各1経路を対象にし、装着容量や主武器�
   for(const {x} of all){
     const [text,extra]=stoneEffectText(x);
     assert.ok(text.includes(String(x.value)));
-    assert.doesNotMatch(text+(extra??''),/undefined|NaN/);
+    assert.doesNotMatch(text+(extra??''),/undefined|NaN|実HP|正答時|補正前|失敗率|1行動|攻撃開始時|上限/);
   }
   assert.deepEqual(game,before);
   const rows=recipeRows(game,context,{group:'blade',rank:'low'});
@@ -85,12 +86,22 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
   }
 });
 
-test('魔石の説明は元の属性の強化と対象技の一致判定を区別する',()=>{
-  const game=start();
-  game.magicStoneRecipeProgress={star:12,pendingFrom:null};
-  const rows=recipeRows(game,magicStoneContext(data,game),{});
-  const detail=id=>stoneEffectText(rows.find(({x})=>x.itemId===id).x)[1];
-  assert.match(detail('gem_blade_elem_fire_high'),/元から持つ同属性.*30%.*変換分は強化対象外/);
-  assert.match(detail('gem_focus_proc_burn_high'),/主対象.*失敗率の80%/);
-  assert.doesNotMatch(detail('gem_blade_proc_doom_high'),/失敗率/);
+test('魔石は効果と設定値だけを表示し、複数効果の数値は省かない',()=>{
+  const detail=id=>stoneEffectText(magicStoneCatalog.item(id));
+  const bind=magicStoneCatalog.item('gem_blade_proc_bind_low');
+  assert.deepEqual(detail(bind.itemId),['束縛の追加付与率 '+bind.value+'%']);
+  for(const item of magicStoneCatalog.listItems().filter(x=>x.exclusive==='proc')){
+    assert.deepEqual(stoneEffectText(item),[magicStoneCatalog.effect(item.effectId).name+'の追加付与率 '+item.value+'%']);
+  }
+  const fire=magicStoneCatalog.item('gem_blade_elem_fire_high');
+  assert.deepEqual(detail(fire.itemId),[
+    '武器属性の'+fire.value+'%を炎に変換',
+    '固定物理の'+fire.fixedPhysical+'%を炎に変換／武器技・固定魔法の元の炎属性ダメージ +'+fire.fixedMagicBonus+'%'
+  ]);
+  const crit=magicStoneCatalog.item('gem_all_atk_crit_high');
+  assert.deepEqual(detail(crit.itemId),['会心ダメージ倍率 +'+crit.value+'倍']);
+  const pierce=magicStoneCatalog.item('gem_all_atk_def_pierce_high');
+  assert.deepEqual(detail(pierce.itemId),['物理防御無視率 +'+pierce.value+'pt']);
+  const lock=magicStoneCatalog.item('gem_all_pursuit_lock_high');
+  assert.deepEqual(detail(lock.itemId),['拘束中・直近に拘束した敵への直接ダメージ +'+lock.value+'%', '対象：睡眠・麻痺・凍結・スタン']);
 });
