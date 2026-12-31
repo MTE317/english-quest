@@ -6,7 +6,7 @@ import {publicDepartureSelection,publicEquipmentFocus,campaignFocusMode,campaign
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {getPolicy,ACCURACIES,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier} from '../step2-simulation/policy.mjs';
+import {getPolicy,retryPenalty,retreatReason,canBuyFeather,shouldPrioritizeDiscovery,xpBlockedFrontier} from '../step2-simulation/policy.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync,readFileSync,existsSync,renameSync,mkdirSync} from 'node:fs';
 import {loadLiveData,loadLiveLearning,loadPublicAdventureData} from '../difficulty-design/live-data.mjs';
@@ -68,7 +68,7 @@ const arenaCheckpointDir=process.env.ARENA_CHECKPOINT_DIR;
 if(arenaCheckpointDir){assert(adventure,'arena fixtures require public campaign data');mkdirSync(arenaCheckpointDir,{recursive:true});}
 const maxQuestionsPerBattle=Number(process.env.MAX_BATTLE_QUESTIONS??400);
 const maxBattles=Number(process.env.MAX_BATTLES??5000);
-assert(ACCURACIES.includes(accuracy)&&seedTag.length>0);
+assert(Number.isFinite(accuracy)&&accuracy>0&&accuracy<=1&&seedTag.length>0);
 for(const cap of [limit,maxQuestionsPerBattle,maxBattles])assert(Number.isSafeInteger(cap)&&cap>0);
 assert(!process.env.BRANCH_FROM&&!process.env.ENDGAME_FROM&&!process.env.CAMPAIGN_HISTORY,'STEP2 requires fresh or matching STEP2 checkpoint');
 const policy='step2-v1',prepared=p.nativeRecovery,scout=p.scoutLimit>0;
@@ -79,7 +79,8 @@ const progression=profile==='advanced'||profile==='completionist';
 const recommendationEvery=p.recommendEvery,retryDecay=p.retryDecay;
 const earlyAdvanceMargin=0,repeatClearedRank=false;
 const effectMode=process.env.EFFECTS??'standard';
-assert(['standard','none'].includes(effectMode));
+assert(['standard','none','loot-search'].includes(effectMode));
+assert(fixedRelease||effectMode!=='loot-search');
 const recoveryPolicy=p.nativeRecovery?'native':'threshold',routePrep=p.routePrep,stopTarget=process.env.STOP_TARGET??(adventure?'map20-main':fixedRelease?'first-regional-3':'map20-main');
 assert(['map20-main','first-regional-3','first-regional-12'].includes(stopTarget));
 const focusMode=campaignFocusMode({publicCampaign:Boolean(adventure),fixedRelease,requested:process.env.FOCUS});

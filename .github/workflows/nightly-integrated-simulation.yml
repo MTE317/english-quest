@@ -1,0 +1,100 @@
+name: Integrated simulator checks
+on:
+  pull_request:
+    paths:
+      - 'game/verification/nightly-20261231/suite.mjs'
+      - 'game/verification/nightly-20261231/summary.mjs'
+      - 'game/verification/phase-bf/native-comparison.mjs'
+      - 'game/verification/magic-b7/campaign.mjs'
+      - '.github/workflows/nightly-integrated-simulation.yml'
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'Independent draws per authored location and fixed encounter'
+        required: true
+        default: '2'
+      trips:
+        description: 'Maximum natural campaign expeditions per profile'
+        required: true
+        default: '180'
+      seed:
+        description: 'Seed prefix'
+        required: true
+        default: '391720'
+permissions:
+  contents: read
+jobs:
+  battles:
+    name: Single battles stars ${{ matrix.stars }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        stars: ['1,2,3','4,5,6','7,8,9','10,11,12']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify deterministic suite and paired arms
+        env:
+          STARS: ${{ matrix.stars }}
+          RUNS: ${{ github.event.inputs.runs || '1' }}
+          SEED: ${{ github.event.inputs.seed || '391720' }}
+        run: |
+          set -euo pipefail
+          for spec in "q0-none 0 none" "q0-stones 0 standard" "q1-none 1 none"; do
+            read -r name quality stones <<< "$spec"
+            node game/verification/nightly-20261231/suite.mjs battle --out "/tmp/$name" --stars "$STARS" --runs "$RUNS" --seed "$SEED" --accuracy .8,.95 --scope representative --quality "$quality" --stones "$stones" --supplies '{"potion":5,"ether":7,"hi_revive_salts":3}'
+            node game/verification/nightly-20261231/summary.mjs "/tmp/$name" > "/tmp/$name/summary.json"
+          done
+          node game/verification/nightly-20261231/summary.mjs /tmp/q0-none /tmp/q0-stones > /tmp/q0-stones/paired.json
+          node game/verification/nightly-20261231/summary.mjs /tmp/q0-none /tmp/q1-none > /tmp/q1-none/paired.json
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: battles-${{ strategy.job-index }}
+          path: /tmp/q*-*/
+          if-no-files-found: warn
+  campaigns:
+    name: Natural campaign ${{ matrix.profile }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: beginner
+            accuracy: '.65'
+            effects: none
+          - profile: standard
+            accuracy: '.8'
+            effects: none
+          - profile: advanced
+            accuracy: '.95'
+            effects: loot-search
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Natural campaign smoke or configured run
+        env:
+          PROFILE: ${{ matrix.profile }}
+          ACCURACY: ${{ matrix.accuracy }}
+          EFFECTS: ${{ matrix.effects }}
+          TRIPS: ${{ github.event.inputs.trips || '8' }}
+          SEED: ${{ github.event.inputs.seed || '391720' }}
+        run: |
+          set -euo pipefail
+          node game/verification/nightly-20261231/suite.mjs campaign --out "/tmp/night-$PROFILE" --profile "$PROFILE" --accuracy "$ACCURACY" --effects "$EFFECTS" --seed "$SEED" --trips "$TRIPS"
+          node game/verification/nightly-20261231/summary.mjs "/tmp/night-$PROFILE" > "/tmp/night-$PROFILE/summary.json"
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-${{ matrix.profile }}
+          path: /tmp/night-${{ matrix.profile }}/
+          if-no-files-found: warn
