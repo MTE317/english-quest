@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLiveData, loadPublicGameData } from '../verification/difficulty-design/live-data.mjs';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogAffinityGroups } from '../js/monster-catalog-details.js';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, catalogAffinityGroups } from '../js/monster-catalog-details.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeEnemy, createBattle, battleRewards } from '../js/battle.js';
 import { pinEnemyStatPreview, encounterStatsForRun } from '../js/encounter-stat-preview.js';
+import { magicUniqueSource } from '../js/magic-stone-economy.js';
 import { learnMonsterAction } from '../js/monster-knowledge.js';
 import { makeRare, rareSpecies } from '../js/rare-species.js';
 import { monsterCatalogDetail } from '../js/ui/monster-catalog-view.js';
@@ -56,7 +57,9 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
       return monsterCatalogDetail(data,game,monster).filter(Boolean).map(n=>n.textContent).join(' ');
     };
     assert.doesNotMatch(view(0),/花羽の風|しびれ花粉|魔素/);
-    assert.doesNotMatch(view(5),/花羽の風|しびれ花粉/);
+    assert.match(view(5),/花羽の風/);
+    assert.match(view(5),/しびれ花粉/);
+    assert.doesNotMatch(view(4),/花羽の風|しびれ花粉/);
     learnMonsterAction(game,p.enemy,p.skills.find(s=>s.basic));
     assert.match(view(0),/花羽の風/);
     assert.doesNotMatch(view(2),/しびれ花粉|魔素/);
@@ -180,4 +183,74 @@ test('希少種の回避率も討伐4回で解放され、地点の能力値と�
     globalThis.Node=previous.Node;
     globalThis.document=previous.document;
   }
+});
+
+test('5体討伐で現在の技・後半フェーズの技・特殊行動を表示し、観測記録を変更しない',async()=>{
+  const data=await loadPublicGameData();
+  const monster=data.monsters.get('pollen_bug');
+  const site=data.worldRoutes.nodes.find(n=>!n.pending&&n.habitat?.some(h=>h.id===monster.id));
+  const profiles=catalogEnemyProfiles(data,monster,{...site,star:site.rank,floors:[]});
+  const game={catalog:{monsters:[monster.id],defeats:{[monster.id]:0}}};
+  const skill=profiles[0].skills.find(s=>s.basic);
+  assert.deepEqual(catalogMonsterActions(data,game,monster,profiles),[]);
+  learnMonsterAction(game,profiles[0].enemy,skill);
+  for(const count of [0,1,4]) {
+    game.catalog.defeats[monster.id]=count;
+    assert.deepEqual(catalogMonsterActions(data,game,monster,profiles).map(s=>s.name),[skill.name]);
+  }
+  game.catalog.defeats[monster.id]=5;
+  const before=JSON.stringify(game.catalog);
+  const all=catalogMonsterActions(data,game,monster,profiles);
+  for(const {skills} of profiles)for(const s of skills)assert.ok(all.some(a=>a.name===s.name),s.name);
+  assert.equal(all.filter(a=>a.name===skill.name&&catalogAction(data,a).type===catalogAction(data,skill).type).length,1);
+  assert.equal(JSON.stringify(game.catalog),before);
+  const synthetic={...profiles[0].enemy,redesignSpecial:{placementId:'E095',kind:'predation',
+    phase2Profile:{skills:[{name:'後半専用技',kind:'attack',targets:1,element:'none'}]}}};
+  const complete=catalogMonsterActions(data,game,monster,[{enemy:synthetic,skills:[skill]}]).map(s=>s.name);
+  for(const name of ['後半専用技','捕食対象を呼ぶ','養分吸収の印','養分吸収'])assert.ok(complete.includes(name),name);
+});
+
+test('公開版の通常モンスターは5体討伐で固有素材だけ開示し、図鑑とギルドで一致する',async()=>{
+  const data=await loadPublicGameData();
+  const entries=data.worldRoutes.nodes.filter(n=>!n.pending).flatMap(site=>(site.habitat??[]).map(h=>({site,monster:data.monsters.get(h.id)}))).filter(x=>x.monster&&!x.monster.arenaOnly);
+  const withUnique=entries.find(x=>magicUniqueSource(x.monster.id));
+  const withoutUnique=entries.find(x=>!magicUniqueSource(x.monster.id));
+  assert.ok(withUnique&&withoutUnique);
+  const previous=installCatalogDom();
+  try {
+    const game=createNewGame(data,defaultPartySpecs(data));
+    const render=(row,count,site)=>{
+      game.catalog={monsters:[row.monster.id],defeats:{[row.monster.id]:count}};
+      return monsterCatalogDetail(data,game,row.monster,site?{dungeonId:row.site.id}:{}).filter(Boolean).map(n=>n.textContent).join(' ');
+    };
+    const unique=magicUniqueSource(withUnique.monster.id);
+    for(const site of [false,true]) {
+      const hidden=render(withUnique,4,site);
+      assert.match(hidden,/固有ドロップ\s*未解放（討伐 4\/5）/);
+      assert.ok(!hidden.includes(unique.name));
+      const full=render(withUnique,5,site);
+      assert.ok(full.includes(unique.name));
+      assert.match(full,/固有ドロップ/);
+      assert.doesNotMatch(full,/ドロップアイテム|装備抽選|触媒候補|入手機会のある素材|地点別の素材候補|固有装備/);
+      assert.match(render(withoutUnique,5,site),/固有ドロップ\s*なし/);
+    }
+  }finally{globalThis.Node=previous.Node;globalThis.document=previous.document;}
+});
+
+test('希少種は5体討伐で技を開示し、専用討伐報酬を維持する',async()=>{
+  const data=await loadPublicGameData();
+  const site=data.worldRoutes.nodes.find(n=>!n.pending&&makeRare(n.id)?.rare.reward==='ap');
+  assert.ok(site);
+  const enemy=makeRare(site.id),monster=rareSpecies.find(m=>m.id===enemy.monsterId);
+  const game={catalog:{monsters:[monster.id],defeats:{[monster.id]:4},encounterSites:{[monster.id]:{[site.id]:[1]}}}};
+  const previous=installCatalogDom();
+  try{
+    const view=()=>monsterCatalogDetail(data,game,monster,{dungeonId:site.id}).filter(Boolean).map(n=>n.textContent).join(' ');
+    assert.deepEqual(catalogMonsterActions(data,game,monster),[]);
+    assert.doesNotMatch(view(),/逃げ出した！|対象の仲間ごとに/);
+    game.catalog.defeats[monster.id]=5;
+    assert.equal(catalogMonsterActions(data,game,monster).length,2);
+    assert.match(view(),/逃げ出した！/);
+    assert.match(view(),/対象の仲間ごとに/);
+  }finally{globalThis.Node=previous.Node;globalThis.document=previous.document;}
 });

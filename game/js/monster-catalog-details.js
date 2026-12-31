@@ -1,7 +1,9 @@
-import { enemyHitPointsLabel } from './enemy-skill-accuracy.js';
+import { enemyHitPointsLabel, fixedEnemySkillHitPoints } from './enemy-skill-accuracy.js';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import { fieldEnemyHpRate } from './encounter.js?v=enemy-redesign-runtime-3';
-import { knownMonsterAffinities } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
+import { knownMonsterAffinities, observedMonsterActions } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
+import { MONSTER_UNLOCK_THRESHOLDS } from './monster-catalog.js?v=job-arena-1';
+import { catalogSpecialActions } from './enemy-redesign-special.js?v=monster-disclosure-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=enemy-redesign-runtime-3';
 import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=inheritance-gates-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
@@ -57,7 +59,7 @@ export function catalogEnemyProfiles(data, monster, site) {
     applyEnemyBehaviors(run,roster,site.star);
     applyScopedBossBasicAttacks(run,roster);
     const skills=enemy.skillProfile?.skills??[];
-    const key=JSON.stringify(skills);
+    const key=JSON.stringify([skills,enemy.redesignSpecial?.phase2Profile?.skills,catalogSpecialActions(enemy)]);
     const old=profiles.find(p=>p.key===key);
     if(old) old.floors.push(floor);
     else profiles.push({key,enemy,skills,floors:[floor]});
@@ -83,6 +85,57 @@ export function catalogAction(data, skill) {
     attack&&!skill.magic&&conditional?'条件付き命中補正'+conditional:''].filter(Boolean).join('・');
   return {name:skill.name, basic:!!skill.basic, type:attack?(skill.legacyMagicRate>0?(skill.legacyMagicRate>=1?'魔法':'物理・魔法'):skill.magic?'魔法':'物理'):'',
     kind:kinds[skill.kind]??'特殊行動',target,element,statuses,effect};
+}
+
+// The five-kill completion threshold is shared with the unique-drop reveal.
+// Before completion this function reads only the existing observation record.
+export function catalogMonsterActions(data, game, monster, profiles=[]) {
+  const observed=observedMonsterActions(game,monster);
+  if((game.catalog?.defeats?.[monster.id]??0)<MONSTER_UNLOCK_THRESHOLDS.drops)return observed;
+  const entries=[...observed];
+  const add=(enemy,skill)=>entries.push({...skill,accuracyPoints:fixedEnemySkillHitPoints(enemy,skill)});
+  if(monster.isRare) {
+    const action={
+      heal:['傷を癒やした！','heal'],eva:['身をひるがえした！','buff'],
+      swap:['守りを切り替えた！','buff'],spd:['勢いをつけた！','buff'],
+      def:['守りを固めた！','buff'],res:['守りを固めた！','buff'],
+    }[monster.act?.[0]];
+    if(action)add(monster,{name:action[0],kind:action[1],targets:'self'});
+    add(monster,{name:'逃げ出した！',kind:'escape',targets:'self'});
+  } else {
+    if(!profiles.length) {
+      const enemy=makeEnemy(data,monster.id,{lv:monster.fixedStats?.level??1,boss:monster.isBoss});
+      profiles=[{enemy,skills:enemy.skillProfile?.skills??[]}];
+    }
+    const addSkill=(enemy,skill)=>{
+      const variants=[skill,...Object.values(skill.phaseVariants??{}).map(v=>({...skill,...v}))];
+      for(const variant of variants) {
+        add(enemy,variant);
+        if(variant.alternatingBasic)add(enemy,{...variant,...variant.alternatingBasic});
+        if(variant.basic&&variant.magic&&variant.silenceFallback)add(enemy,{
+          ...variant,...variant.silenceFallback,type:'physical',magic:false,
+          status:undefined,statusRate:undefined,ailments:undefined,
+        });
+      }
+    };
+    for(const {enemy,skills} of profiles) {
+      for(const skill of [...skills,...(enemy.redesignSpecial?.phase2Profile?.skills??[])])addSkill(enemy,skill);
+      for(const skill of catalogSpecialActions(enemy))add(enemy,skill);
+      if(!skills.length)add(enemy,{name:'通常攻撃',kind:'attack',basic:true,
+        magic:enemy.magicRate>=1,legacyMagicRate:enemy.magicRate,element:enemy.attackElement,targets:1,status:enemy.status});
+    }
+  }
+  // Match displayed facts, preserving an observed conditional hit modifier
+  // instead of duplicating a master row. Genuine target/element variants remain.
+  const seen=new Set();
+  return entries.filter(skill=>{
+    const a=catalogAction(data,{...skill,observedConditionalHitPoints:undefined});
+    a.statuses.sort();
+    const key=JSON.stringify(a);
+    if(seen.has(key))return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 const AFFINITY_TIERS = [

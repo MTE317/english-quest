@@ -142,6 +142,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
       const discovered=structuredClone(purchased);
       discovered.worldJourney.seen=[firstNode.key,neighbor.key];
       await seed(discovered);
+      await dungeonChoices.locator('button[data-dungeon-id="'+id+'"]').waitFor();
       assert.deepEqual(await dungeonChoices.getByRole('button').evaluateAll(buttons=>buttons.map(b=>b.dataset.dungeonId)),[id,neighbor.id]);
       const other=dungeonChoices.locator('button[data-dungeon-id="'+neighbor.id+'"]');
       await other.click();
