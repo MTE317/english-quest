@@ -70,7 +70,7 @@ const key = 'englishQuest.save.v5';
         await overflow();
         const buy = button('ダンジョン情報を購入する（300 G）');
         const before = (await state()).game.gold;
-        await page.getByText(/全モンスター観測：300 G／全図鑑完成：購入額の3〜5倍/).waitFor();
+        await page.getByText('観測・図鑑完成で素材報酬を受け取れます。', { exact: true }).waitFor();
         await buy.click();
         await page.waitForFunction(([k, amount]) => JSON.parse(localStorage.getItem(k)).game.gold === amount, [key, before - 300]);
         assert.equal(await buy.count(), 0);

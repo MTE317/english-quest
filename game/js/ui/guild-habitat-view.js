@@ -9,7 +9,7 @@ import { enemySpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-3';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-redesign-runtime-3';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=enemy-redesign-runtime-3';
-import { materialIcon } from './item-icons.js?v=unique-crystals-1';
+import { materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=job-arena-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
