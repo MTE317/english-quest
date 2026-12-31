@@ -21,14 +21,18 @@ export function catalystSources(types=[]) {
     .map(key=>'ms_catalyst_'+key);
 }
 
-// Roll once per represented group. An unrelated boss cannot raise another group's chance.
-export function rollCatalysts(defeated,rng) {
+// New expeditions roll each eligible group once per enemy; older expeditions
+// roll once per represented group, using the highest eligible enemy role.
+export function rollCatalysts(defeated,rng,{perEnemy=false}={}) {
   const chances=new Map(), rewards={};
   for(const {types,role} of defeated){
     if(!types?.length)continue;
     if(!Object.hasOwn(CATALYST_CHANCE,role))throw Error('触媒の敵区分が不正です。');
-    for(const id of catalystSources(types))
-      chances.set(id,Math.max(chances.get(id)??0,CATALYST_CHANCE[role]));
+    for(const id of catalystSources(types)){
+      if(perEnemy){
+        if(rng()<CATALYST_CHANCE[role])rewards[id]=(rewards[id]??0)+1;
+      }else chances.set(id,Math.max(chances.get(id)??0,CATALYST_CHANCE[role]));
+    }
   }
   for(const id of [...chances.keys()].sort())if(rng()<chances.get(id))rewards[id]=1;
   return rewards;

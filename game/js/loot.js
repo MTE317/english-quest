@@ -1,4 +1,4 @@
-import { fixedEquipmentRun, assertFixedParty, fixedVictoryRole, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun, assertFixedParty, DROP_REVISION, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js';
 import { mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { materialAActive, rollBattleMaterialA } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
@@ -290,7 +290,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
       const drops = materialAActive(data)
         ? rollBattleMaterialA(dungeonId,star,defeated,rng,{
-            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,
+            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&ruleSnapshot.fixedEquipmentDropSite?.revision===DROP_REVISION,
           })
         : rollBattleStones(dungeonId,star,defeated,rng,rare);
       for (const [id,count] of Object.entries(drops)) mats[id]=(mats[id]??0)+count;
@@ -300,8 +300,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     if (fixed) {
       if (!stoneV3 || !materialAActive(data)) throw Error('固定装備の素材経済が未設定です。');
       const defeated = awardStones();
-      const role = fixedVictoryRole(defeated.map(e=>e.role));
-      const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,role,equipmentRng,
+      const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,defeated.map(e=>e.role),equipmentRng,
         {rareEquipment:special?.rare.reward==='equipment'});
       gear.push(...mintFixedEquipmentBatch(data.fixedEquipmentCatalog,game,descriptors));
       return rewards();
@@ -425,5 +424,6 @@ export function addItem(game, id, count) {
   if (n > 0) game.items[id] = cur + n;
   return count - n;
 }
+
 
 

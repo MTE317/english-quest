@@ -48,12 +48,12 @@ export const MAGIC_CORE_MATERIALS=Object.freeze(bands.map((band,i)=>material('ms
 export const MAGIC_UNIQUE_MATERIALS=Object.freeze(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>material(row.id,row.name,bands.indexOf(row.tier)+1,'敵固有の魔石制作素材','magic_unique',publicUniqueSale(row))));
 const uniqueByEnemy=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.enemyId,row]));
 export const magicUniqueSource=enemyId=>uniqueByEnemy.get(enemyId)??null;
-export function rollMagicUniqueMaterials(star,enemies,rng){
+export function rollMagicUniqueMaterials(star,enemies,rng,{perEnemy=false}={}){
  const result={},seen=new Set();
  for(const enemy of enemies){
-  if(enemy.fled||enemy.hp>0&&!enemy.statuses?.petrify||seen.has(enemy.id))continue;seen.add(enemy.id);
+  if(enemy.fled||enemy.hp>0&&!enemy.statuses?.petrify||!perEnemy&&seen.has(enemy.id))continue;seen.add(enemy.id);
   const row=magicUniqueSource(enemy.id);
-  if(row&&rng()<row.chance)result[row.id]=1;
+  if(row&&rng()<row.chance)result[row.id]=(result[row.id]??0)+1;
  }
  return result;
 }

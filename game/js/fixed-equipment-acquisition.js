@@ -17,8 +17,8 @@ export function fixedVictoryRole(defeatedRoles) {
   }
   return rank<0?null:roles[rank];
 }
-export const DROP_REVISION = 5;
-export const hasGroupDropRevision = revision => revision === 4 || revision === DROP_REVISION;
+export const DROP_REVISION = 6;
+export const hasGroupDropRevision = revision => revision === 4 || revision === 5 || revision === DROP_REVISION;
 
 export function fixedSiteForNode(star,siteId) {
   validateEquipmentStar(star);
@@ -43,7 +43,7 @@ export function assertFixedRewardRng(run) {
   if (!validRng(run.rng)) throw Error('遠征の乱数状態が不正です。');
   if (!validRng(run.fixedEquipmentRng)) throw Error('固定装備の乱数状態が不正です。');
   // 抽選世代3以降は出発時に必ず魔石素材の専用乱数を持つ。導入前の遠征だけ従来の補完を許す。
-  if (run.magicStoneRewardRng === undefined && ![3, 4, DROP_REVISION].includes(run.fixedEquipmentDropSite?.revision)) return;
+  if (run.magicStoneRewardRng === undefined && ![3, 4, 5, DROP_REVISION].includes(run.fixedEquipmentDropSite?.revision)) return;
   if (!validRng(run.magicStoneRewardRng)) throw Error('魔石素材の乱数状態が不正です。');
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
@@ -55,7 +55,7 @@ export function fixedDropOptionsForRun(run,siteId,star,role) {
         !Array.isArray(p.groups) || p.groups.length !== expected.length ||
         expected.some((key,i) => key !== p.groups[i]))
       throw Error('固定装備の地点補正が一致しません。');
-    return {star,role,siteId,independent:p.revision===DROP_REVISION};
+    return {star,role,siteId,independent:p.revision>=5,previousTrials:p.revision===5};
   }
   if (p.groups !== undefined || (p.revision != null && ![1,2,3].includes(p.revision)))
     throw Error('固定装備の抽選世代が不正です。');
@@ -76,9 +76,12 @@ export function rollFixedRareEquipment(catalog,star,rng,oldPool=false,legacy=old
   };
   return Array.from({length:3},()=>({id:pick(models,r=>r.probability).id,quality:pick([0,1,2,3],q=>weights[q])}));
 }
-export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,role,rng,{rareEquipment=false}={}) {
-  const options=fixedDropOptionsForRun(run,siteId,star,role);
-  return [...(role===null?[]:rollFixedEquipmentDrops(catalog,options,rng)),
+export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,defeatedRoles,rng,{rareEquipment=false}={}) {
+  const roles=Array.isArray(defeatedRoles)?defeatedRoles:defeatedRoles===null?[]:[defeatedRoles];
+  const highest=fixedVictoryRole(roles);
+  const options=fixedDropOptionsForRun(run,siteId,star,highest);
+  const targets=run.fixedEquipmentDropSite.revision===DROP_REVISION?roles:highest===null?[]:[highest];
+  return [...targets.flatMap(role=>rollFixedEquipmentDrops(catalog,{...options,role},rng)),
     ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool,options.legacy):[])];
 }
 export function assertFixedParty(data,game,run=null) {
