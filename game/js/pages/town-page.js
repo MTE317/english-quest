@@ -1,7 +1,7 @@
 import { stoneWorkshop } from '../ui/stone-view.js?v=enemy-redesign-runtime-3';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=enemy-redesign-runtime-3';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=enemy-redesign-runtime-3';
+import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=inventory-tabs-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';

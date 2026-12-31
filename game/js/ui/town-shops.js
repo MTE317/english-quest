@@ -1,5 +1,5 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedDisposalView } from './new-equipment-view.js?v=enemy-redesign-runtime-3';
+import { fixedDisposalView } from './new-equipment-view.js?v=inventory-tabs-1';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { itemIcon, materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';

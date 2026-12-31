@@ -12,3 +12,17 @@
 .storage-pagination span { min-width:4rem; text-align:center; font-size:.85rem; }
 .quest-ui .storage-reset { width:auto; margin:0; }
 @media(max-width:650px) { .storage-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* 現行所持品：素材・道具・未装着魔石をコンパクトなアイコン格子にする。 */
+.inventory-filter { display:flex; flex-wrap:wrap; gap:5px; margin:10px 0; }
+.quest-ui .inventory-filter button { width:auto; min-height:36px; margin:0; padding:5px 10px; font-size:.85rem; }
+.quest-ui .inventory-filter button[aria-pressed="true"] { border-color:var(--accent); background:var(--panel-2); color:var(--accent); }
+.inventory-icon-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,58px),1fr)); max-height:24rem; padding:8px; }
+.quest-ui .inventory-icon-grid .inventory-icon-tile { position:relative; min-height:58px; padding:5px 4px 15px; }
+.inventory-quantity { position:absolute; right:4px; bottom:3px; font-size:.76rem; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text); background:var(--bg); border-radius:3px; padding:0 2px; }
+.inventory-detail { margin-top:10px; overflow-wrap:anywhere; }
+.inventory-detail h2 { font-size:1.05rem; }
+@media(max-width:650px) {
+  .inventory-icon-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,52px),1fr)); max-height:19rem; gap:5px; }
+  .quest-ui .inventory-icon-grid .inventory-icon-tile { min-height:54px; }
+}

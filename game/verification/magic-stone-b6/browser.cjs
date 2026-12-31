@@ -42,11 +42,15 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      game.magicStoneV1.nextUid=lowIds.length+1;
      const unknown=data.magicStoneRecipesV1.get('gem_all_phys_blunt_high').options[0].find(m=>m.id.startsWith('ms_unique_')&&!(game.storage.materials[m.id]>0));
      if(!unknown)throw Error('打撃の魔石の未確認素材が必要です。');
+     const spare=[...data.materials.values()].find(m=>m.id.startsWith('ms_unique_')&&!uniqueIds.includes(m.id)&&m.id!==unknown.id);
+     if(!spare)throw Error('所持品テスト用の固有素材が必要です。');
+     game.storage.materials[spare.id]=3;
+     game.storage.materials.adventure_jewel_bounty=4;
      const materials=[...data.materials.values()].filter(m=>/^(ms_imprint_|ms_unique_|ms_core_|ms_catalyst_)/.test(m.id));
      const icons={imprints:materials.filter(m=>m.id.startsWith('ms_imprint_')).length,unique:materials.filter(m=>m.id.startsWith('ms_unique_')).length,
        complete:materials.every(m=>{const icon=materialIcon(m);return icon?.getAttribute('data-item-icon')&&icon.style.backgroundImage.includes('.png');})};
      if(!new GameSession().startNew(game))throw Error('fixture save failed');
-     return {uniqueIds,name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
+     return {uniqueIds,spareId:spare.id,spareName:spare.name,name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
    },lowIds);
    assert.deepEqual(fixture.icons,{imprints:66,unique:233,complete:true});
    const game=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key);
@@ -148,10 +152,46 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.match(await capacity.innerText(),/使用容量 5 \/ 5/);
    assert.ok(await overflow());
    await page.goto(base+'/game/party.html?tab=storage');
-   await page.getByText(/旧素材（新レシピ対象外・売却不可）.*合計 7個/).waitFor();
+   const inventory=page.locator('.inventory-tabs-view');
+   const tabs=inventory.locator('[data-storage-tab]');
+   await tabs.first().waitFor();
+   assert.deepEqual(await tabs.allTextContents(),['武具','素材','道具']);
+   const beforeInventory=await game();
+   const category=id=>inventory.locator('[data-storage-category="'+id+'"]');
+   const stock=id=>inventory.locator('[data-stock-id="'+id+'"]');
+   const stockDetail=inventory.locator('.inventory-detail');
+   await category('stone').click();
+   const highStone=stock('stone:gem_all_phys_slash_high');
+   await highStone.click();
+   assert.match(await highStone.innerText(),/×2/);
+   assert.match(await stockDetail.innerText(),/斬撃の魔石/);
+   assert.ok(await overflow());
+
+   await tabs.filter({hasText:'素材'}).click();
+   await category('core').click();
+   await stock('material:ms_core_low').click();
+   assert.match(await stockDetail.innerText(),/所持数：2個/);
+   await category('unique').click();
+   const uniqueTile=stock('material:'+fixture.spareId);
+   await uniqueTile.click();
+   assert.equal(await uniqueTile.locator('[data-item-icon]').getAttribute('data-item-icon'),fixture.spareId);
+   assert.match(await uniqueTile.innerText(),/×3/);
+   assert.ok((await stockDetail.innerText()).includes(fixture.spareName));
+   await category('retired').click();
+   await stock('retired').click();
+   assert.match(await stockDetail.innerText(),/旧素材[\s\S]*新レシピ対象外・売却不可[\s\S]*所持数：7個/);
+   assert.ok(await overflow());
+
+   await tabs.filter({hasText:'道具'}).click();
+   await category('jewel').click();
+   const jewel=stock('material:adventure_jewel_bounty');
+   await jewel.click();
+   assert.equal(await jewel.locator('[data-item-icon]').getAttribute('data-item-icon'),'adventure_jewel_bounty');
+   assert.match(await stockDetail.innerText(),/所持数：4個/);
+   assert.deepEqual(await game(),beforeInventory);
    assert.ok(await overflow());
    assert.deepEqual(errors,[]);
-   console.log('magic stone B6 '+width+'px: hidden info, alternative x2, exact conversion, cancel/double tap, transfer by UID, Lv1/40/120 capacity, fifth slot, reload OK');
+   console.log('magic stone B6 '+width+'px: hidden info, alternative x2, exact conversion, cancel/double tap, transfer by UID, Lv1/40/120 capacity, fifth slot, reload, inventory tabs and counts OK');
    await ctx.close();
   }
  }finally{await browser.close();}

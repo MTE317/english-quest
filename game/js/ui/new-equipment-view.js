@@ -9,12 +9,13 @@ import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemova
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=enemy-redesign-runtime-3';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { readMagicStoneState } from '../magic-stone-state.js';
-import { materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
+import { itemIcon,materialIcon,spriteIcon } from './item-icons.js?v=unique-trophies-1';
 import { magicStoneContext } from '../magic-stone-town.js?v=enemy-redesign-runtime-3';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { gearTile } from './fixed-gear-dialog.js?v=equipment-names-magic-1';
+import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
 const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+(fixedHandsLabel(g)?'・'+fixedHandsLabel(g):'')+'）';
 const note=text=>el('p',{class:'small muted'},text);
@@ -81,25 +82,128 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
       ...gearPage(draw,entries,state,candidate));
   };draw();return root;
 }
+const inventoryTabs = [['gear','武具'],['materials','素材'],['items','道具']];
+const materialCategories = [['','すべて'],['core','原石'],['imprint','刻印石'],['unique','固有素材'],['other','その他'],['retired','旧素材']];
+const itemCategories = [['','すべて'],['consumable','消耗品'],['jewel','宝珠']];
+const gearCategories = [['','全装備'],['weapon','武器'],['armor','防具'],['accessory','装飾品'],['stone','魔石']];
+
+function materialCategory(id) {
+  if (id.startsWith('ms_core_')) return 'core';
+  if (/^(ms_imprint_|imprint_stone_)/.test(id)) return 'imprint';
+  if (id.startsWith('ms_unique_')) return 'unique';
+  return 'other';
+}
+
+// Display-only projection. Jewels live in storage.materials but belong to the
+// tools tab; unequipped magic stones belong to the equipment tab.
+export function fixedStockRows(data,game) {
+  const materials=[],items=[],stones=[],retired=[];
+  const materialStock=game.storage.materials??{};
+  const addMaterial=(id,def)=>{
+    const count=materialStock[id];
+    if (!(count>0)) return;
+    if (!def && /^(ms_imprint_|ms_unique_)/.test(id)) {retired.push(count);return;}
+    const jewel=id.startsWith('adventure_jewel_');
+    const category=jewel?'jewel':materialCategory(id);
+    const label=materialCategories.find(([key])=>key===category)?.[1]??'素材';
+    const description=def?.description??(def?(category==='other'?'素材':label+'・魔石制作に使用'):'未対応の素材');
+    (jewel?items:materials).push({id:'material:'+id,name:def?.name??'未対応の素材',count,category,
+      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description});
+  };
+  // Stable master order rather than the order in which items were collected.
+  for (const [id,def] of data.materials) addMaterial(id,def);
+  for (const id of Object.keys(materialStock).filter(id=>!data.materials.has(id)).sort()) addMaterial(id,null);
+  const categories=new Map(materialCategories.map(([key],index)=>[key,index]));
+  materials.sort((a,b)=>categories.get(a.category)-categories.get(b.category));
+  if (retired.length) materials.push({id:'retired',name:'旧素材',category:'retired',count:retired.reduce((sum,n)=>sum+n,0),
+    icon:()=>spriteIcon('material'),description:'新レシピ対象外・売却不可。'+retired.length+'種の所持数を保持しています。'});
+  const toolStock=game.items??{};
+  const consumables=[];
+  const addItem=(id,def)=>{
+    const count=toolStock[id];
+    if (count>0) consumables.push({id:'item:'+id,name:def?.name??id,count,category:'consumable',
+      icon:()=>itemIcon(def),description:def?.description??'未対応の道具'});
+  };
+  for (const [id,def] of data.items) addItem(id,def);
+  for (const id of Object.keys(toolStock).filter(id=>!data.items.has(id)).sort()) addItem(id,null);
+  const stoneCounts=new Map();
+  for (const instance of readMagicStoneState(game).instances) {
+    if (instance.ownerMemberId!==null) continue;
+    stoneCounts.set(instance.itemId,(stoneCounts.get(instance.itemId)??0)+1);
+  }
+  const addStone=(id,def)=>{
+    const count=stoneCounts.get(id);
+    if (!count) return;
+    const effects=def?stoneEffectText(def):['未対応の魔石（装着不可）'];
+    stones.push({id:'stone:'+id,name:def?.name??'未対応の魔石',count,category:'stone',icon:()=>magicStoneIcon(def),
+      description:effects[0],extra:[def&&'消費容量 '+def.cost,effects[1]].filter(Boolean)});
+  };
+  for (const def of magicStoneCatalog.listItems()) addStone(def.itemId,def);
+  for (const id of [...stoneCounts.keys()].filter(id=>!magicStoneCatalog.item(id)).sort()) addStone(id,null);
+  return {materials,items:[...consumables,...items],stones};
+}
+
+function stockGrid(rows,state,draw) {
+  const page=storagePage(rows,state.page??0);
+  state.page=page.page;
+  if (!page.entries.length) {
+    delete state.selected;
+    return note('この種類の所持品はありません。');
+  }
+  const detail=el('section',{class:'shop-detail inventory-detail','aria-label':'所持品の詳細','aria-live':'polite'});
+  const tiles=new Map();
+  function choose(entry) {
+    tiles.get(state.selected)?.setAttribute('aria-pressed','false');
+    state.selected=entry.id;
+    tiles.get(entry.id)?.setAttribute('aria-pressed','true');
+    render(detail,el('header',{},el('span',{class:'shop-item-icon'},entry.icon()),el('h2',{},entry.name)),
+      el('p',{class:'shop-description'},entry.description),
+      (entry.extra??[]).map(text=>note(text)),el('p',{},'所持数：'+entry.count+'個'));
+  }
+  const grid=el('div',{class:'inventory-icon-grid shop-grid',role:'group','aria-label':'所持品一覧'},
+    page.entries.map(entry=>{
+      const tile=el('button',{type:'button',class:'shop-slot inventory-icon-tile','aria-label':entry.name+'、所持'+entry.count+'個',
+        'aria-pressed':'false','data-stock-id':entry.id,title:entry.name,onclick:()=>choose(entry)},
+        el('span',{class:'shop-item-icon'},entry.icon()),el('span',{class:'inventory-quantity'},'×'+entry.count));
+      tiles.set(entry.id,tile);return tile;
+    }));
+  choose(page.entries.find(entry=>entry.id===state.selected)??page.entries[0]);
+  const move=step=>{state.page+=step;delete state.selected;draw();};
+  return [note(rows.length+'種類'),grid,detail,page.pages>1&&el('nav',{class:'storage-pagination','aria-label':'所持品ページ'},
+    button('前へ',()=>move(-1),page.page===0),el('span',{},(page.page+1)+' / '+page.pages),button('次へ',()=>move(1),page.page+1>=page.pages))];
+}
+
 export function fixedStorageView(data,game,state,onProtect){
-  const root=el('section',{class:'panel'});
-  const draw=()=>{const gear=game.storage.gear.map(g=>fixedGearView(data,g)).sort((a,b)=>b.star-a.star||b.quality-a.quality);
-    const materials=Object.entries(game.storage.materials??{}).filter(([,n])=>n>0);
-    const retired=materials.filter(([id])=>!data.materials.has(id)&&/^(ms_imprint_|ms_unique_)/.test(id));
-    const stones=new Map();
-    for(const item of readMagicStoneState(game).instances.filter(stone=>stone.ownerMemberId===null)){
-      const definition=magicStoneCatalog.item(item.itemId);
-      stones.set(definition,(stones.get(definition)??0)+1);
+  const root=el('section',{class:'panel inventory-tabs-view','aria-label':'所持品'});
+  state.inventoryViews??={};
+  const stock=fixedStockRows(data,game);
+  const gear=game.storage.gear.map(g=>fixedGearView(data,g)).sort((a,b)=>b.star-a.star||b.quality-a.quality||a.uid-b.uid);
+  const draw=()=>{
+    const tab=inventoryTabs.some(([id])=>id===state.inventoryTab)?state.inventoryTab:'gear';
+    state.inventoryTab=tab;
+    const view=state.inventoryViews[tab]??={};
+    const entries=tab==='materials'?stock.materials:stock.items;
+    const options=tab==='gear'?gearCategories:(tab==='materials'?materialCategories:itemCategories)
+      .filter(([id])=>!['other','retired'].includes(id)||entries.some(entry=>entry.category===id));
+    if (!options.some(([id])=>id===view.category)) view.category='';
+    const tabs=el('div',{class:'district-switch storage-tabs',role:'group','aria-label':'所持品の種類'},
+      inventoryTabs.map(([id,label])=>el('button',{type:'button','data-storage-tab':id,'aria-pressed':String(tab===id),
+        onclick:()=>{state.inventoryTab=id;draw();root.querySelector?.('[data-storage-tab="'+id+'"]')?.focus({preventScroll:true});}},label)));
+    const filter=el('div',{class:'inventory-filter',role:'group','aria-label':'分類'},
+      options.map(([id,label])=>el('button',{type:'button','data-storage-category':id,'aria-pressed':String(view.category===id),
+        onclick:()=>{view.category=id;view.page=0;delete view.selected;draw();root.querySelector?.('[data-storage-category="'+id+'"]')?.focus({preventScroll:true});}},label)));
+    let body;
+    if (tab==='gear' && view.category!=='stone') {
+      const visibleGear=gear.filter(g=>!view.category||(view.category==='armor'? !['weapon','accessory'].includes(g.slot):g.slot===view.category));
+      body=visibleGear.length?gearPage(draw,visibleGear,view,g=>gearTile(data,g,{inspect:()=>({
+        action:onProtect&&{label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
+      })})):note('この種類の所持品はありません。');
+    } else {
+      const rows=tab==='gear'?stock.stones:entries.filter(entry=>!view.category||entry.category===view.category);
+      body=stockGrid(rows,view,draw);
     }
-    render(root,
-      ...gearPage(draw,gear,state,g=>gearTile(data,g,{inspect:()=>({
-        action:onProtect && {label:g.locked?'保護解除':'保護する',run:()=>onProtect(g.uid,!g.locked)},
-      })})),
-      el('h3',{},'素材'),materials.filter(([id])=>!retired.some(([old])=>old===id)).map(([id,n])=>el('div',{class:'ms-owned-row'},materialIcon(data.materials.get(id),id),note((data.materials.get(id)?.name??'未対応の素材')+' ×'+n))),
-      retired.length?el('div',{class:'ms-owned-row'},spriteIcon('material'),note('旧素材（新レシピ対象外・売却不可） '+retired.length+'種 ／ 合計 '+retired.reduce((sum,[,n])=>sum+n,0)+'個。所持数は保持しています。')):null,
-      el('h3',{},'所持魔石'),[...stones].map(([definition,n])=>el('div',{class:'ms-owned-row'},
-        magicStoneIcon(definition),note((definition?.name??'未対応の魔石（装着不可）')+' ×'+n))),
-      el('h3',{},'道具'),Object.entries(game.items??{}).filter(([,n])=>n>0).map(([id,n])=>note((data.items.get(id)?.name??id)+' ×'+n)));};
+    render(root,tabs,filter,body);
+  };
   draw();return root;
 }
 export function fixedCatalogView(data,game,state){
