@@ -58,7 +58,7 @@ test('撃破と石化で装備・素材の精算は同一。逃走・未撃破�
   const missed = settle(session,[enemy]); // departure seed 117: first attempt misses
   assert.deepEqual(missed.loot.gear,[]);
   assert.equal(missed.next,session.game.nextUid);
-  session.run.fixedEquipmentRng=0; // force a successful attempt, only equipment RNG changes
+  session.run.fixedEquipmentRng=1982; // first roll .0042 succeeds at 20%; only equipment RNG changes
   const win = settle(session,[enemy]);
   assert.equal(missed.loot.gold,win.loot.gold);
   assert.deepEqual(missed.loot.materials,win.loot.materials);
@@ -77,21 +77,26 @@ test('撃破と石化で装備・素材の精算は同一。逃走・未撃破�
 });
 
 
-test('live revision 6 settlement: identical enemies each award equipment/catalysts, legacy revision 5 caps both',()=>{
+test('live revisions 6 and 7: identical enemies each award equipment/catalysts, legacy revision 5 caps both',()=>{
   const session=depart();
   const enemy={...makeEnemy(data,'slime',{lv:1}),hp:0};
   const enemies=[enemy,{...enemy},{...enemy,fled:true},{...enemy,hp:1},
     {...enemy,hp:1,statuses:{petrify:1}}];
-  const sample=revision=>{
+  const sample=(revision,equipmentRoll=0)=>{
     const game=structuredClone(session.game),run=structuredClone(session.run);
     run.fixedEquipmentDropSite.revision=revision;
     return rollBattleLoot(data,game,run.dungeonId,1,enemies,()=>0,{
-      ruleSnapshot:run,equipmentRng:()=>0,magicRng:()=>0
+      ruleSnapshot:run,equipmentRng:()=>equipmentRoll,magicRng:()=>0
     });
   };
-  for(const [revision,count] of [[5,1],[6,3]]){
+  for(const [revision,count] of [[5,1],[6,3],[7,3]]){
     const loot=sample(revision);
     assert.equal(loot.gear.length,count);
     assert.equal(loot.materials.find(x=>x.id==='ms_catalyst_blade')?.count,count);
   }
+  const previous=sample(6,.25), current=sample(7,.25);
+  assert.equal(previous.gear.length,3);
+  assert.equal(current.gear.length,0);
+  assert.deepEqual(current.materials,previous.materials);
+  assert.equal(current.gold,previous.gold);
 });

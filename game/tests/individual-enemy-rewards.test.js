@@ -18,7 +18,7 @@ const run={fixedEquipmentSchema:catalog.schema,fixedEquipmentDropSite:fixedSiteF
 const qty=out=>Object.values(out).reduce((a,b)=>a+b,0);
 
 test('duplicate enemies roll independently; mixed roles retain their own quality and revision 5 stays battle-based',()=>{
-  const values=[.299,.1,0,.5,.7,.699,.1,0,.5,.7,.3];
+  const values=[.199,.1,0,.5,.7,.699,.1,0,.5,.7,.2];
   // normal success (+0), boss miss/success (+1)/miss, normal miss
   const result=fixedVictoryEquipmentDescriptors(catalog,run,site,1,['normal','boss','normal'],source(values));
   assert.deepEqual(result,[{id:'weapon_1',quality:0},{id:'weapon_1',quality:1}]);
@@ -26,6 +26,9 @@ test('duplicate enemies roll independently; mixed roles retain their own quality
   assert.equal(fixedVictoryEquipmentDescriptors(catalog,run,site,1,['normal','normal','normal'],()=>0).length,3);
   const old={...run,fixedEquipmentDropSite:{...run.fixedEquipmentDropSite,revision:5}};
   assert.equal(fixedVictoryEquipmentDescriptors(catalog,old,site,1,['normal','normal','normal'],()=>.4).length,1);
+  const rev6={...run,fixedEquipmentDropSite:{...run.fixedEquipmentDropSite,revision:6}};
+  assert.equal(fixedVictoryEquipmentDescriptors(catalog,rev6,site,1,['normal','normal','normal'],()=>.25).length,3);
+  assert.equal(fixedVictoryEquipmentDescriptors(catalog,run,site,1,['normal','normal','normal'],()=>.25).length,0);
   assert.deepEqual(fixedVictoryEquipmentDescriptors(catalog,run,site,1,[],()=>assert.fail('no draw')),[]);
 });
 test('same ID unique materials accumulate; misses, escape, petrify and legacy duplicate cap',()=>{
