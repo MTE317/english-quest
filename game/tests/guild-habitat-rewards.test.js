@@ -150,6 +150,10 @@ test('情報・報酬タブを分離し、地域・ダンジョン選択と報�
   });
   const rendered = render();
   const tab=(root,id)=>root.all().find(n=>n.attrs.id==='habitat-tab-'+id);
+  const picker=rendered.all().find(n=>n.attrs['aria-label']==='ダンジョン情報のダンジョン');
+  assert.ok(picker);
+  assert.equal(picker.children.find(n=>n.attrs['data-dungeon-id']===noBoss.id).attrs['aria-pressed'],'true');
+  assert.ok(!rendered.all().some(n=>n.attrs['aria-label']==='ダンジョン情報の購入状態'));
   assert.equal(tab(rendered,'info').attrs['aria-selected'],'true');
   assert.match(rendered.text, /図鑑 4\/5/);
   assert.doesNotMatch(rendered.text, /全モンスター観測の報酬を受け取る|未達成|ダンジョン別報酬/);

@@ -64,21 +64,27 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   const regionSelect = el('select', { class: 'select', 'aria-label': '調査する地域', onchange: event => {
     state.region = event.target.value; fillDungeons();
   } }, regions.map(region => el('option', { value: region, selected: region === state.region }, regionName(data, region))));
+  const choiceButtons = new Map();
   function fillDungeons() {
     const available = offers.filter(offer => regionOf(offer) === state.region);
     const id = available.find(offer => offer.id === state.dungeon)?.id ?? available[0]?.id;
-    render(dungeonChoices, available.map(offer => el('button', {
+    choiceButtons.clear();
+    render(dungeonChoices, available.map(offer => {
+      const button = el('button', {
       type: 'button', class: 'habitat-dungeon-choice',
       'data-dungeon-id': offer.id, 'aria-pressed': String(offer.id === id),
       onclick: () => select(offer.id)
     }, el('strong', {}, offer.name),
-    el('small', {}, offer.purchased ? '購入済み' : '未購入'))));
+      el('small', {}, offer.purchased ? '購入済み' : '未購入'));
+      choiceButtons.set(offer.id, button);
+      return button;
+    }));
     select(id);
   }
   const select = id => {
     state.dungeon = id;
-    for (const button of dungeonChoices.children)
-      button.setAttribute('aria-pressed', String(button.dataset.dungeonId === id));
+    for (const [dungeonId, button] of choiceButtons)
+      button.setAttribute('aria-pressed', String(dungeonId === id));
     const offer = offers.find(o=>o.id===id);
     if (!offer) {render(panel,el('p',{class:'muted'},'条件に合うダンジョンがありません。'));return;}
     const heading = el('h4', {}, offer.name);
