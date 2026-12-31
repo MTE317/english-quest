@@ -1,0 +1,41 @@
+{
+  "skillChecks": {
+    "totalSkills": 895,
+    "totalLevels": 3832,
+    "totalAP": 155760
+  },
+  "xp": {
+    "levels": 119,
+    "cumulative": 285693,
+    "last": 4960
+  },
+  "growthJobs": 50,
+  "reach": {
+    "nodes": 123,
+    "regions": 20,
+    "clears": 123
+  },
+  "active": {
+    "patterns": 2078,
+    "placements": 105,
+    "bountyPlacements": 57,
+    "ids": 669,
+    "sites": 123
+  },
+  "material": {
+    "unique": 233,
+    "mismatch": 0,
+    "possible": 307,
+    "recipes": 738
+  },
+  "badCount": 0
+}
+[]
+{
+  "sourceRewardChecks": 264,
+  "growthStatChecks": 6000,
+  "apChecks": 870,
+  "starRoleCells": 58,
+  "problems": 0,
+  "examples": []
+}
