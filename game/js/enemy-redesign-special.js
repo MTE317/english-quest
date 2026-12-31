@@ -285,7 +285,8 @@ export function settleEnemySpecials(b,{log=()=>{},actionId}={}) {
  }
 }
 function action(name,magic=false,mp=0,op='') {
- return {id:'special_'+op,kind:'special',name,magic,mp,cooldown:0,targets:'self',op};
+ return {id:'special_'+op,kind:'special',name,magic,mp,cooldown:0,
+   targets:['fusion','fusionWarn','predation','predationWarn'].includes(op)?'otherEnemy':'self',op};
 }
 // Catalog completion lists authored actions without running the battle dispatcher.
 export function catalogSpecialActions(enemy) {

@@ -6,6 +6,7 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { effectiveSkill, learnedSkillLevel, skillWeaponBlock } from '../growth.js?v=enemy-redesign-runtime-3';
 import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { enemyStatusDuration, playerAuthoredRate, statusBaseRateFor, statusRateCap } from '../status-balance.js';
+import { ACTIVE_COVER_ATTACK_BONUS } from '../job-combat.js';
 import { skillSummary, healingSkillReference } from '../skill-effects.js?v=skill-copy-2';
 import { skillCategory, skillCostLabel, skillWeaponText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillEffectCategory } from '../skill-display-order.js?v=skill-order-1';
@@ -138,7 +139,7 @@ export function skillDetails(data, member, skill, battle = null) {
   if (r.normal_follow_up) add('追撃威力', multiplier(r.normal_follow_up.multiplier));
   if (r.counter) add('反撃威力', multiplier(r.counter.m));
   if (r.covered_attack_bonus) {
-    add('護衛中の基礎威力', multiplier(e.m * 1.45));
+    add('護衛中の基礎威力', multiplier(e.m * (1 + ACTIVE_COVER_ATTACK_BONUS)));
     add('護衛直後の基礎威力', multiplier(e.m + r.covered_attack_bonus));
   }
   if (r.cover) add('かばう確率', percent(r.cover.rate));
@@ -280,7 +281,9 @@ function f2Details(data, skill, {add, change}) {
     case 'V2-saint-A03': add('蘇生・治療直後の威力', multiplier(e.m * 1.35)); break;
     case 'V2-saint-A05': add('瀕死の味方が2人以上の回復量', multiplier(e.m * 1.25)); break;
     case 'V2-knight-A07': change('護衛中の弱体成功率', .10, 'pt'); break;
-    case 'V2-monk-A06': change('別の武器技直後の敵の素早さ', -.10); break;
+    case 'V2-monk-A06':
+      change('別の武器技直後・同じ敵の素早さ', -.10);
+      change('別の武器技直後・別の敵への命中率', .10, 'pt'); break;
     case 'V2-monk-A08': change('治療対象への耐性（2行動）', .20, 'pt'); break;
     case 'V2-shrine_maiden-A12': change('死の宣告耐性（2行動）', 1, 'pt'); break;
     case 'V2-shrine_maiden-A09': change('蘇生後の異常耐性（2行動）', .25, 'pt'); break;

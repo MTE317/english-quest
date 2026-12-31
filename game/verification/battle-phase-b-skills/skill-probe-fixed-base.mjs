@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {appendFileSync} from 'node:fs';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
-import { actionOptions,battleStats,collectBattleHits,createBattle,makeEnemy,nextTurn,prepareQuizAction,resolvePending,setPending,targetKind } from '../../js/battle.js';
+import { actionOptions,battleStats,collectBattleHits,createBattle,expandedChoices,makeEnemy,nextTurn,prepareQuizAction,resolvePending,setPending,targetKind } from '../../js/battle.js';
 import { canEquip,equipFromStorage,maxHp,maxMp } from '../../js/character.js';
 import { horizonAllowance } from '../../js/horizon-skill-refresh.js';
 import { createNewGame,defaultPartySpecs } from '../../js/game-state.js';
@@ -16,7 +16,7 @@ const data=await loadLiveData({fixedEquipmentPublicRelease:true});
 const defs=data.fixedEquipmentCatalog.models.map(d=>({...d,kind:d.subtype,addedElement:d.fixed.native_element?.split('|').find(x=>['fire','ice','thunder'].includes(x))}));
 const makeGear=(g,id)=>makeFixedEquipmentGear(data.fixedEquipmentCatalog,g,id,0);
 const all=[...data.skills.values()].filter(s=>s.skillRefreshVersion);
-assert.equal(all.length,850);
+assert.equal(all.length,Number(process.env.EQ13_EXPECTED_SKILL_COUNT ?? 850));
 const only=process.argv[2]?.split(',')??[];
 const extra=process.env.EQ13_PASSIVE_CONTEXTS;
 const supplemental=['1','2','3','4','5','6'].includes(extra);
@@ -124,7 +124,7 @@ function read(f){
     mechanics:b.allies.map(a=>Object.fromEntries(Object.entries(a).filter(([k])=>
       /^(masterEffects|buffs|statuses|puppet|machine|companion|clones|supply|industryPrep|industryReplace|weaponEnchant|loaded|imbue|stance|cover|ward|focus|markedPartyDamage|prayer|reagents|dish|relic|jump|song|dance|rhythm|anger|soul|tacticsShieldCounter|tacticsTarget|duel|decoy|familiar|strategistOrder|shield|barrier|magicShield)$/.test(k)))),
     targets:g.party.map((m,i)=>i===actor?[m.hp]:[m.hp,m.mp]),
-    shared:{field:b.field,partyBuffs:b.partyBuffs,delayed:b.delayed,meal:b.gardenMealQueue,forecast:b.natureForecasts,horizon:b.horizonForecasts,partySong:b.partySong,budget:b.horizonMpBudget},
+    shared:{...(process.env.EQ13_EXPANSION_CONTEXT==='1'?{queue:b.queue,dawn:b.dawn}:{}),field:b.field,partyBuffs:b.partyBuffs,delayed:b.delayed,meal:b.gardenMealQueue,forecast:b.natureForecasts,horizon:b.horizonForecasts,partySong:b.partySong,budget:b.horizonMpBudget},
     knowledge:g.catalog?.affinities};
 }
 function probe(f, action){
@@ -217,6 +217,30 @@ function active(f,prep=true){
   const {g,m,b,skill}=f;
   if(prep)preparePriority(f);
   if(!open(f))return {result:'not-tested',reason:'actor cannot act'};
+  // Controlled prerequisites for expansion endpoints. The actual action must
+  // still pass the live menu and pending-action resolver, including its choice.
+  if(process.env.EQ13_EXPANSION_CONTEXT==='1'&&skill.id.endsWith('-A90')){
+    const a=b.allies[actor];
+    b.queue=g.party.flatMap((p,i)=>i!==actor&&p.hp>0?[{side:'ally',i}]:[]);
+    if(skill.job==='berserker'){
+      const rage=data.skills.get('V2-berserker-P01');
+      if(!equipBlock(data,m,rage))equipSkill(data,m,rage.id);
+      a.anger=3;
+    }
+    if(skill.job==='samurai')a.stance={mode:'attack',values:{}};
+    if(skill.job==='gladiator'){a.tacticsTarget={target:0,remaining:3};a.hurtBy={1:b.round-1};}
+    if(skill.job==='spellblade')a.weaponEnchant={remaining:3,element:'fire'};
+    if(skill.job==='puppeteer')a.puppet={stance:'attack',hp:100,maxHp:100,remaining:3,stagecraft:true};
+    if(skill.job==='machinist')a.machine={industry:true,hp:100,maxHp:100,remaining:3,mode:'attack',modeBonus:0,base:100};
+    if(skill.job==='sword_saint')a.legendChain={id:'V2-sword_saint-A01',count:3};
+    if(skill.job==='demon_lord')a.echoMp=30;
+    if(skill.job==='sage')a.bridgeElement='fire';
+    if(skill.job==='shrine_maiden')b.allies[1].statuses.sleep={turns:2};
+    if(skill.job==='apothecary')b.enemies[0].statuses.poison={turns:3,potency:1,n:1,actor};
+    if(skill.job==='druid')b.allies[1].masterEffects.seed={source:actor,remaining:3,regen:{amount:5,trigger:'end'}};
+    if(skill.job==='saint')g.party[2].hp=0;
+    if(skill.job==='white_mage')m.hp=g.party[1].hp=1;
+  }
   const a=actionOptions(data,g,b,actor),entry=skill.isFinal?a.ultimate:a.skills.find(x=>x.skill.id===skill.id);
   if(!entry||entry.reason)return {result:'not-tested',reason:entry?.reason||'not offered'};
   const action={type:'skill',skillId:skill.id};
@@ -236,6 +260,10 @@ function active(f,prep=true){
   if(r.proxy_attack)action.secondaryTarget=action.target;
   if(action.target<0)return {result:'not-tested',reason:'no eligible fixture target',targetKind:t};
   if(skill.effect.select_targets)action.targets=b.enemies.flatMap((x,i)=>x.hp>0&&!entry.targetReasons?.[i]?[i]:[]).slice(0,skill.effect.target_limit??3);
+  if(process.env.EQ13_EXPANSION_CONTEXT==='1'&&skill.id.endsWith('-A90')){
+    const current=effectiveSkill(data,m,skill);
+    Object.assign(action,expandedChoices(data,g,b,actor,current)?.[0]?.fields??{});
+  }
   const oldStatus=b.allies.map(a=>Object.keys(a.statuses??{}));
   const effect=probe(f,action);
   const cured=oldStatus.flatMap((ids,i)=>ids.filter(id=>!b.allies[i].statuses?.[id]).map(id=>({i,id})));
@@ -579,7 +607,8 @@ for(const skill of all.filter(s=>(!only.length||only.includes(s.job))&&(!onlyIds
   const max=skillMaxLevel(skill), levels=[];
   for(const level of (process.env.EQ13_LEVELS==='all'?Array.from({length:max},(_,i)=>i+1):process.env.EQ13_LEVELS==='intermediate'?Array.from({length:Math.max(0,max-2)},(_,i)=>i+2):new Set([1,max]))){
     const attempts=[];
-    for(const seed of extra==='6'&&['V2-dancer-P04','V2-alchemist-P05'].includes(skill.id)?Array.from({length:72},(_,i)=>3109+i*123617):['4','5','6'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217]){
+    const probeSeeds=extra==='6'&&['V2-dancer-P04','V2-alchemist-P05'].includes(skill.id)?Array.from({length:72},(_,i)=>3109+i*123617):['4','5','6'].includes(extra)?[41,2027,930217,206139,606507,15281,...Array.from({length:12},(_,i)=>10009+i*710713)]:supplemental?[41,2027,930217,206139,606507,15281]:[41,2027,930217];
+    for(const seed of probeSeeds.slice(0,process.env.EQ13_SEED_LIMIT ? Number(process.env.EQ13_SEED_LIMIT) : undefined)){
       const row=setup(skill,level,{seed});
       const evidence=row.error?{result:'not-tested',reason:row.error}:skill.kind==='passive'?passive(row):active(row);
       attempts.push({seed,...evidence});

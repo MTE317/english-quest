@@ -22,7 +22,12 @@ const DOT = ['poison','toxic','burn','bleed'];
 function attach(enemy, assignments) {
   if(!assignments?.length) {delete enemy.redesignPassives; return false;}
   // metadata, no shared state or references to authored arrays
-  enemy.redesignPassives=assignments.map(p=>structuredClone({...passiveDefinitions[p.id],...p}));
+  enemy.redesignPassives=assignments.map(p=>{
+    const passive=structuredClone({...passiveDefinitions[p.id],...p});
+    if(p.id==='C08'&&p.basicOnly)passive.description='次の単体通常攻撃の与ダメージ＋20%';
+    if(p.id==='E03'&&enemy.redesignBossPlacement==='E133')passive.description='自身が召喚した兵の物攻・魔攻＋10%';
+    return passive;
+  });
   return true;
 }
 export function assignOrdinaryPassives(enemy,star) {
@@ -94,6 +99,9 @@ export function initEnemyPassives(b) {
 const sameType=(x,y)=>(x.types??[]).some(t=>(y.types??[]).includes(t));
 function sameTypeCount(b,e){return Math.min(2,b.enemies.filter(x=>x!==e&&live(x)&&sameType(e,x)).length);}
 function enemyFriends(b,e){return b.enemies.filter(x=>x!==e&&live(x));}
+const commandRecipient=(b,owner,recipient)=>recipient!==owner&&live(recipient)&&
+  (owner.redesignBossPlacement==='E133' ? recipient.redesignSummoner===b.enemies.indexOf(owner)&&recipient.redesignSummonEffect==='soldier' :
+    !recipient.redesignDerived&&recipient.redesignSummoner==null);
 const isAttackStat=k=>['str','mag'].includes(k);
 const isDefenseStat=k=>['def','res'].includes(k);
 export function passiveStat(b,e,key) {
@@ -443,7 +451,7 @@ function threshold(b,e,hits){
   }
   if(own(e,'E01')&&sameTypeCount(b,e)>0)mark(b,e,'E01');else hide(e,'E01');
   if(own(e,'E02')&&sameTypeCount(b,e)>0)mark(b,e,'E02');else hide(e,'E02');
-  if(own(e,'E03')&&enemyFriends(b,e).length>0)mark(b,e,'E03');else hide(e,'E03');
+  if(own(e,'E03')&&b.enemies.some(x=>commandRecipient(b,e,x)))mark(b,e,'E03');else hide(e,'E03');
   if(own(e,'A05')&&e.mp>=e.maxMp*.5&&primary?.magic&&dealt>0)mark(b,e,'A05');
   if(own(e,'A05')&&e.mp<e.maxMp*.5)hide(e,'A05');
   if(own(e,'A04')&&!used(e,'A04')&&primary&&!primary.magic&&dealt>0)mark(b,e,'A04');

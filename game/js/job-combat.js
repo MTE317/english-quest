@@ -101,6 +101,7 @@ export function scopeMatches(skill, scope) {
   if (scope === 'magic') return skill?.effect?.base === 'mag' && skill.kind === 'attack';
   return masterTags(skill).includes(scope);
 }
+export const ACTIVE_COVER_ATTACK_BONUS = .225;
 export function masterDamageBonus(data, game, b, actor, target, skill, elements = skill?.elements ?? [], targetHp = null, { reaction = false } = {}) {
   const member = game.party[actor], a = b.allies[actor];
   let rate = 0;
@@ -175,7 +176,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (normalQigong(skill) && a.advancedAction?.executed) rate += (a.advancedAction.qigongBonus ?? 0)
     + (a.advancedAction.previousSelfRecovery ? skill.effect.rules?.previous_self_recovery ?? 0 : 0);
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
-  if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover?.225:0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
+  if (skill?.effect?.rules?.covered_attack_bonus) rate += Math.max(a.masterCover ? ACTIVE_COVER_ATTACK_BONUS : 0,a.lastCoverClock!=null && a.lastCoverClock>=(a.previousActionClock??-1)?skill.effect.rules.covered_attack_bonus/(skill.effect.m||1):0);
   for (const effect of Object.values(a.masterEffects ?? {})) {
     if (effect.nextDamage && (!(effect.nextDamage.nextDirect || effect.nextDamage.voluntaryOnly) || !reaction && b.voluntaryActor===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;

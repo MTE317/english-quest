@@ -112,20 +112,26 @@ export function learnMonsterAction(game, enemy, skill) {
     ...(attack ? { magic: Boolean(skill.magic), element: Array.isArray(skill.element) ? [...skill.element] : skill.element ?? 'none' } : {}),
     targets: skill.targets ?? skill.target ?? (skill.sweep ? 'all' : attack ? 1 : null),
     ...(skill.stat ? { stat: skill.stat } : {}),
+    // The compound attack's secondary ability reduction is part of its
+    // observed technique, not an ailment from the status catalog.
+    ...(skill.targetDebuff?.stat ? { targetDebuffStat: skill.targetDebuff.stat } : {}),
     ailments: [...new Set([...(skill.ailments ?? []).map(a => a.id), skill.status].filter(Boolean))]
       .sort().map(id => ({ id })),
   };
   const actions=enemy.redesignDerived?(enemy.redesignObservedActions??=[]):((game.catalog.observedActions??={})[enemy.monsterId]??=[]);
-  const key = JSON.stringify(action);
+  const { targetDebuffStat, ...identity } = action;
+  const key = JSON.stringify(identity);
   // Conditional accuracy is only disclosed when a boosted execution was observed.
   // Store it on the same observed action rather than adding duplicate rows.
   const existing = actions.find(known => {
     if (!known || typeof known !== 'object') return false;
-    const { observedConditionalHitPoints, ...plain } = known;
-    return JSON.stringify(plain) === key;
+    const { observedConditionalHitPoints, targetDebuffStat: knownDebuff, ...plain } = known;
+    return (!knownDebuff || !targetDebuffStat || knownDebuff === targetDebuffStat)
+      && JSON.stringify(plain) === key;
   });
   const conditional = conditionalEnemySkillHitPoints(skill);
   if (existing) {
+    if (targetDebuffStat) existing.targetDebuffStat = targetDebuffStat;
     if (conditional) existing.observedConditionalHitPoints = conditional;
   } else {
     if (conditional) action.observedConditionalHitPoints = conditional;

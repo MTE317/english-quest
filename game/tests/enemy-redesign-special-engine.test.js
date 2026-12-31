@@ -1,3 +1,5 @@
+import {observedMonsterActions} from '../js/monster-knowledge.js';
+import {catalogAction} from '../js/monster-catalog-details.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -115,6 +117,8 @@ for(const row of rows){
      }
      enemyOpportunity(f,index,2);assert.equal(e.redesignSpecialPending.kind,'predation');
      const food=e.redesignSpecialPending.target;
+     const marked=observedMonsterActions(game,e).find(x=>x.name===e.redesignSpecialPending.label);
+     assert.equal(catalogAction(live,marked).target,'敵側の味方1体');
      f.b=JSON.parse(JSON.stringify(b));enemyOpportunity(f,index,3);
      assert.equal(f.b.enemies[food].redesignRetirementReason,'predation');
      assert.equal(f.b.enemies[index].redesignSpecial.finished,true);
@@ -122,6 +126,8 @@ for(const row of rows){
    }else if(s.kind==='fusion'){
      enemyOpportunity(f,index,2);assert.equal(e.redesignSpecialPending.kind,'fusion');
      const p=b.enemies[e.redesignSpecialPending.target],hp=e.hp+p.hp,mp=e.mp+p.mp;
+     const marked=observedMonsterActions(game,e).find(x=>x.name===e.redesignSpecialPending.label);
+     assert.equal(catalogAction(live,marked).target,'敵側の味方1体');
      f.b=JSON.parse(JSON.stringify(b));enemyOpportunity(f,index,3);
      const merged=f.b.enemies.find(x=>x.redesignDerived==='fusion');
      assert.ok(merged,id);assert.equal(merged.hp,hp);assert.equal(merged.mp,mp);
