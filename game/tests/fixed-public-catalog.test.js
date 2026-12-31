@@ -140,7 +140,7 @@ test('踏破前後の再開・帰還・売却を通じて確定した装備と�
   assert.throws(()=>sold.transactTown(g=>sellGear(data,g,gear[0].uid)),/所持品にない/);
 });
 
-test('全地域の調査報酬は表示した刻印石・原石とGを一度だけ付与する',()=>{
+test('全地域の調査報酬は表示した刻印石・原石のみを一度だけ付与する',()=>{
   const game=fresh(), monsters=catalogMonsters(data).map(m=>m.id);
   game.worldJourney.seen=nodes.map(n=>n.key);
   game.habitatPurchases=nodes.map(n=>n.id);
@@ -163,7 +163,7 @@ test('全地域の調査報酬は表示した刻印石・原石とGを一度だ�
       assert.match(id,/^ms_(imprint|core)_/);
       stock[id]=(stock[id]??0)+count;
     }
-    gold+=reward.gold??0;
+    assert.equal(reward.gold,undefined);
     session.transactTown(g=>{claimHabitatReward(data,g,key);recordStoredMaterials(g);});
     assert.deepEqual(session.game.storage.materials,stock);
     assert.equal(session.game.gold,gold);

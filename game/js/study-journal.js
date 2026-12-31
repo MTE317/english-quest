@@ -1,3 +1,4 @@
+import { PUBLIC_STUDY_GOLD } from './public-gold-economy.js';
 import { magicStarImprints } from './magic-stone-economy.js';
 import { materialAActive, MATERIAL_A_CONFIG } from './material-economy-a.js';
 import { materialCleanupActive } from './material-cleanup.js';
@@ -82,10 +83,10 @@ export function studyMaterialKinds(data) {
  if(materialAActive(data))return [['gold','ゴールド'],['luck','星運の魔晶石']];
  return materialCleanupActive(data)?STUDY_REWARDS_CURRENT:[['stone','強化石'],['powder','エンチャント粉'],['essence','エッセンス']];
 }
-export const studyGoldReward = rank=>Math.round(MATERIAL_A_CONFIG.referenceGoldByStar[ticketStar(rank)-1]*.1);
+export const studyGoldReward = (rank,data)=>data?.magicStoneRecipesV1?PUBLIC_STUDY_GOLD[ticketStar(rank)-1]:Math.round(MATERIAL_A_CONFIG.referenceGoldByStar[ticketStar(rank)-1]*.1);
 export function studyMaterialRange(data, table, kind, rank) {
  if(data.magicStoneRecipesV1&&kind==='imprint')return '1個';
- if(materialAActive(data)&&kind==='gold')return rank?studyGoldReward(rank).toLocaleString('ja-JP')+' G':'報酬★に応じた固定G';
+ if(materialAActive(data)&&kind==='gold')return rank?studyGoldReward(rank,data).toLocaleString('ja-JP')+' G':'報酬★に応じた固定G';
  if(materialCleanupActive(data)&&kind!=='stone')return kind==='luck'?'1個':'1〜3個';
  return table.base[kind]+'〜'+table.base[kind]*5+'個';
 }
@@ -107,7 +108,7 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
         id=ids[weighted(ids.map(()=>1),rng)];
       }else id=luckStone(weighted(studyGradeWeights(status.rank,'luck'),rng));
     }
-    const count=gold?studyGoldReward(status.rank):1;
+    const count=gold?studyGoldReward(status.rank,data):1;
     const name=gold?'ゴールド':data.materials.get(id)?.name;
     const before=gold?game.gold:(game.storage.materials[id]??0);
     if (!name||!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(before)||before<0||!Number.isSafeInteger(before+count))

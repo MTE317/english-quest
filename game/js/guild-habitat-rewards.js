@@ -90,7 +90,8 @@ export function habitatRewardState(data, game) {
   const metrics = new Map();
   const infos = guildHabitatInfos(data,game);
   const current = materialAActive(data);
-  // 現行Aでは旧魔晶石の仮報酬を経由しない。金額補正・受取キーは共通。
+  // 現行固定装備版は調査ゴールドを廃止。旧比較だけ旧金額補正を維持する。
+  const withGold=(stage,gold)=>fixedEquipmentRun(game)?[stage]:goldStage(claimed,stage,gold);
   const stageRow = (key,label,progress,total,legacyMaterials) => {
     if (!current) return row(claimed,key,label,progress,total,legacyMaterials);
     const reward = guildMaterialA(key,game.storage?.materials,undefined,{fixedEquipment:fixedEquipmentRun(game),nodes});
@@ -118,11 +119,11 @@ export function habitatRewardState(data, game) {
     const paid = habitatPaidPrice(data, game, node.id);
     const formerRefund = claimed.has(prefix + 'refund') ? Math.floor(paid / 2) : 0;
     const rows = [
-      ...goldStage(claimed, stageRow(prefix + 'observe', LABELS.observe, seen.length, n,
+      ...withGold(stageRow(prefix + 'observe', LABELS.observe, seen.length, n,
         node.rank <= 6 ? { [EPIC]: 2 } : { [GOLD]: 1 }), paid - formerRefund),
       ...(hasBoss ? [stageRow(prefix + 'boss', LABELS.boss, Number(boss), 1,
         node.rank <= 6 ? { [GOLD]: node.rank <= 3 ? 1 : 2 } : { [RED]: node.rank <= 9 ? 1 : 2 })] : []),
-      ...goldStage(claimed, stageRow(prefix + 'complete', LABELS.complete, complete, n,
+      ...withGold(stageRow(prefix + 'complete', LABELS.complete, complete, n,
         BOOK_REWARDS[node.rank]), paid * habitatCompletionMultiplier(node.rank)),
     ];
     result.sites.set(node.id, rows);

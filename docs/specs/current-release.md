@@ -89,7 +89,7 @@
 
 ## 素材経済Aと旧仕様の整理記録（履歴）
 
-以下は[旧素材経済A](material-economy-a.md)と当時の整理・計測記録。現行の素材280種・魔石制作・装備の入手方法は[固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md)を参照。
+以下は[旧素材経済A](material-economy-a.md)と当時の整理・計測記録。現行の素材327種・魔石制作・装備の入手方法・ゴールド経済は[固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md)を参照。
 
 ### 素材・経済の公開処理整理 STEP1
 

@@ -1,3 +1,4 @@
+import { PUBLIC_JEWEL_FEES, PUBLIC_BOUNTY_FEES } from './public-gold-economy.js';
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
 import { rollCatalysts } from './fixed-equipment-economy.js';
 import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js';
@@ -9,10 +10,10 @@ export const materialASite = id => sites[id]??null;
 export const jewelId = family => 'adventure_jewel_'+family.replace(':','_');
 export const JEWEL_MATERIALS=Object.entries(jewels).map(([family,name])=>({id:jewelId(family),name,kind:'rarity_crystal',stoneType:'jewel',rank:1,description:'冒険追加効果に使用（全★共通・売却不可）'}));
 export const jewelFamily = (key,target) => key==='offense'?'off:'+target:key==='element_guard'?'ward:'+target:key==='status_guard'?'status:'+target:key==='bounty'?'bounty':null;
-export function jewelPayment(star,key,target){
+export function jewelPayment(star,key,target,{fixedEquipment=false}={}){
   const family=jewelFamily(key,target);
   if(!Object.hasOwn(jewels,family))throw Error('宝珠の指定が不正です。');
-  return {id:jewelId(family),count:key==='bounty'?C.bountyJewelCost:C.jewelCosts[star-1],gold:(key==='bounty'?C.bountyJewelFeeByStar:C.jewelFeeByStar)[star-1]};
+  return {id:jewelId(family),count:key==='bounty'?C.bountyJewelCost:C.jewelCosts[star-1],gold:(fixedEquipment?(key==='bounty'?PUBLIC_BOUNTY_FEES:PUBLIC_JEWEL_FEES):(key==='bounty'?C.bountyJewelFeeByStar:C.jewelFeeByStar))[star-1]};
 }
 export function jewelMultiplier(data,game,star){
   const highest=Math.max(0,...data.worldRoutes.nodes.filter(n=>!n.pending&&data.worldDiscovery?.kindByKey[n.key]==='main'&&(game.cleared?.[n.id]??0)>0).map(n=>n.rank));

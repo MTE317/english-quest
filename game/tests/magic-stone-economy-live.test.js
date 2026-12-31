@@ -17,7 +17,7 @@ import {quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../js/magic
 import {stackSellPrice} from '../js/shop-selling.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-test('all 738 approved recipe items, 233 live unique sources, all source materials registered and non-saleable',()=>{
+test('all 738 approved recipe items, 233 live unique sources, all source materials registered and saleable',()=>{
  assert.equal(MAGIC_STONE_RECIPES.length,738);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,233);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
@@ -25,7 +25,7 @@ test('all 738 approved recipe items, 233 live unique sources, all source materia
  const uses=new Map(), slots=[0,0,0], bountyRecipes=new Set();
  for(const item of magicStoneCatalog.listItems()){
   const row=data.magicStoneRecipesV1.get(item.itemId),rank=item.cost;
-  assert.equal(row.gold,[1500,20000,100000][rank-1]);
+  assert.equal(row.gold,[5000,50000,300000][rank-1]);
   assert.equal(row.options.length,1);
   const [opt]=row.options;
   const unique=opt.filter(m=>uniqueMap.has(m.id));
@@ -48,7 +48,7 @@ test('all 738 approved recipe items, 233 live unique sources, all source materia
    ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:Math.min(rank,2)}]),
    ...sources.map(source=>({id:source.id,qty:1}))
   ]);
-  for(const m of opt){assert.ok(data.materials.has(m.id));assert.throws(()=>stackSellPrice(data,'material',m.id),/売却できません/);}
+  for(const m of opt){assert.ok(data.materials.has(m.id));assert.ok(stackSellPrice(data,'material',m.id)>0);}
  }
  assert.equal(uses.size,233);
  assert.deepEqual(slots,[246,492,738]);
@@ -90,12 +90,12 @@ test('real town recipe quote, payment, rollback and reload idempotency',()=>{
  const mem=new MemoryStorage(),session=new GameSession({storage:mem});assert.ok(session.startNew(g));
  const request={type:'craft',itemId,recipeIndex:0,qty:1,expectedRevision:0,requestId:'test:real-recipe'};
  const quote=quoteTownMagicStoneCraft(session,data,request),cmd={...request,quoteToken:quote.quoteToken};
- assert.equal(quote.affordable,true);assert.equal(quote.gold,1500);
+ assert.equal(quote.affordable,true);assert.equal(quote.gold,5000);
  assert.deepEqual(quote.payments.map(({id,qty})=>({id,qty})),row.options[0]);
  const before=structuredClone(session.state),write=session.store.write;session.store.write=()=>false;
  assert.throws(()=>executeTownMagicStoneCommand(session,data,cmd),/保存/);assert.deepEqual(session.state,before);session.store.write=write;
  assert.deepEqual(executeTownMagicStoneCommand(session,data,cmd).uids,['ms:1']);
- const next=new GameSession({storage:mem});assert.deepEqual(executeTownMagicStoneCommand(next,data,cmd).uids,['ms:1']);assert.equal(next.game.gold,3500);assert.deepEqual(next.game.storage.materials,{});
+ const next=new GameSession({storage:mem});assert.deepEqual(executeTownMagicStoneCommand(next,data,cmd).uids,['ms:1']);assert.equal(next.game.gold,0);assert.deepEqual(next.game.storage.materials,{});
 });
 test('two actual fixed expeditions apply correct clear core/imprints and retain earned materials',async()=>{
  const {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty}=await import('../js/dungeon.js');
@@ -142,7 +142,7 @@ test('all 19 status families and 285 items can be crafted without progress or sp
  for(let star=1;star<=12;star++){
   for(const i of items){
    const quote=quoteMagicStoneCraft(g,{star,knownRaces,recipes:data.magicStoneRecipesV1},{itemId:i.itemId,qty:1,recipeIndex:0});
-   assert.equal(quote.gold,[1500,20000,100000][i.cost-1],i.itemId);
+   assert.equal(quote.gold,[5000,50000,300000][i.cost-1],i.itemId);
    assert.equal(quote.affordable,false); // no artificial grants or unlock tests
   }
  }
