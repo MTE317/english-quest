@@ -158,8 +158,10 @@ function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=fa
     let requirement;
     if(selected)try{requirement=adventureRequirementsV4(ctx,[{key,...(target===undefined?{}:{target})}])[0];}catch{}
     if(stone&&!requirement?.stones?.includes(stone)){stone=undefined;if(selected)delete selected.stone;}
-    const full=selected?[...others,selected]:others;
-    const preview=quotePreview(data,game,ctx,full,{departure:!field});
+    // The picker describes only the edited slot. Combined requirements still
+    // validate the allowed combinations above; the departure panel re-quotes
+    // all selected slots including the expedition fee before payment.
+    const preview=selected?quotePreview(data,game,ctx,[selected]):null;
     const chooseTarget=(t,i)=>el('option',{value:String(i),selected:stringKey(t)===stringKey(target)},targetLabel(data,key,t,ctx));
     const targetOptions=key==='enchant'?Object.entries(V4_THEME_NAMES).flatMap(([theme,name])=>{
       const choices = targets.flatMap((t,i)=>design.families[design.targets[t].family].theme===theme?[chooseTarget(t,i)]:[]);
@@ -172,14 +174,14 @@ function editEffect(data,game,ctx,others,initial,apply,{field=false,overwrite=fa
       effectOptions)),
       targets.length&&(target!==undefined||key==='bounty'&&targets.length>1)?el('label',{class:'adventure-v4-control'},'対象',el('select',{class:'select','aria-label':'対象',onchange:e=>{target=targets[Number(e.target.value)];stone=undefined;draw();}},targetOptions)):null,
       !targets.length?note('この地点・他の枠との組み合わせでは選択できません。'):null,
-      selected?el('div',{class:'adventure-v4-row'},effectInfo(data,ctx,selected,null,'',preview.quote?.slots.at(-1)?.stoneId)):null,
+      selected?el('div',{class:'adventure-v4-row'},effectInfo(data,ctx,selected,null,'',preview?.quote?.slots[0]?.stoneId)):null,
       requirement?.stones?.length>1?el('label',{class:'adventure-v4-control'},'使用する等級',el('select',{class:'select','aria-label':'使用する等級',onchange:e=>{stone=e.target.value||undefined;draw();}},[
         el('option',{value:'',selected:!stone},'自動選択（下級優先）'),
         ...requirement.stones.map(id=>el('option',{value:id,selected:stone===id},matName(data,id)+'（所持 '+(rawStock(game)[id]??0)+'）'))])):null,
-      overwrite?note('現在の戦闘効果を上書きします。'):null,preview.view],
+      overwrite?note('現在の戦闘効果を上書きします。'):null,preview?.view],
       [!field&&initial?button('枠を空にする',()=>{sheet.close();apply(null);}):null,
-      button(field?'素材を消費して発動':'設定する',()=>{try{apply(selected,preview.quote,preview.options);sheet.close();}catch(e){sheet.show(el('p',{role:'alert',class:'error'},e.message),button('選び直す',draw));}},
-        {class:'primary',disabled:!selected||(field&&!preview.quote)})]);
+      button(field?'素材を消費して発動':'設定する',()=>{try{apply(selected,preview?.quote,preview?.options);sheet.close();}catch(e){sheet.show(el('p',{role:'alert',class:'error'},e.message),button('選び直す',draw));}},
+        {class:'primary',disabled:!selected||(field&&!preview?.quote)})]);
   }
   draw();
 }

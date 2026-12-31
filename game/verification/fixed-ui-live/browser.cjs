@@ -290,7 +290,7 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   // Render the same production departure and field panels using a non-persisted selection.
   await page.evaluate(async ({key})=>{
     const {loadGameData}=await import('./js/gamedata.js?v=enemy-redesign-runtime-3');
-    const {departureAdventureV4,fieldAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=exploration-icons-1');
+    const {departureAdventureV4,fieldAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=effect-preview-1');
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=JSON.parse(localStorage.getItem(key)).game;
     const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
@@ -314,12 +314,12 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   // Exercise the production picker and its exact automatically chosen payment.
   await page.evaluate(async ({key})=>{
     const {loadGameData}=await import('./js/gamedata.js?v=enemy-redesign-runtime-3');
-    const {departureAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=exploration-icons-1');
+    const {departureAdventureV4}=await import('./js/ui/adventure-effects-view.js?v=effect-preview-1');
     const data=await loadGameData({includeFixedEquipmentCatalog:true});
     const game=JSON.parse(localStorage.getItem(key)).game;
     game.gold=100000;
     game.storage.materials={ms_catalyst_blade:14,ms_catalyst_focus:6,ms_core_low:100};
-    const node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+    const node=data.worldRoutes.nodes.find(n=>n.id==='map1_woods');
     const session={game,readOnly:false},state={adventureSelection:[]};
     const render=()=>document.querySelector('#view').replaceChildren(departureAdventureV4(data,session,node,state,render).panel);
     render();
@@ -334,6 +334,25 @@ const key='englishQuest.save.v5',learning='englishQuest.learning.v2';
   await page.getByRole('button',{name:'追加効果 枠2 空き枠に追加'}).click();
   await page.getByLabel('追加効果の種類',{exact:true}).selectOption('loot_search');
   assert.equal(await page.getByRole('button',{name:'設定する',exact:true}).isEnabled(),false);
+  const picker=page.getByRole('dialog',{name:'追加効果の選択'});
+  assert.equal(await picker.locator('.adventure-v4-payment').count(),0);
+  // Reproduce the reported mixed-cost dialog: loot is already set in slot 1.
+  await picker.getByLabel('追加効果の種類',{exact:true}).selectOption('discovery');
+  const individual=picker.locator('.adventure-v4-payment');
+  assert.match(await individual.locator('.adventure-v4-total').innerText(),/^追加効果費用\s*6,000 G$/);
+  assert.equal(await individual.locator('.adventure-v4-material').count(),0);
+  assert.doesNotMatch(await individual.innerText(),/戦利品探索|遠征費|出発時の合計/);
+  await picker.getByRole('button',{name:'設定する',exact:true}).click();
+  const total=page.locator('#view .adventure-v4-payment');
+  assert.match(await total.innerText(),/出発時の合計[\s\S]*6,000 G/);
+  assert.match(await total.innerText(),/戦利品探索：必要 10個/);
+  assert.equal(await total.locator('.adventure-v4-material').count(),2);
+  // Reopening loot in slot 1 must not show the discovery fee.
+  await page.getByRole('button',{name:'追加効果 枠1 戦利品探索を変更'}).click();
+  assert.match(await individual.innerText(),/追加効果費用[\s\S]*0 G/);
+  assert.equal(await individual.locator('.adventure-v4-material').count(),2);
+  assert.doesNotMatch(await individual.innerText(),/6,000 G|遠征費|出発時の合計/);
+  await picker.getByRole('button',{name:'閉じる',exact:true}).click();
   await overflow();
   assert.deepEqual(errors,[]);
   console.log('fixed live '+width+'px '+(seed.hasRecipe?'craft':'fixture stone')+' equip/unequip, protected disposal and reload OK');
