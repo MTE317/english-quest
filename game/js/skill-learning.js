@@ -4,6 +4,7 @@ import { refreshSkillAvailable } from './skill-refresh.js';
 import { skillLoadoutKind, isSkillEquipped } from './ui/skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillSummary } from './skill-effects.js?v=skill-copy-2';
 import { saveLoadout } from './skill-loadout.js?v=enemy-redesign-runtime-3';
+import { sortSkillLearning, skillEffectCategory } from './skill-display-order.js?v=skill-order-1';
 
 // 画面の「全ジョブ」は本人が経験した職に限定。未公開職や別世代の技は表示しない。
 export function learningCatalog(data, member, job) {
@@ -11,7 +12,7 @@ export function learningCatalog(data, member, job) {
   const selected = job === '*' || jobs.includes(job) ? job : member.job;
   const skills = [...data.skills.values()].filter(s =>
     (selected === '*' ? jobs.includes(s.job) : selected === s.job) && refreshSkillAvailable(data, member, s));
-  return { jobs, selected, skills };
+  return { jobs, selected, skills: sortSkillLearning(data, skills, jobs) };
 }
 
 export function learningState(member, skill) {
@@ -28,7 +29,7 @@ export function learningEntry(data, member, skill) {
   const ap = level ? skill.effect.levels?.[level - 1]?.ap : skill.apToLearn;
   const reason = full ? '' : level ? upgradeSkillBlock(data, member, skill) : learnBlock(data, member, skill);
   const summary = skillSummary(data, effectiveSkill(data, member, skill), level || 1);
-  return { skill, level, full, ap, reason, summary,
+  return { skill, level, full, ap, reason, summary, category: skillEffectCategory(data, skill),
     completedLabel: full ? (maxLevel > 1 ? 'MAX' : '習得済み') : '', equipped: isSkillEquipped(member, skill),
     warning: skillWeaponBlock(data, member, skill) };
 }
