@@ -47,15 +47,21 @@ function fixture(){
   return game;
 }
 
-test('同じ魔石は未装着分のみまとめ、装備中の各UIDと移動元を保持する',()=>{
+test('同じ魔石を全所有分で集約し、各UID・装着先・未装着数を保持する',()=>{
   const game=fixture(),before=structuredClone(game);
   const stock=readTownStoneView({game},data);
   const rows=inventoryRows(stock,game.party,stock.members[0],0);
-  assert.deepEqual(rows.map(r=>[r.key,r.count,r.owner?.id,r.ok]),[
-    ['ms:1',2,undefined,true],['ms:3',1,game.party[1].id,true],['ms:4',1,game.party[2].id,true]]);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].key,slash);
+  assert.equal(rows[0].count,4);
+  assert.equal(rows[0].loose.length,2);
+  assert.deepEqual(rows[0].choices.map(s=>s.uid),['ms:1','ms:3','ms:4']);
+  assert.equal(rows[0].ok,true);
   const other=inventoryRows(stock,game.party,stock.members[1],1);
-  assert.equal(other.length,2);
-  assert.ok(other.every(r=>r.key!=='ms:3'&&!r.ok));
+  assert.equal(other.length,1);
+  assert.equal(other[0].self[0].uid,'ms:3');
+  assert.equal(other[0].count,4);
+  assert.equal(other[0].ok,false);
   assert.deepEqual(game,before);
 });
 
@@ -66,6 +72,7 @@ test('遠征中・読み取り専用は所持品と装備中の閲覧だけを�
     replaceChildren(...xs){this.children=xs;}
     setAttribute(k,v){this.attrs[k]=v;}
     addEventListener(k,v){this.events[k]=v;}
+    querySelector(){return null;}
     all(){return [this,...this.children.flatMap(x=>x instanceof Mock?x.all():[])];}
   }
   const {document,Node}=globalThis;

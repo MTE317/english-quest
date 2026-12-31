@@ -2,6 +2,7 @@
 import { magicStoneCatalog, magicStoneCapacity, nextMagicStoneCapacityLevel } from '../magic-stone-catalog.js';
 import { assertMagicStoneState, readMagicStoneState } from '../magic-stone-state.js';
 import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
+import { stoneOwnershipRows } from './stone-inventory-model.js';
 import { planMagicStoneCommand } from '../magic-stone-transactions.js';
 
 const fieldsByType = Object.freeze({
@@ -9,6 +10,7 @@ const fieldsByType = Object.freeze({
   equip: ['memberId','uid','slotIndex'],
   unequip: ['uid'],
   transfer: ['uid','from','to','slotIndex'],
+  replace: ['uid','from','memberId','slotIndex','replaceUid'],
   swapWeapon: ['memberId','weaponUid'],
   changeJob: ['memberId','jobId','materials'],
 });
@@ -39,6 +41,7 @@ export function readTownStoneView(session,data) {
         usedKnownCapacity:slots.reduce((n,s)=>n+(s.definition?.cost??0),0),
         hasUnknown:slots.some(s=>!s.definition),slots};
     }),
+    ownership:stoneOwnershipRows(game),
     inventory:instances.filter(s=>s.ownerMemberId===null && s.definition!==null),
     quarantined:instances.filter(s=>s.definition===null),
   };

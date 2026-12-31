@@ -105,6 +105,7 @@ function checkConfirmation(uids,confirmed) {
 const FIELDS={
   craft:['itemId','recipeIndex','qty','quoteToken'],equip:['memberId','uid','slotIndex'],
   unequip:['uid'],transfer:['uid','from','to','slotIndex'],
+  replace:['uid','from','memberId','slotIndex','replaceUid'],
   swapWeapon:['memberId','weaponUid','confirmedReturnUids'],
   changeJob:['memberId','jobId','materials','confirmedReturnUids'],
 };
@@ -179,6 +180,18 @@ export function planMagicStoneCommand(game,context,cmd) {
     item.ownerMemberId=target.id;item.slotIndex=cmd.slotIndex;
     validateMember(draft,target,context);
     result={...result,uid:item.uid,memberId:target.id,slotIndex:cmd.slotIndex};
+  } else if(cmd.type==='replace') {
+    const item=instance(s,cmd.uid),old=instance(s,cmd.replaceUid),target=member(draft,cmd.memberId);
+    if(!Number.isInteger(cmd.slotIndex)||cmd.slotIndex<0||cmd.slotIndex>=MAGIC_STONE_SLOTS||
+       old.ownerMemberId!==target.id||old.slotIndex!==cmd.slotIndex)
+      fail('付け替え先の魔石が変わっています。');
+    if(item.uid===old.uid||item.ownerMemberId!==cmd.from||cmd.from===target.id)
+      fail('魔石の移動元が不正です。');
+    release(draft,old);
+    if(item.ownerMemberId!==null)clearMagicStoneLock(draft,item.ownerMemberId,item.uid);
+    item.ownerMemberId=target.id;item.slotIndex=cmd.slotIndex;
+    validateMember(draft,target,context);
+    result={...result,uid:item.uid,memberId:target.id,slotIndex:cmd.slotIndex,returned:[old.uid]};
   } else if(cmd.type==='unequip') {
     const item=instance(s,cmd.uid);
     if(item.ownerMemberId===null)fail('魔石は装着されていません。');

@@ -1,11 +1,11 @@
-import { stoneEquipment } from '../ui/stone-view.js?v=loot-search-1';
+import { stoneEquipment } from '../ui/stone-view.js?v=stone-inventory-1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=loot-search-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=loot-search-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=loot-search-1';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=loot-search-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=loot-search-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
@@ -320,7 +320,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       }},label)));
   if(fixedEquipmentTab && stones){
     const open=(i,state)=>showMember(i,'equipment',null,{scroll:false,stones:state});
-    render(view,memberNavigation(index,tab,next=>open(next,{only:stones.only,itemId:stones.selectedItem})),gearTabs,
+    render(view,memberNavigation(index,tab,next=>open(next,{itemId:stones.selectedItem})),gearTabs,
       stoneEquipment(data,session,m,stones,()=>open(index,stones)));
     window.scrollTo(0,scroll?0:scrollY);
     return;

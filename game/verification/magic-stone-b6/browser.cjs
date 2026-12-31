@@ -112,6 +112,9 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.match(await detail.innerText(),/斬撃の魔石/);
    assert.ok(await equip.isDisabled());
    assert.match(await detail.innerText(),/容量/);
+   await page.getByLabel('空き枠 2',{exact:true}).click();
+   assert.equal(await page.getByLabel('装着可能のみ').isChecked(),false);
+   assert.ok(await page.locator('[data-item="gem_all_phys_slash_high"]').isVisible());
    await page.getByRole('button',{name:'武具',exact:true}).click();
    assert.equal(await page.locator('.equipment-slots li').count(),8);
    await page.getByRole('button',{name:'魔石',exact:true}).click();
@@ -124,24 +127,41 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.match(await capacity.innerText(),/使用容量 0 \/ 5/);
    assert.doesNotMatch(await capacity.innerText(),/次の容量増加|仲間から移動/);
    const copies=page.locator('[data-item="gem_all_phys_slash_high"]');
-   assert.equal(await copies.count(),2);
-   const worn=copies.filter({hasText:'装備中'});
+   assert.equal(await copies.count(),1);
+   assert.match(await copies.innerText(),/×2/);
    const move=page.getByRole('dialog',{name:'魔石の移動確認'});
    const preMove=await game();
    const moving=preMove.magicStoneV1.instances.find(s=>s.ownerMemberId===fixture.ids[1]);
-   await worn.click();await equip.click();
+   await copies.click();
+   await page.getByLabel('魔石の移動元').selectOption(moving.uid);
+   await equip.click();
    await move.getByRole('button',{name:'キャンセル'}).click();
    assert.deepEqual(await game(),preMove);
    await equip.click();
    await move.getByRole('button',{name:'移動して装着'}).click();
    await page.waitForFunction(({key,uid,id})=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.find(s=>s.uid===uid).ownerMemberId===id,{key,uid:moving.uid,id:fixture.ids[2]});
    assert.equal(await copies.count(),1);
+   assert.match(await copies.innerText(),/×2/);
+   // Replace a fitted high stone with a loose low stone in one transaction.
+   await page.locator('.stone-slots button').first().click();
+   await page.locator('[data-item="'+lowIds[0]+'"]').click();
+   const beforeReplace=await game();
+   dismissNext=true;
+   await page.getByRole('button',{name:'付け替える',exact:true}).click();
+   assert.deepEqual(await game(),beforeReplace);
+   await page.getByRole('button',{name:'付け替える',exact:true}).click();
+   await page.waitForFunction(({key,id,memberId})=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.some(s=>s.itemId===id&&s.ownerMemberId===memberId),
+     {key,id:lowIds[0],memberId:fixture.ids[2]});
+   const afterReplace=await game();
+   assert.equal(afterReplace.magicStoneV1.revision,beforeReplace.magicStoneV1.revision+1);
+   assert.equal(afterReplace.magicStoneV1.instances.length,beforeReplace.magicStoneV1.instances.length);
+   assert.equal(afterReplace.magicStoneV1.instances.find(s=>s.uid===moving.uid).ownerMemberId,null);
    await page.locator('.stone-slots button').first().click();
    await page.getByRole('button',{name:'解除する',exact:true}).click();
    await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.every(s=>!s.ownerMemberId),key);
    for(const [i,id] of lowIds.entries()){
      await page.locator('[data-item="'+id+'"]').click();
-     await equip.click();
+    await equip.click();
      await page.waitForFunction(({key,id,n})=>JSON.parse(localStorage.getItem(key)).game.magicStoneV1.instances.filter(s=>s.ownerMemberId===id).length===n,{key,id:fixture.ids[2],n:i+1});
    }
    const equipped=(await game()).magicStoneV1.instances.filter(s=>s.ownerMemberId===fixture.ids[2]);
@@ -150,6 +170,13 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    await openStones();
    await member(2).click();
    assert.match(await capacity.innerText(),/使用容量 5 \/ 5/);
+   // All owned types remain visible at full capacity; filtered state must not leak to another member.
+   assert.ok(await page.locator('[data-item="gem_all_phys_slash_high"]').isVisible());
+   assert.equal(await page.getByLabel('装着可能のみ').isChecked(),false);
+   await page.getByLabel('装着可能のみ').check();
+   await member(0).click();
+   assert.equal(await page.getByLabel('装着可能のみ').isChecked(),false);
+   await member(2).click();
    assert.ok(await overflow());
    await page.goto(base+'/game/party.html?tab=storage');
    const inventory=page.locator('.inventory-tabs-view');
@@ -160,6 +187,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    const category=id=>inventory.locator('[data-storage-category="'+id+'"]');
    const stock=id=>inventory.locator('[data-stock-id="'+id+'"]');
    const stockDetail=inventory.locator('.inventory-detail');
+   assert.ok(await stock('stone:gem_all_phys_slash_high').isVisible());
    await category('stone').click();
    const highStone=stock('stone:gem_all_phys_slash_high');
    await highStone.click();

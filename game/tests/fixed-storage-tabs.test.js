@@ -14,20 +14,22 @@ function fixture() {
   ]);
   const items=new Map([['potion',{id:'potion',name:'回復薬',effect:'heal_hp',description:'HP回復'}]]);
   const data={materials,items};
-  const game={storage:{gear:[],materials:{[unique]:3,ms_core_low:2,imprint_stone_element_fire_low:4,adventure_jewel_bounty:5,ms_unique_removed:6,unowned:0}},
+  const game={party:[{id:'member-1',name:'仲間A'}],storage:{gear:[],materials:{[unique]:3,ms_core_low:2,imprint_stone_element_fire_low:4,adventure_jewel_bounty:5,ms_unique_removed:6,unowned:0}},
     items:{potion:7},magicStoneV1:{instances:[
       {itemId:stone,ownerMemberId:null},{itemId:stone,ownerMemberId:null},{itemId:stone,ownerMemberId:'member-1'},
     ]}};
   return {data,game};
 }
-test('素材・道具・宝珠・未装着魔石を重複も欠落もなく分類し、所持品を変更しない',()=>{
+test('素材・道具・宝珠・全所有魔石を重複も欠落もなく分類し、所持品を変更しない',()=>{
   const {data,game}=fixture(),before=structuredClone(game);
   const rows=fixedStockRows(data,game);
   assert.deepEqual(rows.materials.map(r=>[r.name,r.category,r.count]),[
     ['下級原石','core',2],['炎の刻印石','imprint',4],['アルミラージの討伐証','unique',3],['旧素材','retired',6]]);
   assert.deepEqual(rows.items.map(r=>[r.name,r.category,r.count]),[['回復薬','consumable',7],['賞金首の宝珠','jewel',5]]);
   assert.equal(rows.stones.length,1);
-  assert.equal(rows.stones[0].count,2);
+  assert.equal(rows.stones[0].count,3);
+  assert.ok(rows.stones[0].extra.some(s=>/総所持 3個.*未装着 2個.*装着中 1個/.test(s)));
+  assert.ok(rows.stones[0].extra.includes('装着中：仲間A'));
   assert.match(rows.stones[0].name,/斬/);
   assert.ok(rows.stones[0].description.length>0);
   assert.deepEqual(game,before);
@@ -59,9 +61,10 @@ test('3タブ、分類、アイコン選択、所持数、ページ送りと選�
   const detail=()=>root.all().find(n=>n.attrs['aria-label']==='所持品の詳細');
   assert.deepEqual(root.all().filter(n=>n.attrs['data-storage-tab']).map(n=>n.textContent),['武具','素材','道具']);
   assert.equal(find('data-storage-tab','gear').attrs['aria-pressed'],'true');
+  assert.ok(find('data-stock-id','stone:'+stone),'全装備にも魔石を表示');
   find('data-storage-category','stone').click();
   assert.equal(selected()[0].attrs['data-stock-id'],'stone:'+stone);
-  assert.match(detail().textContent,/所持数：2個/);
+  assert.match(detail().textContent,/総所持 3個.*未装着 2個.*装着中 1個.*仲間A.*所持数：3個/);
   find('data-storage-tab','materials').click();
   assert.equal(root.all().filter(n=>n.attrs['data-stock-id']).length,48);
   assert.ok(root.all().some(n=>n.textContent==='次へ'));

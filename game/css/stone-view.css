@@ -73,3 +73,14 @@
   .stone-grid { grid-template-columns:repeat(8,minmax(0,1fr)); }
   .stone-costs { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:center; }
 }
+
+/* Ownership filters and the selected replacement slot stay visible with the inventory. */
+.stone-owner-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:8px 0; }
+.stone-owner-filters button { font-size:.78rem; min-height:36px; padding:4px; white-space:normal; }
+.stone-owner-filters button[aria-pressed=true] { border-color:#ffd281; background:#513c27; color:#ffdc94; }
+.stone-ui .stone-slots button:disabled { opacity:.48; cursor:default; }
+.stone-ui .stone-slots small { font-size:.62rem; text-align:center; }
+.stone-ui .stone-tile { min-height:106px; }
+.stone-ui .stone-current .stone-overview { margin-bottom:4px; }
+.stone-detail select { width:100%; margin:8px 0; }
+@media (min-width:761px) { .stone-owner-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
