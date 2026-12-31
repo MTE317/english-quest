@@ -67,9 +67,8 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
       if(perEnemy)for(const [id,count] of Object.entries(rollRareMagicMaterials(star,magicRng)))add(out,id,count);
       else for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));
     }
-    // Keep the old encounter-stream draw count when using the dedicated magic stream.
-    if(perEnemy&&magicRng!==rng)rollCatalysts(enemies,rng);
-    for(const [id,count] of Object.entries(rollCatalysts(enemies,perEnemy?magicRng:rng,{perEnemy})))add(out,id,count);
+    // Ordinary catalysts remain independent of the dedicated magic-reward RNG.
+    for(const [id,count] of Object.entries(rollCatalysts(enemies,rng,{perEnemy})))add(out,id,count);
   }
   return out;
 }

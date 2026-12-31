@@ -1,5 +1,5 @@
 import { stoneWorkshop } from '../ui/stone-view.js?v=enemy-redesign-runtime-3';
-import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=enemy-redesign-runtime-3';
+import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=fixed-site-loot-ui-2';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=inventory-tabs-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
@@ -22,7 +22,7 @@ import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-redesign-runtime-3';
 import { buyGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-redesign-runtime-3';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=fixed-site-loot-ui-2';
 import { lootCatalogView } from '../ui/loot-catalog-view.js?v=enemy-redesign-runtime-3';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=enemy-redesign-runtime-3';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';

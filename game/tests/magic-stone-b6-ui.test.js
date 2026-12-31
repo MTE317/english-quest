@@ -32,12 +32,12 @@ test('all 123 purchased site panels list exact current imprint candidates and co
   let total=0;
   for(const site of sites){
     const panel=fixedSiteLootView(data,site.id),ids=magicSiteImprints(site.id);
-    if (site.id==='map1_grassland') assert.match(panel.text,/優遇なし武器 32% ・ 防具 30% ・ 装具 38%/);
-    if (site.id==='map1_well') assert.match(panel.text,/強襲系・防具武器 35.6% ・ 防具 34% ・ 装具 30.4%/);
+    if (site.id==='map1_grassland') assert.match(panel.text,/装備優遇なし同★装備の種類別割合武器32%防具30%装具38%/);
+    if (site.id==='map1_well') assert.match(panel.text,/装備優遇強襲系・防具同★装備の種類別割合武器35.6%防具34%装具30.4%/);
     assert.ok(ids.length>=5&&ids.length<=6,site.id);total+=ids.length;
     // Count names only from the dedicated material rows so that substring
     // collisions in Japanese names cannot create false matches.
-    const materialRows=panel.all().filter(n=>n.className==='ms-owned-row');
+    const materialRows=panel.all().filter(n=>n.attrs['data-material-id']!==undefined);
     const names=materialRows.map(n=>n.text);
     assert.deepEqual(imprints.filter(id=>names.includes(data.materials.get(id).name)).sort(),[...ids].sort(),site.id);
     assert.ok(names.includes(data.materials.get(magicCoreId(site.rank)).name),site.id);

@@ -97,7 +97,10 @@ test('actual capture: retained original basic rewards but consumed escort is not
  assert.ok(!result.loot.materials.some(m=>m.id===source));
  assert.deepEqual(result.growth,reference.growth,'original basic EXP/AP is retained');
  assert.equal(result.loot.gold,reference.loot.gold,'original basic gold is retained');
- assert.deepEqual(result.loot.gear,reference.loot.gear,'original bounty loot role retained');
+ // Revision 6: the captured escort is not defeated, so its own equipment
+ // attempt is omitted; the original bounty draws remain unchanged.
+ assert.equal(reference.loot.gear.length,result.loot.gear.length+1,'control escort earned one item');
+ assert.deepEqual(result.loot.gear,reference.loot.gear.slice(0,-1),'original bounty loot role retained');
 });
 
 test('all 233 material sources exactly match current formations, fixed battles and bounty escort positions',()=>{

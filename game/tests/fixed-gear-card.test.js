@@ -8,7 +8,7 @@ import { equipmentIconKey } from '../js/ui/equipment-icons.js';
 import { fixedGearDefinition } from '../js/fixed-equipment-combat.js';
 import { createLootIcons } from '../js/ui/victory-view.js';
 import { fixedCatalogView, fixedStorageView, magicStoneCatalogView } from '../js/ui/new-equipment-view.js';
-import { stoneEffectText } from '../js/ui/stone-view.js';
+import { stoneEffectText, stoneWorkshop, stoneEquipment } from '../js/ui/stone-view.js';
 import { magicStoneCatalog } from '../js/magic-stone-catalog.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 
@@ -30,7 +30,7 @@ class TestNode {
 const icons = root => root.find(n=>n.attrs['data-item-icon']).map(n=>n.attrs['data-item-icon']);
 const details = item => fixedGearDetails(data,fixedGearView(data,item));
 
-test('工房・図鑑と全体通常攻撃の武器詳細は状態異常の判定対象と補正後の倍率を共有する', t => {
+test('魔石の各画面は簡潔な効果を表示し、全体通常攻撃の武器詳細には補足を残す', t => {
   const old = {Node:globalThis.Node,document:globalThis.document};
   t.after(()=>Object.assign(globalThis,old));
   globalThis.Node=TestNode;
@@ -38,15 +38,28 @@ test('工房・図鑑と全体通常攻撃の武器詳細は状態異常の判�
   const game = createNewGame(data, defaultPartySpecs(data));
   game.magicStoneRecipeProgress={star:12,pendingFrom:null};
   const items = magicStoneCatalog.listItems();
-  const notes = items.filter(i=>i.exclusive==='proc').map(i=>stoneEffectText(i)[1]);
+  const notes = items.filter(i=>i.exclusive==='proc').map(i=>stoneEffectText(i));
   assert.ok(notes.length);
   for (const note of notes) {
-    assert.match(note, /主対象.*1回/);
-    assert.match(note, /全体通常攻撃.*各対象.*補正後.*30%/);
+    assert.equal(note.length,1);
+    assert.match(note[0], /の追加付与率 \d+%$/);
   }
   const pages = Array.from({length:Math.ceil(items.length/24)}, (_,page) =>
     magicStoneCatalogView(data, {game}, {page}).textContent).join('');
-  for (const note of new Set(notes)) assert.ok(pages.includes(note), note);
+  for (const note of new Set(notes.map(n=>n[0]))) assert.ok(pages.includes(note), note);
+  assert.doesNotMatch(pages,/実HPを削った|表示値は耐性|技の失敗率/);
+  const bind=magicStoneCatalog.item('gem_blade_proc_bind_low');
+  const expected=stoneEffectText(bind)[0];
+  game.magicStoneV1.instances=[{uid:'ms:1',itemId:bind.itemId,ownerMemberId:null,slotIndex:null}];
+  game.magicStoneV1.nextUid=2;
+  for(const view of [
+    stoneWorkshop(data,{game},{group:'blade',rank:'low',key:bind.itemId},()=>{}),
+    stoneEquipment(data,{game},game.party[0],{itemId:bind.itemId},()=>{}),
+    fixedStorageView(data,game,{inventoryTab:'gear',inventoryViews:{gear:{category:'stone'}}}),
+  ]){
+    assert.ok(view.textContent.includes(expected),expected);
+    assert.doesNotMatch(view.textContent,/実HPを削った|表示値は耐性|技の失敗率/);
+  }
   const weapons = data.fixedEquipmentCatalog.models.filter(m=>m.fixed.normal_all_pct);
   assert.ok(weapons.length);
   for (const m of weapons) assert.match(details(gear(m.id)).textContent, /各対象.*補正後.*30%/);

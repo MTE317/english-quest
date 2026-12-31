@@ -6,7 +6,7 @@ import { magicUniqueSource } from '../magic-stone-economy.js';
 import { rareMaterialImprints } from '../material-economy-a.js';
 import { FIXED_DROP_TRIALS } from '../fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
-import { fixedSiteLootView } from './fixed-loot-view.js?v=enemy-redesign-runtime-3';
+import { fixedSiteLootView } from './fixed-loot-view.js?v=fixed-site-loot-ui-2';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { makeRare } from '../rare-species.js';
