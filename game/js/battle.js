@@ -2675,7 +2675,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const collectPart=(el,amount)=>{if(componentDamage)componentDamage.set(el,(componentDamage.get(el)??0)+amount);};
 
   let crits = 0;
-  let misses = 0, evadedAny=false;
+  let misses = 0, evadedHits = 0, evadedAny=false;
 
   const spread = fixedStrike?.variance_pct;
   const stagecraftBuild=m.skillRefreshVersion>=12&&!reaction&&directStagecraftAttack(skill)?passiveRules(data,m):[];
@@ -2693,13 +2693,22 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const bypass=j==='V2-gambler-A01'&&a.f2LostBet&&!blind;
     const fixedRoll=!bypass&&hitRate!=null&&hitRate<1?rand(b):null;
     const evaded=fixedRoll!=null&&fixedRoll>=hitRate&&fixedRoll<weaponAccuracy({...enemy,evasion:0},kind==='phys'&&blind,fixedStrike?.hit_pp??0,accuracy+analyzed+aim-refreshPenalty);
-    const hit = bypass?true:
-      hitRate != null ? hitRate >= 1 || fixedRoll<hitRate : accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1
-      ? chance(b, Math.max(0, Math.min(1, accuracyCap, (1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0))
-        *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty)))
-      : !(kind === 'phys' && blind && chance(b, statusValueFor(data,blind,'ally') * (traits.blind_miss_mul ?? 1)))
-        && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
-    if (!hit) { misses += 1; if(evaded){evadedAny=true;if(enemy.redesignPassives?.length)passiveEnemyEvaded(b,enemy);} continue; }
+    let hit = true, loggedEvade = evaded;
+    if (!bypass) {
+      if (hitRate != null) hit = hitRate >= 1 || fixedRoll < hitRate;
+      else if (accuracy+analyzed !== 0 || aimRoll || refreshPenalty>0 || accuracyCap<1) {
+        const blindFactor=1-(kind==='phys'&&blind?statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1):0);
+        const rate=Math.max(0,Math.min(1,accuracyCap,blindFactor*(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed+aim-refreshPenalty));
+        const roll=rand(b);
+        hit=roll<rate;
+        loggedEvade=!hit&&roll<Math.max(0,Math.min(1,accuracyCap,blindFactor+accuracy+analyzed+aim-refreshPenalty));
+      } else if (kind === 'phys' && blind && chance(b,statusValueFor(data,blind,'ally')*(traits.blind_miss_mul??1))) hit=false;
+      else if (!enemy.statuses.bind && enemy.evasion > 0 && chance(b,enemy.evasion)) {
+        hit=false; loggedEvade=true;
+      }
+    }
+    // The additional cause is presentation-only; preserve the existing passive hooks and RNG.
+    if (!hit) { misses += 1; if(loggedEvade)evadedHits++; if(evaded){evadedAny=true;if(enemy.redesignPassives?.length)passiveEnemyEvaded(b,enemy);} continue; }
     const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+bonusCrit+tactics.crit+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
       +(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)) ? a.winCrit.rate : 0)));
     if (crit) crits += 1;
@@ -2755,13 +2764,18 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
   legendaryAttackUsed(b,i);
-  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, evadedAny, landed: misses < hits.length, em, attackMagic:kind==='mag', attackDirect:!triggered&&!masterTags(skill).includes('followup')&&!skill?.effect.rules?.companion_attack, ...(componentDamage?.size?{damageParts:[...componentDamage].map(([element,damage])=>({element,damage,magic:kind==='mag'}))}:{}), basicElements:basicShares?[...basicShares.keys()]:els, elements: resolvedEls,
+  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, evadedHits, evadedAny, landed: misses < hits.length, em, attackMagic:kind==='mag', attackDirect:!triggered&&!masterTags(skill).includes('followup')&&!skill?.effect.rules?.companion_attack, ...(componentDamage?.size?{damageParts:[...componentDamage].map(([element,damage])=>({element,damage,magic:kind==='mag'}))}:{}), basicElements:basicShares?[...basicShares.keys()]:els, elements: resolvedEls,
     ...(stoneRoot?{authoredElements:els,originalDamage:Math.round(unstonedTotal*outgoingPenalty),originalEm:affinityAverage(els,rate,elementShares),
       stonePacket:{rootId:stoneRoot.rootId,packetId:++b.magicStoneRoot.packetCount,targetStableId:enemy.magicStoneTargetId}}:{}), ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
-function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false, stonePacket = null, attackMagic=false, attackDirect=false, damageParts=null,evadedAny=false,passiveMainTarget=false } = {}) {
+function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, preserveStatus, allowKillEffects = true, effectiveness, playerReaction = false, stonePacket = null, attackMagic=false, attackDirect=false, damageParts=null,evadedAny=false,misses=0,evadedHits=0,passiveMainTarget=false } = {}) {
   const enemy = b.enemies[e],actionId=b.enemySpecialState?.actionId;
+  if (enemy.hp > 0 && misses > 0) {
+    const missed=misses-evadedHits;
+    if (missed > 0) log(b, `${landed?'':prefix}${enemy.name}への攻撃ははずれた${missed>1?`（${missed}回）`:''}`);
+    if (evadedHits > 0) log(b, `${landed||missed?'':prefix}${enemy.name}は攻撃を回避した${evadedHits>1?`（${evadedHits}回）`:''}`);
+  }
   if (!landed || enemy.hp <= 0 || !specialBeforeHit(b,e,actionId)) {
     if(!landed&&attackDirect&&i!=null){recordRedesignPlayerHit(b,e,{element:elements[0],magic:attackMagic,damage:0,landed:false});recordIndividualExtraPlayerHit(b,e,{element:elements[0],magic:attackMagic,damage:0,landed:false,evaded:evadedAny});}
     return;
@@ -2881,11 +2895,12 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   return preserved;
 }
 
-function describeHit({ crits, em, misses, effectiveness }) {
+function describeHit({ crits, em, landed, effectiveness }) {
+  if (!landed) return '';
   const tag = effectiveness ?? hitEffectiveness(em);
   const label = tag === 'strongWeak' ? '大弱点！' : tag === 'weak' ? '弱点！'
     : tag === 'resist' ? (effectiveness ? '耐性あり' : '効きにくい…') : '';
-  return [crits ? '会心！' : '', label, misses ? 'はずれた…' : ''].join('');
+  return [crits ? '会心！' : '', label].join('');
 }
 
 function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = false, spentMp = 0, selectedTargets = null, secondaryTarget = null, selectedNormal = false, correctAnswer = false } = {}) {
@@ -3172,7 +3187,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       if (followUp || chance(b, Math.min(f(data, 'extra_hit_cap'), battleAffix(data,m, 'EXTRA_HIT') / 100))) {
         extraHitGranted = true;
         const beforeExtra = b.enemies[e].hp;
-        hitEnemy(data, game, b, i, e, Math.round((r.originalDamage==null?primaryDamage:Math.round(r.originalDamage*(allMul??1))) * (followUp || .5)), { ...r, ...(r.authoredElements?{elements:r.authoredElements,em:r.originalEm,effectiveness:splitAffinityLabel(r.originalEm),stonePacket:null}:{}), prefix: '追加攻撃！' });
+        hitEnemy(data, game, b, i, e, Math.round((r.originalDamage==null?primaryDamage:Math.round(r.originalDamage*(allMul??1))) * (followUp || .5)), { ...r, ...(r.authoredElements?{elements:r.authoredElements,em:r.originalEm,effectiveness:splitAffinityLabel(r.originalEm),stonePacket:null}:{}), prefix: '追加攻撃！', misses:0, evadedHits:0 });
         hits.push([Math.max(0, beforeExtra - b.enemies[e].hp), r]);
       }
     }
@@ -4186,7 +4201,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'delayed':
       for (const t of livingEnemies(b)) {
         const r = attackDamage(data, game, b, i, t, { ...s, effect: { ...e, base: 'mag' } }, cm);
-        b.delayed.push({ turns: e.delay ?? 1, target: t, actor: i, damage: r.damage, em: r.em, elements: r.elements, landed: r.landed, ...(r.effectiveness ? {effectiveness:r.effectiveness} : {}) });
+        b.delayed.push({ turns: e.delay ?? 1, target: t, actor: i, damage: r.damage, em: r.em, elements: r.elements, landed: r.landed, misses:r.misses, evadedHits:r.evadedHits, ...(r.effectiveness ? {effectiveness:r.effectiveness} : {}) });
       }
       log(b, `${e.delay ?? 1}ターン後に発動する`);
       break;
