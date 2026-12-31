@@ -10,7 +10,7 @@ import {bossChoicePolicy,individualChoicePolicy,recordBossChoice,recordRedesignE
 import {initEnemySpecial,specialCanQueue,specialRoundStart,specialBeforeEnemyTurn,specialBeforeHit,specialOnHpLoss,settleEnemySpecials,
   specialActionChoice,performEnemySpecial,cancelEnemySpecialPending,
   specialDamageAffinity,classifyEnemyDamage,settleEnemyAbsorption,accumulateEnemyReflection,flushEnemyReflection,
-  ensureSpecialAttackPath,specialStealable,specialRewardEnemies,specialSkillAvailable,specialSkillVariant,specialSkillPerformed,specialCoverFor,endSpecialCover,markSpecialParry,markSpecialDamageSeen,specialChargeResolved} from './enemy-redesign-special.js?v=enemy-redesign-runtime-3';
+  ensureSpecialAttackPath,specialStealable,specialRewardEnemies,specialSkillAvailable,specialSkillVariant,specialSkillPerformed,specialCoverFor,endSpecialCover,markSpecialParry,markSpecialDamageSeen,specialChargeResolved} from './enemy-redesign-special.js?v=monster-disclosure-1';
 import {initEnemyPassives,passiveStat,passiveBeforeRound,passiveBeforeEnemyAction,passiveAttackMultiplier,
   passiveEnemyAttackHit,passiveDamageFactor,passiveLimitLethal,passiveTrackHit,passiveEndAction,
   passiveBeforeStatusChance,passiveStatusAttempted,passiveStatusApplied,passiveStatusEnded,
