@@ -5,11 +5,12 @@ import { capacity, usedCapacity, isJobMastered, isLearned, skillMaxLevel, effect
 import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
 import { ultimateSlotLimit } from '../ultimate-slots.js?v=ultimate-rarity-2';
 import { replaceSkills, saveLoadout } from '../skill-loadout.js?v=enemy-redesign-runtime-3';
-import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=enemy-redesign-runtime-3';
+import { learningCatalog, learningEntry, filterLearning, trainSkill } from '../skill-learning.js?v=skill-order-1';
 import { skillLoadoutKind, equippedSkillIds, skillWeaponText, prerequisiteText } from './skill-presentation.js?v=enemy-redesign-runtime-3';
 import { skillIcon } from './skill-icons.js?v=enemy-redesign-runtime-3';
 import { skillUpgradeView } from './skill-upgrade.js?v=enemy-redesign-runtime-3';
-import { popup, exchange, loadoutCategory } from './skill-loadout-view.js?v=enemy-redesign-runtime-3';
+import { popup, exchange } from './skill-loadout-view.js?v=skill-order-1';
+import { skillEffectCategories } from '../skill-display-order.js?v=skill-order-1';
 
 const kinds = { actions: 'アクティブ', passives: 'パッシブ', ultimate: '奥義' };
 const mobile = () => window.matchMedia('(max-width: 759px)').matches;
@@ -58,7 +59,7 @@ function trainingRules(data, member, skill, ap) {
 }
 
 function card(data, member, skill, { detailsButton, train, equip, openSet, locked, message, failed }) {
-  const { level, full, completedLabel, ap, reason, warning, equipped, summary } = learningEntry(data, member, skill);
+  const { level, full, completedLabel, ap, reason, warning, equipped, summary, category } = learningEntry(data, member, skill);
   const balance = availableAp(data, member);
   const kind = skillLoadoutKind(skill);
   const ids = equippedSkillIds(member, kind);
@@ -76,7 +77,7 @@ function card(data, member, skill, { detailsButton, train, equip, openSet, locke
   const name = skill.name + (level && skillMaxLevel(skill) > 1 ? ` Lv${level}` : '');
   return el('section', { class: 'skill-learning-detail', 'aria-label': '選んだスキル' },
     box('ls-heading', skillIcon(data, skill, member), box('',
-      small([data.jobsById.get(skill.job).name, kinds[kind], loadoutCategory(skill, summary)].join(' ／ '), 'ls-gold'),
+      small([data.jobsById.get(skill.job).name, kinds[kind], category].join(' ／ '), 'ls-gold'),
       el('h2', {}, name))),
     el('p', { class: 'skill-shop-effect' }, summary),
     message ? el('div', { class: failed ? 'ls-alert' : 'sl-success', role: failed ? 'alert' : 'status' }, message) : null,
@@ -119,10 +120,7 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
     state.job = selected;
     const { kind, job } = state;
     const filters = state.tabs[kind] ??= {};
-    const entries = skills.filter(s => skillLoadoutKind(s) === kind).map(s => {
-      const entry = learningEntry(data, member, s);
-      return { ...entry, category: loadoutCategory(s, entry.summary) };
-    }).sort((a,b) => jobs.indexOf(a.skill.job) - jobs.indexOf(b.skill.job) || a.skill.stage - b.skill.stage);
+    const entries = skills.filter(s => skillLoadoutKind(s) === kind).map(s => learningEntry(data, member, s));
     const list = box('ls-list learned sl-list'), detail = el('aside', { class: 'ls-detail' });
     const caption = box('ls-head ls-caption');
     list.addEventListener('scroll', () => { if (list.isConnected) filters.top = list.scrollTop; });
@@ -231,7 +229,7 @@ export function learningView(data, session, index, state, { detailsButton, jobNa
     const check = (key, label) => el('label', {}, el('input', { type: 'checkbox', checked: filters[key],
       onchange: e => edit(key, e.target.checked) }), label);
     const jobOptions = [['*', `全ジョブ（${jobs.length}職）`], ...jobs.map(id => [id, jobName(id) + (id === member.job ? '（現職）' : '')])];
-    const categories = [...new Set(entries.map(e => e.category))];
+    const categories = skillEffectCategories(entries.map(e => e.category));
     if (!categories.includes(filters.category)) filters.category = '';
     const sorts = [['std', '標準順'], ['low', '必要APが少ない順'], ['high', '必要APが多い順'],
       ['ready', '実行可能な順'], ['equipped', '装備中優先'], ['name', 'スキル名順']];
