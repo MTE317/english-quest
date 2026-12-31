@@ -1,3 +1,4 @@
+import { PUBLIC_GEAR_SALE_BY_STAR, PUBLIC_CATALYST_SALE } from './public-gold-economy.js';
 import { fixedEquipmentPerformance, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
 import { WEAPON_GROUPS as groups, weaponGroup } from './fixed-equipment-groups.js';
@@ -35,7 +36,7 @@ export function rollCatalysts(defeated,rng) {
 
 export const FIXED_CATALYST_MATERIALS = Object.freeze(Object.entries(groups).map(([group,[name]]) =>
   Object.freeze({id:'ms_catalyst_'+group,name:name+'の触媒',kind:'magic_stone_material',rank:1,
-    sellable:false,description:sourceNames[group]+'の討伐で入手。全★共通・売却不可'})));
+    sellable:true,sellPrice:PUBLIC_CATALYST_SALE,description:sourceNames[group]+'の討伐で入手。全★共通'})));
 export const fixedCatalystId = kind => {
   const group=weaponGroup(kind);
   if(!group)throw Error('武器の触媒グループが不正です。');
@@ -44,7 +45,7 @@ export const fixedCatalystId = kind => {
 export const FIXED_QUALITY_SALE_MULTIPLIERS=Object.freeze([1,1.10,1.25,1.45]);
 export function fixedGearSaleRaw(data,gear){
   const {star,quality}=fixedEquipmentPerformance(data.fixedEquipmentCatalog,gear);
-  const base=data.balance?.equipment_economy?.sale?.baseByStar?.[star-1];
+  const base=PUBLIC_GEAR_SALE_BY_STAR[star-1];
   if(!Number.isSafeInteger(base)||base<=0)throw Error('固定装備売価が未設定です。');
   return base*FIXED_QUALITY_SALE_MULTIPLIERS[quality];
 }

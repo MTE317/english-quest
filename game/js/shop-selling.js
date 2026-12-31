@@ -16,6 +16,7 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
+  if(material.sellable===true&&Number.isSafeInteger(material.sellPrice)&&material.sellPrice>0)return material.sellPrice;
   if(material.sellable===false||id.startsWith('ms_catalyst_'))throw Error('魔石制作素材は売却できません。');
   if (material.kind === 'rarity_crystal') throw Error(material.stoneType?'冒険追加効果の素材は売却できません。':id.startsWith('star_luck_crystal_')?'星運の魔晶石は売却できません。':'魔晶石・創世の結晶・継承の結晶は売却できません。');
   if (worldEconomyActive(data)) {
@@ -64,7 +65,7 @@ export function stackSellStock(data, game) {
   return [
     ...Object.entries(game.storage.materials ?? {}).map(([id, count]) => ({ kind: 'material', id, count, def: data.materials.get(id) })),
     ...Object.entries(game.items ?? {}).map(([id, count]) => ({ kind: 'item', id, count, def: data.items.get(id) })),
-  ].filter(entry => entry.count > 0 && entry.def && entry.def.kind !== 'rarity_crystal' && entry.def.sellable!==false && !entry.id.startsWith('ms_catalyst_')).map(entry => ({
+  ].filter(entry => entry.count > 0 && entry.def && (entry.kind==='material'&&entry.def.sellable===true&&Number.isSafeInteger(entry.def.sellPrice)&&entry.def.sellPrice>0||entry.def.kind !== 'rarity_crystal' && entry.def.sellable!==false && !entry.id.startsWith('ms_catalyst_'))).map(entry => ({
     ...entry, price: stackSellPrice(data, entry.kind, entry.id),
   }));
 }

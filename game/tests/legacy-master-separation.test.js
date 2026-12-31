@@ -127,9 +127,9 @@ test('固定装備の公開版は廃止した抽選・強化表に依存せず�
   assert.equal(data.legacyEquipmentAffixes, undefined);
   const { MAGIC_STONE_RECIPES } = await import('../js/magic-stone-recipe-data.js');
   assert.equal(MAGIC_STONE_RECIPES.length, 738);
-  for (const {itemId, gold, options} of MAGIC_STONE_RECIPES) {
+  for (const {itemId, options} of MAGIC_STONE_RECIPES) {
     const recipe = data.magicStoneRecipesV1.get(itemId);
-    assert.equal(recipe.gold, gold);
+    assert.equal(recipe.gold, {low:5000,mid:50000,high:300000}[itemId.split('_').at(-1)]);
     assert.deepEqual(recipe.options, options);
   }
 });

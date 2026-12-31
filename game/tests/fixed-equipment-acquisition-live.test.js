@@ -36,7 +36,7 @@ test('all public sites charge the three jewels once and reject obsolete and stal
     g.storage.materials=supply(site.rank);
     const q=quoteAdventureEffectsV4(g,ctx,selection3);
     assert.deepEqual(q.materials,g.storage.materials);
-    assert.equal(q.gold,3*[110,220,390,720,1200,1620,2820,4080,6000,7800,14100,18300][site.rank-1]);
+    assert.equal(q.gold,3*[1000,2000,3500,7500,12000,18000,27500,41000,64000,104000,117000,230000][site.rank-1]);
     const paid=payAdventureEffectsV4(g,ctx,selection3,q);
     assert.deepEqual(paid.game.storage.materials,{});
     assert.equal(paid.game.gold,g.gold-q.gold);

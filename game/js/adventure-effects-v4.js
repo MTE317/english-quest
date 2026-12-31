@@ -1,3 +1,4 @@
+import { PUBLIC_EXPLORATION_FEES } from './public-gold-economy.js';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
 import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
@@ -130,12 +131,12 @@ function normalizedSelection(selection,context) {
       if(entry.stone!==undefined){need(stones.includes(entry.stone),'指定素材が不正です。');stones=[entry.stone];}
       need(essence===undefined,'専用素材を使用してください。');options=[];mana=0;crystal=0;
     }else need(entry.stone===undefined,'この効果は専用素材を使用できません。');
-    const jewel=materialEconomyA&&['offense','element_guard','status_guard','bounty'].includes(key)?jewelPayment(star,key,target):null;
+    const jewel=materialEconomyA&&['offense','element_guard','status_guard','bounty'].includes(key)?jewelPayment(star,key,target,{fixedEquipment:context.fixedEquipment}):null;
     const exploration=materialEconomyA&&own(EXPLORATION_FEES,key);
     if(jewel||exploration)mana=0;
     if(essence!==undefined)need(options.includes(essence),'この効果には指定素材を使えません。');
     result.push({key,...(target===undefined?{}:{target}),options:essence===undefined?options:[essence],
-      ...(essence===undefined?{}:{essence}),gold:exploration?EXPLORATION_FEES[key][star-1]:jewel?jewel.gold:stones?stoneEffectCost(star,key,target?.kind):price[key][band],mana,crystal,...(jewel?{jewel}:{}),...(stones?{stones}:{})});
+      ...(essence===undefined?{}:{essence}),gold:exploration?(context.fixedEquipment?PUBLIC_EXPLORATION_FEES:EXPLORATION_FEES)[key][star-1]:jewel?jewel.gold:stones?stoneEffectCost(star,key,target?.kind):price[key][band],mana,crystal,...(jewel?{jewel}:{}),...(stones?{stones}:{})});
   }
   const search=result.find(e=>e.key==='search'||e.key==='precise');
   const enchant=result.find(e=>e.key==='enchant');

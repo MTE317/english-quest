@@ -9,7 +9,7 @@ import {MATERIAL_A_SITES} from '../js/material-economy-a-data.js';
 import {STONE_V3} from '../js/adventure-stones-v3.js';
 import {magicSiteImprints} from '../js/magic-stone-economy.js';
 const c=buildFixedEquipmentCatalog(await Promise.all(FIXED_EQUIPMENT_FILES.map(async p=>JSON.parse(await readFile(new URL('../../data/'+p,import.meta.url),'utf8')))));
-const base=[144,288,456,660,900,1200,1620,2160,2880,3840,5160,6840];
+const base=[120,220,400,650,1000,1500,2200,3500,5000,7500,11000,16000];
 const d={fixedEquipmentCatalog:c,balance:{equipment_economy:{sale:{baseByStar:base}}},materials:new Map(FIXED_CATALYST_MATERIALS.map(x=>[x.id,x]))};
 const fresh=()=>({fixedEquipmentSchema:FIXED_EQUIPMENT_SCHEMA,nextUid:1,gold:1234,party:[],storage:{gear:[],materials:{}}});
 const put=(g,model,q)=>{const x=makeFixedEquipmentGear(c,g,model.id,q);g.storage.gear.push(x);return x;};

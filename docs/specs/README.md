@@ -13,7 +13,7 @@
 | 1遠征1地点、踏破後の発見と地域解放、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全20地域の戦闘BGM・音量・ループ・再生位置 | [BGMの仕様と検証](../../game/audio/README.md) ・ [戦闘BGMの選択](dungeon-flow-ui.md#戦闘bgm) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
-| 現行の素材280種類・魔石制作・宝珠 | [固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md) · [旧素材経済Aの履歴](material-economy-a.md) |
+| 現行の素材327種類・魔石制作・宝珠・ゴールド経済 | [固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md) · [旧素材経済Aの履歴](material-economy-a.md) |
 | 冒険追加効果・素材の直接消費・共通3枠 | [現行リリース](current-release.md) · [探索系追加効果](material-economy-a.md#探索系追加効果復活追加) · [固定装備の無料絞り込み](fixed-equipment-magic-stone-release.md) |
 | 戦闘報酬・固定装備品質・素材・無料絞り込み | [ドロップ仕様](drop-rewards.md) · [ダンジョン情報・戦利品図鑑](guild-habitat-information.md) |
 | 固定装備＋0〜＋3・魔石・装備比較・おまかせ | [現行装備仕様](fixed-equipment-magic-stone-release.md) · [装備比較](equipment-selection.md) |
