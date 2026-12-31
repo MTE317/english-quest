@@ -22,7 +22,7 @@ import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=monster-disclosure-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=monster-disclosure-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=habitat-dungeon-picker-2';
 import { lootCatalogView } from '../ui/loot-catalog-view.js?v=enemy-redesign-runtime-3';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=enemy-redesign-runtime-3';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
@@ -160,7 +160,7 @@ function guild() {
   };
   const content = {
     catalog: () => catalog(id=>{
-      if(id){habitatSelection.habitatTab='info';habitatSelection.purchaseStatus='';habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
+      if(id){habitatSelection.habitatTab='info';habitatSelection.dungeon=id;habitatSelection.region=String(data.worldRoutes.nodes.find(node=>node.id===id)?.region??1);}
       select('habitat');
     }), achievements,
     habitat: () => guildHabitatView(data, session.game, undefined, habitatSelection,
@@ -384,3 +384,4 @@ async function refresh() {
     console.error(e);
   }
 })();
+

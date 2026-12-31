@@ -59,26 +59,32 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));
   const selected = offers.find(offer => offer.id === state.dungeon);
   if (!regions.includes(state.region)) state.region = selected ? regionOf(selected) : regions[0];
-  const dungeonSelect = el('select', { class: 'select', 'aria-label': 'ダンジョン情報のダンジョン',
-    onchange: event => select(event.target.value) });
+  const dungeonChoices = el('div', { class: 'habitat-dungeon-choices', role: 'group',
+    'aria-label': 'ダンジョン情報のダンジョン' });
   const regionSelect = el('select', { class: 'select', 'aria-label': '調査する地域', onchange: event => {
     state.region = event.target.value; fillDungeons();
   } }, regions.map(region => el('option', { value: region, selected: region === state.region }, regionName(data, region))));
+  const choiceButtons = new Map();
   function fillDungeons() {
-    const available = offers.filter(offer => regionOf(offer) === state.region
-      && (!state.purchaseStatus || (state.purchaseStatus==='purchased')===offer.purchased));
-    matchCount.textContent='該当 '+available.length+'地点';
+    const available = offers.filter(offer => regionOf(offer) === state.region);
     const id = available.find(offer => offer.id === state.dungeon)?.id ?? available[0]?.id;
-    render(dungeonSelect, available.map(offer => el('option', { value: offer.id, selected: offer.id === id },
-      offer.name + (offer.purchased ? '（購入済み）' : ''))));
+    choiceButtons.clear();
+    render(dungeonChoices, available.map(offer => {
+      const button = el('button', {
+      type: 'button', class: 'habitat-dungeon-choice',
+      'data-dungeon-id': offer.id, 'aria-pressed': String(offer.id === id),
+      onclick: () => select(offer.id)
+    }, el('strong', {}, offer.name),
+      el('small', {}, offer.purchased ? '購入済み' : '未購入'));
+      choiceButtons.set(offer.id, button);
+      return button;
+    }));
     select(id);
   }
-  const matchCount=el('p',{class:'small muted','aria-live':'polite'});
-  const purchaseFilter=el('label',{},'購入状態',el('select',{'aria-label':'ダンジョン情報の購入状態',class:'select',onchange:e=>{state.purchaseStatus=e.target.value; fillDungeons();}},
-    [['','すべて'],['purchased','購入済み'],['unpurchased','未購入']].map(([value,label])=>el('option',{value,selected:value===(state.purchaseStatus??'')},label))));
   const select = id => {
     state.dungeon = id;
-    dungeonSelect.value = id ?? '';
+    for (const [dungeonId, button] of choiceButtons)
+      button.setAttribute('aria-pressed', String(dungeonId === id));
     const offer = offers.find(o=>o.id===id);
     if (!offer) {render(panel,el('p',{class:'muted'},'条件に合うダンジョンがありません。'));return;}
     const heading = el('h4', {}, offer.name);
@@ -129,8 +135,8 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
   // tabs must not reset the purchased-site/monster information selection.
   const infoBody = el('div', {class:'habitat-info-body'},
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
-      el('label', {}, '調査する地域', regionSelect),purchaseFilter,
-      el('label', {}, 'ダンジョン', dungeonSelect),matchCount), panel]
+      el('label', {}, '調査する地域', regionSelect),
+      el('div', {class:'habitat-dungeon-picker'}, el('div', {}, 'ダンジョン'), dungeonChoices)), panel]
       : el('p',{},'購入できるダンジョンはまだありません。'));
   let infoDrawn = false;
   const readyCount = rows => rows.filter(r => r.complete && !r.claimed).length;
@@ -211,6 +217,6 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     }else render(content,rewardBody());
   }
   drawTab();
-  return el('section',{class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
-    el('h3',{id:'guild-habitat-title'},'ダンジョン情報'),tabsHost,content);
+  return el('section',{class:'panel guild-habitat','aria-label':'ダンジョン情報'},tabsHost,content);
 }
+
