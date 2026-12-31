@@ -101,7 +101,7 @@ test('救護の決意による増加分で初めて最大HPを超える場合に
 });
 
 test('治癒・守護・節魔は公開マスターの3等級の補正を各1回適用する',()=>{
-  for (const [rank,rate] of [['low',0.05],['mid',0.11],['high',0.18]]) {
+  for (const [rank,rate,mpRate] of [['low',0.10,0.10],['mid',0.20,0.15],['high',0.30,0.25]]) {
     // 上級2個の合計容量は上限を超えるため、各効果を個別に検査する。
     const {game,b,actor,caster,target,cast} = fixture(rain,[],['gem_all_support_heal_'+rank],90);
     const mnd = battleStats(data,game,b,actor).mnd;
@@ -115,7 +115,7 @@ test('治癒・守護・節魔は公開マスターの3等級の補正を各1回
     const mp = saving.caster.mp;
     saving.target.hp = 1;
     saving.cast();
-    assert.equal(mp-saving.caster.mp,Math.ceil(cost*(1-rate)),rank);
+    assert.equal(mp-saving.caster.mp,Math.ceil(cost*(1-mpRate)),rank);
 
     const guard = fixture(relic,[],['gem_all_support_shield_'+rank],90);
     const res = battleStats(data,guard.game,guard.b,guard.actor).res;
@@ -153,7 +153,7 @@ test('通常攻撃は品質、戦神征伐章と猛撃の加算、炎変換後�
     const variance = 0.95 + 0.10*rand(rolls);
     const reference = stats.str*0.8 + stats.dex*0.2 + sword.qualityBase[quality].weapon;
     // 斬撃40%は物防、炎60%は魔防。炎にだけ弱点1.5倍。
-    const expected = Math.round(reference * variance * (1+0.14+0.11) * (0.4/2+0.6*1.5/4));
+    const expected = Math.round(reference * variance * (1+0.14+0.25) * (0.4/2+0.6*1.5/4));
     setPending(b,{type:'attack',target:0},{});
     assert.equal(resolvePending(data,game,b,true).blocked,undefined);
     assert.equal(enemy.maxHp-enemy.hp,expected,'品質+'+quality);

@@ -1,79 +1,184 @@
 {
   "values": {
     "phys_slash": [
-      5,
-      11,
-      17
+      10,
+      20,
+      30
     ],
     "phys_pierce": [
-      5,
-      11,
-      17
+      10,
+      20,
+      30
     ],
     "phys_blunt": [
-      5,
-      11,
-      17
+      10,
+      20,
+      30
     ],
     "pursuit_dot": [
-      6,
-      13,
-      21
+      15,
+      25,
+      40
     ],
     "pursuit_lock": [
-      8,
-      17,
-      27
+      20,
+      35,
+      50
     ],
     "pursuit_limit": [
-      6,
-      13,
-      21
+      15,
+      25,
+      40
     ],
     "pursuit_weak": [
-      6,
-      13,
-      21
+      15,
+      25,
+      40
     ],
     "atk_normal": [
-      5,
-      11,
-      18
+      15,
+      25,
+      40
     ],
     "atk_weapon_skill": [
-      4,
-      9,
-      14
+      10,
+      20,
+      30
     ],
     "atk_magic": [
-      3,
-      7,
-      12
+      10,
+      20,
+      30
     ],
     "atk_weak": [
-      5,
-      11,
-      18
+      15,
+      25,
+      40
     ],
     "support_heal": [
-      5,
-      11,
-      18
+      10,
+      20,
+      30
     ],
     "support_buff": [
-      4,
-      9,
-      14
+      15,
+      25,
+      40
     ],
     "support_shield": [
-      5,
-      11,
-      18
+      10,
+      20,
+      30
     ],
     "support_mp": [
-      5,
-      11,
-      18
+      10,
+      15,
+      25
+    ],
+    "race_amorphous": [
+      20,
+      35,
+      50
+    ],
+    "race_beast": [
+      20,
+      35,
+      50
+    ],
+    "race_humanoid": [
+      20,
+      35,
+      50
+    ],
+    "race_bird": [
+      20,
+      35,
+      50
+    ],
+    "race_insect": [
+      20,
+      35,
+      50
+    ],
+    "race_spirit": [
+      20,
+      35,
+      50
+    ],
+    "race_plant": [
+      20,
+      35,
+      50
+    ],
+    "race_undead": [
+      20,
+      35,
+      50
+    ],
+    "race_golem": [
+      20,
+      35,
+      50
+    ],
+    "race_ghost": [
+      20,
+      35,
+      50
+    ],
+    "race_giant": [
+      20,
+      35,
+      50
+    ],
+    "race_aquatic": [
+      20,
+      35,
+      50
+    ],
+    "race_demon": [
+      20,
+      35,
+      50
+    ],
+    "race_machine": [
+      20,
+      35,
+      50
+    ],
+    "race_fairy": [
+      20,
+      35,
+      50
+    ],
+    "race_dragon": [
+      20,
+      35,
+      50
+    ],
+    "race_aberration": [
+      20,
+      35,
+      50
+    ],
+    "race_divine_beast": [
+      20,
+      35,
+      50
+    ],
+    "atk_def_pierce": [
+      10,
+      20,
+      30
+    ],
+    "atk_res_pierce": [
+      10,
+      20,
+      30
+    ],
+    "atk_crit": [
+      0.2,
+      0.4,
+      0.6
     ]
   },
   "weaponConversion": [
@@ -87,9 +192,9 @@
     40
   ],
   "fixedMagicBonus": [
-    5,
-    11,
-    17
+    10,
+    20,
+    30
   ],
   "lockEffect": "行動開始時に対象の拘束中、または前巡以降に拘束付与に成功した敵への直接ダメージ加算",
   "aim": {

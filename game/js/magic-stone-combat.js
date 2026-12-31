@@ -121,11 +121,11 @@ export function stoneComponentBonus(root,plan,{el,enemyTypes,weak,base,kind,sele
       id==='pursuit_lock'&&root.recentLocks?.includes(targetStableId));
     if(physical||race||attack||pursuit||mode==='W'&&id==='atk_weak'&&weak)add+=pct(def.value);
   }
-  const common=Math.min(.35,Math.max(0,add));
+  const common=Math.max(0,add);
   const match=plan.matching;
   if(match?.el!==el)return common;
-  // Cap the authored portion before weighting it back into the merged element.
-  return common+Math.min(.35-common,match.rate)*(match.fraction??1);
+  // Only the authored share earns the matching bonus.
+  return common+match.rate*(match.fraction??1);
 }
 export function stoneAccuracy(root,base,kind) {
   if (!root || (base!=='weapon' && kind!=='phys')) return 0;
@@ -141,7 +141,7 @@ export function stoneCritical(root,critical,original){
   return critical?Math.max(original,Math.min(3,original+rate(root,'atk_crit','K'))):original;
 }
 export function stoneLimitedDamage(d0,d1){
-  return d0>0?Math.max(0,Math.min(d1,1.5*d0)):0;
+  return d0>0?Math.max(0,d1):0;
 }
 
 const PURSUIT={

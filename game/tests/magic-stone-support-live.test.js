@@ -64,7 +64,7 @@ test('positive HP proc gating, no repeated or replaced intrinsic roll; pursuit u
   root.procAttempted=false;root.intrinsicRolls=[];e.hp=0;root.positiveDirectHits.push({targetStableId:'e2',damage:2});assert.equal(stoneProcAttempt(b,null),null);
   const r={originSkillId:'NORMAL',stones:[magicStoneCatalog.item('gem_all_pursuit_dot_low')],startStatusesByTarget:{e:['poison'],e2:[]}};
   const opts={el:'slash',enemyTypes:[],weak:false,base:'weapon',kind:'phys',selectedNormal:true};
-  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e'}),.06);
+  assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e'}),.15);
   assert.equal(stoneComponentBonus(r,{}, {...opts,targetStableId:'e2'}),0);
 });
 test('native heal and MP quote/settlement use same loadout; native buff amplitude only',()=>{
