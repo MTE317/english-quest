@@ -1,7 +1,7 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedDisposalView } from './new-equipment-view.js?v=enemy-redesign-runtime-3';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
-import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=unique-trophies-1';
+import { itemIcon, materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
@@ -14,6 +14,8 @@ import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { goldText, shopView } from './shop-view.js?v=step9-debug-cleanup-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
+
+import { itemShopCategory, sortItemShopStock } from './item-shop-order.js';
 
 const itemCategories = [
   { id: 'hp', label: 'HP回復' }, { id: 'mp', label: 'MP回復' },
@@ -34,9 +36,9 @@ const percentStats = ['crit', 'evasion', 'statusResist'];
 
 
 export function itemShopView(data, game, state, act, serviceTabs = []) {
-  const entries = itemShopStock(data, game).map(({ item, price }) => {
+  const entries = sortItemShopStock(data, itemShopStock(data, game)).map(({ item, price }) => {
     const owned = game.items[item.id] ?? 0;
-    const category = itemIconKey(item);
+    const category = itemShopCategory(item);
     const room = Math.max(0, (unlimitedShopItem(data,item.id)?Number.MAX_SAFE_INTEGER:LOOT_FORMULAS.item_max) - owned);
     const affordable = Math.floor(game.gold / price);
     return {
