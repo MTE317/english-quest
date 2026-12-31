@@ -1,4 +1,4 @@
-import {specialRewardEnemies} from './enemy-redesign-special.js?v=enemy-redesign-runtime-3';
+import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
