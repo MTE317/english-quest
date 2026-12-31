@@ -16,10 +16,11 @@ export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
 // Historical revision 4 and older; kept for already-started expeditions.
 export const BASE_DROP_COUNT=Object.freeze({normal:1.5,strong:1.25,midboss:2,boss:3,bounty:4});
 const freezeRows=rows=>Object.freeze(Object.fromEntries(Object.entries(rows).map(([k,v])=>[k,Object.freeze(v)])));
-// Revision 5: each attempt independently awards zero or one equipment item.
+// Revision 6: each defeated enemy independently rolls zero or one item per attempt.
 export const FIXED_DROP_TRIALS=freezeRows({
-  normal:[1,.50], strong:[2,.60], midboss:[2,.70], boss:[3,.70], bounty:[4,.75],
+  normal:[1,.30], strong:[2,.60], midboss:[2,.70], boss:[3,.70], bounty:[4,.75],
 });
+const PREVIOUS_DROP_TRIALS=freezeRows({...FIXED_DROP_TRIALS,normal:[1,.50]});
 export const FIXED_ROLE_QUALITY=freezeRows({
   normal:[.65,.25,.08,.02], strong:[.55,.30,.12,.03], midboss:[.35,.42,.18,.05],
   boss:[.20,.45,.28,.07], bounty:[.10,.40,.38,.12],
@@ -159,7 +160,7 @@ export function fixedQualityDistribution(star,role,boost=false,previous=false) {
   return weights.map(v=>v/sum);
 }
 
-/** Highest-priority battle role is passed by victory settlement.
+/** Enemy role (or highest-priority role for a saved revision-5 battle).
  * quantity/quality are already-paid snapshot options, not purchase APIs.
  * The function returns immutable-value descriptors; mint exactly once at settlement. */
 export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
@@ -183,7 +184,7 @@ export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
   };
   const independent=options.independent ?? !legacy;
   if(independent){
-    const [attempts,chance]=FIXED_DROP_TRIALS[role];
+    const [attempts,chance]=(options.previousTrials?PREVIOUS_DROP_TRIALS:FIXED_DROP_TRIALS)[role];
     for(let i=0;i<attempts;i++) if(uniform(rng)<chance) award();
   } else {
     const base=legacy && role==='normal' ? 1.25 : BASE_DROP_COUNT[role];

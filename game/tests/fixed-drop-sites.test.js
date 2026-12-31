@@ -103,6 +103,9 @@ test('新規遠征の絞り込み・旧地点倍率を拒否し、旧遠征だ�
   assert.equal(count(old,.75),2);
   const previous={...fixedSiteForNode(1,'map1_grassland'),revision:4};
   assert.equal(count(previous,.5),2);
-  assert.equal(count(fixedSiteForNode(1,'map1_grassland'),.499999),1);
-  assert.equal(count(fixedSiteForNode(1,'map1_grassland'),.5),0);
+  const rev5={...fixedSiteForNode(1,'map1_grassland'),revision:5};
+  assert.equal(count(rev5,.499999),1);
+  assert.equal(count(rev5,.5),0);
+  assert.equal(count(fixedSiteForNode(1,'map1_grassland'),.299999),1);
+  assert.equal(count(fixedSiteForNode(1,'map1_grassland'),.3),0);
 });

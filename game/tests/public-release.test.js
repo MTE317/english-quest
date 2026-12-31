@@ -179,7 +179,7 @@ test('公開版の新規6人で出発し、出題再開・初勝利・精算再�
   assert.ok(fixedEquipmentRun(town.run));
   assert.ok(fixedEquipmentRun(town.run.snapshot));
   assert.equal(town.run.fixedEquipmentDropSite.siteId, town.run.dungeonId);
-  assert.equal(town.run.fixedEquipmentDropSite.revision, 5);
+  assert.equal(town.run.fixedEquipmentDropSite.revision, 6);
   startNextBattle(data, town);
   const { answers, day } = await winOpeningBattle(town, storage);
 

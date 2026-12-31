@@ -1,6 +1,6 @@
 import { PUBLIC_JEWEL_FEES, PUBLIC_BOUNTY_FEES } from './public-gold-economy.js';
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
-import { rollCatalysts } from './fixed-equipment-economy.js';
+import { rollCatalysts, FIXED_CATALYST_MATERIALS } from './fixed-equipment-economy.js';
 import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
@@ -23,7 +23,22 @@ const add=(out,id,n=1)=>{out[id]=(out[id]??0)+n;};
 const grade=(weights,rng)=>pickStone(weights.map((w,i)=>[i,w]),rng);
 const imprintGrade=(star,role,rng)=>grade(C.imprintGrade[star<=4?0:star<=8?1:2][role],rng);
 const luckGrade=(star,role,rng)=>grade(C.oldLuckGrade[star<=2?0:star<=4?1:star<=8?2:3][role],rng);
-export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng}={}){
+// Each same-star imprint is equally likely, regardless of how many sites carry it.
+export function rareMaterialImprints(star){
+  const ids=[...new Set(Object.entries(sites).filter(([,p])=>p.star===star).flatMap(([id])=>magicSiteImprints(id)))];
+  if(!ids.length)throw Error('希少種の刻印石候補がありません。');
+  return ids;
+}
+export function rollRareMagicMaterials(star,rng){
+  const out={},imprints=rareMaterialImprints(star);
+  for(let i=0;i<3;i++){
+    const draw=rng();
+    if(draw<.4)add(out,imprints[Math.floor(rng()*imprints.length)]);
+    else if(draw<.8)add(out,FIXED_CATALYST_MATERIALS[Math.floor(rng()*FIXED_CATALYST_MATERIALS.length)].id);
+  }
+  return out;
+}
+export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng,perEnemy=false}={}){
   const p=sites[site], out={};if(!p)return out;
   const role=Math.max(-1,...enemies.map(e=>C.roleOrder.indexOf(e.role)));
   if(role>=0){
@@ -47,9 +62,14 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
     // Keep the expedition RNG position stable for catalysts and subsequent encounters.
     if(role>=0){rng();rng();}
     if(magicRng!==rng)advancePreviousMagicUnique(rng,star,enemies);
-    for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng)))add(out,id,count);
-    if(rare?.reward==='crystal')for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));
-    for(const [id,count] of Object.entries(rollCatalysts(enemies,rng)))add(out,id,count);
+    for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng,{perEnemy})))add(out,id,count);
+    if(rare?.reward==='crystal'){
+      if(perEnemy)for(const [id,count] of Object.entries(rollRareMagicMaterials(star,magicRng)))add(out,id,count);
+      else for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));
+    }
+    // Keep the old encounter-stream draw count when using the dedicated magic stream.
+    if(perEnemy&&magicRng!==rng)rollCatalysts(enemies,rng);
+    for(const [id,count] of Object.entries(rollCatalysts(enemies,perEnemy?magicRng:rng,{perEnemy})))add(out,id,count);
   }
   return out;
 }

@@ -8,7 +8,7 @@ const models=star=>['weapon','armor','shield','cloak','accessory'].map((category
   id:category+'_'+star,category,subtype:['sword','light','shield','cloak','ring'][i],slot:'head',star
 }));
 const catalog={schema:FIXED_EQUIPMENT_SCHEMA,atStar:models};
-const expected={normal:[1,.5],strong:[2,.6],midboss:[2,.7],boss:[3,.7],bounty:[4,.75]};
+const expected={normal:[1,.3],strong:[2,.6],midboss:[2,.7],boss:[3,.7],bounty:[4,.75]};
 const source=values=>()=>{assert.ok(values.length,'unexpected RNG draw');return values.shift();};
 
 test('independent attempts: every success/failure pattern, exact thresholds, all stars',()=>{
