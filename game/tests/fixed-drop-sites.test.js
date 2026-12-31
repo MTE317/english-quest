@@ -72,7 +72,7 @@ test('全地点の同★・越境先の全モデルで確率を照合し、実�
   for (const {id:siteId,rank:star} of nodes) {
     const site = fixedSiteForNode(star,siteId);
     const run = {fixedEquipmentSchema:catalog.schema, fixedEquipmentDropSite:site};
-    for (const tier of star===12 ? [12] : [star,star+1]) {
+    for (let tier=Math.max(1,star-1);tier<=Math.min(12,star+2);tier++) {
       const weights = expected(catalog.atStar(tier),site.groups);
       const rows = fixedDropDistribution(catalog,star,tier,{siteId});
       assert.equal(rows.length,weights.size);
@@ -84,9 +84,12 @@ test('全地点の同★・越境先の全モデルで確率を照合し、実�
       assert.ok(Math.abs(sum-1)<1e-10);
       let draw = .4123;
       const picked = rows.find(r=>(draw-=r.probability)<0);
-      const rolls = [0,...(star===12 ? [] : [tier===star ? .1 : .09999]),.4123,...(tier===star ? [.9999] : [])];
+      const offset=tier-star;
+      const starDraw=star===1?(offset===2?.005:offset===1?.06:.5)
+        :offset===2?.025:offset===1?.1:offset===0?.3:.7;
+      const rolls = [0,starDraw,.4123,...(tier<=star ? [.9999] : [])];
       assert.deepEqual(fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,'normal',()=>rolls.shift()),
-        [{id:picked.id,quality:tier===star ? 3 : 0}]);
+        [{id:picked.id,quality:tier<=star ? 3 : 0}]);
       assert.equal(rolls.length,0);
     }
   }

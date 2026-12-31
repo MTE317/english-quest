@@ -12,7 +12,30 @@ export const FIXED_SITE_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:4,clo
 export const FIXED_CATEGORY_MULTIPLIERS=Object.freeze({weapon:2,armor:2,shield:5,cloak:5,accessory:3});
 export const FIXED_PRECISE_MULTIPLIERS=Object.freeze({weapon:20,armor:9,shield:12,cloak:12,accessory:12});
 export const FIXED_ARMOR_PART_MULTIPLIER=15;
+// Historical expeditions keep the original same/next-star draw.
 export const FIXED_UPPER_STAR_CHANCE=0.1;
+export const DROP_REVISION=9;
+const STAR_WEIGHTS=Object.freeze([[2,5],[1,10],[0,30],[-1,55]].map(Object.freeze));
+const STAR_ONE_WEIGHTS=Object.freeze([[2,1],[1,9],[0,90]].map(Object.freeze));
+
+function currentStarWeights(star) {
+  validateEquipmentStar(star);
+  const weights=new Map();
+  for(const [offset,weight] of star===1?STAR_ONE_WEIGHTS:STAR_WEIGHTS){
+    // Beyond the master limit, fold the probability into ★12 rather than
+    // losing a successful drop or rerolling it.
+    const tier=Math.min(12,star+offset);
+    weights.set(tier,(weights.get(tier)??0)+weight);
+  }
+  return [...weights].map(([value,weight])=>({value,weight}));
+}
+export function fixedDropStarDistribution(star) {
+  return currentStarWeights(star).map(({value,weight})=>({star:value,probability:weight/100}));
+}
+function usesCurrentStars(options) {
+  return !options.legacy&&!options.oldPool&&!options.previous&&options.independent!==false
+    && (options.trialRevision===undefined||options.trialRevision>=DROP_REVISION);
+}
 export const FIXED_QUANTITY_EXTRA_CHANCE=0.40;
 // Historical revision 4 and older; kept for already-started expeditions.
 export const BASE_DROP_COUNT=Object.freeze({normal:1.5,strong:1.25,midboss:2,boss:3,bounty:4});
@@ -149,7 +172,10 @@ function dropOptions(catalog, star, {siteId,siteCategory=null,focus=null,previou
 /** Model probabilities conditional on the selected drop star, shared with the catalog. */
 export function fixedDropDistribution(catalog, expeditionStar, rollStar=expeditionStar, options={}) {
   requireCatalog(catalog); validateEquipmentStar(expeditionStar);validateEquipmentStar(rollStar);
-  if(rollStar!==expeditionStar && rollStar!==expeditionStar+1) throw new RangeError('装備ドロップ★が不正です');
+  const allowed=usesCurrentStars(options)
+    ? currentStarWeights(expeditionStar).some(({value})=>value===rollStar)
+    : rollStar===expeditionStar||rollStar===expeditionStar+1;
+  if(!allowed) throw new RangeError('装備ドロップ★が不正です');
   return normalizeRows(catalog,rollStar,dropOptions(catalog,expeditionStar,options))
     .map(({value,weight})=>({id:value,probability:weight}));
 }
@@ -172,14 +198,20 @@ export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
   if(typeof quantity!=='boolean'||typeof quality!=='boolean'||typeof lootSearch!=='boolean') throw new TypeError('ドロップ効果は真偽値です');
   const opts=dropOptions(catalog,star,options);
   const {previous,legacy}=opts;
-  const same=normalizeRows(catalog,star,opts);
-  const upper=star<12?normalizeRows(catalog,star+1,opts):null;
+  const current=usesCurrentStars({...options,...opts});
+  const starWeights=current?currentStarWeights(star):null;
+  const pools=new Map();
+  function poolFor(tier){
+    if(!pools.has(tier)) pools.set(tier,normalizeRows(catalog,tier,opts));
+    return pools.get(tier);
+  }
   const qualityRows=fixedQualityDistribution(star,role,quality,previous).map((weight,value)=>({weight,value}));
   const descriptors=[];
   function rollOne(){
-    const next=upper!==null&&uniform(rng)<FIXED_UPPER_STAR_CHANCE;
-    const id=selectWeighted(next?upper:same,rng);
-    descriptors.push({id,quality:next?0:selectWeighted(qualityRows,rng)});
+    const tier=current?selectWeighted(starWeights,rng)
+      :star<12&&uniform(rng)<FIXED_UPPER_STAR_CHANCE?star+1:star;
+    const id=selectWeighted(poolFor(tier),rng);
+    descriptors.push({id,quality:tier>star?0:selectWeighted(qualityRows,rng)});
   }
   const award=()=>{
     rollOne();
