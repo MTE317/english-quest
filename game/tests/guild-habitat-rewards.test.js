@@ -125,7 +125,7 @@ test('町の取引・セーブ再読込・保存失敗時の取り消しを検�
   assert.throws(() => restored.transactTown(g => claimHabitatReward(data, g, key)), /受取済/);
 });
 
-test('現行生息画面で未達成・受取可能・受取済を表示し、MAP選択を保ちながら請求する', t => {
+test('情報・報酬タブを分離し、地域・ダンジョン選択と報酬の受取を維持する', t => {
   class TestNode {
     constructor(tag, text = '') { this.tag = tag; this.textContent = text; this.children = []; this.attrs = {}; this.events = {}; }
     focus() {}
@@ -149,21 +149,58 @@ test('現行生息画面で未達成・受取可能・受取済を表示し、MA
     called = key; claimHabitatReward(data, g, key);
   });
   const rendered = render();
-  assert.match(rendered.text, /ダンジョンの調査報酬/);
-  assert.match(rendered.text, /リュミナ平原の調査報酬/);
-  assert.match(rendered.text, /最初の5地域の図鑑完成/);
-  assert.match(rendered.text, /全20地域の図鑑完成/);
-  assert.doesNotMatch(rendered.text, /調査費還元|調査還元/);
-  assert.ok(rendered.all().some(n => n.text === habitatPrice(data,noBoss.id).toLocaleString('ja-JP') + ' G'));
-  assert.doesNotMatch(rendered.text, /MAP|ワールドストーン/);
+  const tab=(root,id)=>root.all().find(n=>n.attrs.id==='habitat-tab-'+id);
+  assert.equal(tab(rendered,'info').attrs['aria-selected'],'true');
   assert.match(rendered.text, /図鑑 4\/5/);
-  assert.match(rendered.text, /未達成/);
-  const button = rendered.all().find(n => n.tag === 'button' && n.attrs['aria-label'] === '全モンスター観測の報酬を受け取る');
+  assert.doesNotMatch(rendered.text, /全モンスター観測の報酬を受け取る|未達成|ダンジョン別報酬/);
+  assert.equal(rendered.all().filter(n=>String(n.className??'').includes('habitat-claim')).length,0);
+  const ready=habitatRewardState(data,g).rows.filter(r=>r.complete&&!r.claimed).length;
+  assert.equal(tab(rendered,'rewards').text,'報酬受取（'+ready+'）');
+  tab(rendered,'rewards').events.click();
+  assert.equal(tab(rendered,'rewards').attrs['aria-selected'],'true');
+  assert.doesNotMatch(rendered.text,/図鑑 4\/5|出やすい装備/);
+  assert.ok(!rendered.all().some(n=>n.attrs['aria-label']==='生息モンスター一覧'));
+  assert.match(rendered.text,/ダンジョン別報酬/);
+  assert.match(rendered.text,/リュミナ平原の調査報酬/);
+  assert.match(rendered.text,/最初の5地域の図鑑完成/);
+  assert.match(rendered.text,/全20地域の図鑑完成/);
+  assert.doesNotMatch(rendered.text,/調査費還元|調査還元/);
+  assert.doesNotMatch(rendered.text,/MAP|ワールドストーン/);
+  const site = rendered.all().find(n=>n.attrs['data-dungeon-id']===noBoss.id);
+  assert.ok(site);
+  assert.ok(site.all().some(n=>n.text===habitatPrice(data,noBoss.id).toLocaleString('ja-JP')+' G'));
+  assert.match(site.text,/未達成/);
+  const regionalSites=nodes.filter(n=>String(n.region??1)===selection.region);
+  assert.deepEqual(new Set(rendered.all().filter(n=>n.attrs['data-dungeon-id']).map(n=>n.attrs['data-dungeon-id'])),new Set(regionalSites.map(n=>n.id)));
+  const button = site.all().find(n => n.tag === 'button' && n.attrs['aria-label'] === '全モンスター観測の報酬を受け取る');
   assert.ok(button);
   button.events.click();
-  assert.equal(called, 'site:' + noBoss.id + ':observe');
-  assert.match(render().text, /受取済/);
-  assert.equal(selection.dungeon, noBoss.id);
+  assert.equal(called,'site:'+noBoss.id+':observe');
+  const after=render();
+  assert.match(after.all().find(n=>n.attrs['data-dungeon-id']===noBoss.id).text,/受取済/);
+  assert.equal(tab(after,'rewards').text,'報酬受取（'+(ready-1)+'）');
+  assert.equal(tab(after,'rewards').attrs['aria-selected'],'true');
+  const other=String(nodes.find(n=>String(n.region??1)!==selection.region).region);
+  after.all().find(n=>n.attrs['aria-label']==='報酬の地域').events.change({target:{value:other}});
+  assert.equal(selection.rewardRegion,other);
+  assert.equal(selection.dungeon,noBoss.id);
+  assert.notEqual(selection.region,other);
+  assert.ok(!after.all().some(n=>n.attrs['data-dungeon-id']===noBoss.id));
+  tab(after,'info').events.click();
+  assert.match(after.text,/図鑑 4\/5/);
+  assert.equal(selection.dungeon,noBoss.id);
+  assert.ok(!after.all().some(n=>n.attrs['aria-label']==='報酬の地域'));
+  tab(after,'rewards').events.click();
+  assert.equal(selection.rewardRegion,other);
+  g.habitatPurchases=[noBoss.id];
+  const limited=render();
+  limited.all().find(n=>n.attrs['aria-label']==='報酬の地域').events.change({target:{value:selection.region}});
+  assert.deepEqual(limited.all().filter(n=>n.attrs['data-dungeon-id']).map(n=>n.attrs['data-dungeon-id']),[noBoss.id]);
+  g.habitatPurchases=[];
+  const empty=render();
+  assert.match(empty.text,/購入済みのダンジョン情報がありません/);
+  assert.equal(empty.all().filter(n=>String(n.className??'').includes('habitat-claim')).length,0);
+  g.habitatPurchases=nodes.map(n=>n.id);
 
   const rare = rareSpecies.find(m=>m.dungeons.length>1);
   const [first,second] = rare.dungeons;

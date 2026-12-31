@@ -7,6 +7,7 @@ on:
       - 'docs/design/equipment-ui-20261229/ui2/equipment-quality-view.mjs'
       - 'game/tests/equipment-ui9-bridge.test.js'
       - 'game/verification/fixed-ui-live/**'
+      - 'game/verification/guild-habitat/rewards-browser.cjs'
       - 'game/verification/auto-loadout-ui/**'
       - 'game/verification/magic-stone-b6/**'
       - 'game/js/auto-loadout.js'
@@ -47,3 +48,4 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/fixed-ui-live/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/auto-loadout-ui/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/magic-stone-b6/browser.cjs
+          BASE_URL=http://127.0.0.1:8789 NODE_PATH="$RUNNER_TEMP/eq-ui9/node_modules" node game/verification/guild-habitat/rewards-browser.cjs

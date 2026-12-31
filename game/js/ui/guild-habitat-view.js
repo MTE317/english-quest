@@ -3,6 +3,7 @@ import { fixedSiteLootView } from './fixed-loot-view.js?v=fixed-site-loot-ui-2';
 import { materialCleanupActive } from "../material-cleanup.js";
 import { affixV4Active } from '../affix-design-v4.js';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
+import { sectionTabs } from './section-tabs.js?v=step9-debug-cleanup-1';
 import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=enemy-redesign-runtime-3';
 import { regionName, worldNode } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { enemySpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
@@ -45,30 +46,15 @@ function rewardRow(data, reward, onClaim, unit) {
       : el('span', { class: 'habitat-reward-status' }, status));
 }
 
-function rewardGroup(data, rows, onClaim, title, unit = '地点') {
+function rewardGroup(data, rows, onClaim, title, unit = '地点', showHeading = true) {
   return el('section', { class: 'habitat-reward-group', 'aria-label': title },
-    el('h5', {}, title), el('ul', { class: 'habitat-reward-list' }, rows.map(r => rewardRow(data, r, onClaim, unit))));
+    showHeading ? el('h5', {}, title) : null, el('ul', { class: 'habitat-reward-list' }, rows.map(r => rewardRow(data, r, onClaim, unit))));
 }
 
 export function guildHabitatView(data, game, currentSeason, state, onBuy, onClaim) {
   const offers = guildHabitatOffers(data,game);
   const panel = el('div', {class:'guild-habitat-panel'});
   const rewardState = habitatRewardState(data, game);
-  const regionPanel = el('div', {class:'habitat-region-rewards'});
-  function drawRegionRewards() {
-    const rows = rewardState.regions.get(Number(state.region));
-    if (!rows) { render(regionPanel); return; }
-    const region = state.region;
-    const ready = [...rows, ...rewardState.milestones].filter(r => r.complete && !r.claimed).length;
-    const open = state.rewardMapOpen?.[region] ?? ready > 0;
-    render(regionPanel, el('details', { class: 'habitat-reward-details', open,
-      ontoggle: event => { (state.rewardMapOpen ??= {})[region] = event.currentTarget.open; } },
-      el('summary', {}, el('strong', {}, regionName(data, region) + 'の調査報酬'),
-        ready ? el('span', { class: 'habitat-reward-badge' }, '受取可能 ' + ready + '件') : null),
-      el('p', { class: 'small muted' }, '購入済みのダンジョン情報で達成した地点が集計対象です。'),
-      rewardGroup(data, rows, onClaim, regionName(data, region) + 'の達成報酬'),
-      rewardState.milestones.length ? rewardGroup(data, rewardState.milestones, onClaim, '地域図鑑の累計達成報酬', '地域') : null));
-  }
   const regionOf = offer => String(worldNode(data, offer.id)?.region ?? 1);
   const regions = [...new Set(offers.map(regionOf))].sort((a, b) => Number(a) - Number(b));
   const selected = offers.find(offer => offer.id === state.dungeon);
@@ -92,7 +78,6 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     [['','すべて'],['purchased','購入済み'],['unpurchased','未購入']].map(([value,label])=>el('option',{value,selected:value===(state.purchaseStatus??'')},label))));
   const select = id => {
     state.dungeon = id;
-    drawRegionRewards();
     dungeonSelect.value = id ?? '';
     const offer = offers.find(o=>o.id===id);
     if (!offer) {render(panel,el('p',{class:'muted'},'条件に合うダンジョンがありません。'));return;}
@@ -138,15 +123,94 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
       dropInfo ? null : el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
       fixedEquipmentRun(game)?fixedSiteLootView(data,id):showSiteDropRates(dropInfo,data),
-      siteRewards && !fixedEquipmentRun(game) && !Object.hasOwn(game.habitatPurchasePrices ?? {}, id)
-        ? el('p', {class:'small muted'}, '購入額の記録がない場合、現在の販売価格を報酬の基準にします。') : null,
-      siteRewards ? rewardGroup(data, siteRewards, onClaim, 'ダンジョンの調査報酬', '種') : null,
       grid, details);
   };
-  if (offers.length) fillDungeons();
-  return el('section', {class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
-    el('h3', {id:'guild-habitat-title'}, 'ダンジョン情報'),
+  // Keep the information selection independent of the reward region. Switching
+  // tabs must not reset the purchased-site/monster information selection.
+  const infoBody = el('div', {class:'habitat-info-body'},
     offers.length ? [el('div', { class: 'guild-habitat-selectors' },
       el('label', {}, '調査する地域', regionSelect),purchaseFilter,
-      el('label', {}, 'ダンジョン', dungeonSelect),matchCount), regionPanel, panel] : el('p',{},'購入できるダンジョンはまだありません。'));
+      el('label', {}, 'ダンジョン', dungeonSelect),matchCount), panel]
+      : el('p',{},'購入できるダンジョンはまだありません。'));
+  let infoDrawn = false;
+  const readyCount = rows => rows.filter(r => r.complete && !r.claimed).length;
+  const purchasedSites = offers.filter(o => o.purchased && rewardState.sites.has(o.id));
+  const sitesIn = region => purchasedSites.filter(o => regionOf(o) === region);
+  const regionRows = region => rewardState.regions.get(Number(region)) ?? [];
+  const countForRegion = region => readyCount(regionRows(region)) +
+    sitesIn(region).reduce((n,o)=>n+readyCount(rewardState.sites.get(o.id)),0);
+  const totalReady = regions.reduce((n,region)=>n+countForRegion(region),0) + readyCount(rewardState.milestones);
+
+  function rewardDetails(title, rows, openMap, key, unit, defaultOpen=false, extra=null, siteId=null) {
+    const ready=readyCount(rows), received=rows.filter(r=>r.claimed).length;
+    return el('details',{class:'habitat-reward-details'+(ready?' reward-ready':''), 'data-dungeon-id':siteId,
+      open:openMap[key] ?? (ready>0 || defaultOpen),
+      ontoggle:event=>{openMap[key]=event.currentTarget.open;}},
+      el('summary',{},el('strong',{},title),
+        el('span',{class:ready?'habitat-reward-badge':'habitat-reward-count'},
+          ready ? '受取可能 '+ready+'件' : received===rows.length ? '受取済' : '受取 '+received+'/'+rows.length+'件')),
+      extra,
+      rewardGroup(data, rows, onClaim, title, unit, false));
+  }
+  function rewardBody(){
+    if(!rewardState.regions.size && !rewardState.sites.size && !rewardState.milestones.length)
+      return el('p',{class:'muted'},'調査報酬は現在利用できません。');
+    if(!regions.length)
+      return el('p',{class:'muted'},'ダンジョン情報を購入すると調査報酬を確認できます。');
+    if(!regions.includes(state.rewardRegion)){
+      const current=regions.includes(state.region)?state.region:regions[0];
+      state.rewardRegion=countForRegion(current)>0?current:regions.find(region=>countForRegion(region)>0)??current;
+    }
+    const selectedRegion=el('div',{class:'habitat-reward-region'});
+    const regionFilter=el('select',{class:'select','aria-label':'報酬の地域',onchange:event=>{
+      state.rewardRegion=event.target.value; drawRewards();
+    }},regions.map(region=>{
+      const count=countForRegion(region);
+      return el('option',{value:region,selected:region===state.rewardRegion},
+        regionName(data,region)+(count?'（受取可能 '+count+'件）':''));
+    }));
+    function drawRewards(){
+      const region=state.rewardRegion, rows=regionRows(region);
+      const sites=sitesIn(region).sort((a,b)=>readyCount(rewardState.sites.get(b.id))-readyCount(rewardState.sites.get(a.id)));
+      render(selectedRegion,
+        el('section',{class:'habitat-reward-scope','aria-label':'ダンジョン別報酬'},
+          el('h4',{},'ダンジョン別報酬'),
+          sites.length ? sites.map(o=>{
+            const extra=!fixedEquipmentRun(game)&&!Object.hasOwn(game.habitatPurchasePrices??{},o.id)
+              ? el('p',{class:'small muted'},'購入額の記録がない場合、現在の販売価格を報酬の基準にします。'):null;
+            return rewardDetails(o.name+'の調査報酬',rewardState.sites.get(o.id),state.rewardSiteOpen??={},o.id,'種',
+              o.id===state.dungeon,extra,o.id);
+          }) : el('p',{class:'small muted'},'この地域に購入済みのダンジョン情報がありません。')),
+        rows.length ? el('section',{class:'habitat-reward-scope','aria-label':'地域別報酬'},
+          el('h4',{},'地域別報酬'),
+          rewardDetails(regionName(data,region)+'の調査報酬',rows,state.rewardMapOpen??={},region,'地点',false,
+            el('p',{class:'small muted'},'購入済みのダンジョン情報で達成した地点が集計対象です。'))) : null);
+    }
+    drawRewards();
+    return el('div',{class:'habitat-reward-body'},
+      el('label',{},'地域',regionFilter),selectedRegion,
+      rewardState.milestones.length ? el('section',{class:'habitat-reward-scope'},
+        el('h4',{},'累計報酬'),
+        rewardDetails('地域図鑑の累計達成報酬',rewardState.milestones,state.rewardMapOpen??={},'world','地域')):null);
+  }
+  const tabsHost=el('div',{class:'habitat-tabs-host'});
+  const content=el('div',{id:'habitat-content',class:'habitat-tab-content',role:'tabpanel'});
+  function drawTab(){
+    const active=state.habitatTab==='rewards'?'rewards':'info';
+    state.habitatTab=active;
+    render(tabsHost,sectionTabs({id:'habitat-tab',label:'ダンジョン情報の表示',
+      tabs:[['info','情報を見る'],['rewards','報酬受取'+(totalReady?'（'+totalReady+'）':'')]],
+      active,panelId:'habitat-content',onSelect:id=>{
+        state.habitatTab=id;drawTab();
+        document.getElementById?.('habitat-tab-'+id)?.focus({preventScroll:true});
+      }}));
+    content.setAttribute('aria-labelledby','habitat-tab-'+active);
+    if(active==='info'){
+      if(!infoDrawn&&offers.length){fillDungeons();infoDrawn=true;}
+      render(content,infoBody);
+    }else render(content,rewardBody());
+  }
+  drawTab();
+  return el('section',{class:'panel guild-habitat','aria-labelledby':'guild-habitat-title'},
+    el('h3',{id:'guild-habitat-title'},'ダンジョン情報'),tabsHost,content);
 }

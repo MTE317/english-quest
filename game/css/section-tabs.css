@@ -17,3 +17,29 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* The habitat screen has two secondary tabs, separate from the three guild windows. */
+.quest-ui .guild-view .guild-habitat .habitat-tabs-host .section-tabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: .5rem 0 1rem;
+}
+.habitat-tab-content, .habitat-info-body, .habitat-reward-body { min-width: 0; }
+.habitat-reward-body, .habitat-reward-region { display: grid; gap: .85rem; }
+.habitat-reward-body > label { display: grid; gap: .25rem; min-width: 0; }
+.habitat-reward-body > label > select { min-width: 0; width: 100%; margin: 0; }
+.habitat-reward-scope { display: grid; gap: .45rem; min-width: 0; }
+.habitat-reward-scope h4 { margin: 0; color: var(--accent); font-size: .95rem; }
+.habitat-reward-scope .habitat-reward-details { margin: 0; min-width: 0; }
+.habitat-reward-scope .habitat-reward-details.reward-ready { border-color: var(--accent); }
+.habitat-reward-scope .habitat-reward-details > summary {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .5rem;
+}
+.habitat-reward-scope .habitat-reward-details > summary > strong { min-width: 0; overflow-wrap: anywhere; font-size: .87rem; }
+.habitat-reward-scope .habitat-reward-details > summary::before { content: '▸'; color: var(--muted); flex: none; }
+.habitat-reward-scope .habitat-reward-details[open] > summary::before { content: '▾'; }
+.habitat-reward-scope .habitat-reward-details > summary > strong { flex: 1; }
+.habitat-reward-scope .habitat-reward-badge, .habitat-reward-count {
+  flex: none; margin-left: 0; font-size: .77rem; font-weight: bold;
+}
+.habitat-reward-count { color: var(--muted); font-weight: normal; }
+.habitat-reward-scope .habitat-reward-group { margin: .4rem 0 0; }
