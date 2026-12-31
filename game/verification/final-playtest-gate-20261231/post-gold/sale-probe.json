@@ -1,0 +1,47 @@
+{
+  "source": "ffa5ca84d8ddba78a18f45ae040733247cd1e606",
+  "before": {
+    "trip": 30,
+    "gold": 5910,
+    "materialsReady": 6,
+    "affordable": 6,
+    "stones": 0
+  },
+  "sale": [
+    {
+      "id": "adventure_jewel_bounty",
+      "count": 2,
+      "gold": 1600
+    }
+  ],
+  "afterSale": 7510,
+  "crafted": {
+    "id": "gem_all_phys_slash_low",
+    "gold": 5000,
+    "materials": [
+      {
+        "id": "ms_core_low",
+        "qty": 5,
+        "owned": 11,
+        "missing": 0
+      },
+      {
+        "id": "ms_imprint_phys_slash",
+        "qty": 1,
+        "owned": 1,
+        "missing": 0
+      },
+      {
+        "id": "ms_unique_low_map1_old_road_knight",
+        "qty": 1,
+        "owned": 2,
+        "missing": 0
+      }
+    ]
+  },
+  "afterCraft": 2510,
+  "stones": 1,
+  "ownedByParty": 1,
+  "reloadEqual": true,
+  "originalUnchanged": true
+}
