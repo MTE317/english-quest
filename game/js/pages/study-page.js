@@ -1,7 +1,7 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=unique-materials-1';
+import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=unique-crystals-1';
 import { loadGameData } from '../gamedata.js?v=enemy-redesign-runtime-3';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=enemy-redesign-runtime-3';

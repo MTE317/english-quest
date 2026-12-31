@@ -1,7 +1,7 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js';
 import { fixedDisposalView } from './new-equipment-view.js?v=enemy-redesign-runtime-3';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
-import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=unique-materials-1';
+import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=unique-crystals-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
