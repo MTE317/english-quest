@@ -1,4 +1,4 @@
-import { stoneEquipment } from '../ui/stone-view.js?v=stone-inventory-1';
+import { stoneEquipment } from '../ui/stone-view.js?v=stone-craft-filter-1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=loot-search-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=loot-search-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=loot-search-1';
