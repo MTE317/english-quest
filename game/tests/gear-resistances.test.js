@@ -26,7 +26,7 @@ function setup() {
     const after=copy.party[0];
     const st=computeStats(db,after);
     for (const [key,label] of [['crit','会心率'],['evasion','回避率']]) {
-      assert.equal(result.rows.find(r=>r.label===label).to,Math.round(st[key]*10000)/100+'%');
+      assert.equal(result.rows.find(r=>r.label===label).to,Math.round(st[key]*100)+'%');
     }
     for(const [key,read] of [['element',allyElementResistances],['status',allyStatusSusceptibilities]]) {
       const actual=read(db,copy,0);
