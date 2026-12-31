@@ -8,7 +8,7 @@ import {
   loadFixedEquipmentCatalog,
 } from '../js/fixed-equipment.js';
 import {
-  FIXED_DROP_CATEGORIES,FIXED_SITE_MULTIPLIERS,FIXED_CATEGORY_MULTIPLIERS,FIXED_PRECISE_MULTIPLIERS,
+  LEGACY_DROP_CATEGORIES,FIXED_DROP_CATEGORIES,FIXED_SITE_MULTIPLIERS,FIXED_CATEGORY_MULTIPLIERS,FIXED_PRECISE_MULTIPLIERS,
   FIXED_QUALITY_MULTIPLIERS,FIXED_ROLE_QUALITY,FIXED_QUANTITY_EXTRA_CHANCE,FIXED_ARMOR_PART_MULTIPLIER,
   fixedDropDistribution,fixedQualityDistribution,rollFixedEquipmentDrops,
 } from '../js/fixed-equipment-drops.js';
@@ -102,7 +102,7 @@ test('mint produces stable serializable identities and consumes UIDs only after 
 });
 
 test('B keeps base distributions and upgrades the three paid controls',()=>{
-  for(const [actual,key] of [[FIXED_DROP_CATEGORIES,'base_category_weight'],[FIXED_SITE_MULTIPLIERS,'siteMultiplier'],
+  for(const [actual,key] of [[LEGACY_DROP_CATEGORIES,'base_category_weight'],[FIXED_SITE_MULTIPLIERS,'siteMultiplier'],
     [FIXED_CATEGORY_MULTIPLIERS,'categoryMultiplier'],[FIXED_ROLE_QUALITY,'base_quality']])
     assert.deepEqual(actual,a4[key]);
   assert.deepEqual(FIXED_PRECISE_MULTIPLIERS,{weapon:20,armor:9,shield:12,cloak:12,accessory:12});
@@ -128,17 +128,17 @@ test('every star: normal distribution sums to one, categories exact, subtype gro
 
 test('site and focus weights compose, detailed armor replaces ×9 with ×15 and invalid targets rejected',()=>{
   const sword=r=>catalog.get(r.id).subtype==='sword';
-  const no=fixedDropDistribution(catalog,3,3,{siteCategory:'weapon'});
+  const no=fixedDropDistribution(catalog,3,3,{legacy:true,siteCategory:'weapon'});
   close(sum(no.filter(sword),x=>x.probability),.03571428571428571);
-  const yes=fixedDropDistribution(catalog,3,3,{siteCategory:'weapon',focus:{mode:'precise',category:'weapon',subtype:'sword'}});
+  const yes=fixedDropDistribution(catalog,3,3,{legacy:true,siteCategory:'weapon',focus:{mode:'precise',category:'weapon',subtype:'sword'}});
   close(sum(yes.filter(sword),x=>x.probability),20/47);
   const head=r=>catalog.get(r.id).category==='armor'&&catalog.get(r.id).subtype==='heavy'&&catalog.get(r.id).slot==='head';
-  const untreated=fixedDropDistribution(catalog,12);
+  const untreated=fixedDropDistribution(catalog,12,12,{legacy:true});
   const w=sum(untreated.filter(head),x=>x.probability);
-  const target=fixedDropDistribution(catalog,12,12,{focus:{mode:'precise',category:'armor',subtype:'heavy',slot:'head'}});
+  const target=fixedDropDistribution(catalog,12,12,{legacy:true,focus:{mode:'precise',category:'armor',subtype:'heavy',slot:'head'}});
   close(sum(target.filter(head),x=>x.probability),w*15/(1+14*w));
-  assert.throws(()=>fixedDropDistribution(catalog,1,2,{focus:{mode:'precise',category:'weapon',subtype:'gun'}}),/現★/);
-  assert.throws(()=>fixedDropDistribution(catalog,1,1,{focus:{mode:'precise',category:'cloak',subtype:'cloak'}}),/詳細/);
+  assert.throws(()=>fixedDropDistribution(catalog,1,2,{legacy:true,focus:{mode:'precise',category:'weapon',subtype:'gun'}}),/現★/);
+  assert.throws(()=>fixedDropDistribution(catalog,1,1,{legacy:true,focus:{mode:'precise',category:'cloak',subtype:'cloak'}}),/詳細/);
   assert.throws(()=>fixedDropDistribution(catalog,1,3),/ドロップ★/);
 });
 
@@ -164,7 +164,8 @@ test('quality normalized by band and role, count limits and upper star always +0
 
 test('ordinary count threshold, independent non-recursive extra draws, band-independent quality',()=>{
   for(const role of ['normal','strong']){
-    for(const [r,count] of [[0,1],[.749999,1],[.75,2],[.999999,2]])
+    const threshold=role==='normal' ? .5 : .75;
+    for(const [r,count] of [[0,1],[threshold-1e-6,1],[threshold,2],[.999999,2]])
       assert.equal(rollFixedEquipmentDrops(catalog,{star:1,role},()=>r).length,count);
     for(const [r,count] of [[.399999,2],[.40,1]])
       assert.equal(rollFixedEquipmentDrops(catalog,{star:12,role,quantity:true},()=>r).length,count);
@@ -210,7 +211,7 @@ test('STEP7: all 640 defense items have a reachable precise target at the design
   const counts={armor:0,shield:0,cloak:0,accessory:0};
   let oldCount=0;
   for(let star=1;star<=12;star++){
-    const base=fixedDropDistribution(catalog,star);
+    const base=fixedDropDistribution(catalog,star,star,{legacy:true});
     oldCount+=fixedDropDistribution(catalog,star,star,{oldPool:true}).length;
     const groups=new Map();
     for(const r of base){
@@ -227,7 +228,7 @@ test('STEP7: all 640 defense items have a reachable precise target at the design
       const focus=JSON.parse(key);
       const mult=focus.slot?15:12;
       const denominator=1+(mult-1)*sum(base.filter(r=>targets.has(r.id)),r=>r.probability);
-      const result=new Map(fixedDropDistribution(catalog,star,star,{focus}).map(r=>[r.id,r.probability]));
+      const result=new Map(fixedDropDistribution(catalog,star,star,{legacy:true,focus}).map(r=>[r.id,r.probability]));
       for(const r of base)close(result.get(r.id),r.probability*(targets.has(r.id)?mult:1)/denominator);
     }
   }

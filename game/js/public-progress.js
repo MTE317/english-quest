@@ -1,5 +1,5 @@
 // 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
-import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, fixedSiteForNode } from './fixed-equipment-acquisition.js';
+import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js';
 import { validateFocus } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
@@ -40,12 +40,11 @@ function assertDropState(data, run) {
   const { siteCategory, focus } = fixedDropOptionsForRun(run, run.dungeonId, star);
   const revision = run.fixedEquipmentDropSite.revision;
   // 進行中の旧遠征は出発当時の抽選を維持。現在の地点補正で上書きしない。絞り込みは廃止前に開始した遠征のみ復元する。
-  if (revision == null || revision === 1 || revision === 2) return;
-  if (revision !== 3) throw Error('固定装備の抽選世代が不正です。');
+  if (revision !== 3) return;
   const catalog = data.fixedEquipmentCatalog;
   const departureStar = data.dungeons.get(run.adventureSiteV4)?.rank ?? star;
   const selected = validateFocus(catalog, departureStar, run.equipmentFocus);
-  const expected = fixedSiteForNode(catalog, star, run.dungeonId, selected);
+  const expected = legacyFixedSiteForNode(catalog, star, run.dungeonId, selected);
   if (siteCategory !== expected.category) throw Error('固定装備の地点補正が一致しません。');
   const actual = validateFocus(catalog, star, focus);
   if (['mode', 'category', 'subtype', 'slot'].some(key => expected.focus?.[key] !== actual?.[key]))

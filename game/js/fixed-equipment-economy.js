@@ -1,13 +1,7 @@
 import { fixedEquipmentPerformance, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js';
+import { WEAPON_GROUPS as groups, weaponGroup } from './fixed-equipment-groups.js';
 
-const groups = Object.freeze({
-  blade: ['刀剣系', ['sword','greatsword','katana','dagger']],
-  assault: ['強襲系', ['axe','hammer','fist']],
-  reach: ['間合い系', ['spear','scythe','whip']],
-  ranged: ['射撃系', ['bow','gun']],
-  focus: ['術具系', ['staff','tome','instrument','fan']],
-});
 // Every catalyst is shared across all equipment stars. Recipe IDs stay unchanged.
 const species={
   blade:['humanoid','undead','amorphous','demon'],
@@ -43,7 +37,7 @@ export const FIXED_CATALYST_MATERIALS = Object.freeze(Object.entries(groups).map
   Object.freeze({id:'ms_catalyst_'+group,name:name+'の触媒',kind:'magic_stone_material',rank:1,
     sellable:false,description:sourceNames[group]+'の討伐で入手。全★共通・売却不可'})));
 export const fixedCatalystId = kind => {
-  const group=Object.keys(groups).find(g=>groups[g][1].includes(kind));
+  const group=weaponGroup(kind);
   if(!group)throw Error('武器の触媒グループが不正です。');
   return 'ms_catalyst_'+group;
 };

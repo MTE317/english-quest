@@ -32,6 +32,8 @@ test('all 123 purchased site panels list exact current imprint candidates and co
   let total=0;
   for(const site of sites){
     const panel=fixedSiteLootView(data,site.id),ids=magicSiteImprints(site.id);
+    if (site.id==='map1_grassland') assert.match(panel.text,/優遇なし武器 32% ・ 防具 30% ・ 装具 38%/);
+    if (site.id==='map1_well') assert.match(panel.text,/強襲系・防具武器 35.6% ・ 防具 34% ・ 装具 30.4%/);
     assert.ok(ids.length>=5&&ids.length<=6,site.id);total+=ids.length;
     // Count names only from the dedicated material rows so that substring
     // collisions in Japanese names cannot create false matches.

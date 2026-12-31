@@ -75,6 +75,9 @@ test('EQ0-01 勝利精算前の乱数・抽選地点の破損は再開前に止�
     r => { r.fixedEquipmentDropSite.category = 'unknown'; },
     r => { r.fixedEquipmentDropSite.category = 'weapon'; },
     r => { r.fixedEquipmentDropSite.revision = '3'; },
+    r => { r.fixedEquipmentDropSite.revision = 3; },
+    r => delete r.fixedEquipmentDropSite.groups,
+    r => { r.fixedEquipmentDropSite.groups = ['blade']; },
     r => { r.fixedEquipmentDropSite.focus = { mode: 'category', category: 'weapon' }; },
     r => { r.equipmentFocus = { mode: 'category', category: 'weapon' }; },
     r => { r.equipmentFocus = { mode: 'category', category: 'unknown' }; },
@@ -89,12 +92,12 @@ test('EQ0-01 勝利精算前の乱数・抽選地点の破損は再開前に止�
 });
 
 test('EQ0-01 乱数0と最大値、従来の抽選世代、廃止前の絞り込みを再抽選せず復元する', () => {
-  for (const revision of [undefined, 2, 3]) {
+  for (const revision of [undefined, 1, 2, 3]) {
     const storage = new MemoryStorage();
     const state = JSON.parse(battle);
     const run = state.run;
     run.fixedEquipmentRng = 0;
-    run.fixedEquipmentDropSite.revision = revision;
+    run.fixedEquipmentDropSite = {star:1,siteId:run.dungeonId,category:null,revision};
     if (revision === 3) {
       run.magicStoneRewardRng = 0xffffffff;
       run.equipmentFocus = run.fixedEquipmentDropSite.focus = { mode: 'precise', category: 'accessory', subtype: 'acc_stat' };

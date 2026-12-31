@@ -1,3 +1,4 @@
+import { siteDropGroups } from './fixed-drop-sites.js';
 import { FIXED_EQUIPMENT_SCHEMA, validateEquipmentStar, isFixedEquipmentGear } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { FIXED_DROP_CATEGORIES, FIXED_ROLE_QUALITY, fixedDropDistribution, rollFixedEquipmentDrops } from './fixed-equipment-drops.js?v=fixed-equipment-v1';
 import { matchesDropFocus } from './fixed-equipment-focus.js';
@@ -16,13 +17,21 @@ export function fixedVictoryRole(defeatedRoles) {
   }
   return rank<0?null:roles[rank];
 }
+export const DROP_REVISION = 4;
+
+export function fixedSiteForNode(star,siteId) {
+  validateEquipmentStar(star);
+  return { star, siteId, revision: DROP_REVISION, groups: siteDropGroups(siteId) };
+}
+
+// Keep saved pre-revision-4 runs on their paid rules and original RNG sequence.
 export function fixedDropSite(star,siteId,category=null) {
   validateEquipmentStar(star);
   if(typeof siteId!=='string'||!siteId||category!==null&&(typeof category!=='string'||!Object.hasOwn(FIXED_DROP_CATEGORIES,category)))throw Error('固定装備の地点が不正です。');
   return {star,siteId,category,revision:3};
 }
 // 出発時と復元時で、地点を移ると絞り込みの対象がなくなる場合も同じ扱いにする。
-export function fixedSiteForNode(catalog, star, siteId, focus) {
+export function legacyFixedSiteForNode(catalog, star, siteId, focus) {
   const site = fixedDropSite(star, siteId, dungeonProfileV4(siteId)?.category ?? null);
   if (focus && catalog.atStar(star).some(row => matchesDropFocus(row, focus))) site.focus = focus;
   return site;
@@ -32,22 +41,32 @@ const validRng = value => Number.isSafeInteger(value) && value >= 0 && value <= 
 export function assertFixedRewardRng(run) {
   if (!validRng(run.rng)) throw Error('遠征の乱数状態が不正です。');
   if (!validRng(run.fixedEquipmentRng)) throw Error('固定装備の乱数状態が不正です。');
-  // 抽選世代3は出発時に必ず魔石素材の専用乱数を持つ。導入前の遠征だけ従来の補完を許す。
-  if (run.magicStoneRewardRng === undefined && run.fixedEquipmentDropSite?.revision !== 3) return;
+  // 抽選世代3以降は出発時に必ず魔石素材の専用乱数を持つ。導入前の遠征だけ従来の補完を許す。
+  if (run.magicStoneRewardRng === undefined && ![3, DROP_REVISION].includes(run.fixedEquipmentDropSite?.revision)) return;
   if (!validRng(run.magicStoneRewardRng)) throw Error('魔石素材の乱数状態が不正です。');
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
   const p=run?.fixedEquipmentDropSite;
   if(!fixedEquipmentRun(run)||p?.siteId!==siteId||p.star!==star)throw Error('固定装備の遠征スナップショットが不正です。');
+  if (p.revision === DROP_REVISION) {
+    const expected = siteDropGroups(siteId);
+    if (p.category !== undefined || p.focus !== undefined || run.equipmentFocus !== undefined ||
+        !Array.isArray(p.groups) || p.groups.length !== expected.length ||
+        expected.some((key,i) => key !== p.groups[i]))
+      throw Error('固定装備の地点補正が一致しません。');
+    return {star,role,siteId};
+  }
+  if (p.groups !== undefined || (p.revision != null && ![1,2,3].includes(p.revision)))
+    throw Error('固定装備の抽選世代が不正です。');
   fixedDropSite(star,siteId,p.category);
-  return {star,role,previous:p.revision==null,siteCategory:p.category,
+  return {star,role,legacy:true,previous:p.revision==null,siteCategory:p.category,
     oldPool:p.revision!==3,focus:p.revision===3?p.focus??null:null};
 }
 // Preserve the existing rare-equipment encounter's three extra items. A4 did
 // not finalize this special reward; staged conservative choice = boss quality,
 // same-star generic pool, no site, focus, quantity or quality boost.
-export function rollFixedRareEquipment(catalog,star,rng,oldPool=false) {
-  const models=fixedDropDistribution(catalog,star,star,{oldPool}), weights=FIXED_ROLE_QUALITY.boss;
+export function rollFixedRareEquipment(catalog,star,rng,oldPool=false,legacy=oldPool) {
+  const models=fixedDropDistribution(catalog,star,star,{oldPool,legacy}), weights=FIXED_ROLE_QUALITY.boss;
   const pick=(rows,weight)=>{
     let draw=rng();
     if(!Number.isFinite(draw)||draw<0||draw>=1)throw Error('装備抽選乱数が不正です。');
@@ -59,7 +78,7 @@ export function rollFixedRareEquipment(catalog,star,rng,oldPool=false) {
 export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,role,rng,{rareEquipment=false}={}) {
   const options=fixedDropOptionsForRun(run,siteId,star,role);
   return [...(role===null?[]:rollFixedEquipmentDrops(catalog,options,rng)),
-    ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool):[])];
+    ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool,options.legacy):[])];
 }
 export function assertFixedParty(data,game,run=null) {
   if(!fixedEquipmentRun(game))throw Error('固定装備専用の新規セーブが必要です。');
