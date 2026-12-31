@@ -16,7 +16,7 @@ import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../m
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=enemy-redesign-runtime-3';
 import { catalogSites, catalogEnemyProfiles, catalogAction, enemyAffinityGroups } from '../monster-catalog-details.js?v=enemy-redesign-runtime-3';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=enemy-redesign-runtime-3';
+import { expeditionBattleAp, makeEnemy } from '../battle.js?v=enemy-redesign-runtime-3';
 import { affinityView } from './enemy-affinity-view.js?v=enemy-redesign-runtime-3';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
@@ -103,7 +103,7 @@ function rareDetail(data,game,monster,dungeonId) {
           .map((name,i)=>({name,chance:weights[i+3]/100})))];
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),
-      known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd]]) : locked('stats'),
+      known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd],['回避率',rate(e.evasion)]]) : locked('stats'),
       el('h4',{},'討伐報酬'),known.drops?[prize,fixedEquipmentRun(game)?null:stoneProfileView(data,id,true)]:locked('drops'))];
   });
   return [
@@ -178,8 +178,13 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
     const exp=enemy&&byLevel?xpRows[0][1]:reward?.exp;
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const stat=(key,label)=>[label,known.stats?(Number.isFinite(sample?.[key])?Math.round(sample[key]):'—'):waiting(count,threshold.stats)];
+    // 回避率は配置先の★に依存するため、選択した地点の戦闘用能力を使う。
+    // 闘技場は地点を持たないが、通常の敵生成から値を取得できる。
+    const evasion=enemy?.evasion??(known.stats&&monster.arenaOnly
+      ?makeEnemy(data,monster.id,{lv:monster.fixedStats?.level??1,boss:monster.isBoss}).evasion:undefined);
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
-      ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label))]);
+      ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label)),
+      ['回避率',known.stats?(Number.isFinite(evasion)?rate(evasion):'—'):waiting(count,threshold.stats)]]);
     const dropInfo=known.drops&&site?dropRefreshMonsterInfo(data,game,monster,site.id):null;
     const refresh=data.balance?.loot_refresh?.active===true;
     const loot=known.drops&&!refresh?monsterLootSummary(data,monster,dungeonId):null;
