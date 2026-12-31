@@ -17,7 +17,8 @@ export function fixedVictoryRole(defeatedRoles) {
   }
   return rank<0?null:roles[rank];
 }
-export const DROP_REVISION = 4;
+export const DROP_REVISION = 5;
+export const hasGroupDropRevision = revision => revision === 4 || revision === DROP_REVISION;
 
 export function fixedSiteForNode(star,siteId) {
   validateEquipmentStar(star);
@@ -42,19 +43,19 @@ export function assertFixedRewardRng(run) {
   if (!validRng(run.rng)) throw Error('遠征の乱数状態が不正です。');
   if (!validRng(run.fixedEquipmentRng)) throw Error('固定装備の乱数状態が不正です。');
   // 抽選世代3以降は出発時に必ず魔石素材の専用乱数を持つ。導入前の遠征だけ従来の補完を許す。
-  if (run.magicStoneRewardRng === undefined && ![3, DROP_REVISION].includes(run.fixedEquipmentDropSite?.revision)) return;
+  if (run.magicStoneRewardRng === undefined && ![3, 4, DROP_REVISION].includes(run.fixedEquipmentDropSite?.revision)) return;
   if (!validRng(run.magicStoneRewardRng)) throw Error('魔石素材の乱数状態が不正です。');
 }
 export function fixedDropOptionsForRun(run,siteId,star,role) {
   const p=run?.fixedEquipmentDropSite;
   if(!fixedEquipmentRun(run)||p?.siteId!==siteId||p.star!==star)throw Error('固定装備の遠征スナップショットが不正です。');
-  if (p.revision === DROP_REVISION) {
+  if (hasGroupDropRevision(p.revision)) {
     const expected = siteDropGroups(siteId);
     if (p.category !== undefined || p.focus !== undefined || run.equipmentFocus !== undefined ||
         !Array.isArray(p.groups) || p.groups.length !== expected.length ||
         expected.some((key,i) => key !== p.groups[i]))
       throw Error('固定装備の地点補正が一致しません。');
-    return {star,role,siteId};
+    return {star,role,siteId,independent:p.revision===DROP_REVISION};
   }
   if (p.groups !== undefined || (p.revision != null && ![1,2,3].includes(p.revision)))
     throw Error('固定装備の抽選世代が不正です。');

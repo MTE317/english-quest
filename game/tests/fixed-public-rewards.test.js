@@ -55,7 +55,15 @@ test('固定装備の新規遠征は旧抽選値を保存しない。既存遠�
 test('撃破と石化で装備・素材の精算は同一。逃走・未撃破は装備対象外で希少種の追加装備は撃破時のみ', () => {
   const session = depart();
   const enemy = {...makeEnemy(data,'slime',{lv:1}), hp:0};
+  const missed = settle(session,[enemy]); // departure seed 117: first attempt misses
+  assert.deepEqual(missed.loot.gear,[]);
+  assert.equal(missed.next,session.game.nextUid);
+  session.run.fixedEquipmentRng=0; // force a successful attempt, only equipment RNG changes
   const win = settle(session,[enemy]);
+  assert.equal(missed.loot.gold,win.loot.gold);
+  assert.deepEqual(missed.loot.materials,win.loot.materials);
+  assert.equal(missed.rng,win.rng);
+  assert.equal(missed.magic,win.magic);
   assert.ok(win.loot.gear.length > 0);
   assert.deepEqual(settle(session,[{...enemy,hp:1,statuses:{petrify:1}}]),win);
   for (const patch of [{fled:true},{hp:1},{fled:true,hp:1,statuses:{petrify:1}}]) {

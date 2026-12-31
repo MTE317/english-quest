@@ -3,7 +3,7 @@ import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js';
 import { recordMagicStoneRecipeReturn } from './magic-stone-unlocks.js';
-import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, legacyFixedSiteForNode, DROP_REVISION, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
+import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, legacyFixedSiteForNode, hasGroupDropRevision, assertFixedRewardRng } from './fixed-equipment-acquisition.js';
 import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js';
 import { materialCleanupActive } from "./material-cleanup.js";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
@@ -180,12 +180,13 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   if(materialAActive(data))run.jewelDropMultiplier=jewelMultiplier(data,game,node.rank);
   if(fixedEquipmentRun(run)){
     const previous=run.fixedEquipmentDropSite;
-    if (previous && previous.revision !== DROP_REVISION) {
+    if (previous && !hasGroupDropRevision(previous.revision)) {
       const site = legacyFixedSiteForNode(data.fixedEquipmentCatalog,node.rank,node.id,run.equipmentFocus);
       site.revision = previous.revision;
       run.fixedEquipmentDropSite = site;
     } else {
       run.fixedEquipmentDropSite = fixedSiteForNode(node.rank,node.id);
+      if(previous) run.fixedEquipmentDropSite.revision = previous.revision;
     }
   }
   run.dungeonId = node.id;

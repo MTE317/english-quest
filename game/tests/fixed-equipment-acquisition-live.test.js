@@ -110,12 +110,12 @@ test('actual departure ignores retired equipment focus, settles victory, reloads
   assert.deepEqual(session.state,saved);
   session.store.write=write;
   const r=afterBattle(d,session);
-  assert.ok(r.loot.gear.length>=1&&r.loot.gear.length<=4);
-  assert.equal(session.run.fixedEquipmentDropSite.revision,4);
+  assert.ok(r.loot.gear.length<=4);
+  assert.equal(session.run.fixedEquipmentDropSite.revision,5);
   const count=r.loot.gear.length;
   assert.equal(session.game.nextUid,startingUid+count);
   const reload=new GameSession({storage:mem});
-  assert.equal(reload.run.fixedEquipmentDropSite.revision,4);
+  assert.equal(reload.run.fixedEquipmentDropSite.revision,5);
   assert.equal(reload.run.equipmentFocus,undefined);
   assert.equal(reload.run.fixedEquipmentDropSite.focus,undefined);
   assert.equal(reload.game.worldJourney.lastDeparture.equipmentFocus,undefined);
