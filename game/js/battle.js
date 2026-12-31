@@ -92,7 +92,7 @@ import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpport
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=loot-search-1';
 import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=loot-search-1';
-import { monsterUnlocks } from './monster-catalog.js?v=job-arena-1';
+import { monsterUnlocks } from './monster-catalog.js?v=enemy-category-icons-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction, learnMonsterPassive, enemyAffinityDiscovery } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { masterTags, weaponSkill, songSkill, passiveRules, ruleNumber, matchesTag,
   masterRegenAmount, applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,

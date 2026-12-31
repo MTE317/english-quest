@@ -1,5 +1,5 @@
 // Legacy record initialization for explicit comparison profiles only.
-import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=job-arena-1';
+import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=enemy-category-icons-1';
 
 const firstClearId = (data, node) => data.worldRoutes?.version === 2 ? node.id : node.key;
 

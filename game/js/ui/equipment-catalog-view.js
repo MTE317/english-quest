@@ -10,7 +10,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } from '../equipment-picker-model.js?v=loot-search-1';
 import { equipmentEffectLine } from './equipment-effect-display.js?v=loot-search-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
-import { monsterUnlocks } from '../monster-catalog.js?v=job-arena-1';
+import { monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { catalogSites } from '../monster-catalog-details.js?v=loot-search-1';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
