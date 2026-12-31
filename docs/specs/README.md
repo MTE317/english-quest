@@ -25,6 +25,7 @@
 | 敵の複数回行動・行動順・状態異常 | [敵の複数回行動（分散方式）](enemy-multi-action.md) |
 | 味方の護衛・反撃・加護破壊・異常予防 | [プレイヤーの反応回数](player-reactions.md) |
 | 防御コマンド・味方の強化／弱体の持続期限 | [プレイヤーの防御・支援効果](player-support.md) |
+| 戦闘中の効果分岐廃止・自動発動 | [戦闘中の効果分岐の廃止](combat-and-jobs.md#戦闘中の効果分岐の廃止) |
 | 全50職のスキル習得順・効果分類 | [スキル習得画面の標準順](combat-and-jobs.md#スキル習得画面の標準順) |
 | DEX・武器基礎値・盾・二刀流・技能 | [戦闘と育成](combat-and-jobs.md) · [刷新スキルと容量](combat-and-jobs.md#刷新スキル) · [装備比較](equipment-selection.md) |
 | 施設・職の解放と無料転職 | [施設・町の費用](town-facilities-11.md) · [ランク・名声の廃止](rank-promotion.md) |

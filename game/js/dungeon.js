@@ -17,7 +17,7 @@ import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun, e
 import { starStoneId } from './workshop-materials.js?v=step9-debug-cleanup-1';
 import {pinEnemyStatPreview, pinEnemyStatsForSite} from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js?v=enemy-redesign-runtime-3';
-import {horizonAllowance} from './horizon-skill-refresh.js?v=enemy-redesign-runtime-3';
+import {horizonAllowance} from './horizon-skill-refresh.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { assertExpeditionWeight } from './equipment-weight.js?v=gear12-1';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=gear12-1';
@@ -48,7 +48,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（現行は発見結果と帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-redesign-runtime-3';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=gear12-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=season-calendar-1';

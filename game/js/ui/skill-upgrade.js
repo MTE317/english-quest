@@ -1,5 +1,5 @@
 import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=enemy-redesign-runtime-3';
-import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3';
+import { skillMp } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 

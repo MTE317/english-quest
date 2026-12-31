@@ -12,7 +12,7 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { learningView } from '../ui/skill-learning-view.js?v=skill-order-1';
 import { learningState } from '../skill-learning.js?v=skill-order-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=skill-order-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=skill-order-1-skill-fixed-1';
 import { loadoutView } from '../ui/skill-loadout-view.js?v=skill-order-1';
 import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=enemy-redesign-runtime-3';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
@@ -40,7 +40,7 @@ import {
 import { elementResistancePanel } from '../ui/element-resistance.js?v=enemy-redesign-runtime-3';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=enemy-redesign-runtime-3';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { skillSummary } from '../skill-effects.js?v=skill-copy-2';
+import { skillSummary } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 
 import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=enemy-redesign-runtime-3';
 

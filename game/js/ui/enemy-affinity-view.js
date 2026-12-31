@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { STATUS_TIERS } from '../battle.js?v=enemy-redesign-runtime-3';
+import { STATUS_TIERS } from '../battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { catalogAffinityGroups } from '../monster-catalog-details.js?v=monster-disclosure-1';
 
 // 図鑑・生息情報・戦闘中の敵詳細で、同じ順序と表記を使う。

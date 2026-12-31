@@ -26,7 +26,7 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
   const own=b.allies[actor], value=key=>gardenValue(ctx.passives,key);
   const allies=game.party.flatMap((_,i)=>ctx.eligible(i)?[i]:[]);
   const enemies=b.enemies.flatMap((_,i)=>ctx.enemyEligible(i)?[i]:[]);
-  const receivers=r.target==='party'?(own.masterEffects?.gardenMealPrep?.divided&&['V2-cook-A03','V2-cook-A04'].includes(skill.id)?[target,action.secondaryTarget]:allies):r.target==='ally'?[target].filter(t=>allies.includes(t)):r.target==='self'?[actor]:[];
+  const receivers=r.target==='party'?allies:r.target==='ally'?[target].filter(t=>allies.includes(t)):r.target==='self'?[actor]:[];
   const foes=r.target==='enemy_all'||r.status?.all?enemies:r.target==='four_enemies'
     ? [...new Set(action.targets?.length?action.targets:[target])].filter(t=>enemies.includes(t)).slice(0,4)
     : [target].filter(t=>enemies.includes(t));
@@ -83,8 +83,7 @@ export function applyGardenSkill(game,b,actor,skill,target,action,cm,ctx){
       const enemy=b.enemies[t];enemy.gardenMarks??={};
       const amount=ctx.mag()*r.mark.m*cm*(1+value('markPower')+value('dotPower'));
       const old=enemy.gardenMarks[actor];
-      const branch=action.variant==='branch';
-      if(branch||old?.branch||!old||amount>=old.amount)enemy.gardenMarks[actor]={amount:amount*(branch?.75:1),remaining:branch?3:Math.max(r.mark.turns,old?.remaining??0),id:skill.id,branch};
+      if(!old||amount>=old.amount)enemy.gardenMarks[actor]={amount,remaining:Math.max(r.mark.turns,old?.remaining??0),id:skill.id};
     }
   }
 }

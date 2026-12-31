@@ -1,5 +1,5 @@
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
-import { passiveRules } from './job-combat.js?v=enemy-redesign-runtime-3';
+import { passiveRules } from './job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { maxHp, maxMp } from './character.js?v=enemy-redesign-runtime-3';
 
 const passive=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.nature??null;

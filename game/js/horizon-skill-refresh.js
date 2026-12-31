@@ -1,7 +1,7 @@
 import { starChart, companionHp } from './job-effect-values.js';
 import {createBattleMpBudget,bindBattleMpBudget,deliverBattleMp,generationBudgetBlock} from './battle-mp-budget.js';
 import {maxHp,maxMp} from './character.js?v=enemy-redesign-runtime-3';
-import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=enemy-redesign-runtime-3';
+import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import {usesSkillRefresh,skillRefreshVersion} from './skill-refresh.js';
 
 export const horizonRule=s=>s?.effect?.rules?.horizon;
@@ -145,7 +145,7 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
       const bonus=ruleNumber(data,member,type.startsWith('attack')?'horizon_forecast_attack':'horizon_forecast_support');
       const power=m*(1+bonus);
       let alternative;
-      if(action.variant==='switch'&&['heal','shield'].includes(type)){
+      if(action.forecastSwitch&&['heal','shield'].includes(type)){
         const other=ctx.forecastSkill(i,type==='heal'?'V2-astrologer-A02':'V2-astrologer-A04',skill.id);
         const rule=horizonRule(other),value=rule.m*(1+bonus);
         alternative={type:rule.forecast,id:other.id,name:other.name,power:value,turns:rule.turns??3,
@@ -177,7 +177,7 @@ export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
     const hp=Math.max(1,Math.floor(maxHp(data,member)*companionHp*(1+ruleNumber(data,member,'horizon_pet_hp'))*cm));
     a.companion={hp,maxHp:hp,remaining:3,grantedClock:clock,guard:null,horizon:true};
   }
-  if(r.petGuard)a.companion.guard={target,remaining:3,placedClock:clock,relay:action.variant==='relay'};
+  if(r.petGuard)a.companion.guard={target,remaining:3,placedClock:clock};
   if(r.petHeal){
     const {target:t,key}=petTargets(game,b)[action.resourceIndex??0];
     const unit=b.allies[t][key];

@@ -4,11 +4,11 @@ import { RACE_PASSIVE_CAP } from './f2.js';
 import { tauntTarget } from './status-balance.js';
 import { masterRoundThrough, roundState, expireRoundEntries } from './player-support-rules.js?v=player-support-1';
 import { playerReactions, canPlayerCover, canPlayerCounter, recordPlayerCounter, finishDeviceGuardOpportunity } from './player-reaction-rules.js';
-import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-support-1';
+import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js?v=player-support-1-skill-fixed-1';
 import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js?v=enemy-redesign-runtime-3';
-import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js?v=player-support-1';
+import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js?v=player-support-1-skill-fixed-1';
 import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js?v=player-reactions-1';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=enemy-redesign-runtime-3';
@@ -718,8 +718,8 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
     || b.allies[target].statuses.petrify && !skillCuresPetrify(data, skill))) return '生存している対象を選んでください';
   if (rule.move_blessing && (!ownedBlessing(b,actor,action.sourceTarget) || action.sourceTarget===target
     || !game.party[action.sourceTarget]?.hp || b.allies[action.sourceTarget].statuses.petrify)) return '加護の移動元と別の移動先を選んでください';
-  if (action.consumeBlessing && rule.optional_blessing && !ownedBlessing(b,actor)) return '消費できる自分の加護がない';
-  if (action.consumeClone && rule.optional_clone && !cloneCount(b.allies[actor])) return '消費できる分身がない';
+  if (!skill.f2Plan && action.consumeBlessing && rule.optional_blessing && !ownedBlessing(b,actor)) return '消費できる自分の加護がない';
+  if (!skill.f2Plan && action.consumeClone && rule.optional_clone && !cloneCount(b.allies[actor])) return '消費できる分身がない';
   if (skill.kind==='attack' && !b.enemies.some(enemy=>enemy.hp>0)) return '生存している敵を選んでください';
   if (skill.kind==='attack' && !['all','random'].includes(skill.effect.tgt) && (declaredTarget == null || declaredTarget === 'enemy') && !(b.enemies[target]?.hp>0)) return '生存している敵を選んでください';
   if (action.targets && !rule.orders_party && rule.legendary_final?.target!=='ko_allies' && (!Array.isArray(action.targets) || !action.targets.length || new Set(action.targets).size!==action.targets.length
@@ -755,13 +755,13 @@ export function payAdvancedCosts(data, game, b, actor, skill, action) {
   delete ally.breathReady;
   delete ally.previousSelfRecovery;
   for (const p of passiveRules(data, game.party[actor])) if (p.clone_focus && state.cloneCount >= p.clone_focus.count) state.cloneFocus = (state.cloneFocus ?? 0) + p.clone_focus.rate;
-  if (rule.spend_clone || rule.optional_clone && action.consumeClone) {
+  if (rule.spend_clone || rule.optional_clone && (skill.f2Plan ? cloneCount(ally)>0 : action.consumeClone)) {
     ally.clones.shift();
     state.cloneSpent = true;
     if (typeof rule.optional_clone==='number') state.damageBonus += rule.optional_clone;
   }
   state.paidHp=spendHpPayment(data,game,b,actor,skill);
-  if (rule.consume_blessing || rule.optional_blessing && action.consumeBlessing) {
+  if (rule.consume_blessing || rule.optional_blessing && (skill.f2Plan ? ownedBlessing(b,actor) : action.consumeBlessing)) {
     delete ally.masterEffects.blessing;
     if (rule.optional_blessing) state.damageBonus+=rule.optional_blessing;
   }
@@ -1370,10 +1370,6 @@ export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm, a
       tags:['active','physical','weapon'],rules:rules.jump.cut?{discipline_landing_cut:{rate:rules.jump.cut,turns:rules.jump.turns}}:{}}};
     delete landing.effect.levels;
     ally.jump={skill:landing,target,source:actor,level:skill.level??1,cm,boost,mpPaid:ally.advancedAction.mpPaid};
-    if(action.variant==='signal'){
-      landing.effect.m*=3.15/3.6;
-      ally.jump.signal=true;
-    }
   }
 }
 export const isAirborne=(b,actor)=>Boolean(b.allies[actor]?.jump);

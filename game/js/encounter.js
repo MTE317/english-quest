@@ -2,7 +2,7 @@ import { hasPublishedDifficultyPlacement } from './world-difficulty.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=enemy-redesign-runtime-3';
+import { makeEnemy } from './battle.js?v=enemy-redesign-runtime-3-skill-fixed-1';
 import { affixSum } from './character.js?v=enemy-redesign-runtime-3';
 import { memberMods } from './growth.js?v=enemy-redesign-runtime-3';
 
