@@ -4,12 +4,12 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs, normalizeGame, normalizeSessionGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { SAVE_KEY } from '../js/save-format.js';
-import { LEARNING_KEY, SETTINGS_KEY, LearningStore } from '../js/storage.js';
+import { LEARNING_KEY, LearningStore, saveSettings } from '../js/storage.js';
 import { Scheduler } from '../js/srs.js';
 import { startRun, startNextBattle } from '../js/dungeon.js';
 import { MemoryStorage, T0 } from './helpers.js';
 import { makeBackup, inspectBackup, readBackupData, restoreBackup, backupStatus, markBackup,
-  backupFilename, BACKUP_INTERVAL, BACKUP_META_KEY } from '../js/save-backup.js';
+  backupFilename, BACKUP_INTERVAL, BACKUP_META_KEY, SETTINGS_KEY } from '../js/save-backup.js';
 
 const data=await loadLiveData({fixedEquipmentPublicRelease:true});
 const validate=state=>normalizeGame(data,structuredClone(state.game),structuredClone(state.run));
@@ -20,7 +20,8 @@ function setup(Storage=MemoryStorage) {
   assert.ok(session.startNew(createNewGame(data,defaultPartySpecs(data))));
   const scheduler=new Scheduler();
   new LearningStore(storage).reviewAnswer('test',scheduler,{id:'receipt',correct:false,time:T0,index:0});
-  storage.setItem(SETTINGS_KEY,JSON.stringify({music:'off',newDailyLimit:'300'}));
+  saveSettings({music:'off',newDailyLimit:'300'},storage);
+  assert.ok(storage.getItem(SETTINGS_KEY));
   return {storage,session};
 }
 test('町の全データをバックアップ・復元し、別の正本と学習・設定を入れ替える',async()=>{

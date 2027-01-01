@@ -373,7 +373,7 @@ export class LearningStore {
   }
 }
 
-export const SETTINGS_KEY = 'englishQuest.settings.v1';
+const SETTINGS_KEY = 'englishQuest.settings.v1';
 
 export function loadSettings(storage) {
   try { return JSON.parse(safeStorage(storage)?.getItem(SETTINGS_KEY) || '{}') ?? {}; }

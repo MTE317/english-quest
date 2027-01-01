@@ -1,4 +1,4 @@
-import { safeStorage } from '../storage.js?v=manual-backup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { backupFilename, makeBackup, inspectBackup, readBackupData, restoreBackup,
   backupStatus, markBackup, BACKUP_MAX_BYTES } from '../save-backup.js?v=manual-backup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
