@@ -322,7 +322,7 @@ export function monsterCatalogView(data, game, state) {
   }
   const filter=(key,value)=>{state[key]=value;state.page=0;draw();};
   const selectFilter=(key,label,options)=>el('label',{class:'small'},label,
-    el('select',{class:'select',onchange:e=>filter(key,e.target.value)},
+    el('select',{class:'select','aria-label':label,onchange:e=>filter(key,e.target.value)},
       el('option',{value:''},'すべて'),options.map(({value,label})=>el('option',{value,selected:state[key]===String(value)},label))));
   const controls=el('div',{class:'catalog-filters'},
     el('label',{class:'small'},el('input',{type:'checkbox',checked:state.discoveredOnly,onchange:e=>filter('discoveredOnly',e.target.checked)}),'発見済みのみ'),

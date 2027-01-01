@@ -117,7 +117,7 @@ test('出発カード・準備・ギルドで匿名件数と解放済みだけ�
   const slots=()=>book.all().filter(n=>n.className==='shop-slot');
   assert.equal(slots().length,1);assert.ok(slots()[0].textContent.includes(enemy.name));
   const filter=book.all().find(n=>n.tag==='select'&&n.children.some(c=>c.textContent==='固有素材あり'));
-  assert.ok(filter);filter.events.change({target:{value:'none'}});
+  assert.ok(filter);assert.equal(filter.attrs['aria-label'],'固有素材');filter.events.change({target:{value:'none'}});
   assert.equal(slots().length,1);assert.ok(slots()[0].textContent.includes(noSource.name));
   let linked;
   const materials=materialCatalogView(data,g,{query:source.name,selected:source.id},()=>{},id=>{linked=id;});
