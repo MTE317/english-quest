@@ -17,8 +17,8 @@ import {quoteTownMagicStoneCraft,executeTownMagicStoneCommand} from '../js/magic
 import {stackSellPrice} from '../js/shop-selling.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
 const fresh=()=>createNewGame(data,defaultPartySpecs(data),{fixedEquipment:true});
-test('all 738 approved recipe items, 233 live unique sources, all source materials registered and saleable',()=>{
- assert.equal(MAGIC_STONE_RECIPES.length,738);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,233);
+test('all 738 approved recipe items, 355 live unique sources, all source materials registered and saleable',()=>{
+ assert.equal(MAGIC_STONE_RECIPES.length,738);assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,355);
  assert.equal(data.magicStoneRecipesV1.complete,true);
  assert.equal([...data.materials.keys()].filter(isRetiredFixedMaterial).length,0);
  const uniqueMap=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(m=>[m.id,m]));
@@ -39,7 +39,7 @@ test('all 738 approved recipe items, 233 live unique sources, all source materia
    if(source.role==='bounty'){assert.equal(source.chance,.8);bountyRecipes.add(item.itemId);}
   }
   assert.ok(sources.filter(s=>s.role==='bounty').length<=1,item.itemId);
-  if(rank===1)assert.ok(elite(sources[0])||sources[0].role==='strong',item.itemId);
+  if(rank===1)assert.ok(elite(sources[0])||['normal','strong'].includes(sources[0].role),item.itemId);
   else assert.equal(sources.filter(elite).length,rank-1,item.itemId);
   slots[rank-1]+=unique.length;
   assert.deepEqual(opt,[
@@ -50,11 +50,11 @@ test('all 738 approved recipe items, 233 live unique sources, all source materia
   ]);
   for(const m of opt){assert.ok(data.materials.has(m.id));assert.ok(stackSellPrice(data,'material',m.id)>0);}
  }
- assert.equal(uses.size,233);
+ assert.equal(uses.size,355);
  assert.deepEqual(slots,[246,492,738]);
  assert.equal(bountyRecipes.size,92);
- for(const tier of ['low','mid','high'])assert.equal([...uniqueMap.values()].filter(u=>u.tier===tier).length,{low:37,mid:97,high:99}[tier]);
- assert.ok([...uniqueMap.values()].filter(u=>u.tier==='low').every(u=>uses.get(u.id)<=20));
+ for(const tier of ['low','mid','high'])assert.equal([...uniqueMap.values()].filter(u=>u.tier===tier).length,{low:90,mid:135,high:130}[tier]);
+ assert.ok([...uniqueMap.values()].filter(u=>u.tier==='low').every(u=>uses.get(u.id)<=8));
  // #969's 20-row overlay is conditional on missing live encounters.
  for(const [site,id] of [['map4_scorching_ascent','eq3_flame_demon'],['map4_meltcrystal_cavern','eq3_coolant_slime']]){
    const node=data.worldRoutes.nodes.find(n=>n.id===site);let seen=false;

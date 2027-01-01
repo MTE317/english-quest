@@ -106,7 +106,7 @@ test('actual capture: retained original basic rewards but consumed escort is not
  assert.deepEqual(result.loot.gear,reference.loot.gear.slice(0,-1),'original bounty loot role retained');
 });
 
-test('all 233 material sources exactly match current formations, fixed battles and bounty escort positions',()=>{
+test('all 355 material sources exactly match current formations, fixed battles and bounty escort positions',()=>{
  const liveBySite=new Map();
  for(const node of data.worldRoutes.nodes.filter(n=>!n.pending)){
   const ids=new Set(node.bounties?.map(x=>x.id));
@@ -128,6 +128,6 @@ test('all 233 material sources exactly match current formations, fixed battles a
    const live=[...liveBySite].filter(([,ids])=>ids.has(source.enemyId)).map(([site])=>site).sort();
    assert.deepEqual(live,[...source.sites].sort(),source.id);count+=live.length;
  }
- assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,233);
- assert.equal(count,262);
+ assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,355);
+ assert.equal(count,417);
 });

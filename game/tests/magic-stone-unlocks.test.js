@@ -65,9 +65,9 @@ function rollback(storage,session,action){
 test('現行738品の素材基準★と工房の累計を照合。未解放なら素材・Gを持っていても制作できない',()=>{
   const game=fresh(),counts=Array(12).fill(0);
   for(const item of magicStoneCatalog.listItems())counts[magicStoneRecipeUnlockStar(recipe(item.itemId))-1]++;
-  assert.deepEqual(counts,[42,100,46,38,106,65,51,44,91,72,36,47]);
-  assert.equal(recipeRows(game,magicStoneContext(data,game),{}).length,42);
-  const locked='gem_blade_elem_fire_low',r=recipe(locked);
+  assert.deepEqual(counts,[66,76,46,38,107,64,51,44,91,81,27,47]);
+  assert.equal(recipeRows(game,magicStoneContext(data,game),{}).length,66);
+  const locked='gem_assault_elem_fire_low',r=recipe(locked);
   game.gold=r.gold;
   for(const m of r.options[0])game.storage.materials[m.id]=m.qty;
   open(game,main(12));game.party[0].lv=120;
@@ -89,9 +89,9 @@ test('対象★の途中帰還は精算成功時に一度だけ解放し、保�
   assert.equal(session.game.cleared?.[node.id]??0,0);
   assert.equal(session.game.items.return_feather,2);
   assert.deepEqual(session.game.magicStoneRecipeProgress,{star:2,pendingFrom:1});
-  assert.deepEqual(pendingMagicStoneRecipeNotice(data,session.game),{fromStar:2,toStar:2,count:100});
+  assert.deepEqual(pendingMagicStoneRecipeNotice(data,session.game),{fromStar:2,toStar:2,count:76});
   const resumed=new GameSession({storage});normalizeSessionGame(data,resumed);
-  assert.deepEqual(pendingMagicStoneRecipeNotice(data,resumed.game),{fromStar:2,toStar:2,count:100});
+  assert.deepEqual(pendingMagicStoneRecipeNotice(data,resumed.game),{fromStar:2,toStar:2,count:76});
   resumed.transactTown(g=>{g.magicStoneRecipeProgress.pendingFrom=null;});
   startRun(data,resumed,{worldStoneId:stone.id,dungeonId:node.id,stoneId:'00',seed:12345});
   returnToTown(data,resumed,'return_feather');
@@ -111,7 +111,7 @@ test('踏破しても帰還前は未解放。旧v5の遠征スナップショッ
   rollback(storage,session,()=>returnToTown(data,session));
   returnToTown(data,session);
   assert.deepEqual(session.game.magicStoneRecipeProgress,{star:3,pendingFrom:1});
-  assert.deepEqual(pendingMagicStoneRecipeNotice(data,session.game),{fromStar:2,toStar:3,count:146});
+  assert.deepEqual(pendingMagicStoneRecipeNotice(data,session.game),{fromStar:2,toStar:3,count:122});
   const saved=new GameSession({storage});
   assert.equal(magicStoneReturnedStar(data,saved.game),3);
 });
@@ -176,7 +176,7 @@ test('全固有素材の4→5体討伐で名称・絵が切り替わる。地点
     assert.deepEqual(known.regions,unknown.regions);
   }
   // Enemy knowledge alone must neither unlock higher-star recipes nor grant materials.
-  assert.equal(recipeRows(game,magicStoneContext(data,game),{}).length,42);
+  assert.equal(recipeRows(game,magicStoneContext(data,game),{}).length,66);
   assert.ok(MAGIC_STONE_UNIQUE_MATERIALS.every(m=>!(game.storage.materials[m.id]>0)));
 });
 
@@ -243,7 +243,7 @@ test('魔石図鑑も未解放を隠し、新規解放ポップは保存付き�
   assert.ok(session.startNew(game));
   const view=new TestNode();
   showReturnNotices(view,data,session);
-  assert.match(view.textContent,/魔石レシピ解放.*106件/);
+  assert.match(view.textContent,/魔石レシピ解放.*107件/);
   const popup=view.querySelector();assert.ok(popup);
   showReturnNotices(view,data,session);assert.equal(view.all().filter(n=>n.open).length,1);
   const close=popup.all().find(n=>typeof n.onclick==='function'&&n.textContent==='閉じる');

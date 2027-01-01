@@ -7,7 +7,7 @@ import {loadLiveData} from '../game/verification/difficulty-design/live-data.mjs
 import {currentEncounterRole} from '../game/js/enemy-placement-role.js';
 import {fixedBossIds} from '../game/js/world-fixed-bosses.js';
 import {magicStoneCatalog} from '../game/js/magic-stone-catalog.js';
-const root=new URL('../docs/design/magic-stone-production-20261229/',import.meta.url);
+const root=new URL('../docs/design/magic-stone-material-expansion-20270101/',import.meta.url);
 const path=new URL('live-placement.json',root);
 const d=await loadLiveData();
 const nodes=d.worldRoutes.nodes.filter(n=>!n.pending);
@@ -43,11 +43,11 @@ for(const [id,r] of roles){
  if(selected.has(id))uniqueSources.push({enemyId:id,role,sites:[...placements.get(id).keys()],firstStar:Math.min(...placements.get(id).values()),name:m.name,types:m.types,multipleRoles:[...r]});
 }
 const actual={sites:nodes.map(n=>({siteId:n.id,star:n.rank,kind:d.worldDiscovery.kindByKey[n.key]})),uniqueSources};
-assert.equal(actual.sites.length,123);assert.equal(uniqueSources.length,233);assert.equal(selected.size,233);
+assert.equal(actual.sites.length,123);assert.equal(uniqueSources.length,355);assert.equal(selected.size,355);
 assert.deepEqual(new Set(uniqueSources.map(s=>s.enemyId)),selected);
 assert.ok(uniqueSources.every(s=>s.multipleRoles.length===1));
 if(process.argv.includes('--write'))fs.writeFileSync(path,JSON.stringify(actual,null,2));
 else assert.deepEqual(actual,JSON.parse(fs.readFileSync(path,'utf8')));
 assert.deepEqual(new Set(candidate.recipes.map(x=>x.itemId)),new Set(magicStoneCatalog.listItems().map(x=>x.itemId)));
 for(const e of candidate.effects){const live=magicStoneCatalog.effect(e.effectId);assert.ok(live);assert.equal(live.group_specific,e.weaponSpecific);assert.equal(live.name,e.name);}
-console.log('Verified 123 live sites, 233 selected enemy IDs, 738 items, 66 effects.');
+console.log('Verified 123 live sites, 355 selected enemy IDs, 738 items, 66 effects.');

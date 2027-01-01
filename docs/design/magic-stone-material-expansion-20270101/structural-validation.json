@@ -1,0 +1,51 @@
+{
+  "basis": "438c82591932fe29268f89e0f8329e6a360fb93c",
+  "placementBasis": "015bd1c92023a27c01e4ceed796fbaf0c6832178",
+  "sites": 123,
+  "imprintSlots": 660,
+  "uniqueMaterials": 355,
+  "uniqueRoleCounts": {
+    "normal": 86,
+    "strong": 127,
+    "bounty": 45,
+    "midboss": 26,
+    "boss": 71
+  },
+  "uniqueTierCounts": {
+    "low": 90,
+    "mid": 135,
+    "high": 130
+  },
+  "recipes": 738,
+  "uniqueSlots": 1476,
+  "uniqueUsed": 355,
+  "newUniqueMaterials": 122,
+  "placements": 417,
+  "earlierUnlockRecipes": 34,
+  "changedRecipes": 232,
+  "delayedUnlockRecipes": 0,
+  "anySameSiteByFirstStar": 232,
+  "alternativeCount": 0,
+  "bountyRecipeCount": 92,
+  "firstStarCounts": {
+    "low": {
+      "1": 66,
+      "2": 76,
+      "3": 46,
+      "4": 38,
+      "5": 20
+    },
+    "mid": {
+      "5": 87,
+      "6": 64,
+      "7": 51,
+      "8": 44
+    },
+    "high": {
+      "9": 91,
+      "10": 81,
+      "11": 27,
+      "12": 47
+    }
+  }
+}
