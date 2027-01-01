@@ -40,7 +40,8 @@ test('consumption ledger detects replenishment, overspend and undeclared usage',
 test('fixed fixture refuses illegal explicit kit instead of silently trimming',()=>{
   const cfg=options(['--out','ignore','--stars','1','--items','{"potion":21}']);
   assert.throws(()=>prepareFixture(d,1,cfg),/合計20個まで/);
-  const legal=options(['--out','ignore','--stars','1','--items','{"potion":20}']);
-  assert.deepEqual(prepareFixture(d,1,legal).supplies.items,{potion:20});
+  // Each shop stock cap still applies; the carry cap is a separate total.
+  const legal=options(['--out','ignore','--stars','1','--items','{"potion":10,"ether":10}']);
+  assert.deepEqual(prepareFixture(d,1,legal).supplies.items,{potion:10,ether:10});
   assert.throws(()=>options(['--out','ignore','--carry-profile','full','--items','{"potion":1}']));
 });
