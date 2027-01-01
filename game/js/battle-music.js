@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=step9-debug-cleanup-1';
+import { loadSettings } from './storage.js?v=learning-variety-1';
 import { prepareBattleVictorySound, playBattleVictorySound, stopBattleVictorySound } from './battle-sound.js?v=victory-overlay-1';
 
 const regionalTracks = Object.fromEntries(Array.from({ length: 20 }, (_, i) => {

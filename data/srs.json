@@ -19,16 +19,18 @@
   "wrong_next": "間違えた単語は次の日に復習",
   "history": "1回ごとの記録は残さない。単語ごとの正解数・不正解数と、日ごとの合計（解いた数・正解数）を残す",
   "new_daily_options": [
-    50,
     100,
-    150
+    300,
+    500
   ],
-  "new_daily_default": 100,
+  "new_daily_default": 300,
+  "practice_gap": 20,
+  "no_review_new_question_ratio": 0.7,
   "review_backlog_threshold": 50,
   "new_question_ratio": 0.3,
   "backlog_new_question_ratio": 0.1,
   "learned_success_days": 3,
   "same_day_rule": "同日の正答と期限前の正答で安定度・復習日を延長しない。同日中に誤答が続いても安定度の減少を重ねない。誤答後の再正答でも翌日復習を維持。",
-  "new_daily_rule": "午前4時区切り。初回出題したIDを全教材・全遠征で共有し50/100/150語まで。上限後も復習・練習を継続。",
-  "question_mix": "通常は新規30%、未消化の期限到来復習が50語超なら10%。誤答は3問挟んで優先再出題。"
+  "new_daily_rule": "午前4時区切り。初回出題したIDを全教材・全遠征で共有し100/300/500語まで。上限後も復習・練習を継続。",
+  "question_mix": "期限到来復習0語なら新規70%、1〜50語なら30%、51語以上なら10%。誤答は3問挟んで優先再出題。既習語練習は原則20問間隔、候補不足時のみ短縮。"
 }

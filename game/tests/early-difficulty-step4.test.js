@@ -45,8 +45,9 @@ function projected(site,floor,id,old=false){
 }
 
 test('新規配置版は4個体の指定能力のみ変更し、旧配置・他★・行動数を保持する',()=>{
- const a=encounterStatsForRun(d,pin),b=encounterStatsForRun(d,previous);
- assert.deepEqual([1,2,3].map(n=>pin.enemyStatRevisions[n]),[7,7,9]);
+ const step4={...pin,enemyStatRevisions:{...pin.enemyStatRevisions,1:7,8:2,10:2,12:2}};
+ const a=encounterStatsForRun(d,step4),b=encounterStatsForRun(d,{...previous,enemyStatRevisions:{...previous.enemyStatRevisions,8:2,10:2,12:2}});
+ assert.deepEqual([1,2,3].map(n=>step4.enemyStatRevisions[n]),[7,7,9]);
  const edited=[];
  for(const [star,rows] of a.encounterStatsByStar){
   const old=b.encounterStatsByStar.get(star);

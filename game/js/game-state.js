@@ -1,5 +1,5 @@
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js?v=loot-search-1';
-import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=item-carry-1';
+import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=item-carry-2';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js?v=loot-search-1';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';

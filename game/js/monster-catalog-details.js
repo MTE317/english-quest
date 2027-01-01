@@ -5,7 +5,7 @@ import { knownMonsterAffinities, observedMonsterActions } from './monster-knowle
 import { MONSTER_UNLOCK_THRESHOLDS } from './monster-catalog.js?v=enemy-category-icons-1';
 import { catalogSpecialActions } from './enemy-redesign-special.js?v=monster-disclosure-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=loot-search-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=item-carry-1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=item-carry-2';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 

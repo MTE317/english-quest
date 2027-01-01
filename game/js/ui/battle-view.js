@@ -1,4 +1,4 @@
-import { carrySummary } from '../item-carry.js?v=item-carry-1';
+import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { displaySignedPoints } from '../ui-number-format.js';
 import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
@@ -14,9 +14,9 @@ import { skillCuresPetrify } from '../skill-cure-targets.js';
 import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { prepareEntranceCssArt } from './battle-entrance-visuals.js?v=battle-entrance-layout-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
+import { newAnswerId, withLearningLock } from '../storage.js?v=learning-variety-1';
 import { battleCheckpoint } from '../battle-checkpoint.js';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=learning-variety-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
 import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, battleSkillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=loot-search-1';

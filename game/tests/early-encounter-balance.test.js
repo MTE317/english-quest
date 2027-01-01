@@ -63,7 +63,7 @@ test('出発時の能力版を維持し、旧版の遠征でも次の戦闘は�
     const storage = new MemoryStorage(), session = new GameSession({storage});
     session.startNew(createNewGame(data, defaultPartySpecs(data)));
     startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:37});
-    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [7,7,9]);
+    assert.deepEqual([1,2,3].map(n => session.run.enemyStatRevisions[n]), [8,7,9]);
     if (revision < 7) session.updateRun(r => { r.enemyStatRevisions[1] = revision; });
     const restored = new GameSession({storage});
     const enemies = startNextBattle(data,restored).enemies;
@@ -248,7 +248,7 @@ test('#792時点の★4〜7の全154配置でLv・MP・技・報酬・相性・�
 });
 
 test('同★・1★差の配置改訂は新しい遠征だけに適用し、対象外の配置を維持する', () => {
-  assert.deepEqual(run.enemyStatRevisions,{1:7,2:7,3:9,4:5,5:6,6:7,7:7,8:2,9:2,10:2,11:2,12:2});
+  assert.deepEqual(run.enemyStatRevisions,{1:8,2:7,3:9,4:5,5:6,6:7,7:7,8:3,9:2,10:3,11:2,12:3});
   for (const tier of [1,2,3,4,5]) {
     const id = 'job_trial_v2_' + tier;
     assert.deepEqual(makeEnemy(current,id),makeEnemy(prior,id));

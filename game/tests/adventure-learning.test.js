@@ -23,14 +23,14 @@ function fillDue(store, count, time = T0 - 30 * DAY) {
   store.save();
 }
 
-for (const limit of [50, 100, 150]) {
+for (const limit of [100, 300, 500]) {
   test(`新規${limit}語は遠征・教材変更・再読込を通算し、上限後も回答できる`, () => {
     const memory = new MemoryStorage();
     saveSettings({ newDailyLimit: String(limit) }, memory);
     let store = new LearningStore(memory);
     let picker = create(store);
     const newIds = new Set();
-    for (let i = 0; i < limit * 4 + 20; i++) {
+    for (let i = 0; i < limit * 2 + 20; i++) {
       if (i === 70 || i === 140) {
         store = new LearningStore(memory);
         picker = create(store, { stoneId: i === 70 ? '01' : '00' });
@@ -87,11 +87,11 @@ test('新規枠の保存失敗時は未記録の単語を表示せず、復旧�
 test('古いタブも上限到達を取り込み、新しい教材から上限を超えて出さない', () => {
   const memory = new MemoryStorage();
   const old = new LearningStore(memory), current = new LearningStore(memory);
-  const picker = create(old, { stoneId: '01', newDailyLimit: 50 });
-  for (const w of lex.words.slice(0, 50)) current.markIntroduced(w.id, day, false);
+  const picker = create(old, { stoneId: '01', newDailyLimit: 100 });
+  for (const w of lex.words.slice(0, 100)) current.markIntroduced(w.id, day, false);
   current.save();
   const q = picker.next();
-  assert.equal(old.introducedCount(day), 50);
+  assert.equal(old.introducedCount(day), 100);
   assert.notEqual(q.reason, REASON.NEW);
 });
 
@@ -100,10 +100,10 @@ test('午前4時を戦闘中に越えると新規枠と期限到来の復習を�
   const after = new Date(2026, 10, 22, 4, 0).getTime();
   const oldDay = sch.dayOf(before);
   const store = new LearningStore(new MemoryStorage());
-  for (const w of lex.words.slice(0, 50)) store.markIntroduced(w.id, oldDay, false);
+  for (const w of lex.words.slice(0, 100)) store.markIntroduced(w.id, oldDay, false);
   const dueWord = lex.words[100];
   store.set(dueWord.id, { ...sch.review(null, true, before), due: oldDay + 1 });
-  const picker = create(store, { nowMs: before, newDailyLimit: 50 });
+  const picker = create(store, { nowMs: before, newDailyLimit: 100 });
   assert.notEqual(answer(picker, store, true, before).reason, REASON.NEW);
   const next = answer(picker, store, true, after);
   assert.equal(next.word.id, dueWord.id);
@@ -114,7 +114,7 @@ test('午前4時を戦闘中に越えると新規枠と期限到来の復習を�
     if (q.reason === REASON.NEW) fresh = q;
   }
   assert.ok(fresh);
-  assert.equal(store.introducedCount(oldDay), 50);
+  assert.equal(store.introducedCount(oldDay), 100);
   assert.equal(store.introducedCount(oldDay + 1), 1);
   assert.ok(create(new LearningStore(store.storage), { nowMs: after, state: picker.toState() }).next(after));
 });
@@ -127,7 +127,7 @@ for (const [count, expected] of [[40, 3], [100, 1]]) {
     const questions = Array.from({ length: 10 }, () => answer(picker, store));
     assert.equal(questions.filter(q => q.reason === REASON.NEW).length, expected);
     assert.equal(questions.filter(q => q.reason === REASON.DUE).length, 10 - expected);
-    assert.equal(picker.newLimit, 100);
+    assert.equal(picker.newLimit, 300);
   });
 }
 
@@ -245,4 +245,80 @@ test('英作文・チャンクは対象外。旧履歴は残すが復習・習�
   assert.equal(catalog.phrases.length, 1183);
   assert.ok(catalog.words.some(w => w.exampleEn));
   assert.ok(catalog.lexicon.words.every(w => catalog.wordsById.has(w.id)));
+});
+
+
+test('学習初日は20問以上空くまで正解済みの単語を繰り返さない', () => {
+  const memory = new MemoryStorage();
+  const positions = new Map();
+  for (let i = 0; i < 100; i++) {
+    // 1問ごとに別遠征に出る最も厳しい場合でも共有履歴を使う。
+    const store = new LearningStore(memory);
+    const q = answer(create(store), store);
+    if (positions.has(q.word.id)) assert.ok(i - positions.get(q.word.id) - 1 >= 20);
+    if (i < 21) assert.equal(q.reason, REASON.NEW);
+    positions.set(q.word.id, i);
+  }
+  assert.ok(positions.size >= 70);
+  assert.equal(new LearningStore(memory).questionHistory(day).asked, 100);
+});
+
+test('候補が十分な場合、復習期限到来なしの10通常枠は新規7問', () => {
+  const memory = new MemoryStorage();
+  const store = new LearningStore(memory);
+  for (const w of lex.words.slice(0, 100)) store.words.set(w.id, sch.review(null, true, T0));
+  store.save();
+  const qs = Array.from({ length: 10 }, () => {
+    const nextStore = new LearningStore(memory);
+    return answer(create(nextStore), nextStore);
+  });
+  assert.equal(qs.filter(q => q.reason === REASON.NEW).length, 7);
+  assert.equal(qs.filter(q => q.reason === REASON.PRACTICE).length, 3);
+});
+
+test('狭い教材では全語を先に出し、候補不足時のみ間隔を短縮する', () => {
+  const store = new LearningStore(new MemoryStorage());
+  const stoneId = '01-04';
+  const ids = lex.wordsByStone.get(stoneId).map(w => w.id);
+  assert.equal(ids.length, 11);
+  const picker = create(store, { stoneId });
+  const qs = Array.from({ length: 33 }, () => answer(picker, store));
+  assert.deepEqual(qs.slice(0, 11).map(q => q.word.id), ids);
+  assert.deepEqual(qs.slice(11, 22).map(q => q.word.id), ids);
+  assert.deepEqual(qs.slice(22).map(q => q.word.id), ids);
+});
+
+test('別タブの古い保存と学習日変更・学習記録全消去でも共有履歴を正しく扱う', () => {
+  const memory = new MemoryStorage();
+  const a = new LearningStore(memory);
+  const b = new LearningStore(memory);
+  const pa = create(a), pb = create(b);
+  const first = answer(pa, a);
+  const second = answer(pb, b);
+  assert.notEqual(first.word.id, second.word.id);
+  a.save();
+  assert.equal(new LearningStore(memory).questionHistory(day).asked, 2);
+  const next = T0 + DAY;
+  answer(pa, a, true, next);
+  assert.equal(new LearningStore(memory).questionHistory(day), null);
+  assert.equal(new LearningStore(memory).questionHistory(day + 1).lastAskedAt.size, 1);
+  a.clear();
+  b.save();
+  assert.equal(new LearningStore(memory).questionHistory(day + 1), null);
+  assert.equal(answer(pb, b).word.id, lex.wordsByStone.get('00')[0].id);
+});
+
+test('新規上限を下げても既存枠は失わず、同じ遠征で上げれば追加できる', () => {
+  const memory = new MemoryStorage();
+  saveSettings({ newDailyLimit: '300' }, memory);
+  const store = new LearningStore(memory);
+  for (const w of lex.words.slice(0, 120)) store.markIntroduced(w.id, day, false);
+  store.save();
+  const picker = create(store);
+  saveSettings({ newDailyLimit: '100' }, memory);
+  for (let i = 0; i < 10; i++) assert.notEqual(answer(picker, store).reason, REASON.NEW);
+  assert.equal(store.introducedCount(day), 120);
+  saveSettings({ newDailyLimit: '500' }, memory);
+  assert.ok(Array.from({ length: 10 }, () => answer(picker, store)).some(q => q.reason === REASON.NEW));
+  assert.ok(store.introducedCount(day) > 120);
 });

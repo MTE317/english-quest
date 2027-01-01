@@ -27,16 +27,27 @@ function fixture(){
   normalizeSessionGame(data,s);
   return {s,storage};
 }
-test('共通の合計20個・各カテゴリー上限。品質、全体回復、固定/割合を合算',()=>{
+test('合計20個のみ。全カテゴリーで単一道具20個・任意の組み合わせが可能',()=>{
   const valid={potion:3,hi_potion:2,healing_incense:1,ether:5,hi_ether:3,antidote:2,revive_salts:2,hi_revive_salts:1,return_feather:1};
   assert.equal(CARRY_TOTAL,20);
   assert.equal(carrySummary(data,valid).total,20);
   assert.deepEqual(validateCarrySelection(data,stock,valid),valid);
   for(const mode of ['dungeon','arena']){
-    const tests=[{potion:6,healing_incense:1},{ether:8,hi_ether:1},{panacea:5,antidote:1},
-      {revive_salts:3,hi_revive_salts:1},{smoke_ball:4},
-      {potion:6,ether:8,antidote:4,revive_salts:3},{potion:-1},{ether:1.5},{unknown:1}];
-    for(const plan of tests)assert.throws(()=>validateCarrySelection(data,stock,plan,mode));
+    const ampleStock={...stock,smoke_ball:30};
+    for(const plan of [{potion:20},{ether:20},{antidote:20},{revive_salts:20},{smoke_ball:20},
+      {potion:12,healing_incense:8},{ether:12,hi_ether:8},{panacea:10,antidote:10},
+      {revive_salts:10,hi_revive_salts:10},{potion:13,ether:7}]){
+      assert.deepEqual(validateCarrySelection(data,ampleStock,plan,mode),plan);
+      assert.equal(carrySummary(data,plan,mode).total,20);
+      const restored=prepareCarrySelection(data,ampleStock,plan,mode);
+      assert.deepEqual(restored.selection,plan);
+      assert.deepEqual(restored.missing,{});
+      assert.equal(restored.first,false);
+    }
+    for(const plan of [{potion:21},{potion:13,ether:8}])
+      assert.throws(()=>validateCarrySelection(data,ampleStock,plan,mode),/合計20個/);
+    for(const plan of [{potion:-1},{ether:1.5},{unknown:1}])
+      assert.throws(()=>validateCarrySelection(data,stock,plan,mode));
     assert.throws(()=>validateCarrySelection(data,{potion:1},{potion:2},mode),/不足/);
     assert.deepEqual(validateCarrySelection(data,stock,{},mode),{});
   }
@@ -50,6 +61,8 @@ test('初回の標準構成を生成し、前回の設定は不足分を通知�
     assert.ok(plan.first&&carrySummary(data,plan.selection,mode).total<=20);
     assert.deepEqual(validateCarrySelection(data,stock,plan.selection,mode),plan.selection);
     assert.equal(plan.selection.return_feather,mode==='dungeon'?1:undefined);
+    assert.deepEqual(carrySummary(data,plan.selection,mode).counts,{hp:5,mp:7,cure:3,revive:3,other:2});
+    assert.deepEqual(prepareCarrySelection(data,stock,{potion:20,ether:1},mode).selection,{potion:20});
   }
   const result=prepareCarrySelection(data,{potion:1,hi_potion:15,ether:2},{potion:5,ether:7,panacea:1});
   assert.deepEqual(result.selection,{potion:1,ether:2});
@@ -58,7 +71,7 @@ test('初回の標準構成を生成し、前回の設定は不足分を通知�
 });
 test('出発時の超過・不正設定はセーブと町の在庫を変更しない',()=>{
   const {s,storage}=fixture(),before=structuredClone(s.state),raw=storage.getItem(SAVE_KEY);
-  for(const selection of [{potion:7},{return_feather:9},{smoke_ball:-1},{potion:6,ether:8,antidote:5,revive_salts:3}]){
+  for(const selection of [{potion:21},{return_feather:9},{smoke_ball:-1},{potion:6,ether:8,antidote:5,revive_salts:3}]){
     assert.throws(()=>startRun(data,s,{...options,itemCarrySelection:selection}));
     assert.deepEqual(s.state,before);assert.equal(storage.getItem(SAVE_KEY),raw);
   }
@@ -85,6 +98,18 @@ test('持込分だけ戦闘・戦闘外で使え、再読込、拾得品の隔�
   returnToTown(data,s,'return_feather');
   assert.deepEqual(s.game.items,{...stock,potion:49,return_feather:7,ether:43});
   assert.throws(()=>returnToTown(data,s,'return_feather'));
+});
+test('単一道具20個で出発し、使用後のセーブ再開と精算でも残数を保持する',()=>{
+  let {s,storage}=fixture();
+  startRun(data,s,{...options,itemCarrySelection:{potion:20}});
+  assert.deepEqual(s.run.itemCarry.initial,{potion:20});
+  assert.deepEqual(s.game.items,{potion:20});
+  s.updateRun((_,g)=>{g.items.potion--;});
+  s=new GameSession({storage});normalizeSessionGame(data,s);
+  assert.deepEqual(s.run.itemCarry.initial,{potion:20});
+  assert.deepEqual(s.game.items,{potion:19});
+  s.wipe();
+  assert.deepEqual(s.game.items,{...stock,potion:49});
 });
 test('おまかせ回復も町の在庫を使用しない。帰還の羽を持ち込まなければ途中帰還不可',()=>{
   const {s}=fixture();
@@ -115,9 +140,9 @@ test('両闘技場の共通制限、勝利は消費分のみ減り、敗北・�
         ...(champion?{championArenaVersion:CHAMPION_ARENA_VERSION}:{jobArenaBossVersion:JOB_ARENA_BOSS_VERSION,inheritanceGateVersion:INHERITANCE_GATE_VERSION})},
         (run,g)=>{
           run.fixedEquipmentSchema=g.fixedEquipmentSchema;
-          initializeItemCarry(data,g,run,{potion:2,smoke_ball:1},'arena');
+          initializeItemCarry(data,g,run,{potion:19,smoke_ball:1},'arena');
         });
-      assert.deepEqual(s.game.items,{potion:2,smoke_ball:1});
+      assert.deepEqual(s.game.items,{potion:19,smoke_ball:1});
       s.updateRun((_,g)=>{g.items.potion--;delete g.items.smoke_ball;});
       if(result==='win'){
         s.endBattle();
@@ -141,8 +166,11 @@ test('再読込時に持ち込んでいない道具や上限を超える初期�
   assert.throws(()=>assertItemCarry(data,g,run),/残数/);
   g.items={ether:1};
   assert.throws(()=>assertItemCarry(data,g,run),/残数/);
-  run.itemCarry.initial={potion:7};
-  assert.throws(()=>assertItemCarry(data,g,run),/6個/);
+  run.itemCarry.initial={potion:20};
+  g.items={potion:20};
+  assertItemCarry(data,g,run);
+  run.itemCarry.initial={potion:21};
+  assert.throws(()=>assertItemCarry(data,g,run),/20個/);
 });
 test('帰還の保存失敗は持ち込み・町の在庫・拾得品を二重精算しない',()=>{
   const {s,storage}=fixture();

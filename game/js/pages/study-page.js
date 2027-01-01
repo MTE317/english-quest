@@ -1,11 +1,11 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { luckStone } from '../adventure-stones-v3.js';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { materialIcon, spriteIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=item-carry-1';
-import { normalizeSessionGame } from '../game-state.js?v=item-carry-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';

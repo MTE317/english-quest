@@ -1,16 +1,17 @@
+import { backupStatus } from '../save-backup.js?v=manual-backup-1';
 import { stoneWorkshop } from '../ui/stone-view.js?v=stone-craft-filter-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=loot-search-1';
 import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=loot-search-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
-import { GameSession } from '../save.js?v=item-carry-1';
-import { normalizeSessionGame } from '../game-state.js?v=item-carry-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { availableJobs, jobChangeEquipmentLevelWarnings } from '../growth.js?v=loot-search-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { itemShopWithWorkbench } from '../ui/facility-view.js?v=stone-inventory-1';
@@ -121,9 +122,12 @@ function facilityDirectory() {
 }
 
 function townUtilityLinks() {
+  const overdue = backupStatus(safeStorage()).overdue;
   return el('nav', { class: 'town-footer town-utility-links', 'aria-label': '補助メニュー' },
     el('a', { href: 'records.html' }, '手帳'),
-    el('a', { href: 'debug.html' }, 'デバッグメニュー'));
+    el('a', { href: 'debug.html' }, 'デバッグメニュー'),
+    el('a', { href: 'backup.html' }, 'バックアップ'),
+    overdue ? el('p', {class:'town-backup-reminder small error', role:'status'}, '7日以上バックアップを取っていません。') : null);
 }
 
 function showHome(g) {
@@ -131,7 +135,7 @@ function showHome(g) {
     const run = session.run;
     const detail = run.label ?? data.dungeons.get(run.dungeonId)?.name;
     render(view, sceneHeader(run.challenge ? '挑戦の途中' : '遠征の途中', 'wilds',
-      { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }));
+      { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }), townUtilityLinks());
     return;
   }
   const header = sceneHeader('冒険者の町', 'town', {
