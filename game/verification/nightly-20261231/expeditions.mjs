@@ -18,10 +18,13 @@ import {magicStoneCatalog as catalog,magicStoneCapacity} from '../../js/magic-st
 import {emptyMagicStoneState,validateMagicStoneLoadout} from '../../js/magic-stone-state.js';
 import {assignPartyJobs,partyBuildFor} from '../phase-bf/party-comparison.mjs';
 import {itemShopStock,buyItem} from '../../js/town.js';
-import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,continueRun,returnToTown} from '../../js/dungeon.js';
+import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,continueRun,returnToTown,returnItems} from '../../js/dungeon.js';
 import {worldDataForRun,worldEntries} from '../../js/world-journey.js';
 import {currentEncounterRole} from '../../js/enemy-placement-role.js';
 import {autoRecover} from '../../js/auto-recovery.js';
+import {CARRY_PROFILES,profileSelection,carryStart,carryRemaining,carryAudit} from '../star13-readiness/carry-profiles.mjs';
+import {validateCarrySelection,carrySummary} from '../../js/item-carry.js';
+const carryCounts=(d,items)=>carrySummary(d,items).counts;
 import {runBattle,seedFor,emptyCost,useInterBattleItems} from '../step2-simulation/replay-combat.mjs';
 
 const ROOT=fileURLToPath(new URL('../../../',import.meta.url));
@@ -37,7 +40,7 @@ export function options(args){
     stars:{type:'string',default:'1,2,3,4,5,6,7,8,9,10,11,12'},site:{type:'string'},
     runs:{type:'string',default:'2'},seed:{type:'string',default:'20261231'},accuracy:{type:'string',default:'.8'},
     quality:{type:'string',default:'0'},stones:{type:'string',default:'standard'},supplies:{type:'string',default:'5,7,3'},
-    items:{type:'string'},jobs:{type:'string'},profile:{type:'string',default:'standard'},
+    'carry-profile':{type:'string'},items:{type:'string'},jobs:{type:'string'},profile:{type:'string',default:'standard'},
     bounty:{type:'string',default:'skip'},recovery:{type:'string',default:'native'},
     'max-questions':{type:'string',default:'400'},out:{type:'string'},resume:{type:'boolean',default:false}
   }});
@@ -50,6 +53,8 @@ export function options(args){
     assert(items&&typeof items==='object'&&!Array.isArray(items));
     for(const n of Object.values(items))number(n,0,99);
   }
+  const carryProfile=v['carry-profile']??null;
+  if(carryProfile)assert(Object.hasOwn(CARRY_PROFILES,carryProfile)&&!items&&!args.some(x=>x==='--supplies'||x.startsWith('--supplies=')),'carry profile conflicts with explicit kit');
   assert(['standard','none'].includes(v.stones));
   assert(['skip','challenge'].includes(v.bounty));
   assert(['native','threshold','none'].includes(v.recovery));
@@ -57,7 +62,7 @@ export function options(args){
   assert(v.out,'--out is required');
   return {stars,site:v.site??null,runs:number(v.runs,1,10000),seed:number(v.seed,0,2**32-1),
     accuracy:number(v.accuracy,0,1,false),quality:number(v.quality,0,3),stones:v.stones,
-    supplies,items,jobs,profile:v.profile,bounty:v.bounty,recovery:v.recovery,
+    supplies,items,carryProfile,jobs,profile:v.profile,bounty:v.bounty,recovery:v.recovery,
     maxQuestions:number(v['max-questions'],1,10000),out:v.out,resume:v.resume};
 }
 const prefs={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],
@@ -81,7 +86,7 @@ const stonesByJob={warrior:['atk_weapon_skill','atk_normal'],knight:['proc_taunt
 
 export function supplyPlan(d,g,star,cfg){
   const stock=itemShopStock(d,g);
-  const items=cfg.items??Object.fromEntries(['heal_hp','heal_mp','revive_pct'].map((effect,i)=>{
+  const items=cfg.carryProfile?profileSelection(d,g,star,cfg.carryProfile):cfg.items??Object.fromEntries(['heal_hp','heal_mp','revive_pct'].map((effect,i)=>{
     const entry=stock.filter(x=>x.item.effect===effect&&x.item.shopRank<=star)
       .sort((a,b)=>b.item.value-a.item.value||a.price-b.price||a.item.id.localeCompare(b.item.id))[0];
     assert(entry,'No shop item for '+effect);
@@ -89,12 +94,13 @@ export function supplyPlan(d,g,star,cfg){
   }));
   // Fixed test budget; actual shop purchases and capacity constraints are used.
   // Clear the starter supplies so all comparisons have exactly the stated counts.
+  validateCarrySelection(d,items,items);
   g.items={};
   const start=g.gold;
   for(const [id,n] of Object.entries(items))if(n){
     assert.equal(buyItem(d,g,id,n),n,'Requested supplies exceeded shop capacity/budget: '+id);
   }
-  return {items:{...g.items},cost:start-g.gold};
+  return {items:validateCarrySelection(d,g.items,items),cost:start-g.gold};
 }
 export function prepareFixture(d,star,cfg){
   const g=createNewGame(d,defaultPartySpecs(d),{fixedEquipment:true});
@@ -106,11 +112,17 @@ export function prepareFixture(d,star,cfg){
   g.gold=10000000;
   const supplies=supplyPlan(d,g,star,cfg);
   for(const m of g.party){
-    m.lv=star*10-5;m.ap=250*star;train(d,m);
+    m.lv=star*10+(cfg.levelOffset??-5);m.ap=250*star;train(d,m);
     m.equip={};m.equipmentLocks={};
-    g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,d.fixedEquipmentCatalog.atStar(star)
-      .flatMap(row=>Array.from({length:row.category==='accessory'?2:1},()=>({id:row.id,quality:0}))));
-    equipRecommended(d,g,m,{targetStar:star});
+    if(cfg.fixedGear){
+      const entry=cfg.fixedGear.find(x=>x.job===m.job);assert(entry,'missing matched gear fixture');
+      const slots=Object.keys(entry.gear), minted=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,slots.map(slot=>({id:entry.gear[slot].id,quality:0})));
+      m.equip=Object.fromEntries(slots.map((slot,i)=>[slot,minted[i]]));
+    }else{
+      g.storage.gear=mintFixedEquipmentBatch(d.fixedEquipmentCatalog,g,d.fixedEquipmentCatalog.atStar(star)
+        .flatMap(row=>Array.from({length:row.category==='accessory'?2:1},()=>({id:row.id,quality:0}))));
+      equipRecommended(d,g,m,{targetStar:star});
+    }
     assert(m.equip.weapon,'Missing legal main weapon: '+star+'/'+m.job);
     // Keep exact Q0 equipment identities across quality variants.
     for(const [slot,item] of Object.entries(m.equip))if(item){
@@ -125,14 +137,15 @@ export function prepareFixture(d,star,cfg){
   g.storage.gear=[];
   const stones=emptyMagicStoneState();
   g.magicStoneV1=stones;
-  if(cfg.stones==='standard')for(const m of g.party){
+  if(['standard','sparse'].includes(cfg.stones))for(const m of g.party){
     const group=catalog.weaponGroup(gearDef(d,m.equip.weapon).kind);
     const firstRank=star<5?'low':star<9?'mid':'high';
     let room=magicStoneCapacity(m.lv);
-    for(const [slotIndex,effect] of (stonesByJob[m.job]??partyBuildFor(m.job)?.stones??['support_mp','support_buff']).entries()){
+    const effects=cfg.stones==='sparse'?({white_mage:['support_heal'],black_mage:['support_mp']}[m.job]??[]):(stonesByJob[m.job]??partyBuildFor(m.job)?.stones??['support_mp','support_buff']);
+    for(const [slotIndex,effect] of effects.entries()){
       const def=catalog.effect(effect);assert(def);
       const item=catalog.item(['gem',def.group_specific?group:'all',effect,slotIndex===0?firstRank:'low'].join('_'));
-      assert(item);
+      assert(item);if(cfg.stones==='sparse')assert(item.unlockStar<=star&&item.rank==='low');
       if(item.cost>room)continue;
       room-=item.cost;
       stones.instances.push({uid:'ms:'+stones.nextUid++,itemId:item.itemId,ownerMemberId:m.id,slotIndex});
@@ -166,7 +179,8 @@ export function expedition(d,node,fixture,cfg,trial){
   const beforeGold=session.game.gold, startLevels=session.game.party.map(m=>m.lv),startAp=session.game.party.map(m=>m.ap);
   const stone=d.worldRoutes.stones.find(s=>s.region===(node.region??1));
   assert(stone&&worldEntries(d,session.game,stone.id).some(n=>n.id===node.id),'Synthetic discovered fixture cannot enter '+node.id);
-  startRun(d,session,{dungeonId:node.id,worldStoneId:stone.id,stoneId:'00',seed,quizState:{}});
+  startRun(d,session,{dungeonId:node.id,worldStoneId:stone.id,stoneId:'00',seed,quizState:{},itemCarrySelection:fixture.supplies.items});
+  const carry=carryStart(d,session,fixture.supplies.items);let remaining=carryRemaining(d,session);
   const departure={fee:beforeGold-session.game.gold,enemyProfile:session.run.enemyProfileRevision,enemyBehavior:session.run.enemyBehaviorRevision,enemyBoss:session.run.enemyBossRevision};
   let outcome='unresolved',bounties=0,attempts=0,wiped=null,arrival=null,backpackGear=0,awardedXp=0,awardedAp=0,drawnGear=0;
   const battles=[],fieldUse={},battleUse={},fieldSkills={};
@@ -185,11 +199,21 @@ export function expedition(d,node,fixture,cfg,trial){
     assert.equal(run.state,'ready');
     if(!run.battle&&battles.length&&cfg.recovery!=='none'){
       const oldItems={...session.game.items};
-      if(cfg.recovery==='native'){
-        const recovering=autoRecover(d,session.game,{useItems:true,maxSteps:60});
+      if(cfg.recovery==='native'||cfg.recovery==='economy'){
+        const recovering=autoRecover(d,session.game,{useItems:cfg.recovery==='native',maxSteps:60});
         for(const [id,n] of recovering.used.skills)add(fieldSkills,id,n);
+        if(cfg.recovery==='economy')useInterBattleItems(d,session.game,'standard',emptyCost(),maxHp);
       }else useInterBattleItems(d,session.game,'standard',emptyCost(),maxHp);
       for(const [id,n] of Object.entries(itemDiff(oldItems,session.game.items)))add(fieldUse,id,n);
+    }
+    // Optional conservative withdrawal policy, separate from forced-clear trials.
+    if(cfg.withdraw&&battles.length&&!run.battle&&returnItems(d,session.game,run).includes('return_feather')){
+      const v=vitals(d,session.game);const inv=carryRemaining(d,session);
+      const category=carryCounts(d,inv);
+      if((v.down>=2&&category.revive===0)||(category.revive===0&&v.hp/v.health<.55)||(category.mp===0&&v.mp/v.mana<.22)){
+        arrival=v;backpackGear=run.backpack.gear.length;remaining={...inv};if(--remaining.return_feather===0)delete remaining.return_feather;
+        add(fieldUse,'return_feather',1);returnToTown(d,session,'return_feather');outcome='retreat';break;
+      }
     }
     if(!run.battle)startNextBattle(d,session);
     if(session.run.state==='bounty_choice')continue;
@@ -199,9 +223,13 @@ export function expedition(d,node,fixture,cfg,trial){
     // Ordinary recommendation AI, not an optimal player. No fabricated
     // questions are written to learning records; learning reward factor is 1.
     let outgoing=0,incoming=0;
-    const r=runBattle(bd,session.game,b,battleSeed,cfg.accuracy,cfg.profile,{maxQuestions:cfg.maxQuestions,
-      onHit:hit=>{if(hit.target?.side==='ally')incoming+=hit.damage??0;else if(hit.source?.side==='ally'&&hit.target?.side==='enemy')outgoing+=hit.damage??0;}});
-    const record={floor:session.run.floor,battleIndex:session.run.battleIndex,role,
+    const carryBefore=carryRemaining(d,session),vitalsBefore=vitals(d,session.game);
+    if(cfg.memo)assert(globalThis.__championObservationHook,'memo hook must be loaded');
+    globalThis.__championMemo=!!cfg.memo;let r;
+    try{r=runBattle(bd,session.game,b,battleSeed,cfg.accuracy,cfg.profile,{maxQuestions:cfg.maxQuestions,
+      onHit:hit=>{if(hit.target?.side==='ally')incoming+=hit.damage??0;else if(hit.source?.side==='ally'&&hit.target?.side==='enemy')outgoing+=hit.damage??0;}});}finally{globalThis.__championMemo=false;}
+    remaining=carryRemaining(d,session);
+    const record={carryBefore,carryRemaining:remaining,vitalsBefore,floor:session.run.floor,battleIndex:session.run.battleIndex,role,
       encounter:b.encounterKind??null,enemies:b.enemies.map(e=>e.monsterId),incoming,outgoing,...r};
     finite(record);
     battles.push(record);
@@ -215,8 +243,10 @@ export function expedition(d,node,fixture,cfg,trial){
     if(r.outcome!=='win'){outcome=r.outcome;wiped=settled.wiped??null;break;}
     assert.equal(settled.result,'win');
   }
-  if(['clear','loss'].includes(outcome))assert.equal(session.run,null,'Completed run not settled');
-  const result={kind:'expedition',site:node.id,star:node.rank,trial,seed,kitKey:fixture.kitKey,
+  if(['clear','loss','retreat'].includes(outcome))assert.equal(session.run,null,'Completed run not settled');
+  const used={...fieldUse};for(const [id,n] of Object.entries(battleUse))add(used,id,n);
+  const carryResult=carryAudit(d,carry,remaining,used);
+  const result={carry:carryResult,kind:'expedition',site:node.id,star:node.rank,trial,seed,kitKey:fixture.kitKey,
     outcome,departure,bounties,wiped,routeBattles:battles.length,won:battles.filter(x=>x.outcome==='win').length,
     questions:battles.reduce((n,x)=>n+x.questions,0),correct:battles.reduce((n,x)=>n+x.correct,0),
     rounds:battles.reduce((n,x)=>n+x.rounds,0),hpSpent:battles.reduce((n,x)=>n+x.hpSpent,0),
@@ -239,7 +269,7 @@ export async function main(args){
   const dirs=['data','game/js','game/verification/difficulty-design','game/verification/step2-simulation','game/verification/phase-bf','sim'];
   assert.equal(git('status','--porcelain','--',...dirs),'','Native engine/shared verification dependency modified');
   const provenance={baselineSHA,trees:Object.fromEntries(dirs.map(p=>[p,git('rev-parse','HEAD:'+p)])),
-    runnerHash:createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex'),config:fixed};
+    runnerHash:createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).update(readFileSync(new URL('../star13-readiness/carry-profiles.mjs',import.meta.url))).digest('hex'),config:fixed};
   const cases=d.worldRoutes.nodes.filter(n=>!n.pending&&stars.includes(n.rank)&&(!site||n.id===site))
     .sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id));
   assert(cases.length,'No selected sites');
