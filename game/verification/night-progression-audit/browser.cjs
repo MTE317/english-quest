@@ -47,7 +47,7 @@ const widths=process.env.AUDIT_WIDTHS?.split(',').map(Number)??[320,390,1280];
     await page.getByRole('button',{name:'追加効果 枠1 空き枠に追加',exact:true}).click();
     await page.getByLabel('追加効果の種類',{exact:true}).selectOption('loot_search');
     assert.ok(await page.getByText('装備・敵固有素材のドロップ率 90%',{exact:true}).isVisible());
-    assert.match(await page.locator('dialog[open]').innerText(),/戦利品探索：必要 10個/);
+    assert.match(await page.locator('dialog[open]').innerText(),/戦利品探索：必要 20個/);
     await dialogFits();
     await page.getByRole('button',{name:'設定する',exact:true}).click();
     assert.deepEqual((await read()).game,before.game);
