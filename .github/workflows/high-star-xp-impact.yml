@@ -1,8 +1,5 @@
 name: XP D earned progression comparison
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-xp-impact.yml'
   workflow_dispatch:
 jobs:
   campaign:
