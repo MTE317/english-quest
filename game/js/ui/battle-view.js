@@ -721,7 +721,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn))
         ? intent.cue : '';
       const specials=visibleEnemyMechanics(enemy,b.round).map(s=>s.label);
-      const specialPending=pendingEnemyMechanic(enemy);
+      const specialPending=pendingEnemyMechanic(enemy,b.round);
       const appearance=enemyAppearanceLabel(enemy);
       const urgent=specials.filter(label=>/反射|吸収|障壁|護衛/.test(label));
       const specialLabels=[...new Set([...urgent,appearance,...specials].filter(Boolean))];

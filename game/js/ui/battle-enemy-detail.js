@@ -19,6 +19,6 @@ export function battleEnemyDetail(data, game, enemy, round) {
   return {count, hp:!!known.hp, mp:!!known.stats, types:!!known.types, role:!!known.role, allAffinities:!!known.elements,
     groups, statusGroups, statuses:!!known.statuses, actions,
     passives:observedMonsterPassives(game,enemy), mechanisms:visibleEnemyMechanics(enemy,round),
-    specialPending:pendingEnemyMechanic(enemy), appearance:enemyAppearanceLabel(enemy),
+    specialPending:pendingEnemyMechanic(enemy,round), appearance:enemyAppearanceLabel(enemy),
     thresholds:{hp:t.hp,mp:t.stats,types:t.types,affinities:t.elements,statuses:t.statuses}};
 }

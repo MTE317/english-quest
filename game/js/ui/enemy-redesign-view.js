@@ -27,12 +27,15 @@ export function visibleEnemyMechanics(enemy, round) {
   })];
 }
 
-export function pendingEnemyMechanic(enemy) {
+export function pendingEnemyMechanic(enemy, round) {
   const strong=enemy.skillProfile?.strongExpansion&&enemy.strongExpansionState?.pending;
   if(enemy.hp>0&&!enemy.redesignRetired&&strong){
     const name=strong.special?enemy.skillProfile.special.name:enemy.skillProfile.skills.find(k=>k.id===strong.id)?.name;
-    if(name)return {label:name+'の予告',targetNames:[],round:strong.round+1};
+    if(name)return {label:name+'の予告',targetNames:[],round:Math.max(strong.round+1,Number.isFinite(round)?round:0)};
   }
+  const phase=enemy.skillProfile?.strongExpansion&&enemy.strongExpansionState?.phasePendingRound;
+  if(enemy.hp>0&&!enemy.redesignRetired&&Number.isInteger(phase))
+    return {label:'形態変化の予告',targetNames:[],round:phase};
   const pending=enemy.redesignSpecialPending;
   if (enemy.hp <= 0 || enemy.redesignRetired || !pending || !nonempty(pending.label)) return null;
   return {
