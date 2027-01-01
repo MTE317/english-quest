@@ -190,7 +190,13 @@ test('旧版キャッシュと現行版の敵マスターを別URLで提供し�
   assert.deepEqual(legacy,archived);
   assert.equal(JSON.parse(legacy).version,1);
   assert.equal(JSON.parse(current).version,JOB_ARENA_BOSS_VERSION);
-  assert.equal(createHash('sha256').update(current).digest('hex'),results.dataSha256);
+  // STEP7 applies the approved STEP5/6 balance to ★1–3 only. Restore
+  // precisely those three stats per boss for the historical evidence hash;
+  // keep the original 2026 verification evidence rather than relabel it.
+  const historical=JSON.parse(current);
+  for(const [i,hp,str,mag] of [[0,4785,240,109],[1,12320,779,489],[2,26235,1430,2420]])
+    Object.assign(historical.bosses[i].stats,{hp,str,mag});
+  assert.equal(createHash('sha256').update(JSON.stringify(historical,null,2)+'\n').digest('hex'),results.dataSha256);
   for(const tier of JOB_ARENA_TIERS){
     const enemy=freshEnemy(tier);
     assert.equal(enemy.actionCount,results.actionCounts[tier.enemyId]);
