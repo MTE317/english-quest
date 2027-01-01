@@ -1,6 +1,6 @@
 // Level-relative playtest: only independently reviewed placements.
 // Keep this revision immutable for expeditions already underway.
-export const LEVEL_RELATIVE_PLAYTEST_REVISION = 3;
+export const LEVEL_RELATIVE_PLAYTEST_REVISION = 4;
 const placementsV1 = {
   map1_valley: {
     map1_bounty_grimgar: [.978, .948],
@@ -56,6 +56,31 @@ const arenaV3 = {
   champion_arena_8: {champion_trial_v1_8: [.82, .65, 2]},
 };
 
+// ★10–12: individually validated fixed encounters, one optional bounty,
+// and champion trials. All existing revisions remain pinned.
+const placementsV4 = {
+  ...placementsV3,
+  map13_eternal_gap: {map13_orvas: [0.9,0.8]},
+};
+const fieldV4 = {
+  ...fieldV3,
+  map12_dragon_peak: {map12_aerion: [0.9,0.8]},
+  map6_ice_arena: {map6_dorgan: [0.82,0.65]},
+  map9_spear_hall: {map9_spinor: [0.86,0.72]},
+  map20_void_core: {map20_ornesia: [0.95,0.9]},
+  map17_wild_plains: {map17_valgar: [0.9,0.8]},
+  map11_genesis_chamber: {map11_centra: [0.82,0.65]},
+  map15_crimson_kiln: {map15_ignelard: [0.86,0.72]},
+  map14_forbidden_vault: {map14_eldris: [0.9,0.8]},
+  map18_end_sanctum: {map18_elmuda: [0.9,0.8]},
+};
+const arenaV4 = {
+  ...arenaV3,
+  champion_arena_10: {champion_trial_v1_10: [0.82,0.65]},
+  champion_arena_11: {champion_trial_v1_11: [0.82,0.65]},
+  champion_arena_12: {champion_trial_v1_12: [0.9,0.8]},
+};
+
 function scaleInitialEnemy(enemy,[hp,atk,actions]) {
   enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*hp));
   enemy.str=Math.max(1,Math.round(enemy.str*atk));
@@ -71,7 +96,8 @@ export function applyLevelRelativePlaytestBalance(run,enemies) {
   if(run.training)return;
   const placements=run.levelRelativePlaytestRevision===1?placementsV1:
     run.levelRelativePlaytestRevision===2?placementsV2:
-    run.levelRelativePlaytestRevision===3?placementsV3:null;
+    run.levelRelativePlaytestRevision===3?placementsV3:
+    run.levelRelativePlaytestRevision===4?placementsV4:null;
   const site=placements?.[run.dungeonId];
   if(!site)return;
   for(const enemy of enemies) {
@@ -84,8 +110,9 @@ export function applyLevelRelativePlaytestBalance(run,enemies) {
 // Fresh fixed boss encounters only; no ordinary enemies, escorts, optional
 // bounties, rare species, training, saved offers or existing battle snapshots.
 export function applyLevelRelativeFieldPlaytestBalance(run,enemies) {
-  if(run.training||run.levelRelativePlaytestRevision!==3)return;
-  const site=fieldV3[run.dungeonId];
+  if(run.training)return;
+  const revision=run.levelRelativePlaytestRevision;
+  const site=(revision===3?fieldV3:revision===4?fieldV4:null)?.[run.dungeonId];
   if(!site)return;
   for(const enemy of enemies) {
     const rule=site[enemy.monsterId];
@@ -97,7 +124,7 @@ export function applyLevelRelativeFieldPlaytestBalance(run,enemies) {
 export function applyLevelRelativeArenaPlaytestBalance(run,enemies) {
   if(run.challenge!=='arena')return;
   const revision=run.levelRelativePlaytestRevision;
-  const rules=(revision===2?arenaV2:revision===3?arenaV3:null)?.[run.arenaTier];
+  const rules=(revision===2?arenaV2:revision===3?arenaV3:revision===4?arenaV4:null)?.[run.arenaTier];
   if(!rules)return;
   for(const enemy of enemies) {
     const rule=rules[enemy.monsterId];

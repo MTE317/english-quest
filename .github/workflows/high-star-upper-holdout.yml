@@ -1,8 +1,5 @@
 name: Upper star independent holdout
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-upper-holdout.yml'
   workflow_dispatch:
 jobs:
   compare:
