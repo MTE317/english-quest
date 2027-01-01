@@ -1,5 +1,5 @@
-import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-4';
-import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-4';
+import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-4-d1';
+import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-4-d1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
@@ -9,17 +9,17 @@ import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-sear
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { makeRare } from '../rare-species.js';
-import { rareRewards, crystalRows } from '../rare-rewards.js?v=loot-search-1';
+import { rareRewards, crystalRows } from '../rare-rewards.js?v=collection-xp-d-1';
 import { essenceConversionTarget } from '../essences.js?v=loot-search-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
-import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=loot-search-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-4';
-import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp } from '../battle.js?v=loot-search-1';
-import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-4';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=strong-enemy-art-1';
+import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-xp-d-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-4-d1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins, collectionExpeditionXpRate } from '../expedition-experience.js?v=collection-xp-d-1';
+import { expeditionBattleAp } from '../battle.js?v=collection-xp-d-1';
+import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-4-d1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=collection-xp-d-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
 import { observedMonsterPassives } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
@@ -145,6 +145,8 @@ export function catalogExperienceRows(data, enemy, site) {
   const rows = [['基礎経験値',base]];
   if (enemy.boss && !enemy.bounty) rows.push(['初回討伐',first],['再戦',replay]);
   else if (first !== base) rows.push(['遠征時の基準',first]);
+  const rate=collectionExpeditionXpRate(data,site.id);
+  if (rate!==1) rows.push(['地点経験値補正',pct(rate)]);
   return rows;
 }
 const pct = value => Math.round(value*1000)/10+'%';
@@ -223,7 +225,7 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
           ? pairs([...xpRows, battleAp != null ? ['戦闘AP', battleAp] : ['基礎AP', reward?.ap ?? '—']])
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
-        known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。各仲間のLv・装備・回答条件によって実際の獲得量は変動。') : null),
+        known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。初回・再戦・地点補正と、各仲間のLv・装備・回答条件によって獲得量は変動。') : null),
       fixedEquipmentRun(game)?uniqueDropSection(game,monster,known,locked):section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),

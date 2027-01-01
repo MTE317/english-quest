@@ -1,7 +1,7 @@
 // 手動バックアップ専用。通常の自動保存先・保存形式は変更しない。
 import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
 import { LEARNING_KEY, withLearningLock } from './storage.js?v=learning-variety-1';
-import { SaveStore } from './save.js?v=item-carry-2';
+import { SaveStore } from './save.js?v=collection-xp-d-1';
 
 // Settings is the third known storage key, deliberately allowlisted (see storage.js).
 export const SETTINGS_KEY = 'englishQuest.settings.v1';

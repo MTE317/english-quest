@@ -1,14 +1,14 @@
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
-import { fixedDisposalView } from './new-equipment-view.js?v=level-relative-playtest-4';
+import { fixedDisposalView } from './new-equipment-view.js?v=level-relative-playtest-4-d1';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
 import { itemIcon, materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=gear12-1';
 import { el, render, stars } from '../dom.js?v=step9-debug-cleanup-1';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=loot-search-1';
-import { LOOT_FORMULAS } from '../loot.js?v=loot-search-1';
-import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=loot-search-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=loot-search-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=collection-xp-d-1';
+import { LOOT_FORMULAS } from '../loot.js?v=collection-xp-d-1';
+import { buyItem, itemShopStock, sellGear, sellPrice, unlimitedShopItem } from '../town.js?v=collection-xp-d-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=collection-xp-d-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=loot-search-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { goldText, shopView } from './shop-view.js?v=step9-debug-cleanup-1';
@@ -24,7 +24,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=loot-search-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=collection-xp-d-1';
 import { equipmentPercentDisplay } from '../equipment-effects.js?v=rarity-release-1';
 
 const statLabels = {

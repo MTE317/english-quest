@@ -1,38 +1,38 @@
-import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=level-relative-playtest-4';
+import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=level-relative-playtest-4-d1';
 import { carrySummary } from '../item-carry.js?v=item-carry-2';
-import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=level-relative-playtest-4';
+import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=level-relative-playtest-4-d1';
 import { siteDropLabel } from '../fixed-drop-sites.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=level-relative-playtest-4';
+import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=level-relative-playtest-4-d1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=learning-variety-1';
-import { button, note, openSheet, partyStatus, showFieldItems } from '../ui/expedition-ui.js?v=level-relative-playtest-4';
+import { button, note, openSheet, partyStatus, showFieldItems } from '../ui/expedition-ui.js?v=level-relative-playtest-4-d1';
 import { itemIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
-import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
+import { loadGameData } from '../gamedata.js?v=collection-xp-d-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=learning-variety-1';
 import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { QuestionPicker } from '../picker.js?v=learning-variety-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=item-carry-2';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=collection-xp-d-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=collection-xp-d-1';
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot, discardBountyRetry,
-} from '../dungeon.js?v=level-relative-playtest-4';
-import { backpackSummary } from '../loot.js?v=loot-search-1';
-import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=loot-search-1';
-import { createBattleView } from '../ui/battle-view.js?v=level-relative-playtest-4';
+} from '../dungeon.js?v=level-relative-playtest-4-d1';
+import { backpackSummary } from '../loot.js?v=collection-xp-d-1';
+import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=collection-xp-d-1';
+import { createBattleView } from '../ui/battle-view.js?v=level-relative-playtest-4-d1';
 import { rewardBreakdown } from '../ui/reward-summary.js';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=level-relative-playtest-4';
-import { expeditionCarry } from '../ui/expedition-carry.js?v=level-relative-playtest-4';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=level-relative-playtest-4-d1';
+import { expeditionCarry } from '../ui/expedition-carry.js?v=level-relative-playtest-4-d1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=loot-search-1';
 import { setSceneMusic, stopSceneMusic, finishBattleMusic } from '../battle-music.js?v=final-bgm-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=level-relative-playtest-4';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=level-relative-playtest-4-d1';
 
 import { expeditionBattleScene } from '../ui/scenery.js?v=astraea-1';
 import { installGameShell } from '../ui/game-shell.js?v=step9-debug-cleanup-1';
@@ -40,7 +40,7 @@ import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=battle-entrance-art-1';
 import { worldNode, ensureWorldJourney, worldEntries, worldDataForRun } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { discoveryStatus } from '../world-discovery.js?v=exploration-3';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=level-relative-playtest-4';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=level-relative-playtest-4-d1';
 import { createDungeonDiscoveries } from '../ui/dungeon-discovery.js?v=d-route-1';
 
 const view = document.getElementById('view');

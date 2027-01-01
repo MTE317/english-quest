@@ -1,6 +1,6 @@
 import { displayPercent as percent, displayPercentPoints, displayMultiplier } from '../ui-number-format.js';
-import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=loot-search-1';
-import { skillMp } from '../battle.js?v=loot-search-1';
+import { effectiveSkill, learnedSkillLevel, skillMaxLevel } from '../growth.js?v=collection-xp-d-1';
+import { skillMp } from '../battle.js?v=collection-xp-d-1';
 import { upgradeLabels } from './skill-upgrade-labels.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 

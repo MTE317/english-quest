@@ -3,7 +3,7 @@ import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-searc
 import { materialAActive, guildMaterialA, GUILD_MILESTONES } from './material-economy-a.js?v=magic-stone-economy-2';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
-import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=loot-search-1';
+import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=collection-xp-d-1';
 import { currentMonsterRole } from './enemy-placement-role.js';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { guildHabitatInfos, habitatPaidPrice } from './guild-habitat.js?v=loot-search-1';

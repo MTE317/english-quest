@@ -19,7 +19,7 @@ const journal={version:1,entries:[{id:1,date:'2026-12-01',minutes:30}],ticketRan
 const chants={records:{x:{s:2}},daily:{a:2}};
 const open=storage=>new GameSession({storage,now:()=>1000});
 
-test('現行602階層×2 seedの編成・戦闘開始・行動・EXP/AP/Gを旧比較経路と同値に保つ',()=>{
+test('現行602階層×2 seedの編成・戦闘開始・行動・APを旧比較経路と同値に保ち、EXPだけD案補正',()=>{
   const a=fresh(current),b=fresh(historical);
   const ids=new Set(current.worldRoutes.nodes.map(n=>n.id));
   const rows=current.dungeonFloors.filter(f=>ids.has(f.dungeonId));
@@ -47,7 +47,12 @@ test('現行602階層×2 seedの編成・戦闘開始・行動・EXP/AP/Gを旧�
       assert.deepEqual(ba,bb,at);
     }
     assert.deepEqual(ga.party,gb.party,at);
-    assert.deepEqual(battleRewards(current,ga,ba,{dungeonId}),battleRewards(historical,gb,bb,{dungeonId}),at);
+    const prior=battleRewards(historical,gb,bb,{dungeonId});
+    // The old fixture retains its original reward algorithm; D only scales
+    // the current final integer EXP, leaving every other comparison intact.
+    assert.deepEqual(battleRewards(current,ga,ba,{dungeonId,collectionXpRate:1}),prior,at);
+    const rate=[1,1,1,1.27,.95,1,1.08,.98,1.06,1.01,1.49,.95][current.dungeons.get(dungeonId).rank-1];
+    assert.deepEqual(battleRewards(current,ga,ba,{dungeonId}),{...prior,xp:prior.xp.map(x=>Math.round(x*rate))},at);
   }
 });
 

@@ -8,6 +8,15 @@ export function usesLevelBasedExpeditionXp(data, dungeonId) {
     && routes.nodes.some(node => node.id === dungeonId));
 }
 
+// Rates are based on the destination ★, not the enemy's Lv or the party's
+// progress. An explicitly supplied empty array represents a pre-D expedition.
+export function collectionExpeditionXpRate(data, dungeonId, rates=data.balance.rewards.level_based_xp?.collection_xp_star_rates) {
+  if (!usesLevelBasedExpeditionXp(data,dungeonId)) return 1;
+  const rank=data.dungeons.get(dungeonId)?.rank;
+  const rate=rates?.[rank-1];
+  return Number.isFinite(rate)&&rate>0 ? rate : 1;
+}
+
 function battleRewardRole(data, enemy, dungeonId) {
   if (data.currentBattleOnly) return currentEncounterRole(data,enemy);
   if (enemy.bounty) return 'bounty';

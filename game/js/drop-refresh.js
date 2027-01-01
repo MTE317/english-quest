@@ -9,10 +9,10 @@ import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeig
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=gear12-1';
 import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { craftAccess } from './craft-access.js?v=loot-search-1';
-import { makeGear } from './character.js?v=loot-search-1';
+import { makeGear } from './character.js?v=collection-xp-d-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { rollCommonAffixesV4, AFFIX_DESIGN_V4 } from './affix-design-v4.js';
-import { adventureRarityWeights } from './adventure-effects-v4.js?v=magic-stone-economy-2';
+import { adventureRarityWeights } from './adventure-effects-v4.js?v=collection-xp-d-1';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);

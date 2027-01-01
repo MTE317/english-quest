@@ -1,8 +1,8 @@
-import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
-import { GameSession } from '../save.js?v=item-carry-2';
-import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
+import { loadGameData } from '../gamedata.js?v=collection-xp-d-1';
+import { GameSession } from '../save.js?v=collection-xp-d-1';
+import { normalizeSessionGame } from '../game-state.js?v=collection-xp-d-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=loot-search-1';
+import { DEBUG_ACTIONS, applyTownDebugAction, debugMaterialIds } from '../town-debug-actions.js?v=collection-xp-d-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

@@ -119,5 +119,8 @@ test('設定の欠損や重複版は黙って旧値を使わずエラー',()=>{
  assert.throws(()=>installWorldDifficulty({...data},null),/公開難易度設定/);
  const malformed=structuredClone(config);malformed.levelCurve.values[55]=1;
  assert.throws(()=>installWorldDifficulty({...data},malformed),/公開難易度設定/);
+ for(const invalid of [undefined,[],[...config.collectionXpRates.slice(1)],config.collectionXpRates.map((rate,i)=>i===3?0:rate),config.collectionXpRates.map((rate,i)=>i===3?'1.27':rate)]){
+  assert.throws(()=>installWorldDifficulty({...data},{...config,collectionXpRates:invalid}),/公開難易度設定/);
+ }
  assert.throws(()=>installWorldDifficulty({...data},config),/公開難易度の配置版/);
 });

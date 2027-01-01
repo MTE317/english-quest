@@ -75,9 +75,9 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
   const strongNodes = descendants(monsterCatalogView(data, {catalog:{monsters:[strong.id],defeats:{[strong.id]:1}}}, {selected:strong.id}));
   const strongPortraits=strongNodes.filter(n=>n.className?.includes('monster-catalog-icon'));
   assert.ok(strongPortraits.some(n=>n.textContent==='？'));
-  assert.deepEqual(strongNodes.filter(n=>n.tag==='img'&&!n.attrs['data-monster-role']).map(n=>n.attrs.src),[strongSrc,strongSrc]);
-  const roleSrc=new URL('../art/items/enemy-roles/strong.png',import.meta.url).href;
-  assert.deepEqual(strongNodes.filter(n=>n.tag==='img'&&n.attrs['data-monster-role']==='strong').map(n=>n.attrs.src),[roleSrc,roleSrc]);
+  // Defeated enemies also reveal the already-existing role icon in both views.
+  const strongRoleSrc=new URL('../art/items/enemy-roles/strong.png',import.meta.url).href;
+  assert.deepEqual(strongNodes.filter(n=>n.tag==='img').map(n=>n.attrs.src),[strongSrc,strongRoleSrc,strongSrc,strongRoleSrc]);
   const strongArt=battleEnemyArt(strong.dungeons[0],{monsterId:strong.id,icon:strong.icon});
   assert.deepEqual(strongArt.children.map(n=>[n.attrs.src,n.attrs.width,n.attrs.height]),[[strongSrc,64,64]]);
   assert.equal(battleEnemyArt(strong.dungeons[0],{monsterId:strong.id,icon:strong.icon},{fallbackOnly:true}).textContent,strong.icon);
