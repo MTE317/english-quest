@@ -17,6 +17,7 @@ import {strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed,
 const data=await loadPublicGameData();
 const run={};pinEnemyStatPreview(data,run);pinEnemyActionCounts(data,run);
 const live=worldDataForRun(data,run);
+const step5=worldDataForRun(data,{...run,enemyStatRevisions:{...run.enemyStatRevisions,1:7,8:2,10:2,12:2}});
 const nodeFor=d=>data.worldRoutes.nodes.find(n=>n.id===d.site);
 const build=d=>makeEnemy(live,d.id,{dungeonId:d.site});
 const design=key=>strongEnemyDesigns.find(d=>d.key===key);
@@ -37,13 +38,13 @@ test('97種を全123地点に共有なしで配置し、ヴォルクは1地点�
     assert.ok(m.baseExp>0&&m.baseAp>0);
     assert.equal(data.monsterMaterialDrops.drops.has(d.id),false);
     assert.deepEqual(m.dungeons,[d.site]);
-    const e=build(d);
+    const e=makeEnemy(step5,d.id,{dungeonId:d.site});
     for(const [key,value] of Object.entries(d.stats))assert.equal(e[key==='level'?'lv':key],value,d.id+' '+key);
     assert.equal(e.actionCount,d.actions);assert.equal(e.evasion,d.evade);
     assert.deepEqual(e.statusAffinity,d.statusAffinity);
   }
 });
-test('全247変更階でSTEP4の同時確率と単独/混成比率が一致し、実際の抽選に到達できる',()=>{
+test('全247変更階で強敵の同時確率を維持し、STEP10の単独化を含め実際の抽選に到達できる',()=>{
   let floors=0;let added=0;
   for(const d of strongEnemyDesigns)for(const f of d.floors){
     floors++;added+=(f.addedPatterns??[]).length;
@@ -62,8 +63,9 @@ test('全247変更階でSTEP4の同時確率と単独/混成比率が一致し�
         if(d.special)assert.equal(p.count,1);
       }
     }
-    assert.ok(Math.abs(solo-f.soloPct)<.05,d.key+' solo');
-    assert.ok(Math.abs(mix-f.mixPct)<.05,d.key+' mix');
+    const soloOnly=['020','062'].some(key=>d.id.endsWith('_'+key));
+    assert.ok(Math.abs(solo-f.soloPct-(soloOnly?f.mixPct:0))<.05,d.key+' solo');
+    assert.ok(Math.abs(mix-(soloOnly?0:f.mixPct))<.05,d.key+' mix');
     // Feed deterministic count/pattern draws to the actual encounter API.
     const target=patterns.find(p=>p.enemies.includes(d.id));
     const entries=Object.entries(counts), idx=entries.findIndex(([k])=>+k===target.count);
@@ -108,12 +110,14 @@ test('予告は行動枠を消費し、同巡には放たず、次巡に専用�
   const release=options()[0].skill;assert.equal(release.releaseOf,prep.id);
   strongExpansionPerformed(e,release,2,noop);assert.equal(e.strongExpansionState.pending,undefined);
 });
-test('固有予告2種はR2、雷で弱版、魔法反応型は斬撃で弱版',()=>{
+test('固有予告はR2またはSTEP10でR1、雷で弱版、魔法反応型は斬撃で弱版',()=>{
   for(const key of ['27','87']){
-    const {e,b,options}=setup(key);assert.ok(options().every(o=>o.skill.basic));
-    b.round=2;const prep=options()[0].skill;assert.equal(prep.kind,'strongPrepare');
-    strongExpansionPrepared(e,prep,2,noop);strongExpansionOnHit(e,2,{elements:['thunder'],magic:false,damage:1},noop);
-    b.round=3;assert.equal(options()[0].skill.name,design(key).special.weakSkill);
+    const {e,b,options}=setup(key);
+    const round=key==='87'?1:2;
+    if(round===2)assert.ok(options().every(o=>o.skill.basic));
+    b.round=round;const prep=options()[0].skill;assert.equal(prep.kind,'strongPrepare');
+    strongExpansionPrepared(e,prep,round,noop);strongExpansionOnHit(e,round,{elements:['thunder'],magic:false,damage:1},noop);
+    b.round=round+1;assert.equal(options()[0].skill.name,design(key).special.weakSkill);
   }
   const {e,b,options}=setup('78');
   strongExpansionOnHit(e,1,{elements:['fire'],magic:true,damage:1},noop);

@@ -60,12 +60,13 @@ test('STEP5は既存の難易度配置値をすべて保持し、現行版だけ
  pinEnemyStatPreview(prior,priorPin);
  const historical=encounterStatsForRun(prior,priorPin);
  const added=new Set();
+ const step5=encounterStatsForRun(data,{...pin,enemyStatRevisions:{...pin.enemyStatRevisions,1:7,8:2,10:2,12:2}});
  for(const {star} of config.stars){
-  const previous=historical.encounterStatsByStar.get(star),current=live.encounterStatsByStar.get(star);
+  const previous=historical.encounterStatsByStar.get(star),current=step5.encounterStatsByStar.get(star);
   for(const [id,stats] of previous)assert.deepEqual(current.get(id),stats,star+'/'+id);
   for(const [id,stats] of current)if(!previous.has(id)){
    assert.ok(data.monsters.get(id).skillProfile?.strongExpansion,id);
-   assert.deepEqual(stats,data.monsters.get(id).fixedStats,id);
+   assert.deepEqual(stats,data.strongEnemyStep10Prior?.get(id)?.stats??data.monsters.get(id).fixedStats,id);
    assert.ok(!old.encounterStatsByStar.get(star).has(id),id);
    assert.ok(!added.has(id),id);added.add(id);
   }

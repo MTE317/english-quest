@@ -1,4 +1,5 @@
 import {installStrongEnemyExpansion} from './strong-enemy-expansion.js';
+import {installStrongEnemyBalanceStep10} from './strong-enemy-balance-step10.js';
 import { installMaterialCleanup, materialAConfigured } from './material-cleanup.js?v=loot-search-1';
 import { installWorldDifficulty } from './world-difficulty.js';
 import { installWorldEconomy } from './world-economy.js?v=loot-search-1';
@@ -381,7 +382,10 @@ export function buildGameData(raw) {
       validateNamedDropBalance(current);
       installWorldEconomy(current);
       installWorldDifficulty(current,raw.worldDifficulty);
-      if(!raw.legacyStrongEnemyFixtures)installStrongEnemyExpansion(current);
+      if(!raw.legacyStrongEnemyFixtures) {
+        installStrongEnemyExpansion(current);
+        installStrongEnemyBalanceStep10(current);
+      }
       installWorldDiscovery(current);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
