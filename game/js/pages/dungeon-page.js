@@ -1,4 +1,4 @@
-import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=item-carry-2';
+import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=carry-favorites-1';
 import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=material-source-hints-2';
 import { siteDropLabel } from '../fixed-drop-sites.js';

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'game/js/item-carry.js'
+      - 'game/js/item-carry-favorites.js'
       - 'game/js/ui/item-carry-view.js'
       - 'game/js/pages/dungeon-page.js'
       - 'game/js/pages/challenge-page.js'

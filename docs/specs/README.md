@@ -21,7 +21,7 @@
 | 廃止済みエッセンス（履歴） | [素材とエッセンス（旧仕様）](../essence-materials.md) |
 | 廃止済みの分解・強化石・魔晶石（履歴） | [旧装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
-| ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) |
+| ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) · [強敵STEP10](../design/strong-enemy-balance-step10.md) |
 | 敵ドット絵の制作・検査 | [制作基準D](../../game/assets/enemies/STYLE.md) |
 | 敵の複数回行動・行動順・状態異常 | [敵の複数回行動（分散方式）](enemy-multi-action.md) |
 | 味方の護衛・反撃・加護破壊・異常予防 | [プレイヤーの反応回数](player-reactions.md) |
@@ -35,7 +35,7 @@
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
 | STEP7：UI・学習・保存と負荷検証 | [検証手順](../../game/verification/step7/README.md) |
 | STEP8：テストプレイ前の軽量化 | [現行の処理・計測条件](current-release.md#step8テストプレイ前の軽量化) |
-| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護](current-release.md#保存契約) |
+| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護・手動バックアップ](current-release.md#保存契約) |
 | セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。

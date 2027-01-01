@@ -1,3 +1,4 @@
+import {priorStrongEnemyStep10} from './strong-enemy-balance-step10.js';
 import {strongExpansionRoundStart,strongExpansionEndRound,strongExpansionDamageFactor,strongExpansionOnHit,strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed,strongExpansionNoticeTransitions} from './strong-enemy-expansion-combat.js';
 import {extraCStatusResult,extraCGravityResult,extraCBarrierSetup,extraCBarrierBroken} from './enemy-redesign-boss-extra-c.js?v=enemy-redesign-runtime-3';
 import {extraDChargeReady} from './enemy-redesign-boss-extra-d.js?v=enemy-redesign-runtime-3';
@@ -307,7 +308,9 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
   const dg = dungeonId ? data.dungeons.get(dungeonId) : null;
   const star = dg?.rank ?? m.rank;
   const placement = dg?.worldKey && data.encounterStatsByStar?.get(star)?.get(monsterId);
-  const fixed = placement ?? m.fixedStats;
+  const priorStrong=priorStrongEnemyStep10(data,monsterId,star);
+  const fixed = placement ?? priorStrong?.stats ?? m.fixedStats;
+  const skillProfile = priorStrong?.profile ?? m.skillProfile;
   if (fixed) {
     lv = fixed.level;
     boss = boss || m.isBoss;
@@ -329,7 +332,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
     actionCount: enemyActionCount({ monsterId, actionCount: data.pinnedEnemyActionCounts ? (Object.hasOwn(data.pinnedEnemyActionCounts, monsterId) ? data.pinnedEnemyActionCounts[monsterId] : 1) : (data.balance.enemy_action_counts?.[monsterId] ?? m.actionCount) }),
     monsterId, name: m.name, icon: m.icon, lv, boss,
     statusAffinity: m.statusAffinity, tactics: m.tactics, buffs: {},
-    skillProfile: m.skillProfile ? structuredClone(m.skillProfile) : undefined,
+    skillProfile: skillProfile ? structuredClone(skillProfile) : undefined,
     types: m.types, weak: m.weak, resist: m.resist, strongWeak: m.strongWeak, immune: m.immune, magicRate: m.magicRate,
     status: m.status, statusRate: m.statusRate,
     attackElement: m.attackElement,

@@ -23,3 +23,13 @@
 .carry-remaining .item-pixel-icon {zoom:.65}
 .carry-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .carry-remaining-total {color:var(--accent)}
+
+/* 全解除・前回設定の直下に3枠を等幅で並べる。 */
+.carry-favorites {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+.quest-ui .carry-favorites button {display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;padding:5px 2px;font-size:.76rem;white-space:nowrap}
+.carry-favorite-star {color:#999}
+.carry-favorite-star.registered {color:#dcb75b}
+.quest-ui .carry-favorites button[aria-expanded="true"] {border-color:var(--accent)}
+.carry-favorite-detail:not([hidden]) {display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.carry-favorite-detail .ex-note {overflow-wrap:anywhere}
+.carry-favorite-status {font-size:.82rem;color:var(--accent);margin:0;overflow-wrap:anywhere}

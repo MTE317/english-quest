@@ -38,6 +38,8 @@ import {magicStoneContext,quoteTownMagicStoneCraft,executeTownMagicStoneCommand}
 import {fixedEquipmentRun} from '../../js/fixed-equipment-acquisition.js';
 import {RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {runBattle,seedFor,useInterBattleItems,emptyCost} from '../step2-simulation/replay-combat.mjs';
+import {CARRY_PROFILES,profileSelection,purchaseProfile,carryStart,carryRemaining,carryAudit} from '../star13-readiness/carry-profiles.mjs';
+import {prepareCarrySelection} from '../../js/item-carry.js';
 import {rngFor,prepareNextBattle} from '../../../sim/balance.mjs';
 const fixedRelease=process.env.FIXED_RELEASE==='1';
 const adventure=process.env.PUBLIC_CAMPAIGN==='1'?await loadPublicAdventureData():null;
@@ -57,7 +59,7 @@ if(process.env.BASE_SHA)assert.equal(process.env.BASE_SHA,SHA,'checkout differs 
 const enginePaths=['data','game/js','sim','game/verification/difficulty-design','game/verification/step8-natural'];
 assert.equal(execFileSync('git',['status','--porcelain','--',...enginePaths],{cwd:repoRoot,encoding:'utf8'}).trim(),'','production or shared verification dependencies modified');
 const engineTrees=Object.fromEntries(enginePaths.map(path=>[path,execFileSync('git',['rev-parse','HEAD:'+path],{cwd:repoRoot,encoding:'utf8'}).trim()]));
-const runnerFiles=['game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs'];
+const runnerFiles=['game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs','game/verification/star13-readiness/carry-profiles.mjs'];
 const policyHash=createHash('sha256');
 for(const file of runnerFiles)policyHash.update(readFileSync(new URL('../../../'+file,import.meta.url)));
 const runnerSHA=policyHash.digest('hex');
@@ -88,7 +90,9 @@ const routeCap=Number(process.env.ROUTE_CAP??(stopTarget==='first-regional-3'?3:
 assert(Number.isInteger(routeCap)&&routeCap>=1&&routeCap<=12);
 const bountyPolicy=process.env.BOUNTY_POLICY??'all';
 assert(['all','skip','safe'].includes(bountyPolicy));
-const config={...(adventure?{words:lex.words.length,publicCampaign:true}:{}),runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,focusMode,bountyPolicy,stopTarget,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
+const carryProfile=process.env.CARRY_PROFILE??null;
+if(carryProfile)assert(adventure&&Object.hasOwn(CARRY_PROFILES,carryProfile),'named carry profile requires public campaign');
+const config={...(carryProfile?{carryProfile}:{}),...(adventure?{words:lex.words.length,publicCampaign:true}:{}),runnerSHA,routeCap,engineTrees,accuracy,seedTag,profile,effectMode,focusMode,bountyPolicy,stopTarget,maxQuestionsPerBattle,...(fixedRelease?{fixedRelease:true}:{})};
 const learnClock=()=>Date.UTC(2026,0,1,3)+Math.floor(totals.questions/180)*86400000+(totals.questions%180)*30000;
 assert(accuracy>0&&accuracy<=1&&Number.isInteger(limit)&&limit>0);
 class Storage{m=new Map();getItem(k){return this.m.get(k)??null;}setItem(k,v){this.m.set(k,String(v));}removeItem(k){this.m.delete(k);}}
@@ -452,13 +456,20 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  craftEarnedStone();g=session.game;
  const clearedStar=Math.max(0,...d.worldRoutes.nodes.filter(n=>g.cleared?.[n.id]>0).map(n=>n.rank));
  let scoutPlan=star>clearedStar&&needsScout(g,star);
- if(!(g.items.return_feather>0)){
+ if(!carryProfile&&!(g.items.return_feather>0)){
   const price=itemShopStock(d,g).find(x=>x.item.id==='return_feather')?.price;
   if(canBuyFeather(p,{count:g.items.return_feather??0,price,gold:g.gold})){
    const old=g.gold;buyItem(d,g,'return_feather',1);inc('shop',old-g.gold);add(totals,'featherSpend',old-g.gold);
   }else scoutPlan=false;
  }
- enhanceGear(g,star,rng);supplies(g,star);recoverTownParty(d,g);
+ enhanceGear(g,star,rng);
+ let provision=null;
+ if(carryProfile){
+   provision=purchaseProfile(d,g,profileSelection(d,g,star,carryProfile),Math.floor(g.gold*p.supplyBudget));
+   inc('shop',provision.cost);
+   if(!provision.selection.return_feather)scoutPlan=false;
+ }else supplies(g,star);
+ recoverTownParty(d,g);
  // Buy dungeon info only with modest exposure to preserve the shop budget.
  const book=habitatPrice(d,node.id);
  if(book&&!hasGuildHabitat(g,node.id)&&book<=g.gold*.15){buyGuildHabitat(d,g,node.id);inc('habitat',book);}
@@ -468,7 +479,10 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  const focus=fixedRelease?publicEquipmentFocus(d,node,{kind:preferredKind[weakest.job],weaponStar:rank(weakest.equip.weapon),quality:weakest.equip.weapon?.quality??0,enabled:focusMode==='auto'}):null;
  const startGoldBeforeDeparture=g.gold;
  const seed=seedFor('campaign-battle',seedTag,trip,node.id);
- startRun(d,session,{quizState:{},dungeonId:node.id,stoneId:'00',worldStoneId:stone,seed,adventureSelection:chosen,adventureQuote:quote,equipmentFocus:focus});
+ const selected=adventure?(provision?.selection??prepareCarrySelection(d,g.items,null).selection):undefined;
+ startRun(d,session,{quizState:{},dungeonId:node.id,stoneId:'00',worldStoneId:stone,seed,adventureSelection:chosen,adventureQuote:quote,equipmentFocus:focus,itemCarrySelection:selected});
+ const carry=adventure?carryStart(d,session,selected):null;let remaining=carry?carryRemaining(d,session):null;
+ if(carry&&!selected.return_feather)scoutPlan=false;
  assert.equal(session.game.gold,startGoldBeforeDeparture-quote.gold-d.worldRoutes.expeditionFee,'出発費用の実支払い');
  for(const [id,n] of Object.entries(diff(before,materials())))assert.equal(n,-(quote.materials[id]??0),'出発素材の実支払い');
  for(const [id,n] of Object.entries(quote.materials))assert.equal(materials()[id]??0,(before[id]??0)-n);
@@ -495,7 +509,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
   // do not label this as a clear or grant any unlock.
   if(scoutPlan&&!session.run.battle&&won>=2&&
     session.run.backpack?.gear?.some(item=>rank(item)>=star)&&returnItems(d,session.game,session.run).includes('return_feather')){
-   retainedGear=session.run.backpack?.gear?.length??0;returnToTown(d,session,'return_feather');add(used,'return_feather',1);outcome='scout';retreatCause='earned_scout_gear';inc('retreats',1);
+   retainedGear=session.run.backpack?.gear?.length??0;if(carry){remaining=carryRemaining(d,session);remaining.return_feather--;}returnToTown(d,session,'return_feather');add(used,'return_feather',1);outcome='scout';retreatCause='earned_scout_gear';inc('retreats',1);
    add(totals,'scouts',1);add(totals.scoutsByStar??={},star,1);break;
   }
   if(battles&&!session.run.battle){
@@ -517,7 +531,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
     hasLoot:Boolean(session.run.backpack?.gear?.length),isBoss:boss
    });
    if(retreatCause){
-    retainedGear=session.run.backpack?.gear?.length??0;returnToTown(d,session,'return_feather');add(used,'return_feather',1);outcome='retreat';inc('retreats',1);break;
+    retainedGear=session.run.backpack?.gear?.length??0;if(carry){remaining=carryRemaining(d,session);remaining.return_feather--;}returnToTown(d,session,'return_feather');add(used,'return_feather',1);outcome='retreat';inc('retreats',1);break;
    }
   }
   if(!session.run.battle){fieldGold+=refreshBossEffect();startNextBattle(d,session);}
@@ -528,6 +542,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
   const battleSeed=seedFor(seed,battles,battle.enemies.map(e=>e.monsterId).join(','));
   const picker=new QuestionPicker({lex,store:learnStore,scheduler,stoneId:session.run.stoneId,nowMs:learnClock(),state:session.run.quiz});
   const journal={};let qCount=0;
+  const carryBefore=carry?carryRemaining(d,session):null;
   globalThis.__championMemo=false;
   const result=runBattle(bd,session.game,battle,battleSeed,accuracy,profile,{maxQuestions:maxQuestionsPerBattle,...(advancedTactics?{priorityDiagnostic:{guardOnVisibleWarning:true}}:{}),
     beforeResolve:({correct:ok})=>{
@@ -543,7 +558,8 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
   globalThis.__championMemo=false;assert.equal(qCount,result.questions);
   assert(learnStore.flush());
   const role=battle.encounterKind==='bounty'?'bounty':battle.enemies.some(e=>e.boss&&!e.bounty)?(finalBoss(node)&&session.run.floor===node.battles?'boss':'midboss'):battle.enemies.some(e=>d.monsters.get(e.monsterId)?.role==='strong')?'strong':'normal';
-  const diag={role,outcome:result.outcome,questions:result.questions,correct:result.correct,rounds:result.rounds,hpBefore:result.hpBefore,hpAfter:result.hpAfter,mpBefore:result.mpBefore,mpAfter:result.mpAfter,hpSpent:result.hpSpent,mpSpent:result.mpSpent,hpMax:result.hpMax,mpMax:result.mpMax,knockouts:result.knockouts,endingKnockouts:result.endingKnockouts,enemyActions:result.enemyActions,itemCounts:result.itemCounts,blocked:result.blocked,learning:journal};
+  if(carry)remaining=carryRemaining(d,session);
+  const diag={carryBefore,carryRemaining:remaining,role,outcome:result.outcome,questions:result.questions,correct:result.correct,rounds:result.rounds,hpBefore:result.hpBefore,hpAfter:result.hpAfter,mpBefore:result.mpBefore,mpAfter:result.mpAfter,hpSpent:result.hpSpent,mpSpent:result.mpSpent,hpMax:result.hpMax,mpMax:result.mpMax,knockouts:result.knockouts,endingKnockouts:result.endingKnockouts,enemyActions:result.enemyActions,itemCounts:result.itemCounts,blocked:result.blocked,learning:journal};
   diagnostics.push(diag);
 
   q+=result.questions;correct+=result.correct;battles++;maxBattle=Math.max(maxBattle,result.questions);inc('battles',1);inc('questions',result.questions);inc('correct',result.correct);
@@ -564,6 +580,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
   if(session.run?.pendingLoot?.length)flushPendingLoot(d,session);
  }
  assert.equal(session.run,null);assert.equal(totalLearning(),totals.questions);
+ const carryResult=carry?carryAudit(d,carry,remaining,used):null;
  for(const [id,n] of Object.entries(used))add(totals.itemUse,id,n);
  if(outcome!=='clear'&&outcome!=='scout'){losses[node.id]=(losses[node.id]??0)+1;cooldowns[node.id]=trip+Math.min(8,2+losses[node.id]);}
  else if(outcome==='clear'){losses[node.id]=0;delete cooldowns[node.id];}
@@ -581,7 +598,7 @@ for(;trip<limit&&totals.battles<maxBattles&&!session.game.cleared?.map20_void_co
  const apRolledBack=awardedAp-apRetained;
  assert(apRetained>=0&&apRolledBack>=0,'AP収支が一致しません');
  zeroXpStreak=outcome==='clear'&&((totals.awardedXp??0)-(firstTotals.awardedXp??0))===0?zeroXpStreak+1:0;
- console.log(JSON.stringify({type:'trip',baselineSHA:SHA,runnerSHA,retreatCause,bountyPolicy,bountyChoices,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,focus,focusMode,departureFee:d.worldRoutes.expeditionFee,apSpent,apRetained,apRolledBack,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp,wiped,retainedGear,returnedMaterials,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims,magicSpend:(totals.magicSpend??0)-(firstTotals.magicSpend??0),magicCrafted:(totals.magicCrafted??0)-(firstTotals.magicCrafted??0)},itemUse:used,materialDelta:matDelta,...s}));
+ console.log(JSON.stringify({type:'trip',carry:carryResult,carryProvision:provision,baselineSHA:SHA,runnerSHA,retreatCause,bountyPolicy,bountyChoices,seedTag,effectMode,profile,recoveryPolicy,routePrep,stopTarget,branchLineage,trip,accuracy,policy,tactics,progression,recommendationEvery,earlyAdvanceMargin,repeatClearedRank,retryDecay,routePolicy:'discovery-frontier',discoveryProgress,site:node.id,star,outcome,q,correct,battles,won,maxBattle,lootGold,spentEffects:quote.gold+fieldGold,fieldGold,focus,focusMode,departureFee:d.worldRoutes.expeditionFee,apSpent,apRetained,apRolledBack,effects:[...chosen.map(e=>e.key),...(fieldGold?['offense_refresh']:[])],diagnostics,startGold:firstGold,startAp:firstAp,startLvs:firstLv,startWeaponStars:firstGear,startGearStock:firstInventory,endGearStock:session.game.storage.gear.length,goldDelta:s.gold-firstGold,awardedXp:(totals.awardedXp??0)-(firstTotals.awardedXp??0),awardedAp,wiped,retainedGear,returnedMaterials,drawnGear:totals.gearLoot-firstTotals.gearLoot,dismantledGear:totals.dismantled-firstTotals.dismantled,materialLoot:diff(firstTotals.materialLoot,totals.materialLoot),materialSpend:diff(firstTotals.materialSpend,totals.materialSpend),dismantleMaterials:diff(firstTotals.dismantleMaterials??{},totals.dismantleMaterials??{}),spentTown:{shop:totals.shop-firstTotals.shop,enhance:totals.enhance-firstTotals.enhance,habitat:totals.habitat-firstTotals.habitat,sales:totals.sales-firstTotals.sales,claims:totals.claims-firstTotals.claims,magicSpend:(totals.magicSpend??0)-(firstTotals.magicSpend??0),magicCrafted:(totals.magicCrafted??0)-(firstTotals.magicCrafted??0)},itemUse:used,materialDelta:matDelta,...s}));
  persist();
  if(campaignStopSatisfied(s,stopTarget))break;
 }

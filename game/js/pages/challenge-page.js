@@ -1,4 +1,4 @@
-import { carryPreparation } from '../ui/item-carry-view.js?v=item-carry-2';
+import { carryPreparation } from '../ui/item-carry-view.js?v=carry-favorites-1';
 import { initializeItemCarry, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { materialIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';

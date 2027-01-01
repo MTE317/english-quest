@@ -27,6 +27,8 @@ import {partyModes,partyRoster,partyBuildFor,assignPartyJobs,validatePartyFixtur
 import {gearModes,buildGearVariant,validateGearTeam} from './gear-comparison.mjs';
 import {horizonAllowance} from '../../js/horizon-skill-refresh.js';
 import {rngFor} from '../../../sim/balance.mjs';
+import {CARRY_PROFILES,profileSelection,carryAudit} from '../star13-readiness/carry-profiles.mjs';
+import {carrySummary,prepareCarrySelection,validateCarrySelection} from '../../js/item-carry.js';
 import {itemShopStock,buyItem} from '../../js/town.js';
 
 const d=await loadPublicGameData();
@@ -61,19 +63,23 @@ assert(['default','none','standard'].includes(stoneOverride));
 assert(stoneOverride==='default'||!['roles','gear'].includes(mode),'STONE override conflicts with paired arms');
 const salt=process.env.SEED_SALT??null; // preserve historical default seeds
 const caseSeed=(...parts)=>seedFor('phaseBF',...(salt===null?[]:[salt]),...parts);
+const carryProfile=process.env.CARRY_PROFILE??null;
+if(carryProfile)assert(Object.hasOwn(CARRY_PROFILES,carryProfile)&&!process.env.SUPPLIES_JSON,'invalid/conflicting carry profile');
 const supplySpec=process.env.SUPPLIES_JSON?JSON.parse(process.env.SUPPLIES_JSON):null;
 if(supplySpec!==null){
  assert(typeof supplySpec==='object'&&!Array.isArray(supplySpec));
  assert(Object.values(supplySpec).every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10),'supply quantities must be 0..10');
 }
-function setSupplies(g){
- if(supplySpec===null)return;
+function setSupplies(g,star){
+ const spec=carryProfile?profileSelection(d,g,star,carryProfile):supplySpec;
+ if(spec===null){g.items=prepareCarrySelection(d,g.items,null).selection;return;}
+ validateCarrySelection(d,spec,spec);
  // Explicitly synthetic fixed-kit purchase, not natural earned inventory.
  // Reset only fixture stocks, debit the real shop price, report full kit.
  const priceList=itemShopStock(d,g);
  g.items={};
  g.gold=100000000;
- for(const [id,n] of Object.entries(supplySpec)){
+ for(const [id,n] of Object.entries(spec)){
   assert(priceList.some(row=>row.item.id===id),'not currently sold: '+id);
   if(n)assert.equal(buyItem(d,g,id,n),n);
  }
@@ -223,6 +229,8 @@ const completed=process.env.RESUME==='1'&&existsSync(out)?new Map(readFileSync(o
  assert.equal(row.enemyBossRevision,departure.enemyBossRevision,'旧版の単戦結果には追記できません');
  assert.deepEqual(row.enemyBossReleaseIds,departure.enemyBossReleaseIds);
  assert.deepEqual(row.enemyIndividualReleaseIds,departure.enemyIndividualReleaseIds);
+ assert(row.carry&&row.fixtureOptions?.carryProfile===carryProfile,'old/different carry contract; use fresh output');
+ assert.deepEqual(row.fixtureOptions.supplies,supplySpec,'different explicit supplies');
  assert(Array.isArray(row.bossPlacements)&&Array.isArray(row.individualPlacements));
  return [resumeKey(row),row];
 })):new Map();
@@ -237,7 +245,7 @@ for(const star of stars){
      mode==='jobs'&&m!=='balanced'?kit(prepare(star,m,base),star,'balanced'):
      kit(structuredClone(base),star,m);
    assert(team,`missing frozen fixture ${star}/${m}`);
-   setSupplies(team);
+   setSupplies(team,star);
    for(const p of team.party){p.hp=maxHp(d,p);p.mp=maxMp(d,p);assert(equipmentWeight(d,p).ok);}
    return [m,team];
  }));
@@ -254,7 +262,7 @@ for(const star of stars){
      if(partyComparisons)assert.deepEqual(completed.get(k).partyComparison,partyComparisons.get(m),'異なる編成fixtureの結果には追記できません');
      continue;
    }
-   const g=structuredClone(team), enemies=structuredClone(cell.enemies);
+   const g=structuredClone(team),initial=validateCarrySelection(d,g.items,g.items), enemies=structuredClone(cell.enemies);
    const data=siteData(cell.n);
    const context={...departure,enemyProfileRevision:data.enemyProfileRevision,
      dungeonId:cell.n.id,floor:cell.row.floor};
@@ -296,7 +304,8 @@ for(const star of stars){
    assert(slotTelemetry.reduce((n,s)=>n+s.incoming,0)<=incoming);
    assert(slotTelemetry.reduce((n,s)=>n+s.incomingEnemy,0)<=incomingEnemy);
    assert.equal(slotTelemetry.reduce((n,s)=>n+Object.values(s.actionCounts).reduce((a,v)=>a+v,0),0),r.questions-r.blocked);
-   const row={star,fixtureOptions:{quality,stones:stoneOverride,salt,supplies:supplySpec,supplyCost:g.fixtureSupplyCost??null},enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
+   const carry=carryAudit(d,{mode:'dungeon',initial,...carrySummary(d,initial)},g.items,r.itemCounts);
+   const row={star,carry,fixtureOptions:{carryProfile,quality,stones:stoneOverride,salt,supplies:supplySpec,supplyCost:g.fixtureSupplyCost??null},enemyProfileRevision:data.enemyProfileRevision,enemyBehaviorRevision:context.enemyBehaviorRevision,
      enemyBossRevision:context.enemyBossRevision,bossPlacements,individualPlacements,
      enemyBossReleaseIds:context.enemyBossReleaseIds,enemyIndividualReleaseIds:context.enemyIndividualReleaseIds,
      ordinaryProfiles,...(comparisons?{gearComparison:comparisons.get(m)}:{}),...(partyComparisons?{partyComparison:partyComparisons.get(m)}:{}),role:cell.role,mode:m,accuracy,site:cell.n.id,floor:cell.row.floor,seed:cell.seed,trial:cell.trial,formation:cell.enemies[0].formationId??null,enemies:cell.enemies.map(e=>e.monsterId),...r,incoming,incomingEnemy,outgoing,actionCounts,skillUseCounts,verifiedSkillUseCounts,slotTelemetry};
