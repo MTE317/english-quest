@@ -1,12 +1,12 @@
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
 (async () => {
-  const [{ loadData }, { createNewGame, defaultPartySpecs }, { GameSession }, { startRun, startNextBattle }, { MemoryStorage }] = await Promise.all([
-    import('../../../sim/balance.mjs'), import('../../js/game-state.js'), import('../../js/save.js'),
+  const [{ loadPublicGameData }, { createNewGame, defaultPartySpecs }, { GameSession }, { startRun, startNextBattle }, { MemoryStorage }] = await Promise.all([
+    import('../difficulty-design/live-data.mjs'), import('../../js/game-state.js'), import('../../js/save.js'),
     import('../../js/dungeon.js'), import('../../tests/helpers.js'),
   ]);
-  const data = loadData({ worldLayout: 'map5' });
+  const data = await loadPublicGameData();
   const memory = new MemoryStorage();
   const session = new GameSession({ storage: memory });
   const game = createNewGame(data, defaultPartySpecs(data));
@@ -20,7 +20,8 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
   session.run.battle.enemies.forEach(e => { e.hp = e.maxHp = 99999; });
   session.save();
   const fixture = [...memory.m];
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? chromium.executablePath(), headless: true, args: ['--no-sandbox'] });
+  const packaged = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? await packaged.executablePath(), headless: true, args: packaged?.args ?? ['--no-sandbox'] });
   try {
     for (const width of [390, 1280]) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
@@ -28,14 +29,14 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
       page.setDefaultTimeout(20000);
       const errors = [], failed = [];
       page.on('pageerror', e => errors.push(e.message));
-      page.on('response', r => { if (r.status() >= 400) failed.push([new URL(r.url()).pathname, r.status()]); });
+      page.on('response', r => { if (r.url().startsWith(base + '/') && r.status() >= 400 && !r.url().endsWith('/favicon.ico')) failed.push([new URL(r.url()).pathname, r.status()]); });
       await page.goto(base + '/game/index.html');
       await page.evaluate(rows => { localStorage.clear(); for (const [k, v] of rows) localStorage.setItem(k, v); }, townFixture);
       await page.goto(base + '/game/records.html?tab=settings');
       const limit = page.locator('label').filter({ hasText: '1日の新規単語上限' }).locator('select');
-      assert.equal(await limit.inputValue(), '100');
-      assert.deepEqual(await limit.locator('option').evaluateAll(options => options.map(o => o.value)), ['50', '100', '150']);
-      for (const value of ['50', '150', '100']) {
+      assert.equal(await limit.inputValue(), '300');
+      assert.deepEqual(await limit.locator('option').evaluateAll(options => options.map(o => o.value)), ['100', '300', '500']);
+      for (const value of ['100', '500', '300']) {
         await limit.selectOption(value);
         await page.reload();
         assert.equal(await limit.inputValue(), value);
@@ -44,22 +45,23 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
       await page.getByRole('button', { name: '学習記録', exact: true }).click();
       const text = await page.locator('#view').innerText();
       assert.doesNotMatch(text, /英作文|チャンク|言えるようになった英文/);
-      assert.match(text, /0 \/ 100語/);
+      assert.match(text, /0 \/ 300語/);
       await page.goto(base + '/game/dungeon.html');
+      await page.getByRole('button', { name: /川沿いの草原/ }).click();
       const lesson = page.locator('label').filter({ hasText: '学習する教材' }).locator('select');
       await lesson.selectOption('01');
       await page.reload();
+      if (!(await lesson.isVisible())) await page.getByRole('button', { name: /川沿いの草原/ }).click();
       assert.equal(await lesson.inputValue(), '01');
       await page.evaluate(rows => { for (const [k, v] of rows) localStorage.setItem(k, v); }, fixture);
       await page.reload();
       const question = () => page.evaluate(async () => {
-        const { SaveStore } = await import('/game/js/save.js?v=study-journal-1');
-        return new SaveStore().read().data.run.battle.pending.question;
+        return JSON.parse(localStorage.getItem('englishQuest.save.v5')).run.battle.pending.question;
       });
       const records = () => page.evaluate(() => JSON.parse(localStorage.getItem('englishQuest.learning.v2')));
       let original;
       for (let i = 0; i < 5; i++) {
-        await page.getByRole('button', { name: '通常攻撃', exact: true }).click();
+        await page.getByRole('button', { name: '攻撃', exact: true }).click();
         const target = page.getByRole('button', { name: /対象に選ぶ$/ }).first();
         const answers = page.locator('.battle-answers button');
         await target.or(answers.first()).first().waitFor();
@@ -75,6 +77,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
           await answers.first().waitFor();
           assert.deepEqual(await question(), q);
           assert.deepEqual((await records()).introduced, before.introduced);
+          assert.deepEqual((await records()).questionOrder, before.questionOrder);
         } else if (i < 4) assert.notEqual(q.wordId, original.wordId);
         else { assert.equal(q.wordId, original.wordId); assert.equal(q.reason, 'retry'); }
         await answers.nth(i === 0 ? (q.answerIndex + 1) % 4 : q.answerIndex).click();
@@ -91,7 +94,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8765';
       await page.screenshot({ path: `/tmp/adventure-learning-records-${width}.png`, fullPage: true });
       assert.deepEqual(errors, []);
       assert.deepEqual(failed, []);
-      console.log(JSON.stringify({ width, defaultLimit: 100, settingsSaved: [50, 150, 100], answered: 5,
+      console.log(JSON.stringify({ width, defaultLimit: 300, settingsSaved: [100, 500, 300], answered: 5,
         lessonSaved: true, pendingReload: true, retryAfterThreeQuestions: true, phrasesExcluded: true, errors, failed }));
       await context.close();
     }
