@@ -44,7 +44,8 @@ async function show() {
     control('BGM', 'music', [['on', 'オン'], ['off', 'オフ']]),
     control('ボタン・戦闘・勝利の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
     el('h2', {}, 'セーブ管理'),
-    el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'));
+    el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'),
+    el('a', {class:'btn',href:'backup.html'}, 'バックアップ'));
   function log() {
     store.refresh();
     settings.newDailyLimit=String(scheduler.dailyNewLimit(loadSettings().newDailyLimit));

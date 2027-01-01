@@ -589,3 +589,6 @@ body:has(.guild-view) {
 .material-catalog-filters select { width:100%;min-width:0; }
 @media(min-width:700px) { .catalog-view > .district-switch { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 @media(min-width:700px) { .loot-catalog-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* 補助リンクの下にのみ表示する非モーダルのバックアップ通知。 */
+.town-backup-reminder { flex-basis: 100%; margin: 0 0 8px; text-align: center; }
