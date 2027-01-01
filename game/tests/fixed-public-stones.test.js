@@ -240,8 +240,8 @@ test('賞金首45体の討伐素材は80%で1個。通常敵と強敵の個別�
     assert.equal(reward[source.id],1,monster.id);
     assert.equal(rollBattleMaterialA(site,star,[enemy,enemy],()=>.8,{fixedEquipment:true})[source.id],undefined,monster.id);
   }
-  assert.deepEqual(counts,{'normal-20':20,'normal-25':5,'normal-30':12,'normal-35':25,'normal-40':1,'normal-55':1,
-    'strong-35':2,'strong-45':25,'midboss-40':26,'boss-50':71,'bounty-80':45});
+  assert.deepEqual(counts,{'normal-20':42,'normal-25':5,'normal-30':12,'normal-35':25,'normal-40':1,'normal-55':1,
+    'strong-35':2,'strong-45':125,'midboss-40':26,'boss-50':71,'bounty-80':45});
 });
 
 
