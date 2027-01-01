@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { SLOTS,SLOT_LABEL,gearDef } from '../character.js?v=loot-search-1';
+import { SLOTS,SLOT_LABEL,gearDef } from '../character.js?v=collection-xp-d-1';
 
 export function autoLoadoutControls({data,session,memberId,disabled=false,onError=()=>{}}) {
   const current=session.game.party.find(m=>m.id===memberId);

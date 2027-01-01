@@ -1,4 +1,3 @@
-import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
@@ -24,20 +23,16 @@ const party = source => createNewGame(source, defaultPartySpecs(source));
 const xpFields = ({ lv, xp }) => ({ lv, xp });
 const expedition = { dungeonId: 'map1_grassland', stoneId: '00', seed: 192 };
 
-test('published level-based curve or historical C-prime matches every rounded threshold up to the cap', () => {
+test('published collection D curve or historical C-prime matches every required threshold up to the cap', () => {
   assert.equal(levelCap(data), release ? 120 : 99);
   const old = lv => Math.round(37.5 * lv ** 1.5);
-  const original=JSON.parse(readFileSync(new URL('../../../data/balance.json',import.meta.url),'utf8').replace(/^\uFEFF/,'')).player.xp_to_next_overrides;
-  const anchors=[[49,1927],[59,2400],[60,2440],[70,2600],[80,3060],[90,3420],[100,3990],[110,4370],[119,4960]];
-  for (let lv = 1; lv <= levelCap(data); lv++) {
-    let expected;
-    if (!release) expected=lv<10?old(lv):Math.max(Math.round(old(lv)/2),old(9)+25*(lv-9));
-    else if(lv<10||lv===120) expected=(10+2*lv)*(lv<=10?lv+5:15+Math.floor((lv-11)/20));
-    else if(lv<=49) expected=original.values[lv-original.first_level];
-    else {
-      const j=anchors.findIndex(([l])=>l>=lv),[l,v]=anchors[j-1],[r,w]=anchors[j];
-      expected=Math.round(v+(w-v)*(lv-l)/(r-l));
-    }
+  const earlyD=[72,177,335,556,848,1026,1221,1433,1662,1698,1734,1770,1806,1842,1878,1914,1950,1986,2022,2458,2893,3329,3765,4201,4636,5072,5508,5943,6379];
+  // Lv120 has no next-level EXP requirement. Preserve the original
+  // historical formula check, including its Lv99 endpoint.
+  const lastThreshold=release?levelCap(data)-1:levelCap(data);
+  for (let lv = 1; lv <= lastThreshold; lv++) {
+    const expected=!release?(lv<10?old(lv):Math.max(Math.round(old(lv)/2),old(9)+25*(lv-9))):
+      (lv<=29?earlyD[lv-1]:6379+240*(lv-29));
     assert.equal(xpToNext(data,lv),expected,'level '+lv);
     if(lv>1) assert(xpToNext(data,lv)>xpToNext(data,lv-1),'level '+lv);
   }

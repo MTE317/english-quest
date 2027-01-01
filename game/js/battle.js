@@ -28,9 +28,9 @@ import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
-import { rareRewards } from './rare-rewards.js?v=loot-search-1';
+import { rareRewards } from './rare-rewards.js?v=collection-xp-d-1';
 import {design,skillKey as f2,weaponProfile,proficiency,arrowBonus} from './f2.js';
-import {dropRefreshRole} from './drop-refresh.js?v=loot-search-1';
+import {dropRefreshRole} from './drop-refresh.js?v=collection-xp-d-1';
 import { machine as machineBase, puppetGuard, ghostPower } from './job-effect-values.js';
 import { usesGearGap, weaponStarFactor, armorStarFactor } from './early-encounter-balance.js';
 import { statusValueFor, statusBaseRateFor, statusRateCap, enemyStatusDuration, BURN_STR_DOWN, BIND_SPD_DOWN, tauntTarget, reassessEnemyProfile, playerAuthoredRate, STATUS_URGENCY } from './status-balance.js';
@@ -39,22 +39,22 @@ import { playerSupportSnapshot, playerSupport, guardForAnswer, activeCommandGuar
 import { playerReactionSnapshot, playerReactions, reactionActorAvailable, canPlayerCover, recordPlayerCover, canPlayerCounter, recordPlayerCounter, prepareReactionRound } from './player-reaction-rules.js';
 import { distributeEnemyActions, enemyActionCount } from './enemy-action-order.js';
 import { levelBand } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
-import { levelBasedEnemyXp, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
+import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, collectionExpeditionXpRate } from './expedition-experience.js?v=collection-xp-d-1';
 import { alchemyEffect, putAlchemyEffect, tickAlchemyEffects, offensiveIncenseMultiplier, OFFENSIVE_INCENSE } from './alchemy-v2.js?v=step9-save-1';
 import {
   arcanaCureStatus, curedBy, isGeneralAilment, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
   currentPureCure, cureRecipientBlock, skillCuresPetrify,
 } from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
-  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=loot-search-1';
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js?v=collection-xp-d-1';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js?v=player-support-1-skill-fixed-1';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
-  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=loot-search-1';
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js?v=collection-xp-d-1';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
-  supportTargetBlock } from './support-skill-refresh.js?v=loot-search-1';
+  supportTargetBlock } from './support-skill-refresh.js?v=collection-xp-d-1';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js?v=player-support-1-skill-fixed-1';
@@ -63,7 +63,7 @@ import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock,
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=gear12-1';
-import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=loot-search-1';
+import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=collection-xp-d-1';
 import { affixV4Active, AFFIX_V4_STACK_LIMITS, isAffixV4Gear, memberHasAffixV4, rollSkillProcV4 } from './affix-design-v4.js';
 import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
@@ -82,19 +82,19 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=loot-search-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=collection-xp-d-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=loot-search-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=collection-xp-d-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=loot-search-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=collection-xp-d-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=loot-search-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=collection-xp-d-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=loot-search-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=collection-xp-d-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=loot-search-1';
-import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=loot-search-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, attackSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=collection-xp-d-1';
+import { actionSkills, ultimateSkills, memberMods, effectiveSkill } from './growth.js?v=collection-xp-d-1';
 import { monsterUnlocks } from './monster-catalog.js?v=enemy-category-icons-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities, learnMonsterAction, learnMonsterPassive, enemyAffinityDiscovery } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { masterTags, weaponSkill, songSkill, passiveRules, ruleNumber, matchesTag,
@@ -108,7 +108,7 @@ import { masterTags, weaponSkill, songSkill, passiveRules, ruleNumber, matchesTa
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=loot-search-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=collection-xp-d-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -6382,6 +6382,7 @@ export function battleRewards(data, game, b, {
   dungeonId, dungeonXpRates = data.balance.rewards.overlevel_dungeon_xp,
   levelBasedXp = usesLevelBasedExpeditionXp(data, dungeonId),
   campaignXpBalance = true,
+  collectionXpRate = collectionExpeditionXpRate(data,dungeonId),
 } = {}) {
   const originalEnemies=specialRewardEnemies(b,{mode:'basic'});
   const special=rareDefeat(specialRewardEnemies(b,{mode:'defeats'}));
@@ -6408,6 +6409,7 @@ export function battleRewards(data, game, b, {
   const ap = encounterAp ?? ((fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp);
   const enemyXp = levelBasedXp
     ? enemies.map(enemy => levelBasedEnemyXp(data, enemy, dungeonId, {game, campaignBalance:campaignXpBalance})) : null;
+  const xpRate = levelBasedXp && usesLevelBasedExpeditionXp(data,dungeonId) ? collectionXpRate : 1;
   const xp = game.party.map((m, i) => {
     let sum = 0;
     for (const [index, e] of enemies.entries()) {
@@ -6433,7 +6435,10 @@ export function battleRewards(data, game, b, {
     const levelsOverDungeon = dungeonMaxLevel === null ? 0 : m.lv - dungeonMaxLevel;
     const dungeonRate = levelsOverDungeon > 0
       ? dungeonXpRates[Math.min(levelsOverDungeon, dungeonXpRates.length) - 1] : 1;
-    return Math.round(sum * dungeonRate * dungeonXpMultiplier * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
+    const baseXp = Math.round(sum * dungeonRate * dungeonXpMultiplier * (1+(memberMods(data,m).xp??0)+(affixBattleV2(data,b)?Math.min(cap,boost):boost)));
+    // D案: apply to the already rounded world expedition reward; learning is
+    // still applied at settlement. Legacy, arena and training retain their rates.
+    return xpRate === 1 ? baseXp : Math.round(baseXp * xpRate);
   });
   return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap + extraAp : 0)) };
 }

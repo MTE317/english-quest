@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=loot-search-1';
+import { allyStatusSusceptibilities } from '../status-susceptibility.js?v=collection-xp-d-1';
 import { resistanceGrid, resistanceLegend } from './ally-resistance.js?v=ally-symbols-2';
 
 export function statusSusceptibilityPanel(data, game, index) {

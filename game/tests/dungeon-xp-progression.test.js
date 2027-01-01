@@ -27,22 +27,13 @@ function rewardFixture(node,enemies,levels=[1,1,1,1,1,1]){
  return {g,b,raw:base.reduce((sum,r)=>sum+r.exp,0),ap:base.reduce((sum,r)=>sum+r.ap,0)};
 }
 
-test('公開経験値曲線は序盤の必要XPを維持しLv50〜119を平滑化する',()=>{
- let total=0;
+test('公開経験値曲線はD案のLv1〜119の必要XPを使用する',()=>{
+ const early=[72,177,335,556,848,1026,1221,1433,1662,1698,1734,1770,1806,1842,1878,1914,1950,1986,2022,2458,2893,3329,3765,4201,4636,5072,5508,5943,6379];
+ assert.equal(levelCap(data),120);
  for(let lv=1;lv<levelCap(data);lv++){
-  const count=lv<=10?lv+5:15+Math.floor((lv-11)/20);
-  if(lv<10)assert.equal(xpToNext(data,lv),(10+2*lv)*count);
-  if(lv>=50)assert.ok(xpToNext(data,lv)>=xpToNext(data,lv-1)&&xpToNext(data,lv)-xpToNext(data,lv-1)<=70);
-  if(lv<10)total+=count;
+  assert.equal(xpToNext(data,lv),lv<=29?early[lv-1]:6379+240*(lv-29), 'Lv'+lv);
  }
- assert.equal(total,90);
- assert.deepEqual([10,20,30,40,50].map(start=>Array.from({length:10},(_,i)=>xpToNext(data,start+i)).reduce((a,b)=>a+b,0)),
-  [7020,11870,14885,17691,
-   21872]);
- assert.equal(xpToNext(data,49),1927);
- assert.equal(xpToNext(data,59),2400);
- assert.equal(xpToNext(data,60),2440);
- assert.equal(xpToNext(data,119),4960);
+ assert.equal(xpToNext(data,119),27979);
 });
 
 test('旧遠征の★1–7の通常戦/正式ボス戦倍率を固定',()=>{

@@ -4,7 +4,7 @@ import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { intrinsicEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
 import { affixDisplayRating } from '../affix-display-rating.js?v=ultimate-rarity-2';
 import { gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { aptitudeGrade, aptitudeMul, gearFixedEffects } from '../character.js?v=loot-search-1';
+import { aptitudeGrade, aptitudeMul, gearFixedEffects } from '../character.js?v=collection-xp-d-1';
 
 export function equipmentEffectLine({ label, amount, note }, { fixed = false, prefix = '', hideLabel = false, original, rating } = {}) {
   const visibleAmount = amount && displayEffectText(/命中|会心率/.test(label) ? String(amount).replace(/(?:pt|ポイント)$/, '%') : amount);

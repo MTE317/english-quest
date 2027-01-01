@@ -1,48 +1,48 @@
 import { displayPercent as pct } from '../ui-number-format.js';
-import { stoneEquipment } from '../ui/stone-view.js?v=magic-stone-economy-2';
-import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=loot-search-1';
-import { recommendAutoLoadout } from '../auto-loadout.js?v=loot-search-1';
-import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=loot-search-1';
-import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=loot-search-1';
+import { stoneEquipment } from '../ui/stone-view.js?v=collection-xp-d-1';
+import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=collection-xp-d-1';
+import { recommendAutoLoadout } from '../auto-loadout.js?v=collection-xp-d-1';
+import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=collection-xp-d-1';
+import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=collection-xp-d-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=collection-xp-d-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
-import { learningView } from '../ui/skill-learning-view.js?v=skill-icons-live-2';
-import { learningState } from '../skill-learning.js?v=loot-search-1';
-import { openSkillDetails } from '../ui/skill-details.js?v=skill-icons-live-2';
-import { loadoutView } from '../ui/skill-loadout-view.js?v=skill-icons-live-2';
-import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=loot-search-1';
+import { learningView } from '../ui/skill-learning-view.js?v=collection-xp-d-1';
+import { learningState } from '../skill-learning.js?v=collection-xp-d-1';
+import { openSkillDetails } from '../ui/skill-details.js?v=collection-xp-d-1';
+import { loadoutView } from '../ui/skill-loadout-view.js?v=collection-xp-d-1';
+import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dialog.js?v=collection-xp-d-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
-import { recoverTownParty } from '../town-recovery.js?v=loot-search-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=learning-variety-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=loot-search-1';
+import { recoverTownParty } from '../town-recovery.js?v=collection-xp-d-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=collection-xp-d-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=collection-xp-d-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
-import { GameSession } from '../save.js?v=item-carry-2';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
-import { startingShield } from '../fixed-equipment-starter.js?v=loot-search-1';
+import { loadGameData } from '../gamedata.js?v=collection-xp-d-1';
+import { GameSession } from '../save.js?v=collection-xp-d-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=collection-xp-d-1';
+import { startingShield } from '../fixed-equipment-starter.js?v=collection-xp-d-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap,
-} from '../character.js?v=loot-search-1';
+} from '../character.js?v=collection-xp-d-1';
 import {
   availableJobs, effectiveSkill, skillWeaponBlock,
-} from '../growth.js?v=loot-search-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=loot-search-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=loot-search-1';
+} from '../growth.js?v=collection-xp-d-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=collection-xp-d-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=collection-xp-d-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { skillSummary } from '../skill-effects.js?v=skill-copy-2-skill-fixed-1';
 
-import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=loot-search-1';
+import { skillLoadoutKind, equippedSkillIds, isSkillEquipped } from '../ui/skill-presentation.js?v=collection-xp-d-1';
 
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
 
