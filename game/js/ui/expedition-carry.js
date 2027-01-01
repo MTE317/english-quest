@@ -1,4 +1,4 @@
-import { returnItems } from '../dungeon.js?v=loot-search-1';
+import { returnItems } from '../dungeon.js?v=item-carry-1';
 
 export function expeditionCarry(data, game, run, readOnly = false) {
   const feather = game.items?.return_feather ?? 0;

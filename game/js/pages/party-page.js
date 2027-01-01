@@ -27,8 +27,8 @@ import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
-import { GameSession } from '../save.js?v=loot-search-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=item-carry-1';
 import { startingShield } from '../fixed-equipment-starter.js?v=loot-search-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
