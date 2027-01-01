@@ -21,7 +21,7 @@ function list(x,parse){const r=x.split(',').map(parse);assert(new Set(r).size===
 function enums(x,values){assert(values.includes(x),'invalid option '+x);return x;}
 const opt=argumentMap(cli);
 assert(['battle','campaign'].includes(mode),'use battle or campaign; see README');
-const allowed=mode==='battle'?['--out','--stars','--runs','--seed','--accuracy','--mode','--quality','--stones','--supplies','--carry-profile','--jobs','--scope']:['--out','--trips','--seed','--accuracy','--profile','--effects','--bounty','--resume','--max-battles','--route-cap','--carry-profile'];
+const allowed=mode==='battle'?['--out','--stars','--runs','--seed','--accuracy','--mode','--quality','--stones','--supplies','--carry-profile','--jobs','--scope','--coverage','--level-offset','--memo']:['--out','--trips','--seed','--accuracy','--profile','--effects','--bounty','--resume','--max-battles','--route-cap','--carry-profile'];
 assert(Object.keys(opt).every(x=>allowed.includes(x)),'unknown option');
 assert(opt['--out'],'--out requires a dedicated output directory');
 const out=resolve(opt['--out']),manifestPath=join(out,'manifest.json'),raw=join(out,'raw.jsonl'),log=join(out,'diagnostics.log');
@@ -29,7 +29,7 @@ const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).tr
 const production=['data','game/js','sim','game/verification/difficulty-design','game/verification/step8-natural'];
 assert.equal(execFileSync('git',['status','--porcelain','--',...production],{cwd:root,encoding:'utf8'}).trim(),'','source engine/shared dependency modified');
 const fingerprint=Object.fromEntries(production.map(path=>[path,execFileSync('git',['rev-parse','HEAD:'+path],{cwd:root,encoding:'utf8'}).trim()]));
-const deps=['game/verification/nightly-20261231/suite.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs','game/verification/phase-bf/native-comparison.mjs','game/verification/phase-bf/gear-comparison.mjs','game/verification/phase-bf/party-comparison.mjs','game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/star13-readiness/carry-profiles.mjs'];
+const deps=['game/verification/nightly-20261231/suite.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs','game/verification/phase-bf/native-comparison.mjs','game/verification/phase-bf/gear-comparison.mjs','game/verification/phase-bf/party-comparison.mjs','game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/star13-readiness/carry-profiles.mjs','game/verification/star13-readiness/encounter-coverage.mjs','game/verification/champion-arena/memoize.mjs'];
 const runnerHashes=Object.fromEntries(deps.map(path=>[path,createHash('sha256').update(readFileSync(join(root,path))).digest('hex')]));
 const carryProfile=opt['--carry-profile']??null;
 if(carryProfile)assert(Object.hasOwn(CARRY_PROFILES,carryProfile)&&!opt['--supplies'],'invalid/conflicting carry profile');
@@ -45,9 +45,14 @@ if(mode==='battle'){
  const jobs=opt['--jobs']??null;
  if(jobs)assert(arm==='parties'&&jobs.split(',').length===6,'--jobs needs parties and six IDs');
  assert(scope!=='all'||arm==='matched','all-site mode is supported by matched arm');
- config={carryProfile,stars,runs,accuracy:acc,arm,quality,stones,supplies,jobs,scope,seed};
- cmd=['game/verification/phase-bf/native-comparison.mjs',...stars.map(String)];
- env={DRAWS:String(runs),ACCURACIES:acc.join(','),MODE:arm,SEED_SALT:seed,STONES:stones,REPRESENTATIVE:scope==='representative'?'1':'0',ROLE_SITES:'2',OUT:raw,KITS:join(out,'kits.jsonl'),FIXTURE_OUTPUT:join(out,'fixtures.jsonl'),...(quality===null?{}:{QUALITY:String(quality)}),...(supplies===null?{}:{SUPPLIES_JSON:JSON.stringify(supplies)}),...(jobs?{PARTY_JOBS:jobs}:{})};
+ const coverage=opt['--coverage']?enums(opt['--coverage'],['screen','all','rare']):null;
+ const memo=opt['--memo']?enums(opt['--memo'],['yes','no'])==='yes':false;
+ const levelOffset=opt['--level-offset']===undefined?null:ints(opt['--level-offset'],-9,0);
+ if(coverage)assert(stars.every(s=>s<=3)&&scope==='all'&&arm==='matched','coverage requires ★1–3 matched all-site mode');
+ if(levelOffset!==null)assert(arm==='matched');
+ config={carryProfile,stars,runs,accuracy:acc,arm,quality,stones,supplies,jobs,scope,seed,coverage,memo,levelOffset};
+ cmd=[...(memo?['--import','./game/verification/champion-arena/memoize.mjs']:[]),'game/verification/phase-bf/native-comparison.mjs',...stars.map(String)];
+ env={DRAWS:String(runs),ACCURACIES:acc.join(','),MODE:arm,SEED_SALT:seed,STONES:stones,REPRESENTATIVE:scope==='representative'?'1':'0',ROLE_SITES:'2',OUT:raw,KITS:join(out,'kits.jsonl'),FIXTURE_OUTPUT:join(out,'fixtures.jsonl'),...(quality===null?{}:{QUALITY:String(quality)}),...(supplies===null?{}:{SUPPLIES_JSON:JSON.stringify(supplies)}),...(jobs?{PARTY_JOBS:jobs}:{}),...(coverage?{ENCOUNTER_COVERAGE:coverage}:{}),...(memo?{MEMO:'1'}:{}),...(levelOffset!==null?{LEVEL_OFFSET:String(levelOffset)}:{})};
 }else{
  const trips=ints(opt['--trips']??'220',1,100000),acc=accuracy(opt['--accuracy']??'.8');
  const profile=enums(opt['--profile']??'standard',['beginner','standard','advanced','completionist']);
