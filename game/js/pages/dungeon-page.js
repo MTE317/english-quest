@@ -24,7 +24,7 @@ import {
 } from '../dungeon.js?v=level-relative-playtest-2';
 import { backpackSummary } from '../loot.js?v=loot-search-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=loot-search-1';
-import { createBattleView } from '../ui/battle-view.js?v=item-carry-2';
+import { createBattleView } from '../ui/battle-view.js?v=strong-enemy-art-1';
 import { rewardBreakdown } from '../ui/reward-summary.js';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=stone-inventory-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=loot-search-1';

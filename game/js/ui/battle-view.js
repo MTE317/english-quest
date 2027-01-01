@@ -11,7 +11,7 @@ import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 import { usesSkillRefresh } from '../skill-refresh.js';
 import { skillCuresPetrify } from '../skill-cure-targets.js';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
+import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=strong-enemy-art-1';
 import { prepareEntranceCssArt } from './battle-entrance-visuals.js?v=battle-entrance-layout-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { newAnswerId, withLearningLock } from '../storage.js?v=learning-variety-1';

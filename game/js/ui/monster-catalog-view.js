@@ -19,7 +19,7 @@ import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterAction
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
 import { expeditionBattleAp } from '../battle.js?v=loot-search-1';
 import { affinityView } from './enemy-affinity-view.js?v=loot-search-1';
-import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
+import { monsterSpriteUrl } from './enemy-sprite.js?v=strong-enemy-art-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
 import { observedMonsterPassives } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';

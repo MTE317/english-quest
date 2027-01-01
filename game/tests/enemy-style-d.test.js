@@ -30,9 +30,12 @@ test('全地域の画像区分・図鑑・再登場先の戦闘表示・PNGの�
     for (const [id,m] of Object.entries(read('world_map'+region).enemies)) add(id,m.role);
   }
   for (const {id} of rareSpecies) add(id,'rare');
+  for (const monster of catalogMonsters(data)) {
+    if (monster.skillProfile?.strongExpansion) add(monster.id, 'strong');
+  }
   // 闘技場は job-arena-v2-art / champion-style-d で個別検査する。
   const champions = new Set(CHAMPION_TIERS.map(tier=>tier.enemyId));
-  assert.deepEqual(new Set(catalogMonsters(data).map(m=>m.id).filter(id=>!id.startsWith('job_trial_') && !champions.has(id) && !data.monsters.get(id)?.skillProfile?.strongExpansion)), new Set(grades.keys()));
+  assert.deepEqual(new Set(catalogMonsters(data).map(m=>m.id).filter(id=>!id.startsWith('job_trial_') && !champions.has(id))), new Set(grades.keys()));
 
   const prior = globalThis.document;
   t.after(()=>{ if (prior===undefined) delete globalThis.document; else globalThis.document = prior; });
@@ -42,12 +45,6 @@ test('全地域の画像区分・図鑑・再登場先の戦闘表示・PNGの�
   const seen = new Set();
   for (const site of data.worldRoutes.nodes) {
     for (const {id} of site.habitat) {
-      const monster=data.monsters.get(id);
-      if(monster?.skillProfile?.strongExpansion){
-        assert.ok(monster.icon,id);
-        assert.equal(battleEnemyArt(site.id,{monsterId:id,icon:monster.icon}).textContent,monster.icon);
-        continue;
-      }
       const expected = sizeByGrade[grades.get(id)];
       const url = monsterSpriteUrl(id);
       assert.ok(expected && url, site.id + '/' + id);
