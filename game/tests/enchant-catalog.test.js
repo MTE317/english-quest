@@ -93,5 +93,6 @@ test('カテゴリ・系統・★を切り替えられ、セーブを変更し�
   assert.match(view.text,/対応する刻印石/);
   assert.deepEqual(g,before);
   const town=readFileSync(new URL('../js/pages/town-page.js',import.meta.url),'utf8');
-  assert.match(town,/enchantCatalogView\(data, session.game, enchantCatalogSelection, onHabitat\)/);
+  assert.doesNotMatch(town,/enchantCatalogView\(/);
+  assert.match(town,/magicStoneCatalogView\(data,session,enchantCatalogSelection\)/);
 });
