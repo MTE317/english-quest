@@ -1,3 +1,4 @@
+import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
@@ -250,6 +251,8 @@ export function monsterCatalogView(data, game, state) {
   const encountered = new Set(game.catalog?.monsters ?? []);
   // Compute only unlocked facts; filtering never derives options from unseen enemies.
   const discovered = monsters.filter(m=>encountered.has(m.id));
+  const uniqueDropFilter=data.fixedEquipmentPublicRelease===true&&fixedEquipmentRun(game);
+  if(!uniqueDropFilter)state.uniqueDrop='';
   const discoveredEssences=new Map(discovered.map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
   const essenceOptions=[...new Set([...discoveredEssences.values()].flatMap(ids=>[...ids]))]
     .map(id=>data.essenceDefs?.get(id)??data.materials.get(id)).filter(Boolean).sort((a,b)=>a.essenceStage-b.essenceStage||a.name.localeCompare(b.name,'ja'));
@@ -279,7 +282,8 @@ export function monsterCatalogView(data, game, state) {
     // filters never reveal undiscovered regions, names or drops.
     const visible=[...discovered,...monsters.filter(m=>!encountered.has(m.id))].filter(m=>{
       const seen=encountered.has(m.id);
-      if((state.discoveredOnly||state.essence||state.star||state.region)&&!seen)return false;
+      if((state.discoveredOnly||state.essence||state.star||state.region||state.uniqueDrop)&&!seen)return false;
+      if(state.uniqueDrop&&monsterUniqueDropHint(data,game,m)?.status!==state.uniqueDrop)return false;
       if(state.essence&&!discoveredEssences.get(m.id)?.has(state.essence))return false;
       if((state.star||state.region)&&!knownSites.get(m.id)?.some(n=>
         (!state.star||n.rank===Number(state.star))&&(!state.region||(n.region??1)===Number(state.region))))return false;
@@ -306,7 +310,8 @@ export function monsterCatalogView(data, game, state) {
         'aria-label':seen?`${monster.name}・討伐${count}体${typeLabel}${roleLabel?'・'+roleLabel:''}`:'未発見のモンスター',
         onclick:()=>select(monster)},portrait,
         el('span',{class:'shop-slot-name catalog-monster-name'},
-          monsterCategoryIcon(data,monster,known),el('span',{},seen?monster.name:'未発見')));
+          monsterCategoryIcon(data,monster,known),el('span',{},seen?monster.name:'未発見')),
+        seen?monsterUniqueDropBadge(data,game,monster):null);
       buttons.set(monster.id,button);
       return button;
     }));
@@ -323,6 +328,7 @@ export function monsterCatalogView(data, game, state) {
     el('label',{class:'small'},el('input',{type:'checkbox',checked:state.discoveredOnly,onchange:e=>filter('discoveredOnly',e.target.checked)}),'発見済みのみ'),
     stars.length?selectFilter('star','★',stars.map(n=>({value:String(n),label:'★'+n}))):null,
     regions.length?selectFilter('region','地域',regions.map(n=>({value:String(n),label:'MAP '+n}))):null,
+    uniqueDropFilter?selectFilter('uniqueDrop','固有素材',[{value:'material',label:'固有素材あり'},{value:'none',label:'固有素材なし'},{value:'unknown',label:'ドロップ未解放'}]):null,
     essenceOptions.length?selectFilter('essence','判明したエッセンスで絞る',essenceOptions.map(e=>({value:e.id,label:e.name}))):null);
   draw();
   return el('section',{class:'monster-catalog'},controls,total,pages,

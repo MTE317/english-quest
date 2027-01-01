@@ -20,16 +20,16 @@ import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=stone-inventory-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=enemy-category-icons-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=material-source-hints-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=enemy-category-icons-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=material-source-hints-1';
 import { lootCatalogView } from '../ui/loot-catalog-view.js?v=loot-search-1';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=loot-search-1';
-import { materialCatalogView } from '../ui/material-catalog-view.js?v=loot-search-1';
+import { materialCatalogView } from '../ui/material-catalog-view.js?v=material-source-hints-1';
 import { enchantCatalogView } from '../ui/enchant-catalog-view.js?v=loot-search-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=loot-search-1';
 import { recoverTownParty } from '../town-recovery.js?v=loot-search-1';
@@ -306,7 +306,10 @@ function catalog(onHabitat) {
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
       : id === 'enchant' ? (fixedEquipmentRun(session.game)?magicStoneCatalogView(data,session,enchantCatalogSelection):enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat))
-      : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat)
+      : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat,monsterId=>{
+        Object.assign(monsterCatalogSelection,{selected:monsterId,page:undefined,star:'',region:'',essence:'',uniqueDrop:'',discoveredOnly:true});
+        select('monsters');
+      })
       : id === 'loot' ? (fixedEquipmentRun(session.game)?fixedLootCatalogView(data,session.game,lootCatalogSelection,onHabitat):lootCatalogView(data, session.game, lootCatalogSelection, onHabitat))
       : (fixedEquipmentRun(session.game)?fixedCatalogView(data,session.game,equipmentCatalogSelection):equipmentCatalogView(data, session.game, equipmentCatalogSelection)));
   }
