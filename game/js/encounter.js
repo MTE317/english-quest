@@ -1,15 +1,15 @@
-import { hasPublishedDifficultyPlacement } from './world-difficulty.js';
+import { hasPublishedDifficultyPlacement } from './world-difficulty.js?v=collection-xp-d-1';
 import { fixedBossIds } from './world-fixed-bosses.js';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=alchemy-loot-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=loot-search-1';
-import { affixSum } from './character.js?v=loot-search-1';
-import { memberMods } from './growth.js?v=loot-search-1';
+import { makeEnemy } from './battle.js?v=collection-xp-d-1';
+import { affixSum } from './character.js?v=collection-xp-d-1';
+import { memberMods } from './growth.js?v=collection-xp-d-1';
 
 import { drawWeighted, distinguishNames, chooseAuthoredFormation } from './encounter-shared.js?v=exploration-3';
 import { monsterPool as legacyMonsterPool, encounterWeights as legacyEncounterWeights,
-  legacyPlanBounty, legacyPlanWorldBounty, legacyMakeWorldBountyOffer, legacyMakeEncounter } from './encounter-legacy.js?v=loot-search-1';
-export { bossEscorts } from './encounter-legacy.js?v=loot-search-1';
+  legacyPlanBounty, legacyPlanWorldBounty, legacyMakeWorldBountyOffer, legacyMakeEncounter } from './encounter-legacy.js?v=collection-xp-d-1';
+export { bossEscorts } from './encounter-legacy.js?v=collection-xp-d-1';
 
 export function monsterPool(data,dungeonId,season,options={}) {
   if (!data.currentBattleOnly) return legacyMonsterPool(data,dungeonId,season,options);

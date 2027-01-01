@@ -1,6 +1,6 @@
 import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { backupFilename, makeBackup, inspectBackup, readBackupData, restoreBackup,
-  backupStatus, markBackup, BACKUP_MAX_BYTES } from '../save-backup.js?v=manual-backup-1';
+  backupStatus, markBackup, BACKUP_MAX_BYTES } from '../save-backup.js?v=collection-xp-d-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 
 const view = document.getElementById('view');
@@ -12,8 +12,8 @@ let fileToken = 0;
 async function validateGame(state) {
   if (!state?.game) return;
   const [{loadGameData}, {normalizeGame}, {canResumePublicRun}] = await Promise.all([
-    import('../gamedata.js?v=magic-stone-economy-2'),
-    import('../game-state.js?v=item-carry-2'),
+    import('../gamedata.js?v=collection-xp-d-1'),
+    import('../game-state.js?v=collection-xp-d-1'),
     import('../ui/current-run-view.js?v=d-route-1'),
   ]);
   if (state.run && !canResumePublicRun(state.run)) throw Error('この遠征は現行版で再開できません。');
