@@ -35,7 +35,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      if(uniqueIds.length!==3||new Set(uniqueIds).size!==3)throw Error('上級の固有素材は異なる3種です。');
      for(const m of recipe.options[0])game.storage.materials[m.id]=m.qty*2;
      if(recipe.options[0].find(m=>m.id==='ms_core_high')?.qty!==25)throw Error('上級原石必要数が不一致');
-     game.storage.materials.ms_core_low=14;game.storage.materials.ms_core_mid=1;game.storage.materials.ms_core_high=49;
+     game.storage.materials.ms_core_low=8;game.storage.materials.ms_core_mid=1;game.storage.materials.ms_core_high=49;
      game.gold=recipe.gold*2+500;game.party[1].lv=40;game.party[2].lv=120;
      for(const [i,itemId] of lowIds.entries())game.magicStoneV1.instances.push({uid:'ms:'+(i+1),itemId,ownerMemberId:null,slotIndex:null});
      game.magicStoneV1.nextUid=lowIds.length+1;
@@ -81,7 +81,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.match(await detail.innerText(),/最大 2 個/);
    assert.match(await detail.innerText(),/換算後（現物 49）/);
    assert.match(await detail.innerText(),/50 \/ 50/);
-   for(const n of [12,1,49])assert.match(await detail.innerText(),new RegExp('×'+n+'(、|\\s|$)'));
+   for(const n of [6,1,49])assert.match(await detail.innerText(),new RegExp('×'+n+'(、|\\s|$)'));
    assert.ok(await overflow());
    const before=await game();
    dismissNext=true;
