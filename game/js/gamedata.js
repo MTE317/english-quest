@@ -1,3 +1,4 @@
+import {installStrongEnemyExpansion} from './strong-enemy-expansion.js';
 import { installMaterialCleanup, materialAConfigured } from './material-cleanup.js?v=loot-search-1';
 import { installWorldDifficulty } from './world-difficulty.js';
 import { installWorldEconomy } from './world-economy.js?v=loot-search-1';
@@ -380,6 +381,7 @@ export function buildGameData(raw) {
       validateNamedDropBalance(current);
       installWorldEconomy(current);
       installWorldDifficulty(current,raw.worldDifficulty);
+      if(!raw.legacyStrongEnemyFixtures)installStrongEnemyExpansion(current);
       installWorldDiscovery(current);
       // Templates are construction inputs, not playable or discoverable locations.
       const ids = new Set(current.worldRoutes.nodes.map(node => node.id));
@@ -569,9 +571,9 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false } = {}) {
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false } = {}) {
   if (fixedEquipmentPublicRelease) includeFixedEquipmentCatalog = true;
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease]);
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -624,6 +626,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         Object.entries({...LEGACY_SKILL_FILES, jobMastery:FILES.jobMastery}).map(readMaster))));
       // 公開版はMAP1〜5を合成し、季節廃止後にMAP6〜8を追加する。旧地図の比較は明示的なfixtureのみ。
       raw.currentWorldOnly = !legacyWorldFixtures;
+      raw.legacyStrongEnemyFixtures = legacyStrongEnemyFixtures;
       if (legacyWorldFixtures) Object.assign(raw, Object.fromEntries(await Promise.all(
         Object.entries(LEGACY_WORLD_FILES).map(readMaster))));
       // 現行の季節名は旧遠征の再開・比較用の固定ラベルのみ。旧CSVは明示比較で読む。

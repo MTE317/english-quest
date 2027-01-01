@@ -24,7 +24,7 @@ import { habitatPrice } from '../js/guild-habitat.js';
 import { catalogSites } from '../js/monster-catalog-details.js';
 
 // 歴史的な連続遠征・編成の比較。現行の発見方式は world-discovery.test.js で全地域を検査。
-const data = {...await loadLiveData(), worldDiscovery:undefined};
+const data = {...await loadLiveData({legacyStrongEnemyFixtures:true}), worldDiscovery:undefined};
 const sites = data.worldRoutes.nodes.filter(n => n.region === 6);
 const stone = 'map_stone_6';
 const fresh = () => createNewGame(data,defaultPartySpecs(data));

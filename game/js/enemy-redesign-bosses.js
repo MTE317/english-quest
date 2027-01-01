@@ -122,7 +122,12 @@ const removeEdits={
 };
 // Only use a referenced named action; no arbitrary substitution for an unimplemented mechanic.
 export function bossPlacementFor(run,enemies) {
-  const found=(bossPlacementBySiteFloor[run.dungeonId+'@'+run.floor]??[]).filter(id=>{
+  const shifted=['map6_blizzard_gates','map19_last_arena'].includes(run.dungeonId);
+  // Saved pre-expansion routes still have the original floor numbers.
+  // Actor IDs disambiguate the old and new positions; only fixed bosses match.
+  const candidates=new Set([...(bossPlacementBySiteFloor[run.dungeonId+'@'+run.floor]??[]),
+    ...(shifted?(bossPlacementBySiteFloor[run.dungeonId+'@'+(run.floor+1)]??[]):[])]);
+  const found=[...candidates].filter(id=>{
     const p=bossPlacements[id];
     return p.actors.every(monsterId=>enemies.some(e=>e.monsterId===monsterId&&Boolean(e.bounty)===p.bounty));
   });

@@ -16,7 +16,12 @@ pinEnemyStatPreview(data,pin);
 const live=encounterStatsForRun(data,pin);
 const old=encounterStatsForRun(data,{...pin,enemyStatRevisions:Object.fromEntries(config.stars.map(r=>[r.star,r.baseRevision]))});
 
-test('全12★の配置版は完全、旧版は保持、技・行動数・Lv・MP・装備差は変更しない',()=>{
+test('全12★の旧配置・難易度改訂は完全、技・行動数・Lv・MP・装備差は変更しない',async()=>{
+ // This comparison targets the revision published before the STEP5 roster addition.
+ const data=await loadLiveData({legacyStrongEnemyFixtures:true}),pin={};
+ pinEnemyStatPreview(data,pin);
+ const live=encounterStatsForRun(data,pin);
+ const old=encounterStatsForRun(data,{...pin,enemyStatRevisions:Object.fromEntries(config.stars.map(r=>[r.star,r.baseRevision]))});
  assert.equal(data.worldRoutes.nodes.length,123);
  for(const {star,baseRevision,revision,profiles} of config.stars){
   const adjustment=config.earlyAdjustments?.find(row=>row.star===star);
@@ -48,6 +53,24 @@ test('全12★の配置版は完全、旧版は保持、技・行動数・Lv・M
    }
   }
  }
+});
+
+test('STEP5は既存の難易度配置値をすべて保持し、現行版だけに新規97種を追加する',async()=>{
+ const prior=await loadLiveData({legacyStrongEnemyFixtures:true}),priorPin={};
+ pinEnemyStatPreview(prior,priorPin);
+ const historical=encounterStatsForRun(prior,priorPin);
+ const added=new Set();
+ for(const {star} of config.stars){
+  const previous=historical.encounterStatsByStar.get(star),current=live.encounterStatsByStar.get(star);
+  for(const [id,stats] of previous)assert.deepEqual(current.get(id),stats,star+'/'+id);
+  for(const [id,stats] of current)if(!previous.has(id)){
+   assert.ok(data.monsters.get(id).skillProfile?.strongExpansion,id);
+   assert.deepEqual(stats,data.monsters.get(id).fixedStats,id);
+   assert.ok(!old.encounterStatsByStar.get(star).has(id),id);
+   assert.ok(!added.has(id),id);added.add(id);
+  }
+ }
+ assert.equal(added.size,97);
 });
 
 test('同一個体の配置★が上がると基礎HPも上がる',()=>{

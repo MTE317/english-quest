@@ -13,9 +13,9 @@ import { seededRng } from './helpers.js';
 
 const data = await loadLiveData();
 const fromCatalog = monster => monster.isRare ? makeRare(monster.dungeons[0]) : makeEnemy(data, monster.id);
-test('希少種を含む公開698種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
+test('希少種を含む公開795種で属性の重複・無属性の補正がなく、状態異常の大弱点は付与率に反映される', () => {
   const catalog = catalogMonsters(data);
-  assert.equal(catalog.length, 698);
+  assert.equal(catalog.length, 795);
   const counts = [0, 0, 0, 0];
   for (const monster of catalog) {
     const e = fromCatalog(monster);
@@ -26,7 +26,7 @@ test('希少種を含む公開698種で属性の重複・無属性の補正が�
     for (const id of e.strongWeak) assert.equal(elementMul(data, e, id), 2);
     for (const id of e.immune) assert.equal(elementMul(data, e, id), 0);
     for (const [id, tier] of Object.entries(e.statusAffinity)) {
-      assert.ok(data.statusEffects.has(id) && ['★','◎','〇','△','×'].includes(tier), monster.id);
+      assert.ok((data.statusEffects.has(id)||id==='statdown') && ['★','◎','〇','△','×'].includes(tier), monster.id);
       if (tier === '★') {
         const base = {...e, statusAffinity:{[id]:'〇'}};
         const normal = enemyStatusChance(data, base, 1, id, .1);
@@ -42,7 +42,7 @@ test('希少種を含む公開698種で属性の重複・無属性の補正が�
     if (status.includes('★')) counts[2]++;
     if (status.includes('×')) counts[3]++;
   }
-  assert.deepEqual(counts, [121, 271, 157, 529]);
+  assert.deepEqual(counts, [125, 271, 157, 529]);
 });
 
 test('レグナード・カエロス・アズラヴェルの個別調整と大弱点を両立する', () => {

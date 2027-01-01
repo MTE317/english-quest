@@ -253,7 +253,7 @@ test('沈黙時の単体物理攻撃は対象の29体にのみ追加。通常時
     "map18_elmuda",
     "map20_ornesia",
     "map20_elnagis"];
-  const revised=[...d.monsters.values()].filter(m=>m.skillProfile?.skills[0]?.silenceFallback?.mp===0);
+  const revised=[...d.monsters.values()].filter(m=>!m.skillProfile?.strongExpansion&&m.skillProfile?.skills[0]?.silenceFallback?.mp===0);
   assert.deepEqual(revised.map(m=>m.id).sort(),ids.sort());
   const f=fixture(0);
   for(const m of revised){

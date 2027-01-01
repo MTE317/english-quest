@@ -28,7 +28,7 @@ test('MAP3全9地点45種の新行動のみを適用、旧遠征と対象外は�
   assert.deepEqual(new Set(Object.keys(enemyTacticsSitesV5)),new Set(nodes.map(n=>n.id)));
   for(const n of nodes){
     const ids=enemyTacticsSitesV5[n.id];
-    assert.deepEqual(new Set(ids),new Set([...n.sections.flatMap(s=>s.pool),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
+    assert.deepEqual(new Set(ids.filter(id=>id!=='map4_melt_volk'||n.id!=='map5_alloy_vault')),new Set([...n.sections.flatMap(s=>s.pool).filter(id=>!data.monsters.get(id).skillProfile?.strongExpansion),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
     for(const id of ids){
       seen.add(id);
       const prev=makeEnemy(data,id), current=unit(id,n.id);

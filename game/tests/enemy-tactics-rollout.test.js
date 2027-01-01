@@ -32,7 +32,7 @@ test('対象全12体・現行の全通常編成と季節置換、固定戦、賞
   assert.equal(Object.keys(enemyTacticsActionsV1).length,12);
   for(const [id,allowed] of Object.entries(enemyTacticsSitesV1)){
     const node=data.worldRoutes.nodes.find(n=>n.id===id);
-    assert.deepEqual(new Set(allowed),new Set([...node.sections.flatMap(s=>s.pool),...node.bounties.map(b=>b.id),...Object.values(node.fixedBattles).flatMap(f=>f.enemies)]));
+    assert.deepEqual(new Set(allowed),new Set([...node.sections.flatMap(s=>s.pool).filter(id=>!data.monsters.get(id).skillProfile?.strongExpansion),...node.bounties.map(b=>b.id),...Object.values(node.fixedBattles).flatMap(f=>f.enemies)]));
     for(const enemy of profiles(id)){
       const prior=makeEnemy(data,enemy.monsterId);
       const {skillProfile,...rest}=enemy, {skillProfile:old,...before}=prior;

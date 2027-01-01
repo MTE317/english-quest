@@ -31,10 +31,11 @@ function catalogTitle(data, monster, known) {
 function catalogPortrait(monster, size = 48) {
   const portrait = el('span', { class: 'shop-item-icon monster-catalog-icon', 'aria-hidden': 'true' });
   const src = monster ? monsterSpriteUrl(monster.id) : undefined;
-  if (!src) portrait.textContent = '？';
+  const fallback = monster?.skillProfile?.strongExpansion ? (monster.icon || '？') : '？';
+  if (!src) portrait.textContent = fallback;
   else portrait.append(el('img', {
     src, alt: '', width: size, height: size, decoding: 'async', loading: 'lazy',
-    onerror: () => { portrait.textContent = '？'; },
+    onerror: () => { portrait.textContent = fallback; },
   }));
   return portrait;
 }

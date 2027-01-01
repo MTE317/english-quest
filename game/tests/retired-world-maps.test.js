@@ -13,7 +13,7 @@ import { GameSession } from '../js/save.js';
 import { LEARNING_KEY } from '../js/storage.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const current = await loadLiveData({materialCleanup:false});
+const current = await loadLiveData({legacyStrongEnemyFixtures:true,materialCleanup:false});
 // Compare retirement behavior under identical economy rules; STEP5 has its own price tests.
 const historical = installWorldEconomy(await loadLiveData({legacyWorldFixtures:true}));
 const currentIds = new Set(current.worldRoutes.nodes.map(n=>n.id));

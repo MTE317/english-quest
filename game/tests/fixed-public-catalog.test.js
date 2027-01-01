@@ -38,7 +38,11 @@ function sessionFor(game) {
 
 test('固有素材は実際の遭遇地点と購入済みの発見地点を併記し、遭遇履歴には混ぜない',()=>{
   const multi=MAGIC_STONE_UNIQUE_MATERIALS.filter(row=>row.sites.length>1);
-  assert.equal(multi.length,30);
+  // STEP5 removes the two shared Volk habitats, leaving only its original placement.
+  assert.equal(multi.length,29);
+  const volk=MAGIC_STONE_UNIQUE_MATERIALS.find(row=>row.enemyId==='map4_melt_volk');
+  assert.equal(volk.sites.length,1);
+  assert.deepEqual(volk.sites,nodes.filter(n=>n.habitat?.some(h=>h.id===volk.enemyId)).map(n=>n.id));
   for(const {id,enemyId,sites} of multi) {
     const game=fresh(), [observed,...others]=sites;
     game.worldJourney.seen=nodes.map(n=>n.key);

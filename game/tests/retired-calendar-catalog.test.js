@@ -14,7 +14,7 @@ import {GameSession} from '../js/save.js';
 import {LEARNING_KEY} from '../js/storage.js';
 import {MemoryStorage,seededRng} from './helpers.js';
 
-const current=await loadLiveData({materialCleanup:false});
+const current=await loadLiveData({legacyStrongEnemyFixtures:true,materialCleanup:false});
 // Compare retirement behavior under identical economy and difficulty rules.
 const difficulty=JSON.parse(readFileSync(new URL('../../data/world_difficulty.json',import.meta.url),'utf8'));
 const comparison=installWorldDifficulty(installWorldEconomy(await loadLiveData({legacyCalendarFixtures:true})),difficulty);

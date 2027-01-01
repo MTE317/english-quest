@@ -5,8 +5,18 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const labels = {phase:'形態変化',phase2:'形態変化',food:'召喚体',split:'分裂',summon:'召喚体',reinforcement:'増援',fusion:'合体'};
 
 export function visibleEnemyMechanics(enemy, round) {
-  if (enemy.hp <= 0 || enemy.redesignRetired || !Array.isArray(enemy.redesignVisibleStates)) return [];
-  return enemy.redesignVisibleStates.flatMap(state => {
+  if (enemy.hp <= 0 || enemy.redesignRetired) return [];
+  const expansion=enemy.skillProfile?.strongExpansion&&enemy.skillProfile.special;
+  const active=enemy.strongExpansionState;
+  const additional=[];
+  if(active&&expansion?.phases&&active.phase){
+    additional.push({label:({open:'開膜形態',closed:'骨膜形態',near:'近界',far:'遠界'}[active.phase]),
+      description:'属性相性と使用技が変化',remaining:null,count:null});
+  }
+  if(active&&expansion?.reduction&&active.shieldRemoved==null)
+    additional.push({label:expansion.name,description:'対応する攻撃の被ダメージ'+Math.round(expansion.reduction*100)+'%軽減',
+      remaining:Number.isFinite(round)?Math.max(1,expansion.expireEndRound-round+1):null,count:null});
+  return [...additional,...(enemy.redesignVisibleStates??[]).flatMap(state => {
     if (!state || !nonempty(state.label) ||
         Number.isFinite(round) && Number.isFinite(state.expiresRound) && state.expiresRound < round) return [];
     return [{label:state.label,
@@ -14,10 +24,15 @@ export function visibleEnemyMechanics(enemy, round) {
       remaining:Number.isFinite(round) && Number.isFinite(state.expiresRound)
         ? Math.max(1, state.expiresRound-round+1) : null,
       count:Number.isFinite(state.count) && state.count >= 0 ? state.count : null}];
-  });
+  })];
 }
 
 export function pendingEnemyMechanic(enemy) {
+  const strong=enemy.skillProfile?.strongExpansion&&enemy.strongExpansionState?.pending;
+  if(enemy.hp>0&&!enemy.redesignRetired&&strong){
+    const name=strong.special?enemy.skillProfile.special.name:enemy.skillProfile.skills.find(k=>k.id===strong.id)?.name;
+    if(name)return {label:name+'の予告',targetNames:[],round:strong.round+1};
+  }
   const pending=enemy.redesignSpecialPending;
   if (enemy.hp <= 0 || enemy.redesignRetired || !pending || !nonempty(pending.label)) return null;
   return {
