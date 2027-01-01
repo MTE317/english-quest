@@ -8,6 +8,8 @@ export const CARRY_PROFILES=Object.freeze({
   standard:Object.freeze({hp:5,mp:7,cure:3,revive:3,other:1}),
   full:Object.freeze({hp:6,mp:8,cure:2,revive:3,other:1}),
   status:Object.freeze({hp:4,mp:7,cure:5,revive:3,other:1}),
+  reviveHeavy:Object.freeze({hp:5,mp:5,cure:2,revive:7,other:1}),
+  mpHeavy:Object.freeze({hp:4,mp:10,cure:2,revive:3,other:1}),
 });
 const positive=items=>Object.fromEntries(Object.entries(items??{}).filter(([,n])=>n>0));
 

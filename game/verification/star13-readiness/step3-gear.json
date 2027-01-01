@@ -1,0 +1,666 @@
+{
+  "1": [
+    {
+      "job": "warrior",
+      "gear": {
+        "weapon": {
+          "id": "weapon_sword_1h_v6_3_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "great_shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "heavy_body_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_str_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "knight",
+      "gear": {
+        "weapon": {
+          "id": "weapon_spear_1h_v6_2_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "great_shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "heavy_body_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_hp_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "thief",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_2_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_spd_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "white_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_staff_1h_v6_1_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "padded_coat_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mnd_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "bard",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_1_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "medium_body_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_spd_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "black_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_fan_1h_v6_1_s1",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s1",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s1",
+          "quality": 0
+        },
+        "body": {
+          "id": "medium_body_s1",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s1",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mag_s1",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s1",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s1",
+          "quality": 0
+        }
+      }
+    }
+  ],
+  "2": [
+    {
+      "job": "warrior",
+      "gear": {
+        "weapon": {
+          "id": "weapon_axe_2h_v6_1_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "barrier_helm_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "medium_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_trade_mp_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_trade_str_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s2",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "knight",
+      "gear": {
+        "weapon": {
+          "id": "weapon_spear_1h_v6_2_s2",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "great_shield_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "barrier_helm_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "heavy_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_status_bind_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_status_mind_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_nature_s2",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "thief",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_2_s2",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "small_shield_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "medium_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "swift_glove_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_trade_spd_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_trade_mp_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_fast_s2",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "white_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_staff_1h_v6_1_s2",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "medium_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "heavy_arm_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_trade_mp_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s2",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "bard",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_1_s2",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "swift_glove_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_trade_spd_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_spd_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_fast_s2",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "black_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_fan_1h_v6_1_s2",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s2",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s2",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s2",
+          "quality": 0
+        },
+        "arm": {
+          "id": "swift_glove_s2",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_trade_mp_s2",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mag_s2",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_travel_s2",
+          "quality": 0
+        }
+      }
+    }
+  ],
+  "3": [
+    {
+      "job": "warrior",
+      "gear": {
+        "weapon": {
+          "id": "weapon_sword_1h_v6_3_s3",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "medium_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_str_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "knight",
+      "gear": {
+        "weapon": {
+          "id": "weapon_sword_1h_v6_6_s3",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "great_shield_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "medium_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "hybrid_mail_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "resist_heavy_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_status_seal_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_status_wake_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "thief",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_1_s3",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "small_shield_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_spd_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "white_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_staff_2h_v6_2_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "hybrid_mail_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "medium_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mp_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mnd_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "bard",
+      "gear": {
+        "weapon": {
+          "id": "weapon_dagger_1h_v6_1_s3",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "small_shield_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_spd_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    },
+    {
+      "job": "black_mage",
+      "gear": {
+        "weapon": {
+          "id": "weapon_staff_1h_v6_2_s3",
+          "quality": 0
+        },
+        "offhand": {
+          "id": "shield_s3",
+          "quality": 0
+        },
+        "head": {
+          "id": "light_head_s3",
+          "quality": 0
+        },
+        "body": {
+          "id": "light_body_s3",
+          "quality": 0
+        },
+        "arm": {
+          "id": "light_arm_s3",
+          "quality": 0
+        },
+        "accessory1": {
+          "id": "acc_stat_mag_s3",
+          "quality": 0
+        },
+        "accessory2": {
+          "id": "acc_stat_mp_s3",
+          "quality": 0
+        },
+        "cloak": {
+          "id": "cloak_astral_s3",
+          "quality": 0
+        }
+      }
+    }
+  ]
+}

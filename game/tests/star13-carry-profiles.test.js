@@ -7,9 +7,9 @@ import {CARRY_PROFILES,profileSelection,purchaseProfile,carryAudit} from '../ver
 import {options,prepareFixture} from '../verification/nightly-20261231/expeditions.mjs';
 
 const d=await loadPublicGameData();
-test('all 24 profile/star/mode cells comply with current shared carry contract and shop rank',()=>{
+test('all 36 profile/star/mode cells comply with current shared carry contract and shop rank',()=>{
   const game=createNewGame(d,defaultPartySpecs(d));
-  const totals={light:9,standard:19,full:20,status:20};
+  const totals={light:9,standard:19,full:20,status:20,reviveHeavy:20,mpHeavy:20};
   for(const star of [1,2,3])for(const mode of ['dungeon','arena'])for(const [profile,counts] of Object.entries(CARRY_PROFILES)){
     const selection=profileSelection(d,game,star,profile,mode);
     assert.deepEqual(carrySummary(d,selection,mode),{counts,total:totals[profile]});
