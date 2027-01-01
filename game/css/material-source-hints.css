@@ -1,0 +1,11 @@
+.unique-source-summary { display:inline-block; max-width:100%; padding:3px 7px; border-radius:4px; background:#152331; color:#f3d99e; font-size:.78rem; overflow-wrap:anywhere; }
+.unique-source-panel { border:1px solid var(--line); border-radius:8px; padding:9px 12px; background:var(--panel); margin:8px 0; min-width:0; }
+.unique-source-panel summary { color:var(--accent); font-weight:700; cursor:pointer; padding:5px 0; overflow-wrap:anywhere; }
+.unique-source-list { list-style:none; padding:0; margin:8px 0; display:grid; gap:4px; }
+.unique-source-list li { display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.unique-source-list li small { display:block; color:var(--muted); }
+.unique-drop-badge { display:inline-flex; align-items:center; justify-content:center; gap:4px; font-size:.72rem; color:var(--muted); white-space:normal; }
+.unique-drop-badge.has-material { color:var(--accent); font-weight:700; }
+.unique-drop-badge .item-pixel-icon { zoom:.58; }
+.material-catalog-filters .material-search { grid-column:1/-1; }
+.material-search input { width:100%; min-width:0; box-sizing:border-box; padding:8px; }

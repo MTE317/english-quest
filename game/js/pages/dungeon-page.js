@@ -1,3 +1,4 @@
+import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=material-source-hints-1';
 import { siteDropLabel } from '../fixed-drop-sites.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=effect-preview-1';
@@ -37,7 +38,7 @@ import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=battle-entrance-art-1';
 import { worldNode, ensureWorldJourney, worldEntries, worldDataForRun } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { discoveryStatus } from '../world-discovery.js?v=exploration-3';
-import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=loot-search-1';
+import { createJourneyDeparture, journeyMapDetails } from '../ui/world-journey-view.js?v=material-source-hints-1';
 import { createDungeonDiscoveries } from '../ui/dungeon-discovery.js?v=d-route-1';
 
 const view = document.getElementById('view');
@@ -156,6 +157,7 @@ function showJourneyDeparture(message) {
     el('div', { class: 'ex-title' }, el('strong', {}, stone.regionName ?? stone.name, purchased ? '　★' + node.rank : null),
       button('行き先変更 ›', () => prepare(stone.id, null), { class: 'ex-link' })),
     purchased && game.fixedEquipmentSchema ? el('div', { class: 'small muted' }, '装備の傾向　'+siteDropLabel(node.id)) : null,
+    siteUniqueMaterialPanel(data,game,node.id),
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
     adventure.panel,
     partyStatus(data, game.party, partyPanel, { preparing: true }), supplies(data, session),
