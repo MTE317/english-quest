@@ -1,3 +1,4 @@
+import {STAR13_ROUTE_BALANCE_REVISION} from './star13-route-balance.js';
 import {pinEnemyBehaviorRelease} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 // Encounter base stats by destination star, enabled through balance.json.
 // Keep archived revisions immutable and available to saves already using them.
@@ -41,6 +42,7 @@ export function pinEnemyStatPreview(data,run) {
   if (data.encounterStatPreview?.combat) run.gearGapVersion = 1;
   if (data.currentBattleOnly && data.fixedEquipmentPublicRelease) {
     run.enemyProfileRevision=1;
+    run.star13RouteBalanceRevision=STAR13_ROUTE_BALANCE_REVISION;
     // 技・反応の版は基礎能力の版とは独立。進行中の遠征は旧版を維持する。
     run.enemyBehaviorRevision=1;
     pinEnemyBehaviorRelease(run);
@@ -72,7 +74,7 @@ export function pinEnemyStatsForSite(data, run, node) {
 }
 
 export function encounterStatsForRun(data, run) {
-  data = { ...data, gearGapVersion: run?.gearGapVersion, enemyProfileRevision:run?.enemyProfileRevision };
+  data = { ...data, gearGapVersion: run?.gearGapVersion, enemyProfileRevision:run?.enemyProfileRevision, star13RouteBalanceRevision:run?.star13RouteBalanceRevision };
   if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined, encounterCombatByStar:undefined} : data;
   const tables=new Map(), combat=new Map();
   const selected = {...run.enemyStatRevisions};

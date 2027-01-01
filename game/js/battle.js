@@ -1,3 +1,4 @@
+import {applyStar13RouteBalance} from './star13-route-balance.js';
 import {priorStrongEnemyStep10} from './strong-enemy-balance-step10.js';
 import {strongExpansionRoundStart,strongExpansionEndRound,strongExpansionDamageFactor,strongExpansionOnHit,strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed,strongExpansionNoticeTransitions} from './strong-enemy-expansion-combat.js';
 import {extraCStatusResult,extraCGravityResult,extraCBarrierSetup,extraCBarrierBroken} from './enemy-redesign-boss-extra-c.js?v=enemy-redesign-runtime-3';
@@ -302,7 +303,7 @@ const masterContext = (data, game, b) => ({ heal: (i, amount) => healAlly(data, 
  */
 const enemyMpCapacity = (level, boss) => Math.max(4, Math.round(6 + level * 0.6)) * (boss ? 2 : 1);
 
-export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false } = {}) {
+export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false, formationSize = 1 } = {}) {
   const m = data.monsters.get(monsterId);
   if (!m) throw new Error(`monsters.csv に ${monsterId} がない`);
   const dg = dungeonId ? data.dungeons.get(dungeonId) : null;
@@ -357,6 +358,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
     }
   }
   if (placement && data.enemyProfileRevision===1) applyEnemyProfile(enemy,star);
+  if (placement) applyStar13RouteBalance(data,enemy,dungeonId,formationSize);
   // STEP8-3: 特定の地域ボスだけを調整する。同じ敵の他地点・闘技場には波及させない。
   const siteTuning = data.currentBattleOnly && boss && (
     dungeonId === 'map6_ice_arena' && monsterId === 'map6_dorgan' ? [.85, .90]

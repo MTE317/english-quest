@@ -48,13 +48,13 @@ export function catalogEnemyProfiles(data, monster, site) {
   for(const floor of floors) {
     const fixed=rows.find(r=>r.floor===floor)?.worldFixedEncounter;
     const enemy=makeEnemy(live,monster.id,{dungeonId:site.id,lv:monster.fixedStats?.level??1,
-      boss:fixed?.boss===monster.id||monster.isBoss});
+      boss:fixed?.boss===monster.id||monster.isBoss,formationSize:fixed?.enemies?.length??1});
     if(monster.role==='bounty'||live.monsterMaterialDrops?.drops.get(monster.id)?.role==='bounty') enemy.bounty=true;
     if (!fixed && !enemy.boss && !enemy.bounty) {
       enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
     }
     const run={...rules,enemyProfileRevision:pin.enemyProfileRevision,enemyBehaviorRevision:pin.enemyBehaviorRevision,enemyBossRevision:pin.enemyBossRevision,enemyBossReleaseIds:pin.enemyBossReleaseIds,enemyIndividualReleaseIds:pin.enemyIndividualReleaseIds,dungeonId:site.id,floor};
-    const roster=fixed?.enemies?.length&&!enemy.bounty?fixed.enemies.map(id=>id===monster.id?enemy:makeEnemy(live,id,{dungeonId:site.id,boss:(fixed.bosses??[fixed.boss]).includes(id)})):[enemy];
+    const roster=fixed?.enemies?.length&&!enemy.bounty?fixed.enemies.map(id=>id===monster.id?enemy:makeEnemy(live,id,{dungeonId:site.id,boss:(fixed.bosses??[fixed.boss]).includes(id),formationSize:fixed.enemies.length})):[enemy];
     applyEnemyTacticsForRun(run,roster);
     applyEnemyBehaviors(run,roster,site.star);
     applyScopedBossBasicAttacks(run,roster);

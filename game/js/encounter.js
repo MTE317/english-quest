@@ -88,7 +88,7 @@ export function makeEncounter(data,dungeonId,floor,rng,options={}) {
   if(fixed) {
     const bosses=fixedBossIds(fixed);
     return distinguishNames(fixed.enemies.map(id=>{
-      const enemy=makeEnemy(data,id,{dungeonId,boss:bosses.includes(id)});
+      const enemy=makeEnemy(data,id,{dungeonId,boss:bosses.includes(id),formationSize:fixed.enemies.length});
       enemy.formationDisplayOrder=fixed.displayOrder?.indexOf(id);
       return enemy;
     }));
@@ -98,7 +98,7 @@ export function makeEncounter(data,dungeonId,floor,rng,options={}) {
   const chosen=chooseAuthoredFormation(formation,rng,data,options.monsterLure,options.avoidFormation);
   const hp=fieldEnemyHpRate(data,node.rank);
   const enemies=distinguishNames(chosen.enemies.map(id=>{
-    const enemy=makeEnemy(data,id,{dungeonId});
+    const enemy=makeEnemy(data,id,{dungeonId,formationSize:chosen.enemies.length});
     if(hp!==1)enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*hp));
     return enemy;
   }));
