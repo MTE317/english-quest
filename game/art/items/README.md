@@ -18,6 +18,8 @@ The transparent 320×288 RGBA atlas packs 89 native 32×32 cells (10 columns × 
 
 `unique-crystals.png` contains 130 individual 64 px sprites in a transparent 13 × 10 atlas. The row-major enemy IDs in `item-icons.js` identify each 魔晶 (57), 霊核 (27) and 秘晶 (46) independently of grade and material order.
 
+`unique-crystals-extra.png` uses 64 px cells in a 13 × 10 atlas. The row-major order follows `extraCrystalEnemies` in `item-icons.js`. Slots 0–21 contain 魔晶 and 22–121 contain 霊核. The last eight slots are transparent.
+
 `unique-trophies.png` uses 64 px cells in a 10 × 6 atlas. Slots 0–39 contain 討伐証 medals, slots 40–58 contain 証片 fragments, and slot 59 is transparent. The order follows `trophyEnemies` in `item-icons.js`, independent of grade and material order.
 
 `unique-materials.png` retains the 49 original 64 px sprites in a 7 × 7 atlas. The final noun after の selects the artwork for the other 44 special materials, with five generic fallback icons for unlisted enemies. Recipe views use `magicMaterialPresentation` to show a generic icon until the material is known.

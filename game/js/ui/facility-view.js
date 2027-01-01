@@ -1,6 +1,6 @@
 import { isAffixV4Gear } from '../affix-design-v4.js';
 import { rarityFirstGear } from '../rarity-first.js?v=ultimate-rarity-2';
-import { materialIcon } from './item-icons.js?v=unique-trophies-1';
+import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { definitionForInstance } from '../individual-equipment.js?v=gear12-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';

@@ -1,5 +1,5 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { materialIcon } from '../ui/item-icons.js?v=unique-trophies-1';
+import { materialIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
 import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
 import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';

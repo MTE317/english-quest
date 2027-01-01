@@ -11,7 +11,7 @@ import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, a
 import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=loot-search-1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
-import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-trophies-1';
+import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
 
 const labels={[LOOT_SEARCH_KEY]:'戦利品探索',precise:'装備探索',enchant:'エンチャント指定',rarity:'レアリティ上昇',
   monster:'魔物探索',discovery:'ダンジョン探索',bounty:'賞金首探索',offense:'攻勢',

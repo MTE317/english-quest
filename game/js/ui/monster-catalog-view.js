@@ -6,7 +6,7 @@ import { magicUniqueSource } from '../magic-stone-economy.js?v=loot-search-1';
 import { rareMaterialImprints } from '../material-economy-a.js?v=loot-search-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
-import { materialIcon } from './item-icons.js?v=unique-trophies-1';
+import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { makeRare } from '../rare-species.js';
 import { rareRewards, crystalRows } from '../rare-rewards.js?v=loot-search-1';
 import { essenceConversionTarget } from '../essences.js?v=loot-search-1';

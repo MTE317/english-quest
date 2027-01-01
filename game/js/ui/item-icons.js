@@ -175,6 +175,50 @@ const crystalEnemies = [
   'map19_sein', 'map19_dolk', 'map19_verdi', 'map19_arvel',
 ];
 
+// 追加の魔晶・霊核も敵IDで固定する。各グループ内は左上から横順。
+const extraCrystalAtlas = new URL('../../art/items/unique-crystals-extra.png', import.meta.url);
+const extraCrystalEnemies = [
+  // 魔晶　開始位置 0
+  'nut_squirrel', 'wolf_pup', 'map1_valley_mossstag', 'map1_florula',
+  'eq3_stingbee', 'wisp_dragonfly', 'wind_spirit', 'harpy',
+  'eq3_lantern_fairy', 'eq3_road_wisp', 'eq3_ember_imp', 'eq3_crystal_fae',
+  'goblin', 'skeleton', 'stone_statue', 'eq3_stone_young',
+  'slime', 'marsh_frog', 'map3_coral_momu',
+  'map3_shore_kail', 'eq3_tide_ghost', 'map3_pearl_lamella',
+  // 霊核（★1〜3）　開始位置 22
+  'map1_field_great_mantis', 'map1_strong_002', 'map2_strong_005', 'map8_strong_058',
+  'map1_highway_fang_goblin', 'map1_strong_004', 'map2_strong_009', 'map2_strong_007',
+  'map1_strong_001', 'map1_strong_003', 'map2_strong_011', 'map8_strong_059',
+  'map1_hill_crown_florula', 'map2_strong_012', 'map2_strong_016', 'map2_strong_010',
+  'map2_strong_017', 'map3_strong_019', 'map9_strong_062',
+  'map3_strong_020', 'map3_strong_022', 'map3_strong_021',
+  // 霊核（★4〜6）　開始位置 44
+  'map2_strong_018', 'map3_strong_024', 'map9_strong_063', 'map3_strong_026',
+  'map11_strong_074', 'map3_strong_027', 'map11_strong_075', 'map5_strong_040',
+  'map3_strong_025', 'map10_strong_068', 'map4_strong_031',
+  'map4_strong_034', 'map4_strong_028', 'map7_strong_053',
+  'map7_strong_052', 'map1_strong_015', 'map12_strong_080',
+  'map6_strong_046', 'map10_strong_069', 'map8_strong_060',
+  'map5_strong_038', 'map5_strong_041', 'map5_strong_039', 'map13_strong_085',
+  'map4_strong_035', 'map5_strong_044', 'map5_strong_042', 'map5_strong_043',
+  // 霊核（★7〜9）　開始位置 72
+  'map6_strong_048', 'map6_strong_049', 'map6_strong_050', 'map7_strong_055',
+  'map9_strong_065', 'map9_strong_066', 'map11_strong_076', 'map12_strong_082',
+  'map10_strong_071', 'map10_strong_072', 'map13_strong_086', 'map13_strong_087',
+  'map14_strong_090', 'map14_strong_091', 'map14_strong_092', 'map14_strong_093',
+  'map16_strong_101', 'map16_strong_102', 'map16_strong_103', 'map12_strong_083',
+  'map12_strong_081', 'map7_strong_056', 'map11_strong_078', 'map16_strong_104',
+  'map15_strong_096', 'map15_strong_097', 'map15_strong_098',
+  // 霊核（★10〜12）　開始位置 99
+  'map6_strong_051', 'map15_strong_100', 'map9_strong_067', 'map19_strong_118',
+  'map19_strong_117', 'map19_strong_119', 'map18_strong_114', 'map18_strong_115',
+  'map10_strong_073', 'map12_strong_084', 'map14_strong_095',
+  'map7_strong_057', 'map11_strong_079', 'map13_strong_089',
+  'map17_strong_107', 'map17_strong_108', 'map18_strong_111',
+  'map18_strong_113', 'map17_strong_106', 'map17_strong_109',
+  'map20_strong_120', 'map20_strong_122', 'map20_strong_123',
+];
+
 // unique-trophies.png の左上から横順。最終行の右端は空き。
 const trophyAtlas = new URL('../../art/items/unique-trophies.png', import.meta.url);
 const trophyEnemies = [
@@ -200,6 +244,11 @@ for (const {id, name, enemyId} of MAGIC_STONE_UNIQUE_MATERIALS) {
   const crystal = ['魔晶', '霊核', '秘晶'].includes(motif) ? crystalEnemies.indexOf(enemyId) : -1;
   if (crystal >= 0) {
     uniqueIcons.set(id, [crystalAtlas, crystal, 13, 10]);
+    continue;
+  }
+  const extra = ['魔晶', '霊核'].includes(motif) ? extraCrystalEnemies.indexOf(enemyId) : -1;
+  if (extra >= 0) {
+    uniqueIcons.set(id, [extraCrystalAtlas, extra, 13, 10]);
     continue;
   }
   const trophy = ['討伐証', '証片'].includes(motif) ? trophyEnemies.indexOf(enemyId) : -1;
