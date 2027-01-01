@@ -38,7 +38,9 @@ test('consumption ledger detects replenishment, overspend and undeclared usage',
   assert.throws(()=>carryAudit(d,departure,{potion:2,ether:1},{panacea:1}));
 });
 test('fixed fixture refuses illegal explicit kit instead of silently trimming',()=>{
-  const cfg=options(['--out','ignore','--stars','1','--items','{"potion":7}']);
-  assert.throws(()=>prepareFixture(d,1,cfg),/6個まで/);
+  const cfg=options(['--out','ignore','--stars','1','--items','{"potion":21}']);
+  assert.throws(()=>prepareFixture(d,1,cfg),/合計20個まで/);
+  const legal=options(['--out','ignore','--stars','1','--items','{"potion":20}']);
+  assert.deepEqual(prepareFixture(d,1,legal).supplies.items,{potion:20});
   assert.throws(()=>options(['--out','ignore','--carry-profile','full','--items','{"potion":1}']));
 });

@@ -97,10 +97,10 @@ test('both arena replays isolate town stock, reject illegal selection and preser
    const c=synthetic({clearedSite:true});c.row.game.items={potion:50,ether:40,return_feather:5};
    const f=openArenaFixture(data,lex,c),before=arenaInventory(f.session.game);
    assert.throws(()=>startNativeArena(data,f,tier,12,{return_feather:1}),/持ち込めません/);
-   assert.throws(()=>startNativeArena(data,f,tier,12,{potion:7}),/6個まで/);
+   assert.throws(()=>startNativeArena(data,f,tier,12,{potion:21}),/合計20個まで/);
    assert.deepEqual(arenaInventory(f.session.game),before);
-   startNativeArena(data,f,tier,12,{potion:2,ether:1});
-   assert.deepEqual(f.session.game.items,{potion:2,ether:1});
+   startNativeArena(data,f,tier,12,{potion:20});
+   assert.deepEqual(f.session.game.items,{potion:20});
    assert.deepEqual(f.session.run.snapshot.items,before.items);
    const r=settleNativeArena(data,f,tier);
    assert.equal(r.rollbackVerified,true);assert.deepEqual(arenaInventory(f.session.game),before);
