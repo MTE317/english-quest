@@ -1,3 +1,4 @@
+import { siteUniqueMaterialPanel, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedSiteLootView } from './fixed-loot-view.js?v=loot-search-1';
 import { materialCleanupActive } from "../material-cleanup.js?v=loot-search-1";
@@ -8,7 +9,7 @@ import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=loot
 import { regionName, worldNode } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { enemySpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=loot-search-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=enemy-category-icons-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=material-source-hints-1';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
@@ -91,7 +92,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・素材' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [siteUniqueMaterialPanel(data,game,id),el('p', {}, `買い切り ${yen(offer.price)}。生息モンスター・全階数・${dropInfo ? '入手装備の★・出やすい装備・素材' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
           rewardState.regions.size ? el('p', {class:'small muted'}, fixedEquipmentRun(game)?'観測・図鑑完成で素材報酬を受け取れます。':'全モンスター観測：' + yen(offer.price) + '／全図鑑完成：購入額の3〜5倍') : null,
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
             `ダンジョン情報を購入する（${yen(offer.price)}）`),
@@ -118,6 +119,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
           details.setAttribute('tabindex','-1');
           details.focus();
         }}, icon, el('strong', {}, monster.name), season, recipe,
+        monsterUniqueDropBadge(data,game,monster),
         siteRewards ? (() => {
           const max = MONSTER_UNLOCK_THRESHOLDS.drops;
           const count = Math.min(max, game.catalog?.defeats?.[monster.id] ?? 0);
@@ -128,6 +130,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy, onClai
     render(panel, heading,
       dropInfo ? null : el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
+      siteUniqueMaterialPanel(data,game,id),
       fixedEquipmentRun(game)?fixedSiteLootView(data,id):showSiteDropRates(dropInfo,data),
       grid, details);
   };

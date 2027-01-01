@@ -2,7 +2,8 @@ import { materialASite,jewelId } from '../material-economy-a.js?v=loot-search-1'
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
-import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=loot-search-1';
+import { monsterUniqueDropHint } from './unique-material-hints.js?v=material-source-hints-1';
+import { revealedUniqueMaterialSites, magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
@@ -42,7 +43,20 @@ export function materialCatalogRows(data,game) {
       }
     }
   }
-  if(fixedEquipmentRun(game))for(const {id} of MAGIC_STONE_UNIQUE_MATERIALS){const sites=revealedUniqueMaterialSites(data,game,id);if(!sites.length)continue;const row=ensure(id);if(!row)continue;for(const site of sites)row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});}
+  if(fixedEquipmentRun(game))for(const {id,enemyId} of MAGIC_STONE_UNIQUE_MATERIALS){
+    const sites=revealedUniqueMaterialSites(data,game,id);
+    const monster=catalogMonster(data,enemyId);
+    const hint=monsterUniqueDropHint(data,game,monster);
+    // Five defeats reveal the material even if an old save has no site history.
+    // The exact site still needs an observed or purchased location.
+    const row=sites.length||hint?.status==='material'?ensure(id):rows.get(id);
+    if(!row)continue;
+    if(data.fixedEquipmentPublicRelease===true){
+      row.regions=magicMaterialPresentation(data,game,id).regions??[];
+      if(hint?.status==='material')row.dropMonster={id:monster.id,name:monster.name,chance:hint.chance};
+    }
+    for(const site of sites)row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});
+  }
   // A purchased site explains its independent site rewards without exposing
   // any hidden encounter. Known/owned material names alone do not reveal sites.
   if(fixedEquipmentRun(game))for(const offer of guildHabitatOffers(data,game).filter(o=>o.purchased)){
@@ -57,10 +71,13 @@ export function materialCatalogRows(data,game) {
   return [...rows.values()].sort((a,b)=>Number(b.collected)-Number(a.collected)||a.rank-b.rank||a.name.localeCompare(b.name,'ja'));
 }
 export function filterMaterialCatalog(rows,state={}) {
+  const query=String(state.query??'').normalize('NFKC').trim().toLocaleLowerCase('ja');
   return rows.filter(row=>(!state.rank||String(row.rank)===String(state.rank))
-    &&(!state.kind||row.kind===state.kind)&&(!state.collectedOnly||row.collected));
+    &&(!state.kind||row.kind===state.kind)&&(!state.collectedOnly||row.collected)
+    &&(!query||[row.name,row.dropMonster?.name,...row.sources.flatMap(s=>[s.monsterName,s.siteName]),...(row.regions??[]).map(r=>r.name)]
+      .some(value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ja').includes(query))));
 }
-export function materialCatalogView(data,game,state,onHabitat) {
+export function materialCatalogView(data,game,state,onHabitat,onMonster) {
   const rows=materialCatalogRows(data,game);
   const roots=new Set(guildHabitatOffers(data,game).map(o=>o.id));
   const ranks=[...new Set(rows.map(r=>r.rank).filter(n=>n>0))].sort((a,b)=>a-b);
@@ -82,15 +99,23 @@ export function materialCatalogView(data,game,state,onHabitat) {
       materialIcon(row.def,row.id),el('span',{class:'shop-slot-name'},row.name),el('small',{},row.collected?'所持 '+row.owned:'未入手'))));
     if(!selected){render(detail,el('p',{class:'muted'},rows.length?'条件に合う素材がありません。':'素材を入手するか、モンスター図鑑のドロップ情報を解放すると表示されます。'));return;}
     render(detail,el('header',{},materialIcon(selected.def,selected.id),el('h2',{},selected.name)),
-      el('p',{class:'small muted'},[selected.grade??(selected.rank?'★'+selected.rank:''),selected.kind,selected.collected?'入手済み':'入手先判明'].filter(Boolean).join(' ／ ')),
+      el('p',{class:'small muted'},[selected.grade??(selected.rank?'★'+selected.rank:''),selected.kind,selected.collected?'入手済み':selected.sources.length?'入手先判明':'情報判明'].filter(Boolean).join(' ／ ')),
       selected.id.startsWith('ms_catalyst_')?el('p',{},selected.def.description):null,
-      el('p',{},'所持 '+selected.owned+'個'),el('h3',{},'判明した入手先'),
+      el('p',{},'所持 '+selected.owned+'個'),
+      selected.dropMonster?el('div',{},el('p',{},'ドロップ：'+selected.dropMonster.name+' ／ '+Math.round(selected.dropMonster.chance*100)+'%（1体あたり）'),
+        onMonster?el('button',{type:'button',class:'ghost',onclick:()=>onMonster(selected.dropMonster.id)},'モンスター図鑑で見る'):null):null,
+      selected.regions?.length?el('p',{class:'small muted'},'入手地域：'+selected.regions.map(r=>r.name+(r.unlocked?'':'（未解放地域）')).join('・')):null,
+      el('h3',{},'判明した入手先'),
       selected.sources.length?el('ul',{class:'catalog-action-list'},selected.sources.map(source=>el('li',{},
         el('strong',{},source.monsterName),onHabitat&&roots.has(source.siteId)?
           el('button',{type:'button',class:'ghost',onclick:()=>onHabitat(source.siteId)},'★'+source.star+' '+source.siteName):el('span',{},'★'+source.star+' '+source.siteName)))):
-        el('p',{class:'small muted'},'確認済みの入手先はありません。'));
+        el('p',{class:'small muted'},selected.dropMonster?'地点の確認には、その地点で遭遇するかダンジョン情報の購入が必要です。':'確認済みの入手先はありません。'));
   }
+  const publicSearch=data.fixedEquipmentPublicRelease===true&&fixedEquipmentRun(game);
+  if(!publicSearch)state.query='';
   const controls=el('div',{class:'catalog-filters material-catalog-filters'},
+    publicSearch?el('label',{class:'material-search'},'素材・敵・入手先で検索',
+      el('input',{type:'search','aria-label':'素材・敵・入手先で検索',value:state.query??'',placeholder:'素材名・モンスター名など',oninput:e=>filter('query',e.target.value)})):null,
     ranks.length?choice('素材の★','rank',ranks.map(n=>[String(n),'★'+n])):null,
     kinds.length?choice('素材の種類','kind',kinds.map(k=>[k,k])):null,
     el('label',{},el('input',{type:'checkbox',checked:state.collectedOnly,onchange:e=>filter('collectedOnly',e.target.checked)}),'入手済みのみ'));

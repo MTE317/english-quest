@@ -43,10 +43,20 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8770';
       await btn('魔石図鑑').click();const magic=page.getByRole('region',{name:'魔石図鑑',exact:true});
       await magic.waitFor();assert.equal(await page.locator('input[type=search]').count(),0);
       await magic.locator('details').first().waitFor();await overflow();
-      for(const tab of ['素材図鑑','モンスター図鑑']){
-        await btn(tab).click();
-        assert.equal(await page.locator('input[type=search]').count(),0);await overflow();
-      }
+      await btn('素材図鑑').click();
+      const materialSearch=page.getByRole('searchbox',{name:'素材・敵・入手先で検索'});
+      await materialSearch.waitFor();
+      await materialSearch.fill('未確認素材検索テスト');
+      assert.equal(await page.getByRole('group',{name:'素材一覧'}).locator('.shop-slot').count(),0);
+      await materialSearch.fill('');
+      await overflow();
+      await btn('モンスター図鑑').click();
+      assert.equal(await page.locator('input[type=search]').count(),0);
+      const uniqueFilter=page.getByLabel('固有素材',{exact:true});
+      await uniqueFilter.selectOption('material');
+      await page.getByText('条件に合うモンスターがいません。',{exact:true}).waitFor();
+      await uniqueFilter.selectOption('');
+      await overflow();
       assert.equal(await btn('エンチャント図鑑').count(),0);
       await btn('戦利品図鑑').click();await page.getByText('購入済みのダンジョン情報がありません',{exact:false}).waitFor();
       await page.locator('#guild-tab-habitat').click();
