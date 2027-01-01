@@ -1,8 +1,5 @@
 name: Integrated lower current-main paired regression
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-lower-integration.yml'
   workflow_dispatch:
 jobs:
   verify:
