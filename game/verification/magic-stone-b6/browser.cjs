@@ -52,7 +52,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      if(!new GameSession().startNew(game))throw Error('fixture save failed');
      return {uniqueIds,spareId:spare.id,spareName:spare.name,name:item.name,unknown:data.materials.get(unknown.id).name,ids:game.party.map(m=>m.id),lowNames:lowIds.map(id=>magicStoneCatalog.item(id).name),icons};
    },lowIds);
-   assert.deepEqual(fixture.icons,{imprints:66,unique:233,complete:true});
+   assert.deepEqual(fixture.icons,{imprints:66,unique:355,complete:true});
    const game=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).game,key);
    const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
    await page.goto(base+'/game/index.html?facility=workshop');
