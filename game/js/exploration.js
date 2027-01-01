@@ -101,7 +101,7 @@ export function resolveExploration(data, game, run, floor, season, rngForEvent, 
         loot.materials.push({ id, count: event.first ? config.chest.first_materials : 1 });
       }
       const item = config.chest.item;
-      if (reward === 'item' && data.items.has(item) && addItem(game, item, 1) === 0) {
+      if (reward === 'item' && data.items.has(item) && (run.itemCarry || addItem(game, item, 1) === 0)) {
         notice.item = item;
         run.acquiredItems ??= {};
         run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;

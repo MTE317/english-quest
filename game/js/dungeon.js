@@ -1,3 +1,4 @@
+import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-1';
 import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
@@ -59,7 +60,7 @@ import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=loot-search-
 import { calendarOf } from './town.js?v=loot-search-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=loot-search-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=loot-search-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=item-carry-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 
@@ -97,12 +98,14 @@ export function allowedStones(lex) {
  * 遠征を始める：入る前の状態を写してから、日数を使う
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
-export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
+export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, itemCarrySelection }) {
   if(fixedEquipmentRun(session.game)){assertFixedParty(data,session.game);if(!publicDiscoveryExpedition(data)||!worldNode(data,dungeonId))throw Error('固定装備の遠征対象外です。');}
   if(publicDiscoveryExpedition(data)&&!worldNode(data,dungeonId))throw Error('この冒険先はまだ発見していません。');
   assertExpeditionWeight(data, session.game, session.run);
+  if(publicDiscoveryExpedition(data)&&itemCarrySelection!==undefined)
+    validateCarrySelection(data,session.game.items,itemCarrySelection);
   recoverTownParty(data, session.game, session.run);
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions });
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, itemCarrySelection });
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -392,7 +395,7 @@ function prepareLegacyDeparture(data,session,node,{bountyLure,dropIncenseId,alch
   return {shared,alchemy,guards,dropIncense};
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions }) {
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId, alchemySelection, resistanceIncense, incenseSelection, adventureSelection, adventureQuote, adventureQuoteOptions, itemCarrySelection }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const v4=affixV4Active(data);
   const preflight=v4?structuredClone(session.game):session.game;
@@ -500,6 +503,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     const edge = `${worldStoneId}:${node.key}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);
     enterWorldNode(data, game, run, node, {bountyLure});
+    if(current)initializeItemCarry(data,game,run,itemCarrySelection);
   });
 }
 

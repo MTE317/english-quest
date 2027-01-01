@@ -1,3 +1,4 @@
+import { assertItemCarry } from './item-carry.js?v=item-carry-1';
 // 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
 import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { validateFocus } from './fixed-equipment-drops.js?v=loot-search-1';
@@ -68,6 +69,7 @@ export function assertPublicProgress(data, game, run) {
   if (!run.snapshot) throw Error('遠征前の復元データがありません。');
   assertHoldings(data, run.snapshot);
   assertItemCounts(run.acquiredItems);
+  assertItemCarry(data,game,run);
   if (!run.challenge) assertDropState(data, run);
   assertResources(data, game, run.battle);
   assertResources(data, run.snapshot, null);
