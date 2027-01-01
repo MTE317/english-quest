@@ -1,0 +1,72 @@
+[
+  {
+    "name": "xp-impact-old-curve-advanced-882270",
+    "id": 18413582737,
+    "bytes": 849608,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18413582737"
+  },
+  {
+    "name": "xp-impact-collection-d-standard-882270",
+    "id": 18412515405,
+    "bytes": 868001,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18412515405"
+  },
+  {
+    "name": "xp-impact-collection-d-advanced-882270",
+    "id": 18411246078,
+    "bytes": 741189,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18411246078"
+  },
+  {
+    "name": "xp-impact-collection-d-standard-391720",
+    "id": 18410694183,
+    "bytes": 878387,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18410694183"
+  },
+  {
+    "name": "xp-impact-old-curve-advanced-391720",
+    "id": 18410315232,
+    "bytes": 560876,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18410315232"
+  },
+  {
+    "name": "xp-impact-old-curve-standard-882270",
+    "id": 18410241073,
+    "bytes": 537542,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18410241073"
+  },
+  {
+    "name": "xp-impact-old-curve-standard-391720",
+    "id": 18410013550,
+    "bytes": 846448,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18410013550"
+  },
+  {
+    "name": "xp-impact-collection-d-advanced-391720",
+    "id": 18408648011,
+    "bytes": 743593,
+    "runId": 53147804048,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53147804048/artifacts/18408648011"
+  },
+  {
+    "name": "earned-frontier-unchanged",
+    "id": 18410205411,
+    "bytes": 94176,
+    "runId": 53159193940,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53159193940/artifacts/18410205411"
+  },
+  {
+    "name": "earned-frontier-deliberate-frontier",
+    "id": 18409636726,
+    "bytes": 96403,
+    "runId": 53159193940,
+    "url": "https://github.com/MTE317/english-quest/actions/runs/53159193940/artifacts/18409636726"
+  }
+]

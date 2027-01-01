@@ -1,8 +1,5 @@
 name: Earned D frontier policy diagnostic
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-xp-frontier.yml'
   workflow_dispatch:
 permissions:
   contents: read
