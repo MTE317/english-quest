@@ -11,7 +11,7 @@ import { equipmentBaseRows, equipmentEffectRows, equipmentType, rarityLabel } fr
 import { equipmentEffectLine } from './equipment-effect-display.js?v=loot-search-1';
 import { equipmentIcon } from './equipment-icons.js?v=material-detail-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
-import { catalogSites } from '../monster-catalog-details.js?v=level-relative-playtest-1';
+import { catalogSites } from '../monster-catalog-details.js?v=level-relative-playtest-2';
 
 const categories = { weapon:'武器', armor:'防具', accessory:'アクセサリー' };
 const count = rows => rows.filter(row => row.collected).length;
