@@ -1,4 +1,4 @@
-import { siteUniqueMaterialSummary } from './unique-material-hints.js?v=material-source-hints-2';
+import { siteUniqueMaterialSummary } from './unique-material-hints.js?v=collection-xp-d-1';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';

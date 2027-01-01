@@ -105,6 +105,8 @@ test('全★の図鑑経験値は初回・再戦の実行時補正と一致し�
     assert.equal(rows['初回討伐'],Math.round(levelBasedEnemyXp(data,enemy,node.id,{game:g})));
     recordExpeditionBossXpWins(data,g,node.id,[enemy]);
     assert.equal(rows['再戦'],Math.round(levelBasedEnemyXp(data,enemy,node.id,{game:g})));
+    const rate=data.balance.rewards.level_based_xp.collection_xp_star_rates?.[node.rank-1]??1;
+    assert.equal(rows['地点経験値補正'],rate===1?undefined:Math.round(rate*1000)/10+'%');
     checked++;if(rows['初回討伐']!==rows['再戦'])changes++;
   }
   assert.equal(checked,97);assert.equal(changes,95);

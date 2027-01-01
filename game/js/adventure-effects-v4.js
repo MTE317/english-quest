@@ -11,7 +11,7 @@ import { stoneV3Active, stoneOptions, stoneEffectCost, stoneGrade, STONE_V3 } fr
 import { ADVENTURE_DESIGN_V4 as design } from './adventure-design-v4-data.js';
 import { essenceGrade, essenceGradeId } from './essence-grades.js?v=essence-refresh-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=loot-search-1';
-import { dropRefreshPool } from './drop-refresh.js?v=loot-search-1';
+import { dropRefreshPool } from './drop-refresh.js?v=collection-xp-d-1';
 import { affixV4Candidates } from './affix-design-v4.js';
 
 const price = Object.freeze({

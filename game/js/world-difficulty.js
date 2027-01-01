@@ -4,11 +4,13 @@ const STAT_KEYS = ['hp','str','mag','def','res','spd'];
 const positive = n => Number.isSafeInteger(n) && n > 0;
 
 export function installWorldDifficulty(data, config) {
-  const { version, stars, levelCurve, bossReplay, earlyAdjustments = [] } = config ?? {};
+  const { version, stars, levelCurve, collectionXpRates, bossReplay, earlyAdjustments = [] } = config ?? {};
   const cap = data.balance.player.level_cap;
   if (version !== 1 || !Array.isArray(earlyAdjustments) || !Array.isArray(stars) || stars.length !== 12 ||
       levelCurve?.first_level !== 1 || levelCurve.values?.length !== cap - 1 ||
       levelCurve.values.some((v,i,a) => !positive(v) || (i > 0 && v < a[i-1])) ||
+      !Array.isArray(collectionXpRates) || collectionXpRates.length !== 12 ||
+      collectionXpRates.some(rate => !Number.isFinite(rate) || rate <= 0) ||
       bossReplay?.first_star !== 2 || bossReplay.last_star !== 12 ||
       ![bossReplay.midboss,bossReplay.boss].every(v => Number.isFinite(v) && v > 0 && v <= 1)) {
     throw Error('公開難易度設定が不正です');
@@ -76,6 +78,7 @@ export function installWorldDifficulty(data, config) {
   const balance = data.balance, xp = balance.rewards.level_based_xp;
   data.balance = {...balance,player:{...balance.player,xp_to_next_overrides:levelCurve},
     rewards:{...balance.rewards,level_based_xp:{...xp,
+      collection_xp_star_rates:Object.freeze(collectionXpRates.slice()),
       campaign_balance:{...xp.campaign_balance,boss_replay:bossReplay}}}};
   return data;
 }

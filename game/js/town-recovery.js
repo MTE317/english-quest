@@ -1,4 +1,4 @@
-import { maxHp, maxMp } from './character.js?v=loot-search-1';
+import { maxHp, maxMp } from './character.js?v=collection-xp-d-1';
 
 /** 町では無料で全員を完全回復する。進行中の遠征には適用しない。 */
 export function recoverTownParty(data, game, run = null) {

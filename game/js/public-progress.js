@@ -3,7 +3,7 @@ import { assertItemCarry } from './item-carry.js?v=item-carry-2';
 import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { validateFocus } from './fixed-equipment-drops.js?v=loot-search-1';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
-import { computeStats, offhandWeapon } from './character.js?v=loot-search-1';
+import { computeStats, offhandWeapon } from './character.js?v=collection-xp-d-1';
 import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { gardenMaxHp } from './garden-skill-refresh.js?v=player-support-1-skill-fixed-1';
 import { assertMagicStoneRecipeProgress } from './magic-stone-unlocks.js';
