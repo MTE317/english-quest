@@ -1,4 +1,4 @@
-import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-carry-1';
+import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-carry-2';
 // ゲームの進み具合のセーブ（自動保存は1つだけ、いつも上書き）。
 //
 // 決まりごと（docs/checklist.md 4章）
@@ -17,7 +17,7 @@ import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-c
 // - 戦闘開始時に敵の編成と進行をまとめて保存する。公開地図では戦闘中のチェックポイントも保存する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
-import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=step9-debug-cleanup-1';
+import { safeStorage, writeStorage, reportStorageError } from './storage.js?v=learning-variety-1';
 import { SAVE_KEY, SAVE_VERSION } from './save-format.js?v=save-v5-1';
 import { assertMagicStoneSave, assertOrdinaryMagicStoneMutation, expeditionMagicStoneSnapshot,
   hasMagicStoneInstances, MAGIC_STONE_TOWN_TX, assertMagicStoneDeparture } from './magic-stone-state.js';

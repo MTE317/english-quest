@@ -1,4 +1,4 @@
-import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-1';
+import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-2';
 import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
@@ -60,7 +60,7 @@ import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=loot-search-
 import { calendarOf } from './town.js?v=loot-search-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=loot-search-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=item-carry-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=item-carry-2';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 import { recordExpeditionBossXpWins, usesLevelBasedExpeditionXp } from './expedition-experience.js?v=astraea-1';
 

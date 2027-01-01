@@ -1,5 +1,5 @@
-import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=item-carry-1';
-import { carrySummary } from '../item-carry.js?v=item-carry-1';
+import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=item-carry-2';
+import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=material-source-hints-2';
 import { siteDropLabel } from '../fixed-drop-sites.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
@@ -15,16 +15,16 @@ import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { Scheduler } from '../srs.js?v=learning-variety-1';
 import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { QuestionPicker } from '../picker.js?v=learning-variety-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=item-carry-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=item-carry-1';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=item-carry-2';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot, discardBountyRetry,
-} from '../dungeon.js?v=item-carry-1';
+} from '../dungeon.js?v=item-carry-2';
 import { backpackSummary } from '../loot.js?v=loot-search-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=loot-search-1';
-import { createBattleView } from '../ui/battle-view.js?v=learning-variety-1';
+import { createBattleView } from '../ui/battle-view.js?v=item-carry-2';
 import { rewardBreakdown } from '../ui/reward-summary.js';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=stone-inventory-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=loot-search-1';

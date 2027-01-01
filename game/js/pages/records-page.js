@@ -1,5 +1,5 @@
 import { safeStorage } from '../storage.js?v=learning-variety-1';
-import { GameSession } from '../save.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-2';
 import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';

@@ -1,4 +1,4 @@
-import { carrySummary } from '../item-carry.js?v=item-carry-1';
+import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { displaySignedPoints } from '../ui-number-format.js';
 import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';

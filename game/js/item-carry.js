@@ -2,11 +2,11 @@
 // 遠征中は game.items を持ち込み残数だけに限定し、町の在庫は snapshot に残す。
 export const CARRY_TOTAL = 20;
 export const CARRY_CATEGORIES = Object.freeze([
-  Object.freeze({id:'hp', label:'HP回復', icon:'potion', max:6, suggested:5}),
-  Object.freeze({id:'mp', label:'MP回復', icon:'ether', max:8, suggested:7}),
-  Object.freeze({id:'cure', label:'状態異常回復', icon:'panacea', max:5, suggested:3}),
-  Object.freeze({id:'revive', label:'蘇生', icon:'revive_salts', max:3, suggested:3}),
-  Object.freeze({id:'other', label:'その他の道具', icon:'return_feather', max:3, suggested:2}),
+  Object.freeze({id:'hp', label:'HP回復', icon:'potion', suggested:5}),
+  Object.freeze({id:'mp', label:'MP回復', icon:'ether', suggested:7}),
+  Object.freeze({id:'cure', label:'状態異常回復', icon:'panacea', suggested:3}),
+  Object.freeze({id:'revive', label:'蘇生', icon:'revive_salts', suggested:3}),
+  Object.freeze({id:'other', label:'その他の道具', icon:'return_feather', suggested:2}),
 ]);
 const categories = new Map(CARRY_CATEGORIES.map(category=>[category.id, category]));
 const effectCategory = new Map([
@@ -46,10 +46,8 @@ export function validateCarrySelection(data, stock, selection, mode='dungeon') {
     if(n>count(stock,id))throw Error(item.name+'の所持数が不足しています。');
     result[id]=n;
   }
-  const {counts,total}=carrySummary(data,result,mode);
+  const {total}=carrySummary(data,result,mode);
   if(total>CARRY_TOTAL)throw Error('持ち込み道具は合計'+CARRY_TOTAL+'個までです。');
-  for(const {id,label,max} of CARRY_CATEGORIES)
-    if(counts[id]>max)throw Error(label+'は'+max+'個まで持ち込めます。');
   return result;
 }
 
@@ -69,9 +67,11 @@ export function prepareCarrySelection(data, stock, preferred, mode='dungeon') {
     const category=carryCategory(data.items.get(id),mode);
     if(!category||!validCount(wanted)||!wanted)continue;
     const available=count(stock,id);
-    const cap=categories.get(category);
-    const target=first?(id==='return_feather'?1:cap.suggested):cap.max;
-    const n=Math.min(wanted,available,Math.max(0,target-counts[category]),CARRY_TOTAL-total);
+    // 用途別の目安は初回の仮選択だけ。保存済みの自由な組み合わせは合計上限まで復元する。
+    const remaining=first
+      ? Math.max(0,(id==='return_feather'?1:categories.get(category).suggested)-counts[category])
+      : CARRY_TOTAL-total;
+    const n=Math.min(wanted,available,remaining,CARRY_TOTAL-total);
     if(n>0){chosen[id]=n;counts[category]+=n;total+=n;}
     if(!first&&wanted>available)missing[id]=wanted-available;
   }
