@@ -3,7 +3,6 @@ on:
   pull_request:
     paths:
       - '.github/workflows/high-star-candidates.yml'
-      - 'game/verification/high-star-relative/measure.mjs'
   workflow_dispatch:
 jobs:
   screen:

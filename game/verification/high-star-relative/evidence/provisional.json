@@ -1,0 +1,120 @@
+{
+  "map10_black_chapel": {
+    "map10_negrad": [
+      0.82,
+      0.65
+    ]
+  },
+  "map10_fairy_grove": {
+    "map10_elphine": [
+      0.95,
+      0.88
+    ]
+  },
+  "map11_tidal_tunnel": {
+    "map11_luvora": [
+      0.82,
+      0.65
+    ]
+  },
+  "map12_lightning_pass": {
+    "map12_volnia": [
+      0.82,
+      0.65
+    ]
+  },
+  "map12_titan_village": {
+    "map12_gairos": [
+      0.82,
+      0.65
+    ]
+  },
+  "map13_rift_gate": {
+    "map13_tonerio": [
+      0.97,
+      0.9
+    ]
+  },
+  "map13_still_corridor": {
+    "map13_enros": [
+      0.86,
+      0.72
+    ]
+  },
+  "map14_radiant_gallery": {
+    "map14_lumiard": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_automaton_works": {
+    "map15_axion": [
+      0.95,
+      0.88
+    ]
+  },
+  "map15_earth_forge": {
+    "map15_zorken": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_mutant_waste": {
+    "map15_carva": [
+      0.82,
+      0.65
+    ]
+  },
+  "map16_falling_steps": {
+    "map16_dolvan": [
+      0.9,
+      0.8
+    ]
+  },
+  "map16_shadow_depths": {
+    "map16_noctalis": [
+      0.95,
+      0.88
+    ]
+  },
+  "map5_sector_zero": {
+    "map5_null_azravel": [
+      0.86,
+      0.72
+    ],
+    "map5_bounty_nullox": [
+      0.86,
+      0.72
+    ]
+  },
+  "map6_blizzard_gates": {
+    "map6_rivel": [
+      0.82,
+      0.65
+    ]
+  },
+  "map8_crystal_palace": {
+    "map8_terragal": [
+      0.95,
+      0.88
+    ]
+  },
+  "map9_dragon_reef": {
+    "map9_aqueris": [
+      0.9,
+      0.8
+    ]
+  },
+  "map9_pirate_haven": {
+    "map9_reivo": [
+      0.9,
+      0.8
+    ]
+  },
+  "map16_inverted_mesa": {
+    "map16_gargano": [
+      0.9,
+      0.8
+    ]
+  }
+}

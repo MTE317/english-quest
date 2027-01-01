@@ -7,4 +7,4 @@
 `KIND=manifest STARS=7,8,9 OUT=/tmp/manifest.jsonl node game/verification/high-star-relative/measure.mjs`。
 `STARS=7,8,9 TRIALS=0,1 SHARD=0/6 OUT=/tmp/base-0.jsonl node --import ./game/verification/champion-arena/memoize.mjs game/verification/high-star-relative/measure.mjs`（shard 0〜5）。`KIND=route` は同じ戦力を実遠征APIで連戦・帰還に使用、`KIND=arena` は実覇者の挑戦で精算検証。`RULES=...` は指定地点/種ごとの検証用倍率のみ。`KITS=1` は全装備・技能・魔石の記録。生データは JSONL。`CASES` 指定で重点候補のみ再測定する。
 
-現時点では一次測定実行中。採用値、見送り候補、別seed/連戦回帰は後続コミットに追記する。本番変更・マージなし。
+一次測定・連戦・候補探索完了。第1次候補実測のうち単戦・覇者で魔石の装着snapshotが戦闘へ渡っていなかったことを検出。旧単戦の無魔石、候補比較・Lv/品質/編成/対策（魔石なし）は有効、旧魔石感度と覇者counter/rich結果は不採用、実遠征は従来からsnapshotを渡すため有効。修正し、魔石ロードアウトが実戦で生成されるassertを追加した。独立seedおよび修正後覇者・魔石感度を再測定中。暫定provisional.jsonは採用決定ではない。本番変更・マージなし。
