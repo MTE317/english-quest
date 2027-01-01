@@ -1,6 +1,6 @@
 import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-2';
 import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
-import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance} from './level-relative-playtest-balance.js';
+import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-2';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js?v=magic-stone-economy-2';

@@ -21,7 +21,7 @@ import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot, discardBountyRetry,
-} from '../dungeon.js?v=magic-stone-economy-2';
+} from '../dungeon.js?v=level-relative-playtest-2';
 import { backpackSummary } from '../loot.js?v=loot-search-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=loot-search-1';
 import { createBattleView } from '../ui/battle-view.js?v=item-carry-2';

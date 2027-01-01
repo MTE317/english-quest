@@ -3,8 +3,9 @@ import { initializeItemCarry, validateCarrySelection } from '../item-carry.js?v=
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { materialIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
 import { safeStorage } from '../storage.js?v=learning-variety-1';
-import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
-import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';
+import {activeEnemyConceptRevision} from '../enemy-concepts.js';
+import {pinEnemyActionCounts} from '../enemy-action-order.js';
+import {pinArenaPlaytestBalance,makeArenaEnemies} from '../arena-playtest-enemies.js?v=level-relative-playtest-2';
 import {horizonAllowance} from '../horizon-skill-refresh.js?v=loot-search-1';
 import {assertExpeditionWeight} from '../equipment-weight.js?v=gear12-1';
 import {activeOnHitStacking} from '../on-hit-status.js?v=status-after-mnd-1';
@@ -16,7 +17,7 @@ import {Scheduler} from '../srs.js?v=learning-variety-1';
 import {LearningStore} from '../storage.js?v=learning-variety-1';
 import {GameSession} from '../save.js?v=item-carry-2';
 import {normalizeSessionGame} from '../game-state.js?v=item-carry-2';
-import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=loot-search-1';
+import {createBattle,finishBattle} from '../battle.js?v=loot-search-1';
 import {partyCanAct} from '../character.js?v=loot-search-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
 import {createBattleView} from '../ui/battle-view.js?v=item-carry-2';
@@ -59,6 +60,7 @@ function start(tier,carry){
     onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, (run,game)=>{
     if(game.fixedEquipmentSchema)run.fixedEquipmentSchema=game.fixedEquipmentSchema;
     pinEnemyActionCounts(data,run);
+    pinArenaPlaytestBalance(data,run);
     run.enemyConceptRevision=activeEnemyConceptRevision(data);
     initializeItemCarry(data,game,run,carry.selection,'arena');
   });
@@ -68,8 +70,7 @@ function start(tier,carry){
 function startBattle(){
   const run=session.run,tier=activeArenaTier(run);
   if(!tier||run.battlesDone!==0||run.battle)throw Error('挑戦データを確認してください。');
-  const enemies=[makeEnemy(enemyActionDataForRun(data,run),tier.enemyId,{lv:tier.recommendedLevel,boss:true})];
-  applyEnemyConcepts(run,enemies);
+  const enemies=makeArenaEnemies(data,run,tier);
   session.setBattle(createBattle(data,session.game,{enemies,canFlee:true,
     healingRulesGeneration:run.healingRulesGeneration??0,onHitStackingGeneration:run.onHitStackingGeneration??0,
     horizonMpBudget:run.horizonMpBudget??null,expeditionStoneSnapshot:run.expeditionStoneSnapshot??null}));

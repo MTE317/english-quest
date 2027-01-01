@@ -1,6 +1,6 @@
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { maxHp, maxMp } from '../character.js?v=loot-search-1';
-import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=magic-stone-economy-2';
+import { fieldItemChange, FIELD_ITEM_EFFECTS, useItemOutsideBattle } from '../dungeon.js?v=level-relative-playtest-2';
 import { itemIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { portraitIcon } from './portrait.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';

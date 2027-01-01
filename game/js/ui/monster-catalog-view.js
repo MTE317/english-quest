@@ -1,3 +1,4 @@
+import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-2';
 import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-2';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
@@ -14,9 +15,9 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=loot-search-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-2';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins } from '../expedition-experience.js?v=astraea-1';
-import { expeditionBattleAp, makeEnemy } from '../battle.js?v=loot-search-1';
+import { expeditionBattleAp } from '../battle.js?v=loot-search-1';
 import { affinityView } from './enemy-affinity-view.js?v=loot-search-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
@@ -178,7 +179,7 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
   const fallback=monster.fixedStats?{...monster.fixedStats,lv:monster.fixedStats.level}:game.catalog?.sightings?.[monster.id];
   function draw(site) {
     const profiles=(count>=1||known.hp)&&site?catalogEnemyProfiles(data,monster,site):[];
-    const enemy=profiles[0]?.enemy;
+    const enemy=profiles[0]?.enemy??(monster.arenaOnly&&(count>=1||known.hp)?previewArenaEnemy(data,monster):undefined);
     const {groups,statusGroups}=enemyAffinityGroups(data,game,enemy??{...monster,boss:monster.isBoss},known);
     const reward=publicMonsterReward(data,monster);
     const byLevel = site && usesLevelBasedExpeditionXp(data, site.id);
@@ -193,9 +194,8 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
     const sample=enemy?{lv:enemy.lv,hp:enemy.maxHp,mp:enemy.maxMp,str:enemy.str,mag:enemy.mag,def:enemy.def,res:enemy.res,spd:enemy.spd}:fallback;
     const stat=(key,label)=>[label,known.stats?(Number.isFinite(sample?.[key])?Math.round(sample[key]):'—'):waiting(count,threshold.stats)];
     // 回避率は配置先の★に依存するため、選択した地点の戦闘用能力を使う。
-    // 闘技場は地点を持たないが、通常の敵生成から値を取得できる。
-    const evasion=enemy?.evasion??(known.stats&&monster.arenaOnly
-      ?makeEnemy(data,monster.id,{lv:monster.fixedStats?.level??1,boss:monster.isBoss}).evasion:undefined);
+    // 闘技場は新規挑戦時の敵生成と同じ能力を参照する。
+    const evasion=enemy?.evasion;
     const basic=pairs([['HP',known.hp?(sample?.hp??'—'):waiting(count,threshold.hp)],
       ...[['mp','MP'],['str','攻撃'],['mag','魔力'],['def','防御'],['res','魔防'],['spd','素早さ']].map(([key,label])=>stat(key,label)),
       ['回避率',known.stats?(Number.isFinite(evasion)?displayPercent(evasion):'—'):waiting(count,threshold.stats)]]);

@@ -15,6 +15,8 @@ const bounties=[
   ['map8_ghost_inn','map8_forno',1.03,1.087],
   ['map3_seabreeze_cliffs','map3_bounty_caelum',.8,.801],
   ['map3_surfsong_cave','map3_bounty_caelum',.8,.801],
+  ['map5_central_elevator','map5_bounty_voldrant',.80,.75],
+  ['map5_corrosion_lab','map5_bounty_asmod',.90,.95,2],
 ];
 
 function fresh(site,old=false){
@@ -108,6 +110,30 @@ test('skip keeps the original normal encounter and RNG; existing run without rev
 test('all 24 public ★1–3 sites: first non-bounty battle and encounter RNG remain identical',()=>{
   const sites=data.worldRoutes.nodes.filter(n=>!n.pending&&n.rank<=3);
   assert.equal(sites.length,24);
+  for(const {id} of sites){
+    const a=fresh(id),b=fresh(id,true);
+    delete a.session.run.bounty;delete b.session.run.bounty;
+    assert.deepEqual(startNextBattle(data,a.session),startNextBattle(data,b.session),id);
+    assert.equal(a.session.run.rng,b.session.run.rng,id);
+  }
+});
+
+test('revision 1 remains pinned: existing ★1–3 offers still scale, new ★4–6 sites do not',()=>{
+  for(const [i,[site,id]] of bounties.entries()){
+    const fixtures=[fresh(site,true),fresh(site),fresh(site)];
+    fixtures[1].session.run.levelRelativePlaytestRevision=1;
+    for(const fixture of fixtures){
+      schedule(fixture,id);
+      startNextBattle(data,fixture.session);
+    }
+    const [base,prior,current]=fixtures.map(f=>f.session.run.bountyEncounter);
+    assert.deepEqual(prior,i<5?current:base,site);
+  }
+});
+
+test('all public ★4–6 sites: first non-bounty battle and encounter RNG remain identical',()=>{
+  const sites=data.worldRoutes.nodes.filter(n=>!n.pending&&n.rank>=4&&n.rank<=6);
+  assert(sites.length>0);
   for(const {id} of sites){
     const a=fresh(id),b=fresh(id,true);
     delete a.session.run.bounty;delete b.session.run.bounty;
