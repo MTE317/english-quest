@@ -1,3 +1,4 @@
+import {bossRushCommon,validateBossRushCoverage} from '../js/drop-refresh.js';
 import {bossPlacementFor} from '../js/enemy-redesign-bosses.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -79,6 +80,7 @@ test('固定戦のみの2地点は前に通常分類の強敵1戦を挿入し、
     const rows=data.dungeonFloors.filter(r=>r.dungeonId===d.site);
     assert.deepEqual(rows.map(r=>r.floor),[1,2,3]);
     assert.equal(node.battles,3);assert.equal(data.dungeons.get(d.site).floors,3);
+    assert.ok(bossRushCommon(data,node));assert.doesNotThrow(()=>validateBossRushCoverage(data));
     assert.equal(rows[0].lastBattleIsBoss,false);
     assert.equal(makeEncounter(live,d.site,1,()=>.5)[0].monsterId,d.id);
     assert.ok(rows[1].worldFixedEncounter);assert.ok(rows[2].worldFixedEncounter);
@@ -140,4 +142,22 @@ test('全97種を実際に戦闘生成し、少なくとも初巡の行動キュ
     e.spd=99999;const b=createBattle(live,g,{enemies:[e],seed:12345});
     assert.doesNotThrow(()=>nextTurn(live,g,b),d.id);
   }
+});
+
+test('新規魔法基本技は沈黙時の単体物理代替を維持する',()=>{
+  for(const d of strongEnemyDesigns.filter(d=>d.skills[0].magic)){
+    const {e,b,options}=setup(d.key);e.statuses.silence={turns:1};
+    const candidate=options().find(o=>o.skill.basic);
+    assert.ok(candidate,d.id);assert.equal(candidate.skill.magic,false,d.id);
+    assert.equal(candidate.skill.mp,0,d.id);assert.equal(candidate.skill.targets,1,d.id);
+  }
+});
+test('通常敵支援は強敵・希少種を除外し、単独時に自己強化できる個体は自身を対象に選べる',()=>{
+  const {e,b,options}=setup('107');b.round=2;
+  const self=options().find(o=>o.skill.kind==='buff');
+  assert.equal(self?.friend,0);
+  const a=setup('38');a.b.round=2;
+  const friend=makeEnemy(live,'map5_strong_041',{dungeonId:'map5_alloy_vault'});
+  friend.hp=1;friend.types=['machine'];a.b.enemies.push(friend);
+  assert.ok(!a.options().some(o=>o.skill.kind==='heal'));
 });

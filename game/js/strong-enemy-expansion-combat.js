@@ -132,7 +132,7 @@ export function strongExpansionOptions(data,b,index,options){
   let result=options.filter(o=>{
     const k=o.skill;
     if(k.releaseOf||k.supportFallback)return false;
-    if(special?.reduction&&k.name!==p.skills[0].name){
+    if(special?.reduction&&!k.basic&&k.name!==p.skills[0].name){
       if(s.shieldRemoved==null)return false;
       if(special.expireAfterSkill)return b.round>=2;
       return b.round>s.shieldRemoved;

@@ -9,7 +9,8 @@ export function rushFixture(live) {
     balance:{...live.balance,loot_refresh:structuredClone(live.balance.loot_refresh)},
   };
   const route=data.dungeonFloors.filter(row=>row.dungeonId===node.id);
-  const enemies=route.map(row=>makeEncounter(data,node.id,row.floor,()=>0,{boss:true}));
-  const fight=(game,rng,index)=>rollBattleLoot(data,game,node.id,index+1,enemies[index],rng,{route});
+  const fixed=route.filter(row=>row.worldFixedEncounter);
+  const enemies=fixed.map(row=>makeEncounter(data,node.id,row.floor,()=>0,{boss:true}));
+  const fight=(game,rng,index)=>rollBattleLoot(data,game,node.id,fixed[index].floor,enemies[index],rng,{route});
   return {data,node,fight};
 }
