@@ -26,9 +26,9 @@ const context=s=>adventureContextV4(data,s.game,site);
 const quote=s=>quoteAdventureEffectsV4(s.game,context(s),selection);
 const depart=(s,q=quote(s))=>startRun(data,s,{dungeonId:site,seed:42,adventureSelection:selection,adventureQuote:q});
 
-test('戦利品探索の★別費用と現行素材304種。最多を1個ずつ再評価・同数はID順・各4個保護',()=>{
-  assert.equal(LOOT_SEARCH_MATERIAL_IDS.length,304);
-  assert.equal(new Set(LOOT_SEARCH_MATERIAL_IDS).size,304);
+test('戦利品探索の★別費用と現行素材426種。最多を1個ずつ再評価・同数はID順・各4個保護',()=>{
+  assert.equal(LOOT_SEARCH_MATERIAL_IDS.length,426);
+  assert.equal(new Set(LOOT_SEARCH_MATERIAL_IDS).size,426);
   assert.ok(LOOT_SEARCH_MATERIAL_IDS.every(id=>data.materials.has(id)));
   assert.deepEqual(Array.from({length:12},(_,i)=>lootSearchCost(i+1)),[10,10,10,10,20,20,20,20,30,30,30,30]);
   assert.throws(()=>lootSearchCost(0));
@@ -98,7 +98,7 @@ test('全5敵区分で装備の既存抽選回数そのまま90%・希少種特�
     assert.deepEqual(roll(0,true),roll(0,false),role);
   }
 });
-test('固有素材全233種は1体ごとに90%・逃走・生存は対象外',()=>{
+test('固有素材全355種は1体ごとに90%・逃走・生存は対象外',()=>{
   for(const row of MAGIC_STONE_UNIQUE_MATERIALS){
     const e={id:row.enemyId,hp:0},enemies=[e,{...e},{...e,fled:true},{...e,hp:1},{...e,hp:1,statuses:{petrify:1}}];
     assert.deepEqual(rollMagicUniqueMaterials(row.minStar,enemies,()=>.899999,{perEnemy:true,lootSearch:true}),{[row.id]:3});

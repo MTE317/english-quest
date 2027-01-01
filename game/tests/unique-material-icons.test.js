@@ -6,7 +6,7 @@ import { MAGIC_STONE_RECIPES as recipes } from '../js/magic-stone-recipe-data.js
 import { materialIcon, materialIconKey, spriteIcon } from '../js/ui/item-icons.js';
 import { magicMaterialPresentation } from '../js/ui/magic-material-disclosure.js';
 
-test('固有素材233件はすべて別の絵を使い、等級の点や光条を付けない', t => {
+test('既存固有素材233件は個別絵を維持、新規122件は種類別の共通絵を使う', t => {
   const png = readFileSync(new URL('../art/items/unique-materials.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 7 * 64);
   assert.equal(png.readUInt32BE(20), 7 * 64);
@@ -20,6 +20,9 @@ test('固有素材233件はすべて別の絵を使い、等級の点や光条�
   t.after(() => { globalThis.document = original; });
   globalThis.document = {createElement: () => ({setAttribute(k, v) { this[k] = v; }})};
   const positions = new Set(), materialIds = new Set();
+  const originalSources = JSON.parse(readFileSync(new URL('../../docs/design/magic-stone-production-20261229/resolved.json', import.meta.url), 'utf8')).uniqueSources;
+  const oldIds = new Set(originalSources.map(row => row.enemyId));
+  const placeholders = {魔晶: 0, 霊核: 0};
   const counts = {魔晶: 0, 霊核: 0, 秘晶: 0, 討伐証: 0, 証片: 0};
   const samples = new Map([
     ['ニクテルの魔晶', 0], ['鉄牙のボルガの霊核', 24], ['ゼオンの魔晶', 48],
@@ -40,6 +43,14 @@ test('固有素材233件はすべて別の絵を使い、等級の点や光条�
     if (Object.hasOwn(counts, motif)) counts[motif]++;
     const [, x, y] = icon.style.match(/background-position:(-?\d+)px (-?\d+)px/);
     const col = (0 - x) / 32, line = (0 - y) / 32;
+    if (!oldIds.has(row.enemyId)) {
+      assert.ok(['魔晶', '霊核'].includes(motif), id);
+      assert.ok(icon.style.includes('/unique-materials.png'), id);
+      assert.equal(line * 7 + col, motif === '魔晶' ? 3 : 4, id);
+      placeholders[motif]++;
+      materialIds.add(id);
+      continue;
+    }
     let sheet, columns, rows;
     if (motif === '討伐証' || motif === '証片') {
       [sheet, columns, rows] = ['unique-trophies', 10, 6];
@@ -62,9 +73,10 @@ test('固有素材233件はすべて別の絵を使い、等級の点や光条�
     positions.add(position);
     materialIds.add(id);
   }
-  assert.equal(materialIds.size, 233);
-  assert.deepEqual(counts, {魔晶: 57, 霊核: 27, 秘晶: 46, 討伐証: 40, 証片: 19});
+  assert.equal(materialIds.size, 355);
+  assert.deepEqual(counts, {魔晶: 79, 霊核: 127, 秘晶: 46, 討伐証: 40, 証片: 19});
   assert.equal(positions.size, 233);
+  assert.deepEqual(placeholders, {魔晶: 22, 霊核: 100});
   for (const {itemId, options} of recipes) {
     const ids = new Set(options.flat().map(m => m.id).filter(id => id.startsWith('ms_unique_')));
     for (const id of ids) assert.ok(materialIds.has(id), id);

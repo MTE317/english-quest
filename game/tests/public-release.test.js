@@ -33,7 +33,7 @@ test('公開版のデータで固定装備・魔石・全地域・冒険用の�
   const models = data.fixedEquipmentCatalog.models;
   assert.equal(new Set(models.map(m => m.id)).size, 1457);
   assert.equal(models.filter(m => m.category === 'weapon').length, 817);
-  assert.equal(data.materials.size, 327);
+  assert.equal(data.materials.size, 449);
   const stones = magicStoneCatalog.listItems();
   assert.equal(new Set(stones.map(s => s.effectId)).size, 66);
   assert.equal(new Set(stones.map(s => s.itemId)).size, 738);
