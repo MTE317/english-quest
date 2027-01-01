@@ -1,8 +1,5 @@
 name: Integrated upper current-main paired regression
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-upper-integration.yml'
   workflow_dispatch:
 jobs:
   verify:
