@@ -1,4 +1,4 @@
-import { materialAActive } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive } from './material-economy-a.js?v=magic-stone-economy-2';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=step9-debug-cleanup-1';

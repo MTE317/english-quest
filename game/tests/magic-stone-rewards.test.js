@@ -6,7 +6,7 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,chooseWorldBounty,seededRng} from '../js/dungeon.js';
 import {rollBattleMaterialA,rollClearMaterialA,jewelId,materialASite,guildMaterialA,MATERIAL_A_CONFIG} from '../js/material-economy-a.js';
-import {MAGIC_CORE_REPEAT_RATES,magicCoreId,magicSiteImprints,rollMagicClearCores,rollMagicBountyCore,rollMagicUniqueMaterials,isRetiredFixedMaterial} from '../js/magic-stone-economy.js';
+import {MAGIC_CORE_CLEAR_ROLLS,magicCoreId,magicSiteImprints,rollMagicClearCores,rollMagicBountyCore,rollMagicUniqueMaterials,isRetiredFixedMaterial} from '../js/magic-stone-economy.js';
 import {MAGIC_STONE_UNIQUE_MATERIALS} from '../js/magic-stone-unique-data.js';
 import {rollBattleLoot} from '../js/loot.js';
 const data=await loadLiveData({includeFixedEquipmentCatalog:true});
@@ -32,13 +32,17 @@ test('rare imprint bonus adds exactly three independent local picks only on defe
  }
  assert.equal(sites,21);
 });
-test('B-1 core first clear by grade without draw, repeat boundary, ten-clear expectation',()=>{
+test('原石は初踏破・再踏破共通、全独立抽選パターンと境界で0〜最大個数',()=>{
+ assert.deepEqual(MAGIC_CORE_CLEAR_ROLLS,[[.8,2],[.6,3],[.45,5]]);
  for(let star=1;star<=12;star++){
-  const [chance,quantity]=MAGIC_CORE_REPEAT_RATES[(star-1)>>2];
-  assert.equal(rollMagicClearCores(star,true,()=>assert.fail('first clear cannot draw')),Math.ceil(star/4));
-  assert.equal(rollMagicClearCores(star,false,()=>chance-1e-6),quantity);
-  assert.equal(rollMagicClearCores(star,false,()=>chance),0);
-  assert.ok(Math.abs(10*chance*quantity-[5,18,36][(star-1)>>2])<1e-8);
+  const [chance,quantity]=MAGIC_CORE_CLEAR_ROLLS[(star-1)>>2];
+  for(const first of [true,false])for(let mask=0;mask<(1<<quantity);mask++){
+   const draws=Array.from({length:quantity},(_,i)=>mask&(1<<i)?chance-1e-6:chance);
+   const rng=seq(draws);
+   assert.equal(rollMagicClearCores(star,first,rng),draws.filter(n=>n<chance).length);
+   assert.equal(rng.count(),quantity);
+  }
+  assert.ok(Math.abs(10*chance*quantity-[16,18,22.5][(star-1)>>2])<1e-8);
  }
 });
 test('B-2 all 123 sites offer 5–6 unique candidates, 660 slots, each ID ten sites and no retired ID',()=>{
@@ -49,12 +53,15 @@ test('B-2 all 123 sites offer 5–6 unique candidates, 660 slots, each ID ten si
   const ids=magicSiteImprints(n.id);assert.ok(ids.length===5||ids.length===6,n.id);assert.equal(new Set(ids).size,ids.length);
   slots+=ids.length;
   for(const id of ids){histogram[id]=(histogram[id]??0)+1;assert.ok(data.materials.has(id)&&!isRetiredFixedMaterial(id),id);}
-  const first=rollClearMaterialA(n.id,n.rank,true,no,undefined,.25,opts(seq([0,.999999])));
-  const repeatFail=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,.999999])));
-  const repeatWin=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,0])));
-  assert.equal(first[magicCoreId(n.rank)],Math.ceil(n.rank/4));
+  const rolls=[2,3,5][(n.rank-1)>>2];
+  const first=rollClearMaterialA(n.id,n.rank,true,no,undefined,.25,opts(seq([0,.999999,...Array(rolls).fill(.999999)])));
+  const repeatFail=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,...Array(rolls).fill(.999999)])));
+  const repeatWin=rollClearMaterialA(n.id,n.rank,false,no,undefined,.25,opts(seq([0,...Array(rolls).fill(0)])));
+  const firstWin=rollClearMaterialA(n.id,n.rank,true,no,undefined,.25,opts(seq([0,.999999,...Array(rolls).fill(0)])));
+  assert.equal(first[magicCoreId(n.rank)],undefined);
   assert.equal(repeatFail[magicCoreId(n.rank)],undefined);
-  assert.equal(repeatWin[magicCoreId(n.rank)],[1,4,9][(n.rank-1)>>2]);
+  assert.equal(repeatWin[magicCoreId(n.rank)],rolls);
+  assert.equal(firstWin[magicCoreId(n.rank)],rolls);
   assert.equal(first[ids[0]],1);assert.equal(first[ids.at(-1)],1);
   assert.equal(count(first,'ms_imprint_'),2);assert.equal(count(repeatFail,'ms_imprint_'),1);
   // Guild's pre-existing site reward only draws from this site, not the old imprint family table.

@@ -16,7 +16,7 @@ import { fixedVictoryEquipmentDescriptors } from '../js/fixed-equipment-acquisit
 const data=await loadPublicGameData(),site='map1_grassland',selection=[{key:LOOT_SEARCH_KEY}];
 const [a,b,c]=LOOT_SEARCH_MATERIAL_IDS;
 const preserved={ms_core_low:999,adventure_jewel_bounty:999,ms_imprint_retired_fixture:999,unknown:999};
-const stock=()=>({[a]:12,[b]:11,[c]:5,ms_core_low:999,adventure_jewel_bounty:10});
+const stock=()=>({[a]:18,[b]:13,[c]:5,ms_core_low:999,adventure_jewel_bounty:10});
 function session(){
   const storage=new MemoryStorage(),s=new GameSession({storage});
   const g=createNewGame(data,defaultPartySpecs(data));g.storage.materials=stock();g.gold=100000;
@@ -30,12 +30,12 @@ test('戦利品探索の★別費用と現行素材426種。最多を1個ずつ�
   assert.equal(LOOT_SEARCH_MATERIAL_IDS.length,426);
   assert.equal(new Set(LOOT_SEARCH_MATERIAL_IDS).size,426);
   assert.ok(LOOT_SEARCH_MATERIAL_IDS.every(id=>data.materials.has(id)));
-  assert.deepEqual(Array.from({length:12},(_,i)=>lootSearchCost(i+1)),[10,10,10,10,20,20,20,20,30,30,30,30]);
+  assert.deepEqual(Array.from({length:12},(_,i)=>lootSearchCost(i+1)),[20,20,20,20,20,20,20,20,30,30,30,30]);
   assert.throws(()=>lootSearchCost(0));
-  const inventory={[a]:12,[b]:11,[c]:5,...preserved},before=structuredClone(inventory);
-  assert.equal(lootSearchAvailable(inventory),16);
-  assert.deepEqual(planLootSearchPayment(inventory,1),{cost:10,available:16,materials:{[a]:6,[b]:4}});
-  assert.deepEqual(planLootSearchPayment(inventory,5),{cost:20,available:16,materials:{}});
+  const inventory={[a]:18,[b]:13,[c]:5,...preserved},before=structuredClone(inventory);
+  assert.equal(lootSearchAvailable(inventory),24);
+  assert.deepEqual(planLootSearchPayment(inventory,1),{cost:20,available:24,materials:{[a]:13,[b]:7}});
+  assert.deepEqual(planLootSearchPayment(inventory,9),{cost:30,available:24,materials:{}});
   assert.deepEqual(inventory,before);
   const spread=Object.fromEntries(LOOT_SEARCH_MATERIAL_IDS.slice(0,30).map(id=>[id,5]));
   const plan=planLootSearchPayment(spread,12);
@@ -59,10 +59,13 @@ test('全123地点の見積、素材不足・重複・旧版拒否、宝珠を�
   const combined=quoteAdventureEffectsV4(g,ctx,[...selection,{key:'bounty'}]);
   assert.equal(combined.materials.adventure_jewel_bounty,3);
   g.storage.materials={[a]:13,...preserved};
-  assert.throws(()=>quote(s),/必要 10個 ／ 使用可能 9個/);
+  assert.throws(()=>quote(s),/必要 20個 ／ 使用可能 9個/);
 });
 test('実遠征で出発時にだけ消費・固定枠・再読込・敗北でも返金なし',()=>{
   const {s,storage}=session(),q=quote(s),before=structuredClone(s.game);
+  // An old 10-unit quote must not authorize a new 20-unit departure.
+  assert.throws(()=>payAdventureEffectsV4(s.game,context(s),selection,{...q,materials:{[a]:10}}),/変わりました/);
+  assert.deepEqual(s.game,before);
   s.game.storage.materials[b]+=10;
   assert.throws(()=>payAdventureEffectsV4(s.game,context(s),selection,q),/変わりました/);
   s.game.storage.materials[b]-=10;

@@ -1,7 +1,7 @@
 // B-1: only raw magic-stone cores are convertible, only when a recipe pays
 // for its own tier. No intermediate deposits, reverse conversion or leftovers.
 export const MAGIC_CORE_IDS=Object.freeze(['ms_core_low','ms_core_mid','ms_core_high']);
-export const MAGIC_CORE_CONVERSION=Object.freeze({lowPerMid:3,midPerHigh:5});
+export const MAGIC_CORE_CONVERSION=Object.freeze({lowPerMid:3,midPerHigh:3});
 const MAX=BigInt(Number.MAX_SAFE_INTEGER);
 const asDisplay=n=>Number(n>MAX?MAX:n);
 const min=(a,b)=>a<b?a:b;

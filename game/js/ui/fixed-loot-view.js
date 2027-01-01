@@ -1,8 +1,8 @@
 import { materialIcon, spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
-import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
+import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=magic-stone-economy-2';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { materialASite, jewelId } from '../material-economy-a.js?v=loot-search-1';
+import { materialASite, jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { siteDropLabel } from '../fixed-drop-sites.js';
 import { fixedDropDistribution } from '../fixed-equipment-drops.js?v=loot-search-1';
 import { guildHabitatOffers } from '../guild-habitat.js?v=loot-search-1';

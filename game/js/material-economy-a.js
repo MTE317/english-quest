@@ -1,7 +1,7 @@
 import { PUBLIC_JEWEL_FEES, PUBLIC_BOUNTY_FEES } from './public-gold-economy.js';
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
 import { rollCatalysts, FIXED_CATALYST_MATERIALS } from './fixed-equipment-economy.js?v=loot-search-1';
-import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js?v=loot-search-1';
+import { magicCoreId, rollMagicUniqueMaterials, magicSiteImprints, pickMagicSiteImprint, rollMagicClearCores } from './magic-stone-economy.js?v=magic-stone-economy-2';
 import { MATERIAL_A_SITES as sites, MATERIAL_A_JEWELS as jewels, MATERIAL_A_CONFIG as C } from './material-economy-a-data.js';
 import { equipStone, imprintStone, luckStone, STONE_V3, pickStone } from './adventure-stones-v3.js';
 export { C as MATERIAL_A_CONFIG };

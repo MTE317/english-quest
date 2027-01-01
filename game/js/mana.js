@@ -1,4 +1,4 @@
-import { materialAActive } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive } from './material-economy-a.js?v=magic-stone-economy-2';
 import { manaMaterialId } from './drop-refresh-materials.js?v=loot-search-1';
 import { materialPriority, tierPayment } from './material-payment.js?v=step9-debug-cleanup-1';
 

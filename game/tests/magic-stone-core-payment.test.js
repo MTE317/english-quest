@@ -24,34 +24,34 @@ const smallCatalog=createMagicStoneRecipeCatalog([
   {itemId:highItem,gold:100000,options:[[{id:high,qty:25},{id:imprint,qty:3},{id:unique,qty:1}]]},
 ],{complete:false});
 
-test('core conversion has the exact 3 and 5 rates, consumes only full groups, prefers the lower band',()=>{
-  assert.deepEqual(MAGIC_CORE_CONVERSION,{lowPerMid:3,midPerHigh:5});
-  assert.deepEqual(asDebits(planMagicCorePayment({[low]:14,[mid]:1,[high]:25},high,25)),{[low]:12,[mid]:1,[high]:24});
-  assert.deepEqual(asDebits(planMagicCorePayment({[low]:14,[mid]:0,[high]:25},high,25)),{[high]:25});
-  assert.deepEqual(asDebits(planMagicCorePayment({[low]:16,[mid]:10,[high]:25},high,2)),{[low]:15,[mid]:5});
+test('core conversion has the exact 3 and 3 rates, consumes only full groups, prefers the lower band',()=>{
+  assert.deepEqual(MAGIC_CORE_CONVERSION,{lowPerMid:3,midPerHigh:3});
+  assert.deepEqual(asDebits(planMagicCorePayment({[low]:8,[mid]:1,[high]:25},high,25)),{[low]:6,[mid]:1,[high]:24});
+  assert.deepEqual(asDebits(planMagicCorePayment({[low]:8,[mid]:0,[high]:25},high,25)),{[high]:25});
+  assert.deepEqual(asDebits(planMagicCorePayment({[low]:16,[mid]:10,[high]:25},high,2)),{[low]:15,[mid]:1});
   assert.deepEqual(asDebits(planMagicCorePayment({[low]:46,[mid]:14},mid,15)),{[low]:45});
   assert.deepEqual(asDebits(planMagicCorePayment({[low]:14,[mid]:20},mid,15)),{[low]:12,[mid]:11});
   assert.deepEqual(asDebits(planMagicCorePayment({[low]:5,[mid]:999,[high]:999},low,2)),{[low]:2});
-  assert.deepEqual(asDebits(planMagicCorePayment({[low]:376},high,25)),{[low]:375});
-  const missing=planMagicCorePayment({[low]:374},high,25);
-  assert.deepEqual(asDebits(missing),{[low]:360,[high]:1});
+  assert.deepEqual(asDebits(planMagicCorePayment({[low]:226},high,25)),{[low]:225});
+  const missing=planMagicCorePayment({[low]:224},high,25);
+  assert.deepEqual(asDebits(missing),{[low]:216,[high]:1});
   assert.equal(missing.payments.find(x=>x.id===high).missing,1);
   assert.equal(missing.equivalentOwned,24);
   const huge=planMagicCorePayment({[low]:Number.MAX_SAFE_INTEGER,[mid]:Number.MAX_SAFE_INTEGER,[high]:Number.MAX_SAFE_INTEGER},high,25);
-  assert.deepEqual(asDebits(huge),{[low]:375});
+  assert.deepEqual(asDebits(huge),{[low]:225});
   assert.equal(huge.equivalentOwned,Number.MAX_SAFE_INTEGER);
   for(const bad of [-1,1.5,NaN,Number.MAX_SAFE_INTEGER+1])
     assert.throws(()=>planMagicCorePayment({[low]:bad},mid,1),/所持数/);
 });
 
 test('craft quote, actual payment and maximum quantity agree for mixed and lower-only inventory',()=>{
-  const context=ctx(smallCatalog),g=fixture({[low]:14,[mid]:1,[high]:25,[imprint]:9,[unique]:3});
+  const context=ctx(smallCatalog),g=fixture({[low]:8,[mid]:1,[high]:25,[imprint]:9,[unique]:3});
   const before=structuredClone(g),fields=query(highItem),quote=quoteMagicStoneCraft(g,context,fields);
   assert.equal(quote.affordable,true);
   assert.equal(quote.materials.find(x=>x.id===high).owned,26);
   assert.equal(quote.materials.find(x=>x.id===high).ownedActual,25);
   assert.equal(quote.conversion.converted,1);assert.equal(quote.maxCraftable,1);
-  assert.deepEqual(asDebits(quote),{[low]:12,[mid]:1,[high]:24,[imprint]:3,[unique]:1});
+  assert.deepEqual(asDebits(quote),{[low]:6,[mid]:1,[high]:24,[imprint]:3,[unique]:1});
   const {nextGame,result}=planMagicStoneCommand(g,context,command(g,fields,quote.quoteToken));
   assert.deepEqual(g,before);
   assert.deepEqual(nextGame.storage.materials,{[low]:2,[high]:1,[imprint]:6,[unique]:2});
@@ -67,7 +67,7 @@ test('craft quote, actual payment and maximum quantity agree for mixed and lower
 });
 
 test('only material and gold conditions apply, even advanced rank, unencountered race and no weapon',()=>{
-  const g=fixture({[low]:375,[imprint]:3,[unique]:1},100000);
+  const g=fixture({[low]:225,[imprint]:3,[unique]:1},100000);
   const quote=quoteMagicStoneCraft(g,ctx(smallCatalog),query(highItem));
   assert.equal(quote.affordable,true);
   assert.doesNotThrow(()=>planMagicStoneCommand(g,ctx(smallCatalog),command(g,query(highItem),quote.quoteToken)));
@@ -76,7 +76,7 @@ test('only material and gold conditions apply, even advanced rank, unencountered
 });
 
 test('no partial debits for missing core, other material, gold or invalid quantity; stale quote and request replays',()=>{
-  const g=fixture({[low]:375,[high]:25,[imprint]:3,[unique]:1},100000);
+  const g=fixture({[low]:225,[high]:25,[imprint]:3,[unique]:1},100000);
   const fields=query(highItem),context=ctx(smallCatalog);
   const q=quoteMagicStoneCraft(g,context,fields),cmd=command(g,fields,q.quoteToken),before=structuredClone(g);
   const changed=structuredClone(g);changed.storage.materials[low]-=1;
@@ -88,8 +88,8 @@ test('no partial debits for missing core, other material, gold or invalid quanti
   assert.throws(()=>planMagicStoneCommand(next.nextGame,context,{...cmd,qty:2}),/取引ID/);
   assert.deepEqual(g,before);
   for(const variant of [
-    {...g,gold:99999},fixture({[low]:374,[imprint]:3,[unique]:1},100000),
-    fixture({[low]:375,[imprint]:2,[unique]:1},100000),fixture({[low]:375,[imprint]:3},100000),
+    {...g,gold:99999},fixture({[low]:224,[imprint]:3,[unique]:1},100000),
+    fixture({[low]:225,[imprint]:2,[unique]:1},100000),fixture({[low]:225,[imprint]:3},100000),
   ]){
     const old=structuredClone(variant),quote=quoteMagicStoneCraft(variant,context,fields);
     assert.equal(quote.affordable,false);assert.equal(quote.maxCraftable,0);
@@ -101,7 +101,7 @@ test('no partial debits for missing core, other material, gold or invalid quanti
 });
 
 test('real GameSession write failure rollback and re-open retry with idempotent mixed payment',()=>{
-  const g=fixture({[low]:14,[mid]:1,[high]:25,[imprint]:3,[unique]:1},100000);
+  const g=fixture({[low]:8,[mid]:1,[high]:25,[imprint]:3,[unique]:1},100000);
   const storage=new MemoryStorage(),s=new GameSession({storage});assert.ok(s.startNew(g));
   const context=ctx(smallCatalog),fields=query(highItem),quote=quoteMagicStoneCraft(s.game,context,fields);
   const cmd=command(s.game,fields,quote.quoteToken);
@@ -155,7 +155,7 @@ test('all 738 actual recipe IDs and every option: exact, each one short, 1G shor
     if(core){
       lowerOnly++;
       const modified={...storage};delete modified[core.id];
-      modified[low]=core.qty*(core.id===mid?3:15)+1;
+      modified[low]=core.qty*(core.id===mid?3:9)+1;
       const converted=fixture(modified,row.gold),qc=quoteMagicStoneCraft(converted,context,fields);
       assert.equal(qc.affordable,true,row.itemId);
       const convertedResult=planMagicStoneCommand(converted,context,command(converted,fields,qc.quoteToken));

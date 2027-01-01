@@ -1,6 +1,6 @@
-import { MAGIC_IMPRINT_MATERIALS, MAGIC_CORE_MATERIALS } from './magic-stone-economy.js?v=loot-search-1';
+import { MAGIC_IMPRINT_MATERIALS, MAGIC_CORE_MATERIALS } from './magic-stone-economy.js?v=magic-stone-economy-2';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
-import { materialAActive, guildMaterialA, GUILD_MILESTONES } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive, guildMaterialA, GUILD_MILESTONES } from './material-economy-a.js?v=magic-stone-economy-2';
 import { stoneV3Active, STONE_MATERIALS, guildStoneReward, guildStoneChoices } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4, STAR_LUCK_MATERIALS } from './adventure-rewards-v4.js?v=loot-search-1';

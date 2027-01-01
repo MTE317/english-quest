@@ -1,4 +1,4 @@
-import { materialAActive, materialASite, jewelId } from '../material-economy-a.js?v=loot-search-1';
+import { materialAActive, materialASite, jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { stoneV3Active, siteStoneProfile, enemyStoneProfile, STONE_V3, equipStone, imprintStone } from '../adventure-stones-v3.js';
 import { affixV4Active, dungeonProfileV4, dungeonGearWeightV4, V4_THEME_NAMES } from '../affix-design-v4.js';
 import { BOUNTY_NAMED_EPIC_RATE } from '../named-drop-balance.js?v=named-balance-1';

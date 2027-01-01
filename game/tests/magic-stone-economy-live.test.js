@@ -44,8 +44,8 @@ test('all 738 approved recipe items, 355 live unique sources, all source materia
   slots[rank-1]+=unique.length;
   assert.deepEqual(opt,[
    {id:'ms_core_'+item.rank,qty:[5,15,25][rank-1]},
-   {id:'ms_imprint_'+item.effectId,qty:[2,3,5][rank-1]},
-   ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:[2,4,6][rank-1]}]),
+   {id:'ms_imprint_'+item.effectId,qty:[1,2,3][rank-1]},
+   ...(item.group==='all'?[]:[{id:'ms_catalyst_'+item.group,qty:[1,3,4][rank-1]}]),
    ...sources.map(source=>({id:source.id,qty:1}))
   ]);
   for(const m of opt){assert.ok(data.materials.has(m.id));assert.ok(stackSellPrice(data,'material',m.id)>0);}
@@ -67,7 +67,7 @@ test('all 123 sites grant fixed clear imprints and correct first/repeat core amo
   const ids=magicSiteImprints(node.id);assert.ok(ids.length>=5&&ids.length<=6,node.id);
   for(const first of [true,false]){
    const rewards=rollClearMaterialA(node.id,node.rank,first,()=>0,undefined,.25,{fixedEquipment:true});
-   assert.equal(rewards[magicCoreId(node.rank)],first?Math.ceil(node.rank/4):[1,4,9][Math.floor((node.rank-1)/4)]);
+   assert.equal(rewards[magicCoreId(node.rank)],[2,3,5][Math.floor((node.rank-1)/4)]);
    assert.equal(rewards[ids[0]],first?2:1);
    assert.ok(Object.keys(rewards).every(id=>data.materials.has(id)&&!isRetiredFixedMaterial(id)));
   }
@@ -114,7 +114,7 @@ test('two actual fixed expeditions apply correct clear core/imprints and retain 
   }
   assert.equal(s.run,null);
   const cores=final.find(m=>m.id==='ms_core_low')?.count??0;
-  if(n===0)assert.equal(cores,1);else assert.ok([0,1].includes(cores));
+  assert.ok([0,1,2].includes(cores));
   expectedCores+=cores;
   assert.equal(s.game.storage.materials.ms_core_low,expectedCores);
   const imprints=final.filter(m=>m.id.startsWith('ms_imprint_'));

@@ -1,4 +1,4 @@
-import { LOOT_SEARCH_RATE } from './loot-search.js?v=loot-search-1';
+import { LOOT_SEARCH_RATE } from './loot-search.js?v=magic-stone-economy-2';
 import { PUBLIC_IMPRINT_SALE, PUBLIC_CORE_SALE, PUBLIC_JEWEL_SALE, PUBLIC_MAGIC_CRAFT_FEES, publicUniqueSale } from './public-gold-economy.js';
 // B-1〜3: magic-stone materials use their own live source tables and reward rules.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from './magic-stone-unique-data.js';
@@ -28,13 +28,13 @@ export function pickMagicSiteImprint(siteId,rng){
   if(!ids.length)throw Error('地点の刻印石候補がありません。');
   return ids[Math.floor(rng()*ids.length)];
 }
-export const MAGIC_CORE_REPEAT_RATES=Object.freeze([[.5,1],[.45,4],[.4,9]].map(Object.freeze));
-// 初踏破は等級ごとの確定報酬のみ。再踏破の乱数は消費しない。
-export const firstMagicCoreCount=star=>Math.ceil(star/4);
-export function rollMagicClearCores(star,first,rng){
-  if(first)return firstMagicCoreCount(star);
-  const [chance,count]=MAGIC_CORE_REPEAT_RATES[Math.floor((star-1)/4)];
-  return rng()<chance?count:0;
+export const MAGIC_CORE_CLEAR_ROLLS=Object.freeze([[.8,2],[.6,3],[.45,5]].map(Object.freeze));
+// 初踏破・再踏破共通。各抽選につき原石1個、独立抽選で0個の場合もある。
+export function rollMagicClearCores(star,_first,rng){
+  const [chance,count]=MAGIC_CORE_CLEAR_ROLLS[Math.floor((star-1)/4)];
+  let cores=0;
+  for(let i=0;i<count;i++)if(rng()<chance)cores++;
+  return cores;
 }
 // Uses the expedition clone while settling a victory. The attempted flag is
 // written even when the independent bounty-core roll fails.
@@ -59,7 +59,7 @@ export function rollMagicUniqueMaterials(star,enemies,rng,{perEnemy=false,lootSe
  return result;
 }
 export async function installMagicStoneEconomy(data){
- const { MAGIC_STONE_RECIPES }=await import('./magic-stone-recipe-data.js?v=loot-search-1');
+ const { MAGIC_STONE_RECIPES }=await import('./magic-stone-recipe-data.js?v=magic-stone-economy-2');
  const { createMagicStoneRecipeCatalog }=await import('./magic-stone-transactions.js');
  data.materials=new Map([...data.materials].filter(([id])=>!isRetiredFixedMaterial(id)));
  for(const row of [...MAGIC_IMPRINT_MATERIALS,...MAGIC_CORE_MATERIALS,...MAGIC_UNIQUE_MATERIALS])data.materials.set(row.id,row);

@@ -714,7 +714,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         data.materials=new Map(data.materials);
         const {FIXED_CATALYST_MATERIALS}=await import('./fixed-equipment-economy.js?v=loot-search-1');
         for(const row of FIXED_CATALYST_MATERIALS)if(!data.materials.has(row.id))data.materials.set(row.id,row);
-        const {installMagicStoneEconomy}=await import('./magic-stone-economy.js?v=loot-search-1');
+        const {installMagicStoneEconomy}=await import('./magic-stone-economy.js?v=magic-stone-economy-2');
         await installMagicStoneEconomy(data);
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);

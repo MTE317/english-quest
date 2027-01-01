@@ -1,5 +1,5 @@
-import { magicStarImprints } from './magic-stone-economy.js?v=loot-search-1';
-import { materialAActive } from './material-economy-a.js?v=loot-search-1';
+import { magicStarImprints } from './magic-stone-economy.js?v=magic-stone-economy-2';
+import { materialAActive } from './material-economy-a.js?v=magic-stone-economy-2';
 import { stoneV3Active, luckStone } from './adventure-stones-v3.js';
 import { affixV4Active } from './affix-design-v4.js';
 import { starLuckRewardV4 } from './adventure-rewards-v4.js?v=loot-search-1';

@@ -1,6 +1,6 @@
 import { magicStoneCatalog, MAGIC_STONE_SLOTS } from './magic-stone-catalog.js';
 import { magicStoneRecipeUnlocked } from './magic-stone-unlocks.js';
-import { MAGIC_CORE_IDS, ownedMaterial, planMagicCorePayment } from './magic-stone-core-payment.js';
+import { MAGIC_CORE_IDS, ownedMaterial, planMagicCorePayment } from './magic-stone-core-payment.js?v=magic-stone-economy-2';
 import { assertMagicStoneState, readMagicStoneState, emptyMagicStoneState, equippedMagicStones,
   validateMagicStoneLoadout, incompatibleMagicStoneUids, validRequestId, clearMagicStoneLock } from './magic-stone-state.js';
 const fail = message => { throw new Error(message); };

@@ -1,5 +1,5 @@
 import { displayPercent as pct } from '../ui-number-format.js';
-import { stoneEquipment } from '../ui/stone-view.js?v=stone-craft-filter-1';
+import { stoneEquipment } from '../ui/stone-view.js?v=magic-stone-economy-2';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=loot-search-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=loot-search-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=loot-search-1';
@@ -26,7 +26,7 @@ import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStat
 import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=loot-search-1';
+import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
 import { GameSession } from '../save.js?v=item-carry-2';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { startingShield } from '../fixed-equipment-starter.js?v=loot-search-1';

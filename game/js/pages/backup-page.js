@@ -12,7 +12,7 @@ let fileToken = 0;
 async function validateGame(state) {
   if (!state?.game) return;
   const [{loadGameData}, {normalizeGame}, {canResumePublicRun}] = await Promise.all([
-    import('../gamedata.js?v=loot-search-1'),
+    import('../gamedata.js?v=magic-stone-economy-2'),
     import('../game-state.js?v=item-carry-2'),
     import('../ui/current-run-view.js?v=d-route-1'),
   ]);
