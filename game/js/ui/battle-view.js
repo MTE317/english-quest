@@ -1,3 +1,4 @@
+import { carrySummary } from '../item-carry.js?v=item-carry-1';
 import { displaySignedPoints } from '../ui-number-format.js';
 import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
@@ -852,7 +853,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       command('guard', '防御', ready(() => choose({ type: 'redesignGuard' })), {detail:playerSupport(b)?'次巡終了まで、正解：被害60%・異常／弱体付与率50%軽減、不正解：被害30%・付与率25%軽減':'次巡終了まで直接被害を軽減'}),
       command('skill', 'スキル', ready(() => showCommand('skill'))),
       command('ultimate', '奥義', ready(() => showCommand('ultimate'))),
-      command('item', '道具', ready(() => showCommand('item'))),
+      command('item', '道具', ready(() => showCommand('item')), {detail:run.itemCarry?'残り'+carrySummary(data,g.items,run.challenge?'arena':'dungeon').total+'個':undefined}),
       command('flee', '逃亡', ready(() => choose({ type: 'flee' })), { detail: fleeReason, disabled: !!fleeReason }));
   }
 
@@ -926,7 +927,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),
-      ], { back, detail: isItem ? null : el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) });
+      ], { back, detail: isItem ? (run.itemCarry?el('span',{class:'battle-panel-detail'},'持ち込み残り '+carrySummary(data,g.items,run.challenge?'arena':'dungeon').total+'個'):null) : el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) });
       return;
     }
 

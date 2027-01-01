@@ -1,3 +1,4 @@
+import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-carry-1';
 // ゲームの進み具合のセーブ（自動保存は1つだけ、いつも上書き）。
 //
 // 決まりごと（docs/checklist.md 4章）
@@ -428,6 +429,7 @@ export class GameSession {
     if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから帰還してください。');
     const settled = { ...this.state, game: clone(this.game), run: null, savedAt: this.now() };
     fn?.(settled.game, { ...this.run, backpack: clone(this.run.backpack) });
+    restoreCarryStock(settled.game,this.run);
     assertOrdinaryMagicStoneMutation(this.game,settled.game);
     if (!this.store.write(settled)) throw new Error('保存できなかったため帰還を取り消しました。遠征の戦利品はまだ精算していません。');
     this.state = settled;
@@ -444,7 +446,7 @@ export class GameSession {
     // 同じ道具は持ち込んだ分から消費したものとして精算する。
     // 旧セーブでは取得数の記録がないため、確認できる残数を上限にする。
     for (const [id, before] of Object.entries(town.items ?? {})) {
-      const remaining = (game.items?.[id] ?? 0) - (run.acquiredItems?.[id] ?? 0);
+      const remaining = carryStockAfterWipe(run,game,id,before);
       if (remaining > 0) town.items[id] = Math.min(before, remaining);
       else delete town.items[id];
     }

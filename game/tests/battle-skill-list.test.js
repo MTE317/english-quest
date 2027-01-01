@@ -1,5 +1,6 @@
 import { expandedChoices } from '../js/battle.js';
 import { playerSupport } from '../js/player-support-rules.js';
+import { carrySummary } from '../js/item-carry.js';
 import { battleItemCategory } from '../js/alchemy-v2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,9 +43,9 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function setCommandAvailability('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      expandedChoices, playerSupport, battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
-      data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map() },
-      g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
+      expandedChoices, playerSupport, battleItemCategory, carrySummary, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, skillSummary, describeSkillEffect: () => '', skillIcon, itemIcon,
+      data: { skills: new Map([first, second, ultimate, secondUltimate, thirdUltimate].map(skill => [skill.id, skill])), elements: new Map(),items:new Map([['potion',opts.items[0].item]]) },
+      run:{itemCarry:{version:1,initial:{potion:2}}}, g: { party: [member],items:{potion:2} }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       panel: { inert: false },
       drawField() {}, battleMp: skill => skill.mp,
       chooseTarget: (action, sub) => { selection = { ...action, sub }; },
@@ -113,6 +114,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.equal(panel.contents[1].textContent, '奥義を装備していません。');
     controls[4].events.click();
     assert.equal(panel.title, '道具');
+    assert.equal(panel.options.detail.textContent,'持ち込み残り 2個');
     const items = actionList();
     assert.equal(items[0].children[1].textContent, '×2');
     assert.equal(items[0].children[2].textContent, 'HPを回復する。');
