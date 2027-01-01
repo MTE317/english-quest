@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=step9-debug-cleanup-1';
+import { loadSettings } from './storage.js?v=learning-variety-1';
 
 let context;
 let buffer;

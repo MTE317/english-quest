@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
+import { loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { CARRY_CATEGORIES, CARRY_TOTAL, carryCategory, carrySummary, prepareCarrySelection, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
 import { button, note, openSheet } from './expedition-ui.js?v=loot-search-1';
 import { itemIcon } from './item-icons.js?v=unique-crystals-extra-1';

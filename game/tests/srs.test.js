@@ -73,9 +73,11 @@ test('旧版の習得済み記録は現在の安定度で判定しても累積�
   assert.ok(new LearningStore(memory).everLearned.has('word'));
 });
 
-test('新規上限は50・100・150語、初期値100。復習量は出題割合だけを変える', () => {
-  for (const n of [50, 100, 150]) assert.equal(sch.dailyNewLimit(String(n)), n);
-  for (const n of [undefined, null, 0, 15, 999, 'oops']) assert.equal(sch.dailyNewLimit(n), 100);
+test('新規上限は100・300・500語、初期値300。復習量は出題割合だけを変える', () => {
+  for (const n of [100, 300, 500]) assert.equal(sch.dailyNewLimit(String(n)), n);
+  for (const n of [undefined, null, 0, 15, 50, 150, 999, 'oops']) assert.equal(sch.dailyNewLimit(n), 300);
+  assert.equal(sch.newQuestionRatio(0), 0.7);
+  assert.equal(sch.practiceGap, 20);
   assert.equal(sch.newQuestionRatio(50), 0.3);
   assert.equal(sch.newQuestionRatio(51), 0.1);
 });

@@ -8,7 +8,7 @@ import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { learningView } from '../ui/skill-learning-view.js?v=skill-icons-live-2';
@@ -19,7 +19,7 @@ import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dial
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=loot-search-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=loot-search-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=learning-variety-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=loot-search-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';

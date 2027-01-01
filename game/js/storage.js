@@ -126,6 +126,7 @@ export class LearningStore {
     this.daily = new Map(); // 学習の日付 → { answered, correct }
     this.archive = {};
     this.answerReceipts = new Map();
+    this.questionOrder = null; // 最新の学習日だけ、全遠征で共有する出題位置と配分枠
     this.resetAt = 0; // 「学習記録をすべて消す」をした時刻。ほかの画面にも消去を伝える。
     this.pending = emptyPending(); // まだ保存できていない、この画面での変更
     this.saveError = null;
@@ -138,6 +139,7 @@ export class LearningStore {
     this.introduced.clear();
     this.archive = {};
     this.answerReceipts = new Map();
+    this.questionOrder = null; // 最新の学習日だけ、全遠征で共有する出題位置と配分枠
     this.resetAt = 0;
   }
   /** 保存領域の学習記録を読む。壊れていたら写しを残して null。 */
@@ -166,6 +168,7 @@ export class LearningStore {
     for (const [day, ids] of Object.entries(obj.introduced ?? {})) {
       this.introduced.set(Number(day), new Set(ids));
     }
+    this.#mergeQuestionOrder(obj);
     this.#mergeReceipts(obj);
     this.#mergeArchive(obj);
     this.resetAt = Math.max(this.resetAt, Number(obj.resetAt) || 0);
@@ -226,8 +229,30 @@ export class LearningStore {
       for (const id of ids) merged.add(id);
       this.introduced.set(Number(day), merged);
     }
+    this.#mergeQuestionOrder(latest);
     this.#mergeReceipts(latest);
     this.#mergeArchive(latest);
+  }
+  #mergeQuestionOrder(stored) {
+    const q = stored.questionOrder;
+    if (!q || !Number.isSafeInteger(q.revision) || q.revision < 1
+      || !Number.isSafeInteger(q.day) || !Number.isSafeInteger(q.asked) || q.asked < 0
+      || !Number.isInteger(q.mixCredit) || q.mixCredit < 0 || q.mixCredit > 199
+      || !Array.isArray(q.lastAskedAt) || q.revision <= (this.questionOrder?.revision ?? 0)) return;
+    this.questionOrder = { ...q, lastAskedAt: q.lastAskedAt.filter(pair => Array.isArray(pair)
+      && typeof pair[0] === 'string' && Number.isSafeInteger(pair[1]) && pair[1] > 0 && pair[1] <= q.asked) };
+  }
+  /** 別遠征・再読込で共有する、同一学習日の最後の出題位置。過去日の位置は使わない。 */
+  questionHistory(day) {
+    const q = this.questionOrder;
+    return q?.day === day ? { asked: q.asked, lastAskedAt: new Map(q.lastAskedAt), mixCredit: q.mixCredit } : null;
+  }
+  /** 呼出側は withLearningLock 内で新規枠と出題履歴を同時に確定する。 */
+  recordQuestion(day, { asked, lastAskedAt, mixCredit }, introducedId = null) {
+    if (introducedId) this.markIntroduced(introducedId, day, false);
+    this.questionOrder = { revision: (this.questionOrder?.revision ?? 0) + 1, day, asked,
+      lastAskedAt: [...lastAskedAt], mixCredit };
+    return this.save();
   }
   #mergeReceipts(stored) {
     for (const receipt of stored.answerReceipts ?? []) {
@@ -255,6 +280,7 @@ export class LearningStore {
     for (const [day, t] of this.daily) daily[day] = [t.answered, t.correct];
     return JSON.stringify({
       v: 2, words, introduced: Object.fromEntries([...this.introduced].map(([day, ids]) => [day, [...ids]])), everLearned: [...this.everLearned], daily, ...this.archive,
+      ...(this.questionOrder ? { questionOrder: this.questionOrder } : {}),
       ...(this.answerReceipts.size ? { answerReceipts: [...this.answerReceipts.values()] } : {}),
       ...(this.resetAt ? { resetAt: this.resetAt } : {}),
     });
