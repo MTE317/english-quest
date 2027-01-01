@@ -1,4 +1,5 @@
-.unique-source-summary { display:inline-block; max-width:100%; padding:3px 7px; border-radius:4px; background:#152331; color:#f3d99e; font-size:.78rem; overflow-wrap:anywhere; }
+.journey-destination-statuses { display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-width:0; max-width:100%; }
+.journey-discovery-status.unique-source-summary { border-color:#b59a62; color:#f3d99e; }
 .unique-source-panel { border:1px solid var(--line); border-radius:8px; padding:9px 12px; background:var(--panel); margin:8px 0; min-width:0; }
 .unique-source-panel summary { color:var(--accent); font-weight:700; cursor:pointer; padding:5px 0; overflow-wrap:anywhere; }
 .unique-source-list { list-style:none; padding:0; margin:8px 0; display:grid; gap:4px; }

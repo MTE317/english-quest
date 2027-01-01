@@ -1,4 +1,4 @@
-import { siteUniqueMaterialPanel, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-1';
+import { siteUniqueMaterialPanel, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-2';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedSiteLootView } from './fixed-loot-view.js?v=loot-search-1';
 import { materialCleanupActive } from "../material-cleanup.js?v=loot-search-1";
@@ -9,7 +9,7 @@ import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=loot
 import { regionName, worldNode } from '../world-journey.js?v=enemy-redesign-runtime-3';
 import { enemySpriteUrl } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=loot-search-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=material-source-hints-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=material-source-hints-2';
 import { habitatRewardState, EXPLORATION_REWARD, EXPLORATION_TEXT } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { materialIcon } from './item-icons.js?v=unique-trophies-1';
 import { catalogMonster, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';

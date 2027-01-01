@@ -90,6 +90,83 @@ const key = 'englishQuest.save.v5';
         await page.getByRole('tab', { name: '図鑑', exact: true }).click();
         await overflow();
       });
+      await check('uncollected-material-hints', async () => {
+        // Independent save, so this fixture cannot affect the ordinary progression tests.
+        const hintContext=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
+        try {
+          const hp=await hintContext.newPage();
+          hp.setDefaultTimeout(15000);
+          await hp.goto(url('package.json'));
+          const source=await hp.evaluate(async()=>{
+            const {loadGameData}=await import('/game/js/gamedata.js');
+            const {createNewGame,defaultPartySpecs}=await import('/game/js/game-state.js');
+            const {GameSession}=await import('/game/js/save.js');
+            const {MAGIC_STONE_UNIQUE_MATERIALS}=await import('/game/js/magic-stone-unique-data.js');
+            const data=await loadGameData({fixedEquipmentPublicRelease:true}),game=createNewGame(data,defaultPartySpecs(data));
+            game.catalog.monsters=['slime'];
+            game.catalog.defeats={slime:4};
+            game.catalog.encounterSites={slime:{map1_grassland:[1]}};
+            new GameSession().startNew(game);
+            return MAGIC_STONE_UNIQUE_MATERIALS.find(r=>r.enemyId==='slime');
+          });
+          const hintState=()=>hp.evaluate(k=>JSON.parse(localStorage.getItem(k)).game,key);
+          const noTotals=async()=>assert.doesNotMatch(await hp.locator('body').innerText(),/固有素材\s+\d+\/\d+種判明|未確認\s+\d+種|固有素材 なし|全素材入手済み/);
+          const fits=async()=>assert.ok(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'material hint overflow');
+          const panel=async(expected)=>{
+            const root=hp.locator('.unique-source-panel');
+            assert.equal(await root.count(),expected?1:0);
+            if(expected){
+              await root.locator('summary').click();
+              assert.equal(await root.locator('summary').innerText(),'未入手素材');
+              assert.equal(await root.locator('.unique-source-list li').count(),1);
+              assert.ok((await root.innerText()).includes(source.name));
+            }
+            await noTotals();await fits();
+          };
+          const views=async(expected)=>{
+            const before=await hintState();
+            await hp.goto(url('dungeon.html'));
+            const grass=hp.locator('.atlas-destination').filter({hasText:'川沿いの草原'});
+            await grass.waitFor();
+            const badge=grass.locator('.unique-source-summary');
+            assert.equal(await badge.count(),expected?1:0);
+            if(expected){
+              assert.equal(await badge.innerText(),'未入手素材');
+              const sameStyle=await grass.evaluate(card=>{
+                const a=card.querySelector('.journey-discovery-status:not(.unique-source-summary)'),b=card.querySelector('.unique-source-summary');
+                return a.parentElement===b.parentElement&&['fontSize','borderTopWidth','borderRadius','padding'].every(k=>getComputedStyle(a)[k]===getComputedStyle(b)[k]);
+              });
+              assert.ok(sameStyle,'exploration and material hint must share badge style');
+            }
+            assert.ok(!(await grass.innerText()).includes(source.name));
+            await noTotals();await fits();
+            await grass.click();await hp.locator('.ex-prep').waitFor();await panel(expected);
+            await hp.goto(url('index.html?facility=guild'));
+            await hp.locator('.guild-habitat-selectors').waitFor();
+            await panel(expected);
+            assert.deepEqual(await hintState(),before,'viewing the hint must not mutate the game');
+          };
+          await views(false);
+          await hp.evaluate(async()=>{
+            const {GameSession}=await import('/game/js/save.js');
+            new GameSession().transactTown(g=>{g.catalog.defeats.slime=5;});
+          });
+          await views(true); // observed location, even before buying guild information
+          await hp.getByRole('button',{name:'ダンジョン情報を購入する（300 G）',exact:true}).click();
+          await hp.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.habitatPurchases.includes('map1_grassland'),key);
+          await panel(true);
+          await hp.evaluate(async(id)=>{
+            const {GameSession}=await import('/game/js/save.js');
+            const {recordStoredMaterials,consumeMaterials}=await import('/game/js/temple.js');
+            const session=new GameSession();
+            session.transactTown(g=>{g.storage.materials[id]=1;recordStoredMaterials(g);});
+            session.transactTown(g=>consumeMaterials(g,{[id]:1}));
+          },source.id);
+          assert.equal((await hintState()).discoveredMaterials[source.id],true);
+          assert.equal((await hintState()).storage.materials[source.id],undefined);
+          await views(false); // after acquisition, consumption and a real page reload
+        } finally { await hintContext.close(); }
+      });
       await check('shop-direct-adventure-cutover', async () => {
         await go('index.html?facility=items');
         const region = page.getByRole('region', { name: '道具屋の施設' });
