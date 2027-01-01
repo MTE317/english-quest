@@ -12,7 +12,17 @@ test('UI6 cutover inventory points to real public surfaces, and retains shared f
   for (const entry of manifest.entries) {
     assert.ok(decisions.has(entry.decision));
     assert.ok(entry.path.startsWith('game/'));
-    for (const anchor of entry.anchors) assert.ok(read(entry.path).includes(anchor),entry.path+': '+anchor);
+    const source = read(entry.path);
+    if (entry.path === 'game/js/pages/town-page.js') {
+      // This public surface has completed the fresh-start cutover in #1109.
+      // Keep the historical manifest, but verify the replacement and retirement.
+      for (const anchor of ['stoneWorkshop(data,session', 'magicStoneCatalogView(data,session', 'fixedLootCatalogView(data,session.game', 'fixedCatalogView(data,session.game', 'normalizeSessionGame(data, session)']) {
+        assert.ok(source.includes(anchor),entry.path+': '+anchor);
+      }
+      for (const anchor of entry.anchors) assert.ok(!source.includes(anchor),entry.path+': retired '+anchor);
+    } else {
+      for (const anchor of entry.anchors) assert.ok(source.includes(anchor),entry.path+': '+anchor);
+    }
   }
   for (const group of ['party','picker','storage','recommended','workshop','catalog','enchant','town','loot','monster','adventure','reward','debug','save','learning','effects','payment','css']) {
     assert.ok(manifest.entries.some(x=>x.group===group),group);
