@@ -42,7 +42,10 @@ test('STEP10 only changes five placement HPs and two action counts; old pins and
   assert.equal(a.hp,c.hp);assert.equal(b.hp,c.oldHp);
   if(c.actions){assert.equal(a.actionCount,c.actions);assert.equal(b.actionCount,c.oldActions);}
   const profile=catalogEnemyProfiles(data,data.monsters.get(id),{id:site.id,star:site.rank,floors:[1]})[0].enemy;
-  assert.equal(profile.hp,a.hp);assert.equal(profile.actionCount,a.actionCount);
+  // STEP10's pinned placement stays at 3073; the current ★1 STEP5
+  // expedition/catalog adds the separately reviewed Florula HP adjustment.
+  assert.equal(profile.hp,id==='map1_hill_crown_florula'?3319:a.hp);
+  assert.equal(profile.actionCount,a.actionCount);
   if(a.skillProfile?.strongExpansion)assert.deepEqual(profile.skillProfile,a.skillProfile);
   for(const key of ['str','mag','def','res','spd','maxMp','weak','resist','immune','statusAffinity','rewardProfile'])
    assert.deepEqual(a[key],b[key],id+'/'+key);
