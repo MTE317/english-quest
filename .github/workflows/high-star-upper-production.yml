@@ -1,8 +1,5 @@
 name: Upper star implemented balance regression
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-upper-production.yml'
   workflow_dispatch:
 jobs:
   verify:

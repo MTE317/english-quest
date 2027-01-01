@@ -1,3 +1,51 @@
-# ★10–12 selected provisional playtest revision 4
+# ★10〜12 同レベル基準・暫定難易度 v4
 
-Stacked on #1129 (v3). Main baseline 6f6f6de. Actual engine baseline 1791 records; paired candidates 928; independent holdout 632. Production application and native route replay pending. See evidence JSONL gzip and selected rules. Unchanged ★1–6 and all previous revisions; no economy, exploration, appearance probabilities, rewards, or gear adjustments. 9 field placements, one optional bounty placement, and three champion challenges. The independent trials support fewer deaths and/or improved clears, not a precise win probability. Several overwhelming fixed encounters remain and require individual playtest. Normal battles still overly easy in fixed fully prepared fixtures; tested attack bumps did not meaningfully improve target proximity. No blanket increase. Bounties with overshoot or insufficient relative +2 improvement were withheld. Candidate-only changes that did not corroborate on independent trials or only prolonged failed routes were withheld. Some champion standard trials still reach question limit without wins; rich/counter are improved but not fully calibrated. Do not treat this as final difficulty calibration.
+## 基準と再現
+- #1125・#1127 の同レベル基準、#1129 v3 を継承。基準 main 6f6f6de、検証時点の各 SHA は生データに記録。#1130 は #1129 の後にレビュー/統合するスタック PR。
+- 敵の実配置Lv、同★品質+0、魔石なし、80%正答、当★の合法装備・AP・消耗品・基本6人、実戦エンジン。比較用の合法固定装備は自然取得を保証するものではない。感度比較はLv差・品質・魔石・編成を別に評価。
+- 全28地点、547非闘技場編成（550編成のマニフェスト）。基準測定1791件、候補928件、独立検証632件、実装後436件＋マニフェスト550件。試行は編成単位または遠征単位で、独立シードを使った少数標本。精密な勝率推定ではない。
+- `game/verification/high-star-relative/measure.mjs` および `evidence/` の manifest, baseline, candidates, holdout, implemented gzip JSONL。CI 53144798678 / 53145213120 / 53145604309 / 53146153780。各 workflow は手動再実行可能。候補4〜7、独立8〜11、遠征8・9、覇者4〜11。感度11条件×41代表編成×1 seed（2）。マニフェストは敵ごとのLv, HP, STR, MAG, DEF, RES, SPD, MP, 行動回数を保存。
+
+## 基準値（勝数/試行数）
+| ★ | 通常 | 強敵 | 中ボス | ボス | 賞金首 | 賞金首 Lv+2 |
+|---|---|---|---|---|---|---|
+|10|338/338|34/36|6/12|0/18|0/6|0/6|
+|11|252/252|44/46|対象なし|1/4|1/18|1/18|
+|12|296/296|30/30|3/8|3/12|7/18|6/18|
+
+通常・強敵は目標75%/60%を大きく上回る。攻撃強化候補では通常3編成、強敵1編成を試したが勝率差が小さく、消耗だけ増えるため採用しない。全敵に一律補正をかけない。
+感度測定のボス8ケースは基準0/8、品質+2で1/8、物理編成3/8、魔石充実2/8、部分装着0/8。賞金首9ケースは基準4/9、魔石充実7/9。各1 seed のため傾向のみ。
+
+## 採用と範囲
+`selected-10-12.json` に採用した13件の正確な倍率（HP、STR/MAG、必要なら行動数）を記録。v4 は固定戦の9配置（ボス8、中ボス1）、任意賞金首1配置、覇者3階級のみ。★1〜9の既存設定を含む v1〜v3 を保持。新規出発・新規闘技場だけ v4、既存の出発/提示済み賞金首/保存済み戦闘は旧版を維持。図鑑の配置別プレビューと一致。
+実装後550/550編成同一ID、差分15編成・13敵IDのみ。取り巻きや他配置の値は不変。予定外差分0。EXP、報酬、探索、出現率、装備・魔石供給、経済は変更なし。
+
+|対象|独立基準 勝数/試行|実装後 勝数/試行|
+|---|---:|---:|
+|固定戦9配置|0/36|15/36|
+|賞金首 同Lv|0/12|4/12|
+|賞金首 Lv+2|1/12|7/12|
+
+固定戦の1配置は独立単戦改善0勝だが予備2/4と対策遠征の改善を確認。残りは単戦改善と消耗/連戦の比較で採用。候補で勝率過大・Lv+2の優位不明・敗戦長期化のみ・独立再現性不足の候補は見送り。候補全行と採用値を照合可能。
+
+## 実装後の遠征（途中の消耗を持ち越す）
+|★|基準踏破|実装後|基準問題数|実装後問題数|基準KO|実装後KO|
+|---|---:|---:|---:|---:|---:|---:|
+|10|6/60|12/60|4348|4574|503|480|
+|11|43/54|44/54|3371|3365|163|154|
+|12|19/54|20/54|3992|4108|357|352|
+|全体|68/168|76/168|11711|12047|1023|986|
+|調整対象地点のみ|7/60|15/60|4926|5262|500|463|
+
+標準20→21/56、対策22→25/56、充実26→30/56。未調整地点は同条件の勝敗・問題数・巡数・HP/MP・KO・EXP/AP・G・持ち帰り装備/素材まで全件一致。踏破率は結果であり目標にしない。戦闘が継続する分問題数が増えた。未踏破数は多く、全地点の攻略が保証されたわけではない。
+
+## 覇者（実装後、同一シード4〜11）
+|★|標準|対策|充実|目標|
+|---|---:|---:|---:|---|
+|10|0/8|2/8|8/8|20/55/80%|
+|11|0/8|6/8|8/8|20/55/80%|
+|12|0/8|3/8|8/8|20/55/80%|
+候補計＋独立の基準充実は0/8、3/8、4/8。全階級で充実は勝てるようになったが標準は未達。対策差が見える一方、充実の上振れと180問上限付近の長戦が残る。生データから標準への過剰な長期戦化も確認できるため、今後個別に再査定する。目標に合わせるだけの全体弱体化は行わない。
+
+## CI
+実装コミット 4b1caa65dee1cf26d2676547075aa669b86655a2: 16/16 workflow 成功、Game Tests 3626/3626、追加13/13。新規出発/保存・再開/図鑑/報酬回帰ブラウザ確認を含む。実エンジン再測定436件の blocked 0。回帰データ収録後は重い計測 workflow を手動のみとした。主な残課題: 普通戦の高勝率、★10〜12ボス遠征の消耗・難所、覇者標準の未達、自然取得ビルドの長期検証。別作業のEXP D案 #1131 は今回の測定基準外であり、統合前にキャッシュ依存タグ競合を確認し、先にmainへ入った場合は両PRを追従して再検証する。承認前にはマージしない。
