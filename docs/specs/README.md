@@ -35,7 +35,7 @@
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
 | STEP7：UI・学習・保存と負荷検証 | [検証手順](../../game/verification/step7/README.md) |
 | STEP8：テストプレイ前の軽量化 | [現行の処理・計測条件](current-release.md#step8テストプレイ前の軽量化) |
-| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護](current-release.md#保存契約) |
+| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護・手動バックアップ](current-release.md#保存契約) |
 | セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。

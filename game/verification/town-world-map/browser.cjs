@@ -53,7 +53,7 @@ const saveKey = 'englishQuest.save.v5';
         ['index.html','party.html','index.html?facility=workshop','dungeon.html']);
       assert.equal(await nav.locator('[aria-current="page"]').textContent(),'町');
       const utility = page.getByRole('navigation',{name:'補助メニュー'});
-      assert.deepEqual(await utility.getByRole('link').allTextContents(),['手帳','デバッグメニュー']);
+      assert.deepEqual(await utility.getByRole('link').allTextContents(),['手帳','デバッグメニュー','バックアップ']);
       assert.deepEqual(await utility.getByRole('link').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['records.html','debug.html']);
       assert.equal(await page.locator('.game-mast a[href="debug.html"]').count(),0);
       assert.equal(await page.getByRole('region',{name:'施設案内',exact:true}).count(),1);

@@ -25,6 +25,9 @@ on:
       - 'game/js/pages/town-page.js'
       - 'game/js/pages/save-page.js'
       - 'game/verification/save-v5/**'
+      - 'game/verification/save-backup/**'
+      - 'game/js/pages/backup-page.js'
+      - 'game/backup.html'
       - 'game/verification/champion-arena/**'
       - 'game/js/arena-*.js'
       - 'game/js/ui/arena-menu.js'
@@ -70,6 +73,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8769/game/ -o /dev/null; then break; fi
             sleep 1
           done
+          NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-backup/browser.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/save-v5/browser-cutover.cjs
           NODE_PATH="$RUNNER_TEMP/eq-save-v5/node_modules" node game/verification/guild-habitat/rewards-browser.cjs
           # V3 enchantment catalog and old material-icon checks remain historical fixtures.
