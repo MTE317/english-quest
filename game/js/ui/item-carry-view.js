@@ -1,6 +1,7 @@
-import { el } from '../dom.js?v=step9-debug-cleanup-1';
+import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { CARRY_CATEGORIES, CARRY_TOTAL, carryCategory, carrySummary, prepareCarrySelection, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
+import { loadCarryFavorites, saveCarryFavorite, restoreCarryFavorite } from '../item-carry-favorites.js?v=carry-favorites-1';
 import { button, note, openSheet } from './expedition-ui.js?v=loot-search-1';
 import { itemIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
@@ -46,12 +47,78 @@ function editCarry(data,session,mode,selection,refresh) {
   const entries=sortItemShopStock(data,[...data.items.values()].filter(item=>
     stock[item.id]>0&&carryCategory(item,mode)).map(item=>({item,price:item.price??0})));
   const previous={...selection};
-  let draft={...selection},category=CARRY_CATEGORIES[0].id,saved=false;
+  let draft={...selection},category=CARRY_CATEGORIES[0].id,saved=false,activeFavorite=null,favoriteMessage='';
   const sheet=openSheet('持ち込み道具の設定',()=>{if(saved)refresh();});
   function show(){
     const total=el('strong',{'aria-live':'polite'});
     const progress=el('progress',{max:CARRY_TOTAL,'aria-label':'持ち込み道具の個数'});
     const status=el('p',{class:'ex-note','aria-live':'polite'});
+    const favoriteDetail=el('div',{class:'carry-favorite-detail',hidden:true});
+    const favoriteStatus=el('p',{class:'carry-favorite-status','role':'status',hidden:true});
+    const favoriteButtons=loadCarryFavorites(data).map((_,index)=>{
+      const label='お気に入り'+(index+1);
+      const star=el('span',{class:'carry-favorite-star','aria-hidden':'true'},'★');
+      const tab=button('',()=>{
+        activeFavorite=activeFavorite===index?null:index;
+        favoriteMessage='';
+        updateFavorites();
+      },{'aria-label':label});
+      tab.append(star,el('span',{},label));
+      return {tab,star};
+    });
+    function describe(items){
+      return Object.entries(items).map(([id,n])=>data.items.get(id).name+' ×'+n).join('・')||'0個';
+    }
+    function updateFavorites(){
+      const slots=loadCarryFavorites(data);
+      favoriteButtons.forEach(({tab,star},index)=>{
+        const registered=slots[index]!==null;
+        star.classList.toggle('registered',registered);
+        tab.title=registered?'登録済み':'未登録';
+        tab.setAttribute('aria-description',tab.title);
+        tab.setAttribute('aria-expanded',String(activeFavorite===index));
+      });
+      favoriteStatus.textContent=favoriteMessage;
+      favoriteStatus.hidden=!favoriteMessage;
+      favoriteDetail.hidden=activeFavorite===null;
+      if(activeFavorite===null){render(favoriteDetail);return;}
+      const index=activeFavorite,favorite=slots[index],label='お気に入り'+(index+1);
+      const registered=favorite!==null;
+      const register=()=>{
+        if(session.run||session.readOnly)return;
+        try{
+          if(!saveCarryFavorite(data,session.game.items,index,draft,mode)){
+            favoriteMessage=label+'を保存できませんでした。';
+            updateFavorites();
+            return;
+          }
+          favoriteMessage=label+'を'+(registered?'上書き':'登録')+'しました。';
+          activeFavorite=null;
+          updateFavorites();
+        }catch(error){
+          favoriteMessage=error.message;
+          updateFavorites();
+        }
+      };
+      render(favoriteDetail,el('strong',{},label),
+        note(registered?describe(favorite):'未登録'),
+        registered?button('呼び出す',()=>{
+          if(session.run||session.readOnly)return;
+          const current=loadCarryFavorites(data)[index];
+          if(current===null){favoriteMessage=label+'は未登録です。';updateFavorites();return;}
+          const result=restoreCarryFavorite(data,session.game.items,current,mode);
+          draft=result.selection;
+          const notices=[];
+          if(Object.keys(result.missing).length)notices.push('在庫不足：'+describe(result.missing));
+          if(Object.keys(result.excluded).length)notices.push('この挑戦では持ち込めないため除外：'+describe(result.excluded));
+          favoriteMessage=label+'を呼び出しました。'+(notices.length?' '+notices.join('／'):'');
+          activeFavorite=null;
+          update();
+          updateFavorites();
+        }):null,
+        button(registered?'現在の設定で上書き':'現在の設定を登録',register),
+        button('とじる',()=>{activeFavorite=null;updateFavorites();}));
+    }
     const tabs=CARRY_CATEGORIES.map(cat=>({cat,tab:button('',()=>{category=cat.id;show();},
       {'aria-pressed':String(cat.id===category)})}));
     const rows=entries.filter(({item})=>carryCategory(item,mode)===category).map(({item})=>{
@@ -86,14 +153,17 @@ function editCarry(data,session,mode,selection,refresh) {
       rows.length?rows.map(({row})=>row):note('この種類の道具を持っていません。'),
       status,
       el('div',{class:'carry-edit-actions'},
-        button('全解除',()=>{draft={};update();}),
-        button('前回の設定',()=>{draft={...previous};update();}))],
+        button('全解除',()=>{draft={};favoriteMessage='';activeFavorite=null;update();updateFavorites();}),
+        button('前回の設定',()=>{draft={...previous};favoriteMessage='';activeFavorite=null;update();updateFavorites();})),
+      el('div',{class:'carry-favorites',role:'group','aria-label':'お気に入り'},favoriteButtons.map(({tab})=>tab)),
+      favoriteDetail,favoriteStatus],
       [button('キャンセル',sheet.close),button('設定する',()=>{
         if(session.run||session.readOnly)return;
         remember(mode,validateCarrySelection(data,session.game.items,draft,mode));
         saved=true;sheet.close();
       },{class:'primary'})]);
     update();
+    updateFavorites();
   }
   show();
 }
