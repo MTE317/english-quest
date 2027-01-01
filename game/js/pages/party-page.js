@@ -1,12 +1,12 @@
 import { displayPercent as pct } from '../ui-number-format.js';
-import { stoneEquipment } from '../ui/stone-view.js?v=level-relative-playtest-3-d1';
+import { stoneEquipment } from '../ui/stone-view.js?v=level-relative-playtest-4-d1';
 import { autoLoadoutControls } from '../ui/auto-loadout-controls.js?v=collection-xp-d-1';
 import { recommendAutoLoadout } from '../auto-loadout.js?v=collection-xp-d-1';
 import { previewRecommendedLoadout,commitRecommendedLoadout } from '../recommendation-transaction.js?v=collection-xp-d-1';
 import { fixedGearView } from '../ui/fixed-equipment-bridge.js?v=collection-xp-d-1';
 import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
-import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=level-relative-playtest-3-d1';
+import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=level-relative-playtest-4-d1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';

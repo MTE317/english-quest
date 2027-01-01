@@ -1,12 +1,12 @@
 import { enemyHitPointsLabel, fixedEnemySkillHitPoints } from './enemy-skill-accuracy.js';
-import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-3-d1';
+import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-4-d1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import { fieldEnemyHpRate } from './encounter.js?v=collection-xp-d-1';
 import { knownMonsterAffinities, observedMonsterActions } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { MONSTER_UNLOCK_THRESHOLDS } from './monster-catalog.js?v=enemy-category-icons-1';
 import { catalogSpecialActions } from './enemy-redesign-special.js?v=monster-disclosure-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=collection-xp-d-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=level-relative-playtest-3-d1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=level-relative-playtest-4-d1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 

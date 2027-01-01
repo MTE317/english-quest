@@ -1,0 +1,69 @@
+name: Earned D frontier policy diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [unchanged, deliberate-frontier]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9bc9196e13c2e39f897ffb8a1a421d2912c2ed51
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: xp-impact-collection-d-advanced-391720
+          run-id: 53147804048
+          github-token: ${{ github.token }}
+          path: /tmp/source
+      - name: Continue the same earned state with bounded legal frontier choice
+        env:
+          POLICY: ${{ matrix.policy }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/result
+          cp /tmp/source/xp-run/checkpoint.json /tmp/result/checkpoint.json
+          sha256sum /tmp/source/xp-run/checkpoint.json > /tmp/result/source.sha256
+          if [ "$POLICY" = deliberate-frontier ]; then
+            node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const path='game/verification/magic-b7/campaign.mjs';
+          const original=fs.readFileSync(path,'utf8');
+          const needle=' const points=({node})=>{';
+          assert.equal(original.split(needle).length,2);
+          const code=` // Diagnostic policy only: after sustained discovery stagnation, deliberately
+           // attempt already discovered and legally accessible nearby encounters,
+           // respecting rank cap, cooldown, affordability and current equipment.
+           if (trip-discoveryProgress.trip>=20 && g.gold>=Math.max(8000,maxClear*2500)){
+             const next=pool.filter(({node})=>node.rank>=Math.max(1,maxClear)&&
+               fixedTarget(node)<=avg+6&&(!g.cleared?.[node.id]||
+                 discoveryCandidates(d,g,node,{bossDefeated:true}).some(c=>c.conditions&&(c.kind==='main'||c.kind==='region'))));
+             if(next.length)candidates=next;
+           }
+          `;
+          fs.writeFileSync(path,original.replace(needle,code+needle));
+          JS
+            git config user.name "Verification runner"
+            git config user.email "verification@example.invalid"
+            git add game/verification/magic-b7/campaign.mjs
+            git commit -m "Ephemeral earned frontier route policy diagnostic; do not push"
+          fi
+          git rev-parse HEAD > /tmp/result/experiment-sha.txt
+          PUBLIC_CAMPAIGN=1 FIXED_RELEASE=1 NEW_MAGIC=1 PROFILE=advanced MAX_TRIPS=1240 MAX_BATTLES=12000 ROUTE_CAP=12 STOP_TARGET=map20-main FOCUS=none EFFECTS=none BOUNTY_POLICY=safe CHECKPOINT=/tmp/result/checkpoint.json AUDIT_RESUME_SAME_ENGINE=1 node game/verification/magic-b7/campaign.mjs .8 391720 > /tmp/result/suffix.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: earned-frontier-${{ matrix.policy }}
+          path: /tmp/result

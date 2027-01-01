@@ -1,5 +1,5 @@
-import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-3-d1';
-import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-3-d1';
+import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-4-d1';
+import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-4-d1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
@@ -15,10 +15,10 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-xp-d-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-3-d1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-4-d1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins, collectionExpeditionXpRate } from '../expedition-experience.js?v=collection-xp-d-1';
 import { expeditionBattleAp } from '../battle.js?v=collection-xp-d-1';
-import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-3-d1';
+import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-4-d1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=collection-xp-d-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 

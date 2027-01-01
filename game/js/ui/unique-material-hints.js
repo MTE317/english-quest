@@ -4,7 +4,7 @@ import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { magicUniqueSource } from '../magic-stone-economy.js?v=magic-stone-economy-2';
-import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=level-relative-playtest-3-d1';
+import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=level-relative-playtest-4-d1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 

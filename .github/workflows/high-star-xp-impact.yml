@@ -1,0 +1,68 @@
+name: XP D earned progression comparison
+on:
+  workflow_dispatch:
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [old-curve,collection-d]
+        profile: [standard,advanced]
+        seed: [391720,882270]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record paired XP-only variant in ephemeral runner
+        env:
+          ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/xp-impact
+          git rev-parse HEAD > /tmp/xp-impact/integrated-sha.txt
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const path='data/world_difficulty.json';
+          const baseline=JSON.parse(fs.readFileSync('game/verification/high-star-relative/evidence/xp-curve-pair.json'));
+          const current=JSON.parse(fs.readFileSync(path));
+          assert.deepEqual(current.levelCurve,baseline.newLevelCurve);
+          assert.deepEqual(current.collectionXpRates,baseline.newCollectionXpRates);
+          if(process.env.ARM==='old-curve'){
+            const alt={...current,levelCurve:baseline.oldLevelCurve,collectionXpRates:baseline.oldCollectionXpRates};
+            assert.deepEqual({...alt,levelCurve:current.levelCurve,collectionXpRates:current.collectionXpRates},current);
+            fs.writeFileSync(path,JSON.stringify(alt,null,2)+'\n');
+          }
+          const selected=JSON.parse(fs.readFileSync(path));
+          fs.writeFileSync('/tmp/xp-impact/xp-input.json',JSON.stringify({arm:process.env.ARM,levelCurve:selected.levelCurve,collectionXpRates:selected.collectionXpRates},null,2)+'\n');
+          JS
+          if [ "$ARM" = old-curve ]; then
+            git config user.name "Verification runner"
+            git config user.email "verification@example.invalid"
+            git add data/world_difficulty.json
+            git commit -m "Ephemeral XP-only old curve control; do not push"
+          fi
+          git rev-parse HEAD > /tmp/xp-impact/experiment-sha.txt
+      - name: Fresh earned 6-person campaign, no artificial gear or funds
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node game/verification/nightly-20261231/suite.mjs campaign --out /tmp/xp-run --profile "$PROFILE" --accuracy .8 --effects none --bounty safe --seed "$SEED" --trips 1200 --max-battles 12000
+          node game/verification/nightly-20261231/summary.mjs /tmp/xp-run > /tmp/xp-run/summary.json
+      - name: Save actual input, raw campaign and checkpoint
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xp-impact-${{ matrix.arm }}-${{ matrix.profile }}-${{ matrix.seed }}
+          path: |
+            /tmp/xp-impact/
+            /tmp/xp-run/
+          if-no-files-found: warn

@@ -1,0 +1,4926 @@
+[
+  {
+    "name": "earned-frontier-deliberate-frontier",
+    "archiveSHA256": "3b033c77d843aaa2164555c252d8cd798ae7ab20539633aab327e015506da4a4",
+    "rawSHA256": "ae68cbe1be911ef6fb50eafd366dd3c839a90152de2ca4d483e98e9a9353d6ec",
+    "rawFile": "suffix.jsonl",
+    "rowCount": 40,
+    "trip": 1240,
+    "level": [
+      54,
+      54,
+      54,
+      54,
+      54,
+      54
+    ],
+    "weapon": [
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      }
+    ],
+    "reached": 6,
+    "bossStar": 6,
+    "mainCleared": false,
+    "regions": 15,
+    "discovered": 72,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 162,
+      "won": 161,
+      "q": 2362,
+      "correct": 1891,
+      "awardedXp": 46986,
+      "awardedAp": 16824,
+      "retainedGear": 181,
+      "drawnGear": 185,
+      "goldDelta": 853775
+    },
+    "outcomes": {
+      "clear": 38,
+      "retreat": 1,
+      "loss": 1
+    },
+    "byStar": {
+      "5": {
+        "firstTrip": 1202,
+        "firstLevel": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          6,
+          7
+        ],
+        "trips": 36,
+        "outcomes": {
+          "clear": 35,
+          "retreat": 1
+        },
+        "xp": 8052,
+        "questions": 2067
+      },
+      "6": {
+        "firstTrip": 1201,
+        "firstLevel": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 4,
+        "outcomes": {
+          "clear": 3,
+          "loss": 1
+        },
+        "xp": 38934,
+        "questions": 295
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1201,
+        "bossStar": 6,
+        "lv": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "startWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "6": 4,
+        "5": 36
+      },
+      "xp": 46986,
+      "startLv": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    }
+  },
+  {
+    "name": "earned-frontier-unchanged",
+    "archiveSHA256": "2dc8508f003bcf964de6d097a451914392efd4c500b88bff1e9cc282bfb4e509",
+    "rawSHA256": "d2609e15ebc0a98a07c1c08a95d3ed80f01aa897560b96e83b4f43c154dff51a",
+    "rawFile": "suffix.jsonl",
+    "rowCount": 40,
+    "trip": 1240,
+    "level": [
+      54,
+      54,
+      54,
+      54,
+      54,
+      54
+    ],
+    "weapon": [
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      }
+    ],
+    "reached": 6,
+    "bossStar": 5,
+    "mainCleared": false,
+    "regions": 14,
+    "discovered": 70,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 157,
+      "won": 157,
+      "q": 2318,
+      "correct": 1841,
+      "awardedXp": 7764,
+      "awardedAp": 15348,
+      "retainedGear": 173,
+      "drawnGear": 173,
+      "goldDelta": 827045
+    },
+    "outcomes": {
+      "clear": 38,
+      "retreat": 2
+    },
+    "byStar": {
+      "5": {
+        "firstTrip": 1201,
+        "firstLevel": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 40,
+        "outcomes": {
+          "clear": 38,
+          "retreat": 2
+        },
+        "xp": 7764,
+        "questions": 2318
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1201,
+        "bossStar": 5,
+        "lv": [
+          54,
+          54,
+          54,
+          54,
+          54,
+          54
+        ],
+        "startWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "5": 40
+      },
+      "xp": 7764,
+      "startLv": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-collection-d-advanced-391720",
+    "archiveSHA256": "ee4c900855f71a705a704fa5a06f152889f19882b99057ccd613ba3f220fdfe4",
+    "rawSHA256": "7a96dc5f9597dcdf13e1182ce156e8f82bb1e740481d6d8070e07bb8cf879189",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1200,
+    "trip": 1200,
+    "level": [
+      54,
+      54,
+      54,
+      54,
+      54,
+      54
+    ],
+    "weapon": [
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      }
+    ],
+    "reached": 6,
+    "bossStar": 5,
+    "mainCleared": false,
+    "regions": 14,
+    "discovered": 70,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 4515,
+      "won": 4470,
+      "q": 52532,
+      "correct": 42205,
+      "awardedXp": 1796310,
+      "awardedAp": 424409,
+      "retainedGear": 4809,
+      "drawnGear": 4950,
+      "goldDelta": 12306520
+    },
+    "outcomes": {
+      "clear": 1110,
+      "loss": 45,
+      "retreat": 42,
+      "scout": 3
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 120,
+        "outcomes": {
+          "clear": 108,
+          "loss": 11,
+          "retreat": 1
+        },
+        "xp": 72780,
+        "questions": 2769
+      },
+      "2": {
+        "firstTrip": 92,
+        "firstLevel": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "firstWeaponStars": [
+          3,
+          3,
+          2,
+          1,
+          1,
+          2
+        ],
+        "trips": 119,
+        "outcomes": {
+          "scout": 2,
+          "clear": 116,
+          "retreat": 1
+        },
+        "xp": 102846,
+        "questions": 3423
+      },
+      "3": {
+        "firstTrip": 158,
+        "firstLevel": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWeaponStars": [
+          3,
+          4,
+          3,
+          3,
+          1,
+          4
+        ],
+        "trips": 191,
+        "outcomes": {
+          "retreat": 3,
+          "clear": 185,
+          "loss": 3
+        },
+        "xp": 335538,
+        "questions": 6998
+      },
+      "4": {
+        "firstTrip": 344,
+        "firstLevel": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWeaponStars": [
+          5,
+          5,
+          5,
+          3,
+          5,
+          5
+        ],
+        "trips": 337,
+        "outcomes": {
+          "clear": 298,
+          "retreat": 20,
+          "loss": 19
+        },
+        "xp": 526956,
+        "questions": 16154
+      },
+      "5": {
+        "firstTrip": 511,
+        "firstLevel": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          5,
+          3,
+          5,
+          5
+        ],
+        "trips": 425,
+        "outcomes": {
+          "scout": 1,
+          "clear": 396,
+          "retreat": 17,
+          "loss": 11
+        },
+        "xp": 692274,
+        "questions": 22773
+      },
+      "6": {
+        "firstTrip": 897,
+        "firstLevel": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          6,
+          7,
+          7
+        ],
+        "trips": 8,
+        "outcomes": {
+          "clear": 7,
+          "loss": 1
+        },
+        "xp": 65916,
+        "questions": 415
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 87,
+        "bossStar": 1,
+        "lv": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "startWeaponStars": [
+          3,
+          3,
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "trip": 164,
+        "bossStar": 2,
+        "lv": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "startWeaponStars": [
+          3,
+          4,
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "trip": 281,
+        "bossStar": 3,
+        "lv": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          5,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "trip": 513,
+        "bossStar": 4,
+        "lv": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          5,
+          3,
+          5,
+          5
+        ]
+      },
+      {
+        "trip": 877,
+        "bossStar": 5,
+        "lv": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "startWeaponStars": [
+          7,
+          7,
+          7,
+          6,
+          7,
+          7
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "5": 100
+      },
+      "xp": 24192,
+      "startLv": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-collection-d-advanced-882270",
+    "archiveSHA256": "07ee4d0dafa54cc38c0e8a03aac1b6cb329176b3d8d37b4693bc5fcb18ace81f",
+    "rawSHA256": "ac81e33af17391fc2c91c986de14da8b4071c0ca9a5c871e985938d0f2aed4a7",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1200,
+    "trip": 1200,
+    "level": [
+      54,
+      54,
+      54,
+      54,
+      54,
+      54
+    ],
+    "weapon": [
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      },
+      {
+        "star": 7,
+        "quality": 0
+      }
+    ],
+    "reached": 6,
+    "bossStar": 5,
+    "mainCleared": false,
+    "regions": 14,
+    "discovered": 70,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 4547,
+      "won": 4503,
+      "q": 55812,
+      "correct": 44626,
+      "awardedXp": 1832250,
+      "awardedAp": 436128,
+      "retainedGear": 4901,
+      "drawnGear": 5012,
+      "goldDelta": 13463055
+    },
+    "outcomes": {
+      "clear": 1113,
+      "loss": 44,
+      "retreat": 40,
+      "scout": 3
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 120,
+        "outcomes": {
+          "clear": 108,
+          "loss": 10,
+          "retreat": 2
+        },
+        "xp": 73140,
+        "questions": 2591
+      },
+      "2": {
+        "firstTrip": 93,
+        "firstLevel": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "firstWeaponStars": [
+          2,
+          1,
+          2,
+          3,
+          3,
+          2
+        ],
+        "trips": 111,
+        "outcomes": {
+          "clear": 111
+        },
+        "xp": 100884,
+        "questions": 3658
+      },
+      "3": {
+        "firstTrip": 155,
+        "firstLevel": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWeaponStars": [
+          3,
+          4,
+          2,
+          3,
+          2,
+          3
+        ],
+        "trips": 206,
+        "outcomes": {
+          "scout": 1,
+          "retreat": 3,
+          "clear": 199,
+          "loss": 3
+        },
+        "xp": 355122,
+        "questions": 7865
+      },
+      "4": {
+        "firstTrip": 322,
+        "firstLevel": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWeaponStars": [
+          4,
+          5,
+          4,
+          3,
+          2,
+          5
+        ],
+        "trips": 200,
+        "outcomes": {
+          "scout": 2,
+          "clear": 168,
+          "retreat": 17,
+          "loss": 13
+        },
+        "xp": 429342,
+        "questions": 10068
+      },
+      "5": {
+        "firstTrip": 513,
+        "firstLevel": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          4,
+          4,
+          5,
+          5
+        ],
+        "trips": 553,
+        "outcomes": {
+          "clear": 518,
+          "loss": 18,
+          "retreat": 17
+        },
+        "xp": 787332,
+        "questions": 31133
+      },
+      "6": {
+        "firstTrip": 783,
+        "firstLevel": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          6,
+          6,
+          7,
+          7
+        ],
+        "trips": 10,
+        "outcomes": {
+          "clear": 9,
+          "retreat": 1
+        },
+        "xp": 86430,
+        "questions": 497
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 88,
+        "bossStar": 1,
+        "lv": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "startWeaponStars": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "trip": 157,
+        "bossStar": 2,
+        "lv": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "startWeaponStars": [
+          3,
+          4,
+          3,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "trip": 320,
+        "bossStar": 3,
+        "lv": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "startWeaponStars": [
+          4,
+          5,
+          4,
+          3,
+          2,
+          5
+        ]
+      },
+      {
+        "trip": 514,
+        "bossStar": 4,
+        "lv": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "trip": 762,
+        "bossStar": 5,
+        "lv": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "startWeaponStars": [
+          7,
+          7,
+          6,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "5": 100
+      },
+      "xp": 26946,
+      "startLv": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-collection-d-standard-391720",
+    "archiveSHA256": "74561618db67a4aeeb4882da458d82c4883fcafa71983201c2d843e844a3ad37",
+    "rawSHA256": "cf65a05a7ca1f6b660be2dbe92561012ee2357140cc620e7652eae3332e7ac77",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1200,
+    "trip": 1200,
+    "level": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 0
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": false,
+    "regions": 20,
+    "discovered": 112,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 5213,
+      "won": 4813,
+      "q": 75383,
+      "correct": 60298,
+      "awardedXp": 9982824,
+      "awardedAp": 400410,
+      "retainedGear": 3397,
+      "drawnGear": 4834,
+      "goldDelta": 60317045
+    },
+    "outcomes": {
+      "clear": 747,
+      "loss": 400,
+      "retreat": 53
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 46,
+        "outcomes": {
+          "clear": 38,
+          "loss": 8
+        },
+        "xp": 33798,
+        "questions": 1413
+      },
+      "2": {
+        "firstTrip": 19,
+        "firstLevel": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "trips": 46,
+        "outcomes": {
+          "loss": 12,
+          "retreat": 4,
+          "clear": 30
+        },
+        "xp": 91812,
+        "questions": 1917
+      },
+      "3": {
+        "firstTrip": 93,
+        "firstLevel": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "firstWeaponStars": [
+          4,
+          4,
+          3,
+          2,
+          1,
+          1
+        ],
+        "trips": 47,
+        "outcomes": {
+          "retreat": 1,
+          "loss": 9,
+          "clear": 37
+        },
+        "xp": 157788,
+        "questions": 1889
+      },
+      "4": {
+        "firstTrip": 140,
+        "firstLevel": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWeaponStars": [
+          4,
+          4,
+          4,
+          2,
+          2,
+          4
+        ],
+        "trips": 91,
+        "outcomes": {
+          "clear": 51,
+          "loss": 34,
+          "retreat": 6
+        },
+        "xp": 425700,
+        "questions": 4689
+      },
+      "5": {
+        "firstTrip": 222,
+        "firstLevel": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "firstWeaponStars": [
+          6,
+          6,
+          6,
+          6,
+          4,
+          4
+        ],
+        "trips": 100,
+        "outcomes": {
+          "clear": 76,
+          "loss": 21,
+          "retreat": 3
+        },
+        "xp": 528558,
+        "questions": 5199
+      },
+      "6": {
+        "firstTrip": 328,
+        "firstLevel": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          6,
+          6,
+          7
+        ],
+        "trips": 98,
+        "outcomes": {
+          "clear": 61,
+          "loss": 31,
+          "retreat": 6
+        },
+        "xp": 732144,
+        "questions": 5914
+      },
+      "7": {
+        "firstTrip": 417,
+        "firstLevel": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          6,
+          8
+        ],
+        "trips": 98,
+        "outcomes": {
+          "loss": 46,
+          "retreat": 5,
+          "clear": 47
+        },
+        "xp": 804438,
+        "questions": 5133
+      },
+      "8": {
+        "firstTrip": 517,
+        "firstLevel": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "firstWeaponStars": [
+          9,
+          8,
+          7,
+          7,
+          7,
+          8
+        ],
+        "trips": 103,
+        "outcomes": {
+          "clear": 64,
+          "loss": 37,
+          "retreat": 2
+        },
+        "xp": 992814,
+        "questions": 6363
+      },
+      "9": {
+        "firstTrip": 627,
+        "firstLevel": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "firstWeaponStars": [
+          10,
+          9,
+          8,
+          10,
+          8,
+          8
+        ],
+        "trips": 154,
+        "outcomes": {
+          "clear": 104,
+          "loss": 48,
+          "retreat": 2
+        },
+        "xp": 1432566,
+        "questions": 11467
+      },
+      "10": {
+        "firstTrip": 707,
+        "firstLevel": [
+          86,
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          8,
+          9,
+          9,
+          11
+        ],
+        "trips": 81,
+        "outcomes": {
+          "loss": 67,
+          "retreat": 9,
+          "clear": 5
+        },
+        "xp": 951618,
+        "questions": 7333
+      },
+      "11": {
+        "firstTrip": 853,
+        "firstLevel": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          11,
+          11,
+          12,
+          11
+        ],
+        "trips": 74,
+        "outcomes": {
+          "clear": 61,
+          "loss": 10,
+          "retreat": 3
+        },
+        "xp": 1412916,
+        "questions": 4273
+      },
+      "12": {
+        "firstTrip": 937,
+        "firstLevel": [
+          106,
+          106,
+          106,
+          106,
+          106,
+          106
+        ],
+        "firstWeaponStars": [
+          12,
+          12,
+          12,
+          11,
+          12,
+          11
+        ],
+        "trips": 262,
+        "outcomes": {
+          "clear": 173,
+          "loss": 77,
+          "retreat": 12
+        },
+        "xp": 2418672,
+        "questions": 19793
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 40,
+        "bossStar": 1,
+        "lv": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "startWeaponStars": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 64,
+        "bossStar": 2,
+        "lv": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "startWeaponStars": [
+          2,
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 104,
+        "bossStar": 3,
+        "lv": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "startWeaponStars": [
+          4,
+          4,
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "trip": 188,
+        "bossStar": 4,
+        "lv": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "startWeaponStars": [
+          6,
+          6,
+          4,
+          2,
+          6,
+          4
+        ]
+      },
+      {
+        "trip": 232,
+        "bossStar": 5,
+        "lv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "startWeaponStars": [
+          6,
+          6,
+          6,
+          6,
+          4,
+          4
+        ]
+      },
+      {
+        "trip": 340,
+        "bossStar": 6,
+        "lv": [
+          47,
+          47,
+          47,
+          47,
+          47,
+          47
+        ],
+        "startWeaponStars": [
+          7,
+          7,
+          7,
+          6,
+          6,
+          7
+        ]
+      },
+      {
+        "trip": 489,
+        "bossStar": 7,
+        "lv": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63
+        ],
+        "startWeaponStars": [
+          9,
+          8,
+          7,
+          7,
+          7,
+          8
+        ]
+      },
+      {
+        "trip": 527,
+        "bossStar": 8,
+        "lv": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "startWeaponStars": [
+          9,
+          8,
+          7,
+          8,
+          7,
+          8
+        ]
+      },
+      {
+        "trip": 675,
+        "bossStar": 9,
+        "lv": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          82
+        ],
+        "startWeaponStars": [
+          10,
+          10,
+          8,
+          10,
+          10,
+          11
+        ]
+      },
+      {
+        "trip": 816,
+        "bossStar": 10,
+        "lv": [
+          93,
+          93,
+          93,
+          93,
+          93,
+          93
+        ],
+        "startWeaponStars": [
+          11,
+          11,
+          11,
+          10,
+          10,
+          11
+        ]
+      },
+      {
+        "trip": 1127,
+        "bossStar": 12,
+        "lv": [
+          119,
+          119,
+          119,
+          119,
+          119,
+          119
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "12": 100
+      },
+      "xp": 405792,
+      "startLv": [
+        118,
+        118,
+        118,
+        118,
+        118,
+        118
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-collection-d-standard-882270",
+    "archiveSHA256": "823f5ff7ab2ce860e50cc2a928e516d9a14e268e7159f4e2ecccbf94354d0063",
+    "rawSHA256": "2bda707538a478b3dc474a89608619f61eff70f6e44b6f63bae8bcbc4abca506",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1200,
+    "trip": 1200,
+    "level": [
+      119,
+      119,
+      119,
+      119,
+      119,
+      119
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 1
+      },
+      {
+        "star": 12,
+        "quality": 2
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": false,
+    "regions": 20,
+    "discovered": 112,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 5081,
+      "won": 4682,
+      "q": 73410,
+      "correct": 58785,
+      "awardedXp": 9755094,
+      "awardedAp": 393696,
+      "retainedGear": 3400,
+      "drawnGear": 4680,
+      "goldDelta": 50019135
+    },
+    "outcomes": {
+      "clear": 733,
+      "loss": 399,
+      "retreat": 68
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 56,
+        "outcomes": {
+          "clear": 41,
+          "loss": 15
+        },
+        "xp": 27534,
+        "questions": 1511
+      },
+      "2": {
+        "firstTrip": 23,
+        "firstLevel": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "firstWeaponStars": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 52,
+        "outcomes": {
+          "loss": 19,
+          "retreat": 3,
+          "clear": 30
+        },
+        "xp": 97242,
+        "questions": 2285
+      },
+      "3": {
+        "firstTrip": 104,
+        "firstLevel": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "firstWeaponStars": [
+          3,
+          4,
+          1,
+          3,
+          1,
+          3
+        ],
+        "trips": 50,
+        "outcomes": {
+          "loss": 19,
+          "retreat": 5,
+          "clear": 26
+        },
+        "xp": 163680,
+        "questions": 2121
+      },
+      "4": {
+        "firstTrip": 158,
+        "firstLevel": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWeaponStars": [
+          3,
+          5,
+          5,
+          3,
+          5,
+          3
+        ],
+        "trips": 87,
+        "outcomes": {
+          "clear": 49,
+          "loss": 32,
+          "retreat": 6
+        },
+        "xp": 423624,
+        "questions": 4404
+      },
+      "5": {
+        "firstTrip": 237,
+        "firstLevel": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          5,
+          4,
+          5,
+          5
+        ],
+        "trips": 103,
+        "outcomes": {
+          "clear": 75,
+          "retreat": 3,
+          "loss": 25
+        },
+        "xp": 531216,
+        "questions": 5855
+      },
+      "6": {
+        "firstTrip": 343,
+        "firstLevel": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "firstWeaponStars": [
+          5,
+          7,
+          7,
+          5,
+          5,
+          7
+        ],
+        "trips": 93,
+        "outcomes": {
+          "clear": 55,
+          "loss": 29,
+          "retreat": 9
+        },
+        "xp": 710292,
+        "questions": 5811
+      },
+      "7": {
+        "firstTrip": 432,
+        "firstLevel": [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        "firstWeaponStars": [
+          8,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "trips": 107,
+        "outcomes": {
+          "clear": 55,
+          "retreat": 7,
+          "loss": 45
+        },
+        "xp": 830826,
+        "questions": 5898
+      },
+      "8": {
+        "firstTrip": 536,
+        "firstLevel": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "firstWeaponStars": [
+          8,
+          8,
+          8,
+          9,
+          6,
+          6
+        ],
+        "trips": 104,
+        "outcomes": {
+          "clear": 74,
+          "loss": 25,
+          "retreat": 5
+        },
+        "xp": 1000698,
+        "questions": 6370
+      },
+      "9": {
+        "firstTrip": 649,
+        "firstLevel": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ],
+        "firstWeaponStars": [
+          10,
+          10,
+          8,
+          9,
+          8,
+          10
+        ],
+        "trips": 183,
+        "outcomes": {
+          "clear": 124,
+          "loss": 57,
+          "retreat": 2
+        },
+        "xp": 1461972,
+        "questions": 13276
+      },
+      "10": {
+        "firstTrip": 731,
+        "firstLevel": [
+          86,
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "firstWeaponStars": [
+          11,
+          10,
+          10,
+          9,
+          9,
+          11
+        ],
+        "trips": 89,
+        "outcomes": {
+          "loss": 70,
+          "retreat": 17,
+          "clear": 2
+        },
+        "xp": 964002,
+        "questions": 7329
+      },
+      "11": {
+        "firstTrip": 920,
+        "firstLevel": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "firstWeaponStars": [
+          10,
+          10,
+          9,
+          10,
+          9,
+          11
+        ],
+        "trips": 70,
+        "outcomes": {
+          "clear": 60,
+          "loss": 8,
+          "retreat": 2
+        },
+        "xp": 1356840,
+        "questions": 4362
+      },
+      "12": {
+        "firstTrip": 995,
+        "firstLevel": [
+          106,
+          106,
+          106,
+          106,
+          106,
+          106
+        ],
+        "firstWeaponStars": [
+          12,
+          12,
+          10,
+          10,
+          11,
+          11
+        ],
+        "trips": 206,
+        "outcomes": {
+          "clear": 142,
+          "retreat": 9,
+          "loss": 55
+        },
+        "xp": 2187168,
+        "questions": 14188
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 37,
+        "bossStar": 1,
+        "lv": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "startWeaponStars": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 93,
+        "bossStar": 2,
+        "lv": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "startWeaponStars": [
+          2,
+          4,
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "trip": 131,
+        "bossStar": 3,
+        "lv": [
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "startWeaponStars": [
+          3,
+          5,
+          1,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "trip": 235,
+        "bossStar": 4,
+        "lv": [
+          35,
+          35,
+          35,
+          35,
+          35,
+          35
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          5,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "trip": 256,
+        "bossStar": 5,
+        "lv": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          5,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "trip": 350,
+        "bossStar": 6,
+        "lv": [
+          47,
+          47,
+          47,
+          47,
+          47,
+          47
+        ],
+        "startWeaponStars": [
+          5,
+          7,
+          7,
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "trip": 478,
+        "bossStar": 7,
+        "lv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "startWeaponStars": [
+          8,
+          8,
+          7,
+          9,
+          7,
+          6
+        ]
+      },
+      {
+        "trip": 547,
+        "bossStar": 8,
+        "lv": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ],
+        "startWeaponStars": [
+          8,
+          8,
+          8,
+          9,
+          7,
+          7
+        ]
+      },
+      {
+        "trip": 685,
+        "bossStar": 9,
+        "lv": [
+          81,
+          81,
+          81,
+          81,
+          81,
+          81
+        ],
+        "startWeaponStars": [
+          10,
+          10,
+          9,
+          10,
+          8,
+          11
+        ]
+      },
+      {
+        "trip": 919,
+        "bossStar": 10,
+        "lv": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "startWeaponStars": [
+          10,
+          11,
+          10,
+          10,
+          11,
+          11
+        ]
+      },
+      {
+        "trip": 1099,
+        "bossStar": 12,
+        "lv": [
+          116,
+          116,
+          116,
+          116,
+          116,
+          116
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "12": 100
+      },
+      "xp": 645570,
+      "startLv": [
+        116,
+        116,
+        116,
+        116,
+        116,
+        116
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-old-curve-advanced-391720",
+    "archiveSHA256": "36eb5294436a0987542ae012b369cacc27499c24432e4fc8d89705e185367c51",
+    "rawSHA256": "904726a19bd3b1a7fc84cf9d497d217a97767fd85dba0d64279fcf5e9b584c78",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 682,
+    "trip": 682,
+    "level": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 0
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 0
+      },
+      {
+        "star": 12,
+        "quality": 1
+      },
+      {
+        "star": 12,
+        "quality": 1
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": true,
+    "regions": 20,
+    "discovered": 112,
+    "cutoff": "map20_main_clear",
+    "complete": true,
+    "sums": {
+      "battles": 3070,
+      "won": 2925,
+      "q": 44593,
+      "correct": 35676,
+      "awardedXp": 1978548,
+      "awardedAp": 264006,
+      "retainedGear": 2653,
+      "drawnGear": 3249,
+      "goldDelta": 33905715
+    },
+    "outcomes": {
+      "clear": 490,
+      "loss": 145,
+      "scout": 13,
+      "retreat": 34
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 37,
+        "outcomes": {
+          "clear": 30,
+          "loss": 7
+        },
+        "xp": 20280,
+        "questions": 1242
+      },
+      "2": {
+        "firstTrip": 28,
+        "firstLevel": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "firstWeaponStars": [
+          3,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "trips": 23,
+        "outcomes": {
+          "scout": 2,
+          "clear": 21
+        },
+        "xp": 29916,
+        "questions": 772
+      },
+      "3": {
+        "firstTrip": 55,
+        "firstLevel": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "firstWeaponStars": [
+          4,
+          3,
+          3,
+          4,
+          1,
+          1
+        ],
+        "trips": 41,
+        "outcomes": {
+          "retreat": 1,
+          "loss": 1,
+          "clear": 39
+        },
+        "xp": 90912,
+        "questions": 1809
+      },
+      "4": {
+        "firstTrip": 85,
+        "firstLevel": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWeaponStars": [
+          5,
+          4,
+          3,
+          4,
+          3,
+          4
+        ],
+        "trips": 43,
+        "outcomes": {
+          "scout": 2,
+          "clear": 34,
+          "loss": 4,
+          "retreat": 3
+        },
+        "xp": 94884,
+        "questions": 2376
+      },
+      "5": {
+        "firstTrip": 121,
+        "firstLevel": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          4,
+          4,
+          5,
+          4
+        ],
+        "trips": 41,
+        "outcomes": {
+          "clear": 35,
+          "retreat": 2,
+          "loss": 4
+        },
+        "xp": 105570,
+        "questions": 2507
+      },
+      "6": {
+        "firstTrip": 166,
+        "firstLevel": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "firstWeaponStars": [
+          5,
+          5,
+          6,
+          5,
+          5,
+          6
+        ],
+        "trips": 48,
+        "outcomes": {
+          "scout": 2,
+          "clear": 36,
+          "loss": 9,
+          "retreat": 1
+        },
+        "xp": 140676,
+        "questions": 3199
+      },
+      "7": {
+        "firstTrip": 208,
+        "firstLevel": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "firstWeaponStars": [
+          8,
+          6,
+          7,
+          6,
+          6,
+          7
+        ],
+        "trips": 92,
+        "outcomes": {
+          "scout": 1,
+          "clear": 64,
+          "loss": 25,
+          "retreat": 2
+        },
+        "xp": 157356,
+        "questions": 4796
+      },
+      "8": {
+        "firstTrip": 256,
+        "firstLevel": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "firstWeaponStars": [
+          8,
+          9,
+          8,
+          7,
+          9,
+          8
+        ],
+        "trips": 61,
+        "outcomes": {
+          "clear": 51,
+          "retreat": 4,
+          "loss": 6
+        },
+        "xp": 191784,
+        "questions": 4378
+      },
+      "9": {
+        "firstTrip": 348,
+        "firstLevel": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "firstWeaponStars": [
+          10,
+          8,
+          9,
+          7,
+          9,
+          8
+        ],
+        "trips": 104,
+        "outcomes": {
+          "scout": 2,
+          "clear": 69,
+          "loss": 32,
+          "retreat": 1
+        },
+        "xp": 238854,
+        "questions": 8113
+      },
+      "10": {
+        "firstTrip": 483,
+        "firstLevel": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          10,
+          11,
+          9,
+          11
+        ],
+        "trips": 47,
+        "outcomes": {
+          "retreat": 9,
+          "loss": 28,
+          "scout": 2,
+          "clear": 8
+        },
+        "xp": 168312,
+        "questions": 5118
+      },
+      "11": {
+        "firstTrip": 508,
+        "firstLevel": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          11,
+          9,
+          9,
+          11
+        ],
+        "trips": 88,
+        "outcomes": {
+          "clear": 79,
+          "loss": 6,
+          "retreat": 3
+        },
+        "xp": 248964,
+        "questions": 4968
+      },
+      "12": {
+        "firstTrip": 563,
+        "firstLevel": [
+          110,
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "firstWeaponStars": [
+          11,
+          12,
+          11,
+          12,
+          12,
+          12
+        ],
+        "trips": 57,
+        "outcomes": {
+          "scout": 2,
+          "clear": 24,
+          "retreat": 8,
+          "loss": 23
+        },
+        "xp": 491040,
+        "questions": 5315
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 25,
+        "bossStar": 1,
+        "lv": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "startWeaponStars": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 50,
+        "bossStar": 2,
+        "lv": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "startWeaponStars": [
+          4,
+          3,
+          3,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "trip": 83,
+        "bossStar": 3,
+        "lv": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "startWeaponStars": [
+          5,
+          4,
+          3,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "trip": 115,
+        "bossStar": 4,
+        "lv": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "trip": 162,
+        "bossStar": 5,
+        "lv": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          6,
+          5,
+          5,
+          6
+        ]
+      },
+      {
+        "trip": 205,
+        "bossStar": 6,
+        "lv": [
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "startWeaponStars": [
+          8,
+          6,
+          7,
+          6,
+          6,
+          7
+        ]
+      },
+      {
+        "trip": 253,
+        "bossStar": 7,
+        "lv": [
+          69,
+          69,
+          69,
+          69,
+          69,
+          69
+        ],
+        "startWeaponStars": [
+          8,
+          9,
+          8,
+          8,
+          9,
+          8
+        ]
+      },
+      {
+        "trip": 346,
+        "bossStar": 8,
+        "lv": [
+          79,
+          79,
+          79,
+          79,
+          79,
+          79
+        ],
+        "startWeaponStars": [
+          10,
+          8,
+          9,
+          7,
+          9,
+          8
+        ]
+      },
+      {
+        "trip": 391,
+        "bossStar": 9,
+        "lv": [
+          86,
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "startWeaponStars": [
+          10,
+          10,
+          9,
+          10,
+          9,
+          9
+        ]
+      },
+      {
+        "trip": 507,
+        "bossStar": 10,
+        "lv": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "startWeaponStars": [
+          11,
+          11,
+          11,
+          11,
+          9,
+          11
+        ]
+      },
+      {
+        "trip": 559,
+        "bossStar": 11,
+        "lv": [
+          109,
+          109,
+          109,
+          109,
+          109,
+          109
+        ],
+        "startWeaponStars": [
+          11,
+          12,
+          11,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "trip": 652,
+        "bossStar": 12,
+        "lv": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          12,
+          12,
+          11,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "11": 46,
+        "12": 54
+      },
+      "xp": 481968,
+      "startLv": [
+        112,
+        112,
+        112,
+        112,
+        112,
+        112
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-old-curve-advanced-882270",
+    "archiveSHA256": "9574fc83feb30ab24124ad4ff20cd4c3764f889230178c44898fd9b9859552c2",
+    "rawSHA256": "b63d4214134c34648cacc4517e1fd595c2992b01548522c037e80f8e4911bb29",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1116,
+    "trip": 1116,
+    "level": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": false,
+    "regions": 20,
+    "discovered": 110,
+    "cutoff": "workflow_timeout_prefix",
+    "complete": null,
+    "sums": {
+      "battles": 5097,
+      "won": 4823,
+      "q": 74760,
+      "correct": 60057,
+      "awardedXp": 3982656,
+      "awardedAp": 416472,
+      "retainedGear": 4040,
+      "drawnGear": 5238,
+      "goldDelta": 111292250
+    },
+    "outcomes": {
+      "clear": 754,
+      "loss": 274,
+      "retreat": 75,
+      "scout": 13
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 39,
+        "outcomes": {
+          "clear": 30,
+          "loss": 8,
+          "retreat": 1
+        },
+        "xp": 23442,
+        "questions": 1358
+      },
+      "2": {
+        "firstTrip": 35,
+        "firstLevel": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "firstWeaponStars": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 30,
+        "outcomes": {
+          "clear": 29,
+          "loss": 1
+        },
+        "xp": 37152,
+        "questions": 1169
+      },
+      "3": {
+        "firstTrip": 67,
+        "firstLevel": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "firstWeaponStars": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          1
+        ],
+        "trips": 38,
+        "outcomes": {
+          "scout": 2,
+          "loss": 2,
+          "retreat": 1,
+          "clear": 33
+        },
+        "xp": 78948,
+        "questions": 1664
+      },
+      "4": {
+        "firstTrip": 93,
+        "firstLevel": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "firstWeaponStars": [
+          5,
+          5,
+          4,
+          5,
+          2,
+          3
+        ],
+        "trips": 37,
+        "outcomes": {
+          "scout": 1,
+          "clear": 31,
+          "loss": 3,
+          "retreat": 2
+        },
+        "xp": 88104,
+        "questions": 2045
+      },
+      "5": {
+        "firstTrip": 128,
+        "firstLevel": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          4,
+          5,
+          3,
+          6
+        ],
+        "trips": 36,
+        "outcomes": {
+          "scout": 2,
+          "clear": 30,
+          "loss": 2,
+          "retreat": 2
+        },
+        "xp": 115302,
+        "questions": 1968
+      },
+      "6": {
+        "firstTrip": 174,
+        "firstLevel": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "firstWeaponStars": [
+          6,
+          7,
+          5,
+          5,
+          5,
+          7
+        ],
+        "trips": 65,
+        "outcomes": {
+          "scout": 1,
+          "clear": 49,
+          "loss": 12,
+          "retreat": 3
+        },
+        "xp": 124212,
+        "questions": 3766
+      },
+      "7": {
+        "firstTrip": 204,
+        "firstLevel": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "firstWeaponStars": [
+          6,
+          7,
+          6,
+          5,
+          5,
+          7
+        ],
+        "trips": 89,
+        "outcomes": {
+          "scout": 2,
+          "retreat": 1,
+          "loss": 27,
+          "clear": 59
+        },
+        "xp": 171486,
+        "questions": 4819
+      },
+      "8": {
+        "firstTrip": 271,
+        "firstLevel": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "firstWeaponStars": [
+          8,
+          8,
+          7,
+          9,
+          7,
+          8
+        ],
+        "trips": 75,
+        "outcomes": {
+          "scout": 2,
+          "clear": 59,
+          "retreat": 2,
+          "loss": 12
+        },
+        "xp": 214596,
+        "questions": 5543
+      },
+      "9": {
+        "firstTrip": 360,
+        "firstLevel": [
+          81,
+          81,
+          81,
+          81,
+          81,
+          81
+        ],
+        "firstWeaponStars": [
+          10,
+          9,
+          9,
+          8,
+          8,
+          9
+        ],
+        "trips": 117,
+        "outcomes": {
+          "clear": 73,
+          "loss": 39,
+          "retreat": 5
+        },
+        "xp": 217374,
+        "questions": 8736
+      },
+      "10": {
+        "firstTrip": 505,
+        "firstLevel": [
+          95,
+          95,
+          95,
+          95,
+          95,
+          95
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          10,
+          10,
+          10,
+          11
+        ],
+        "trips": 53,
+        "outcomes": {
+          "retreat": 10,
+          "loss": 34,
+          "scout": 2,
+          "clear": 7
+        },
+        "xp": 171000,
+        "questions": 5155
+      },
+      "11": {
+        "firstTrip": 559,
+        "firstLevel": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "firstWeaponStars": [
+          11,
+          11,
+          10,
+          10,
+          10,
+          11
+        ],
+        "trips": 109,
+        "outcomes": {
+          "clear": 100,
+          "loss": 7,
+          "retreat": 2
+        },
+        "xp": 256896,
+        "questions": 5862
+      },
+      "12": {
+        "firstTrip": 602,
+        "firstLevel": [
+          110,
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "firstWeaponStars": [
+          12,
+          11,
+          10,
+          10,
+          10,
+          12
+        ],
+        "trips": 428,
+        "outcomes": {
+          "scout": 1,
+          "clear": 254,
+          "retreat": 46,
+          "loss": 127
+        },
+        "xp": 2484144,
+        "questions": 32675
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 28,
+        "bossStar": 1,
+        "lv": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 49,
+        "bossStar": 2,
+        "lv": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "startWeaponStars": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "trip": 91,
+        "bossStar": 3,
+        "lv": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          4,
+          5,
+          2,
+          3
+        ]
+      },
+      {
+        "trip": 131,
+        "bossStar": 4,
+        "lv": [
+          41,
+          41,
+          41,
+          41,
+          41,
+          41
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          4,
+          5,
+          3,
+          6
+        ]
+      },
+      {
+        "trip": 167,
+        "bossStar": 5,
+        "lv": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "startWeaponStars": [
+          6,
+          7,
+          4,
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "trip": 192,
+        "bossStar": 6,
+        "lv": [
+          57,
+          57,
+          57,
+          57,
+          57,
+          57
+        ],
+        "startWeaponStars": [
+          6,
+          6,
+          5,
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "trip": 266,
+        "bossStar": 7,
+        "lv": [
+          69,
+          69,
+          69,
+          69,
+          69,
+          69
+        ],
+        "startWeaponStars": [
+          8,
+          8,
+          7,
+          9,
+          6,
+          8
+        ]
+      },
+      {
+        "trip": 356,
+        "bossStar": 8,
+        "lv": [
+          79,
+          79,
+          79,
+          79,
+          79,
+          79
+        ],
+        "startWeaponStars": [
+          10,
+          9,
+          9,
+          8,
+          8,
+          9
+        ]
+      },
+      {
+        "trip": 425,
+        "bossStar": 9,
+        "lv": [
+          89,
+          89,
+          89,
+          89,
+          89,
+          89
+        ],
+        "startWeaponStars": [
+          10,
+          9,
+          9,
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "trip": 558,
+        "bossStar": 10,
+        "lv": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "startWeaponStars": [
+          11,
+          11,
+          10,
+          10,
+          10,
+          11
+        ]
+      },
+      {
+        "trip": 601,
+        "bossStar": 11,
+        "lv": [
+          110,
+          110,
+          110,
+          110,
+          110,
+          110
+        ],
+        "startWeaponStars": [
+          12,
+          11,
+          10,
+          11,
+          10,
+          12
+        ]
+      },
+      {
+        "trip": 703,
+        "bossStar": 12,
+        "lv": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "startWeaponStars": [
+          12,
+          11,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "12": 100
+      },
+      "xp": 478530,
+      "startLv": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-old-curve-standard-391720",
+    "archiveSHA256": "719d0e3faa881d47f0f0c208bbf8412d4b06eb8f9d8281ae3686a55490f45976",
+    "rawSHA256": "81a418b543100967e67181aa70793f259ed2bd2db514ec77e1f277af75ba0555",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 1200,
+    "trip": 1200,
+    "level": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 3
+      },
+      {
+        "star": 12,
+        "quality": 2
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": false,
+    "regions": 20,
+    "discovered": 113,
+    "cutoff": "trip_limit",
+    "complete": false,
+    "sums": {
+      "battles": 5337,
+      "won": 4935,
+      "q": 80711,
+      "correct": 64432,
+      "awardedXp": 4137972,
+      "awardedAp": 413826,
+      "retainedGear": 3639,
+      "drawnGear": 5079,
+      "goldDelta": 137273335
+    },
+    "outcomes": {
+      "clear": 741,
+      "loss": 402,
+      "retreat": 57
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 27,
+        "outcomes": {
+          "clear": 21,
+          "loss": 6
+        },
+        "xp": 15582,
+        "questions": 906
+      },
+      "2": {
+        "firstTrip": 8,
+        "firstLevel": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 23,
+        "outcomes": {
+          "loss": 11,
+          "clear": 12
+        },
+        "xp": 34866,
+        "questions": 1018
+      },
+      "3": {
+        "firstTrip": 51,
+        "firstLevel": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "firstWeaponStars": [
+          3,
+          2,
+          1,
+          1,
+          4,
+          3
+        ],
+        "trips": 23,
+        "outcomes": {
+          "loss": 9,
+          "clear": 13,
+          "retreat": 1
+        },
+        "xp": 55080,
+        "questions": 849
+      },
+      "4": {
+        "firstTrip": 66,
+        "firstLevel": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "firstWeaponStars": [
+          3,
+          2,
+          4,
+          4,
+          4,
+          3
+        ],
+        "trips": 52,
+        "outcomes": {
+          "loss": 30,
+          "retreat": 2,
+          "clear": 20
+        },
+        "xp": 88386,
+        "questions": 1861
+      },
+      "5": {
+        "firstTrip": 103,
+        "firstLevel": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "firstWeaponStars": [
+          5,
+          3,
+          4,
+          4,
+          4,
+          4
+        ],
+        "trips": 55,
+        "outcomes": {
+          "loss": 20,
+          "retreat": 3,
+          "clear": 32
+        },
+        "xp": 117798,
+        "questions": 2245
+      },
+      "6": {
+        "firstTrip": 159,
+        "firstLevel": [
+          49,
+          49,
+          49,
+          49,
+          49,
+          49
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          4,
+          5,
+          4,
+          5
+        ],
+        "trips": 39,
+        "outcomes": {
+          "loss": 15,
+          "clear": 20,
+          "retreat": 4
+        },
+        "xp": 160158,
+        "questions": 2146
+      },
+      "7": {
+        "firstTrip": 194,
+        "firstLevel": [
+          61,
+          61,
+          61,
+          61,
+          61,
+          61
+        ],
+        "firstWeaponStars": [
+          8,
+          8,
+          5,
+          5,
+          6,
+          6
+        ],
+        "trips": 32,
+        "outcomes": {
+          "loss": 18,
+          "clear": 14
+        },
+        "xp": 129372,
+        "questions": 1483
+      },
+      "8": {
+        "firstTrip": 226,
+        "firstLevel": [
+          69,
+          69,
+          69,
+          69,
+          69,
+          69
+        ],
+        "firstWeaponStars": [
+          8,
+          8,
+          7,
+          6,
+          9,
+          6
+        ],
+        "trips": 49,
+        "outcomes": {
+          "clear": 28,
+          "retreat": 3,
+          "loss": 18
+        },
+        "xp": 174786,
+        "questions": 2943
+      },
+      "9": {
+        "firstTrip": 244,
+        "firstLevel": [
+          78,
+          78,
+          78,
+          78,
+          78,
+          78
+        ],
+        "firstWeaponStars": [
+          8,
+          8,
+          7,
+          8,
+          9,
+          8
+        ],
+        "trips": 196,
+        "outcomes": {
+          "retreat": 9,
+          "loss": 71,
+          "clear": 116
+        },
+        "xp": 207378,
+        "questions": 13936
+      },
+      "10": {
+        "firstTrip": 323,
+        "firstLevel": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90
+        ],
+        "firstWeaponStars": [
+          10,
+          9,
+          8,
+          8,
+          9,
+          8
+        ],
+        "trips": 56,
+        "outcomes": {
+          "loss": 46,
+          "retreat": 8,
+          "clear": 2
+        },
+        "xp": 248274,
+        "questions": 5071
+      },
+      "11": {
+        "firstTrip": 518,
+        "firstLevel": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "firstWeaponStars": [
+          11,
+          12,
+          10,
+          10,
+          11,
+          12
+        ],
+        "trips": 20,
+        "outcomes": {
+          "clear": 17,
+          "loss": 3
+        },
+        "xp": 135936,
+        "questions": 1256
+      },
+      "12": {
+        "firstTrip": 528,
+        "firstLevel": [
+          107,
+          107,
+          107,
+          107,
+          107,
+          107
+        ],
+        "firstWeaponStars": [
+          12,
+          12,
+          10,
+          11,
+          11,
+          12
+        ],
+        "trips": 628,
+        "outcomes": {
+          "retreat": 27,
+          "clear": 446,
+          "loss": 155
+        },
+        "xp": 2770356,
+        "questions": 46997
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 27,
+        "bossStar": 1,
+        "lv": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "startWeaponStars": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 41,
+        "bossStar": 2,
+        "lv": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "startWeaponStars": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 65,
+        "bossStar": 3,
+        "lv": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26
+        ],
+        "startWeaponStars": [
+          3,
+          2,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "trip": 139,
+        "bossStar": 5,
+        "lv": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "trip": 187,
+        "bossStar": 6,
+        "lv": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "startWeaponStars": [
+          8,
+          8,
+          5,
+          5,
+          5,
+          6
+        ]
+      },
+      {
+        "trip": 241,
+        "bossStar": 8,
+        "lv": [
+          77,
+          77,
+          77,
+          77,
+          77,
+          77
+        ],
+        "startWeaponStars": [
+          8,
+          8,
+          7,
+          8,
+          9,
+          8
+        ]
+      },
+      {
+        "trip": 319,
+        "bossStar": 9,
+        "lv": [
+          89,
+          89,
+          89,
+          89,
+          89,
+          89
+        ],
+        "startWeaponStars": [
+          9,
+          8,
+          8,
+          10,
+          9,
+          9
+        ]
+      },
+      {
+        "trip": 517,
+        "bossStar": 10,
+        "lv": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "startWeaponStars": [
+          11,
+          12,
+          10,
+          11,
+          11,
+          12
+        ]
+      },
+      {
+        "trip": 584,
+        "bossStar": 11,
+        "lv": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          10,
+          11,
+          11,
+          12
+        ]
+      },
+      {
+        "trip": 792,
+        "bossStar": 12,
+        "lv": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "12": 100
+      },
+      "xp": 458292,
+      "startLv": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    }
+  },
+  {
+    "name": "xp-impact-old-curve-standard-882270",
+    "archiveSHA256": "0d258e14ae4951dc3afe24c452a9a509aff18f1ac6ebbc56f429a27d61591da3",
+    "rawSHA256": "d949794575aa488d9a9584642e06e246d8b7c6fac223998e34b0145c2f6751c5",
+    "rawFile": "xp-run/raw.jsonl",
+    "rowCount": 724,
+    "trip": 724,
+    "level": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120
+    ],
+    "weapon": [
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 2
+      },
+      {
+        "star": 12,
+        "quality": 0
+      }
+    ],
+    "reached": 12,
+    "bossStar": 12,
+    "mainCleared": true,
+    "regions": 20,
+    "discovered": 112,
+    "cutoff": "map20_main_clear",
+    "complete": true,
+    "sums": {
+      "battles": 3264,
+      "won": 3043,
+      "q": 46238,
+      "correct": 36824,
+      "awardedXp": 2541564,
+      "awardedAp": 260380,
+      "retainedGear": 2245,
+      "drawnGear": 3064,
+      "goldDelta": 49103545
+    },
+    "outcomes": {
+      "clear": 452,
+      "loss": 221,
+      "retreat": 51
+    },
+    "byStar": {
+      "1": {
+        "firstTrip": 1,
+        "firstLevel": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "firstWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 26,
+        "outcomes": {
+          "clear": 19,
+          "loss": 7
+        },
+        "xp": 15156,
+        "questions": 993
+      },
+      "2": {
+        "firstTrip": 11,
+        "firstLevel": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "firstWeaponStars": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trips": 50,
+        "outcomes": {
+          "loss": 9,
+          "retreat": 1,
+          "clear": 40
+        },
+        "xp": 55230,
+        "questions": 2374
+      },
+      "3": {
+        "firstTrip": 77,
+        "firstLevel": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "firstWeaponStars": [
+          4,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "trips": 46,
+        "outcomes": {
+          "clear": 44,
+          "loss": 2
+        },
+        "xp": 84432,
+        "questions": 2033
+      },
+      "4": {
+        "firstTrip": 123,
+        "firstLevel": [
+          33,
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "firstWeaponStars": [
+          3,
+          5,
+          4,
+          2,
+          2,
+          3
+        ],
+        "trips": 16,
+        "outcomes": {
+          "loss": 3,
+          "clear": 13
+        },
+        "xp": 33168,
+        "questions": 591
+      },
+      "5": {
+        "firstTrip": 133,
+        "firstLevel": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "firstWeaponStars": [
+          5,
+          5,
+          4,
+          4,
+          2,
+          3
+        ],
+        "trips": 27,
+        "outcomes": {
+          "clear": 19,
+          "loss": 7,
+          "retreat": 1
+        },
+        "xp": 118638,
+        "questions": 1519
+      },
+      "6": {
+        "firstTrip": 155,
+        "firstLevel": [
+          48,
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        "firstWeaponStars": [
+          6,
+          5,
+          4,
+          4,
+          4,
+          6
+        ],
+        "trips": 26,
+        "outcomes": {
+          "clear": 13,
+          "loss": 10,
+          "retreat": 3
+        },
+        "xp": 147972,
+        "questions": 1710
+      },
+      "7": {
+        "firstTrip": 180,
+        "firstLevel": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "firstWeaponStars": [
+          6,
+          6,
+          4,
+          5,
+          6,
+          6
+        ],
+        "trips": 41,
+        "outcomes": {
+          "loss": 20,
+          "retreat": 10,
+          "clear": 11
+        },
+        "xp": 113016,
+        "questions": 1308
+      },
+      "8": {
+        "firstTrip": 207,
+        "firstLevel": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "firstWeaponStars": [
+          7,
+          7,
+          7,
+          7,
+          6,
+          6
+        ],
+        "trips": 59,
+        "outcomes": {
+          "loss": 30,
+          "clear": 22,
+          "retreat": 7
+        },
+        "xp": 229974,
+        "questions": 2778
+      },
+      "9": {
+        "firstTrip": 271,
+        "firstLevel": [
+          81,
+          81,
+          81,
+          81,
+          81,
+          81
+        ],
+        "firstWeaponStars": [
+          10,
+          10,
+          9,
+          7,
+          8,
+          7
+        ],
+        "trips": 140,
+        "outcomes": {
+          "loss": 22,
+          "retreat": 4,
+          "clear": 114
+        },
+        "xp": 131922,
+        "questions": 9107
+      },
+      "10": {
+        "firstTrip": 282,
+        "firstLevel": [
+          86,
+          86,
+          86,
+          86,
+          86,
+          86
+        ],
+        "firstWeaponStars": [
+          10,
+          10,
+          9,
+          8,
+          8,
+          10
+        ],
+        "trips": 53,
+        "outcomes": {
+          "loss": 39,
+          "retreat": 12,
+          "clear": 2
+        },
+        "xp": 314196,
+        "questions": 5481
+      },
+      "11": {
+        "firstTrip": 461,
+        "firstLevel": [
+          102,
+          102,
+          102,
+          102,
+          102,
+          102
+        ],
+        "firstWeaponStars": [
+          11,
+          12,
+          11,
+          10,
+          11,
+          11
+        ],
+        "trips": 19,
+        "outcomes": {
+          "clear": 17,
+          "loss": 2
+        },
+        "xp": 109554,
+        "questions": 1171
+      },
+      "12": {
+        "firstTrip": 470,
+        "firstLevel": [
+          106,
+          106,
+          106,
+          106,
+          106,
+          106
+        ],
+        "firstWeaponStars": [
+          11,
+          12,
+          11,
+          10,
+          11,
+          11
+        ],
+        "trips": 221,
+        "outcomes": {
+          "clear": 138,
+          "loss": 70,
+          "retreat": 13
+        },
+        "xp": 1188306,
+        "questions": 17173
+      }
+    },
+    "bossMilestones": [
+      {
+        "trip": 1,
+        "bossStar": 0,
+        "lv": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 16,
+        "bossStar": 1,
+        "lv": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "startWeaponStars": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 39,
+        "bossStar": 2,
+        "lv": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "startWeaponStars": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "trip": 79,
+        "bossStar": 3,
+        "lv": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "startWeaponStars": [
+          4,
+          2,
+          3,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "trip": 130,
+        "bossStar": 4,
+        "lv": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          4,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "trip": 138,
+        "bossStar": 5,
+        "lv": [
+          41,
+          41,
+          41,
+          41,
+          41,
+          41
+        ],
+        "startWeaponStars": [
+          5,
+          5,
+          4,
+          4,
+          2,
+          5
+        ]
+      },
+      {
+        "trip": 158,
+        "bossStar": 6,
+        "lv": [
+          51,
+          51,
+          51,
+          51,
+          51,
+          51
+        ],
+        "startWeaponStars": [
+          6,
+          5,
+          4,
+          5,
+          6,
+          6
+        ]
+      },
+      {
+        "trip": 232,
+        "bossStar": 7,
+        "lv": [
+          71,
+          71,
+          71,
+          71,
+          71,
+          71
+        ],
+        "startWeaponStars": [
+          10,
+          7,
+          7,
+          7,
+          8,
+          7
+        ]
+      },
+      {
+        "trip": 264,
+        "bossStar": 8,
+        "lv": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "startWeaponStars": [
+          10,
+          10,
+          9,
+          7,
+          8,
+          7
+        ]
+      },
+      {
+        "trip": 288,
+        "bossStar": 9,
+        "lv": [
+          89,
+          89,
+          89,
+          89,
+          89,
+          89
+        ],
+        "startWeaponStars": [
+          10,
+          10,
+          9,
+          10,
+          8,
+          10
+        ]
+      },
+      {
+        "trip": 460,
+        "bossStar": 10,
+        "lv": [
+          102,
+          102,
+          102,
+          102,
+          102,
+          102
+        ],
+        "startWeaponStars": [
+          11,
+          12,
+          11,
+          10,
+          11,
+          11
+        ]
+      },
+      {
+        "trip": 510,
+        "bossStar": 12,
+        "lv": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "startWeaponStars": [
+          12,
+          12,
+          11,
+          11,
+          12,
+          12
+        ]
+      }
+    ],
+    "last100": {
+      "stars": {
+        "12": 89,
+        "5": 3,
+        "4": 6,
+        "7": 2
+      },
+      "xp": 355200,
+      "startLv": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    }
+  }
+]

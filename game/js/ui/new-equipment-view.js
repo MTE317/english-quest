@@ -3,7 +3,7 @@ import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { stoneEffectText } from './stone-effect-text.js';
 import { magicStoneIcon } from './magic-stone-icon.js';
 import { resistancePanel } from './gear-resistances.js?v=collection-xp-d-1';
-import { magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-3-d1';
+import { magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-4-d1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemoval } from './fixed-equipment-bridge.js?v=collection-xp-d-1';
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=collection-xp-d-1';

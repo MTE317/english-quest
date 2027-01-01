@@ -1,5 +1,5 @@
 import { monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
-import { enemyAffinityGroups, catalogAction } from '../monster-catalog-details.js?v=level-relative-playtest-3-d1';
+import { enemyAffinityGroups, catalogAction } from '../monster-catalog-details.js?v=level-relative-playtest-4-d1';
 
 import { observedMonsterActions, observedMonsterPassives, enemyAffinityDiscovery } from '../monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { visibleEnemyMechanics, pendingEnemyMechanic, enemyAppearanceLabel } from './enemy-redesign-view.js?v=enemy-redesign-runtime-1';

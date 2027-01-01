@@ -1,0 +1,42 @@
+name: Upper star matched candidates
+on:
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [single,bounty,arena]
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Individually scoped candidates and action counts
+        env:
+          TYPE: ${{ matrix.kind }}
+          SHARD: ${{ matrix.shard }}/6
+          STARS: '10,11,12'
+          QUIET: '1'
+          KITS: '1'
+        shell: bash
+        run: |
+          mkdir -p results
+          runner=game/verification/high-star-relative/measure.mjs
+          src=game/verification/high-star-relative/evidence
+          export TRIALS=4,5,6,7 STAGES=standard KIND=single CASES=$src/candidates-10-12.json
+          if [ "$TYPE" = bounty ]; then export STAGES=plus2 CASES=$src/bounties-10-12.json; fi
+          if [ "$TYPE" = arena ]; then export KIND=arena STAGES=standard,counter,rich; unset CASES; fi
+          for plan in base plan1 plan2 plan3; do
+            if [ "$plan" = base ]; then unset RULES; else export RULES=$src/$plan-10-12.json; fi
+            LABEL=$plan OUT=results/$plan.jsonl node --import ./game/verification/champion-arena/memoize.mjs "$runner"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upper-candidates-${{ matrix.kind }}-${{ matrix.shard }}
+          path: results/

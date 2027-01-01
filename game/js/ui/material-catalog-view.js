@@ -2,14 +2,14 @@ import { materialASite,jewelId } from '../material-economy-a.js?v=magic-stone-ec
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=magic-stone-economy-2';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
-import { monsterUniqueDropHint } from './unique-material-hints.js?v=level-relative-playtest-3-d1';
-import { revealedUniqueMaterialSites, magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-3-d1';
+import { monsterUniqueDropHint } from './unique-material-hints.js?v=level-relative-playtest-4-d1';
+import { revealedUniqueMaterialSites, magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-4-d1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 import { catalogMonster,monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
-import { catalogSites,knownHabitatSites } from '../monster-catalog-details.js?v=level-relative-playtest-3-d1';
+import { catalogSites,knownHabitatSites } from '../monster-catalog-details.js?v=level-relative-playtest-4-d1';
 import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-xp-d-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
