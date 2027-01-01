@@ -1,8 +1,5 @@
 name: High star candidate comparisons
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-candidates.yml'
   workflow_dispatch:
 jobs:
   screen:
