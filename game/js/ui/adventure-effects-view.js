@@ -1,14 +1,13 @@
-import { firstMagicCoreCount, magicCoreId } from '../magic-stone-economy.js?v=loot-search-1';
-import { LOOT_SEARCH_KEY, lootSearchCost, lootSearchAvailable } from '../loot-search.js?v=loot-search-1';
-import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js?v=loot-search-1';
+import { LOOT_SEARCH_KEY, lootSearchCost, lootSearchAvailable } from '../loot-search.js?v=magic-stone-economy-2';
+import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { button, note, openSheet } from './expedition-ui.js?v=loot-search-1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
-  adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=loot-search-1';
-import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=level-relative-playtest-1';
+  adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=magic-stone-economy-2';
+import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=magic-stone-economy-2';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
@@ -202,7 +201,7 @@ export function departureAdventureV4(data,session,node,state,onChange){
   if(ctx.fixedEquipment){
     firstPanel=note(ctx.cleared
       ?'踏破報酬：刻印石1個確定、原石は抽選。'
-      :'初踏破報酬：'+matName(data,magicCoreId(ctx.star))+firstMagicCoreCount(ctx.star)+'個・刻印石2個確定（自動抽選）。');
+      :'初踏破報酬：刻印石2個確定、原石は抽選。');
   }
   if(!ctx.cleared&&!ctx.fixedEquipment){
     const profile=materialASite(node.id);

@@ -1,4 +1,4 @@
-import { JEWEL_MATERIALS } from './material-economy-a.js?v=loot-search-1';
+import { JEWEL_MATERIALS } from './material-economy-a.js?v=magic-stone-economy-2';
 // Current-format public material economy. All historical recipes and fixture
 // tables are assembled before this cutover; none are exposed as live stock.
 import { stoneV3Active, STONE_MATERIALS } from './adventure-stones-v3.js';

@@ -1,4 +1,4 @@
-import { LOOT_SEARCH_RATE } from './loot-search.js?v=loot-search-1';
+import { LOOT_SEARCH_RATE } from './loot-search.js?v=magic-stone-economy-2';
 import { WEAPON_GROUPS } from './fixed-equipment-groups.js';
 import { siteDropGroups } from './fixed-drop-sites.js';
 import { matchesDropFocus as matches } from './fixed-equipment-focus.js';

@@ -2,8 +2,8 @@ import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
-import { magicUniqueSource } from '../magic-stone-economy.js?v=loot-search-1';
-import { rareMaterialImprints } from '../material-economy-a.js?v=loot-search-1';
+import { magicUniqueSource } from '../magic-stone-economy.js?v=magic-stone-economy-2';
+import { rareMaterialImprints } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { stoneV3Active, luckStone } from '../adventure-stones-v3.js';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';

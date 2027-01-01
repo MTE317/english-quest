@@ -1,5 +1,5 @@
-import { materialASite,jewelId } from '../material-economy-a.js?v=loot-search-1';
-import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
+import { materialASite,jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
+import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=magic-stone-economy-2';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { monsterUniqueDropHint } from './unique-material-hints.js?v=material-source-hints-2';

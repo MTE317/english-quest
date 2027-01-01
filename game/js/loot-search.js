@@ -11,7 +11,7 @@ export const LOOT_SEARCH_MATERIAL_IDS=Object.freeze([
 ].sort());
 export function lootSearchCost(star){
   if(!Number.isInteger(star)||star<1||star>12)throw Error('遠征先の★が不正です。');
-  return 10*Math.ceil(star/4);
+  return star<=8?20:30;
 }
 export const lootSearchAvailable=stock=>LOOT_SEARCH_MATERIAL_IDS.reduce((sum,id)=>sum+Math.max(0,(stock[id]??0)-4),0);
 

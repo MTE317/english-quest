@@ -212,7 +212,7 @@ test('automatic crystal choices display actual payable grade or all alternatives
   assert.deepEqual(icons(view.panel),['star-luck-crystal',...Array.from({length:3},(_,i)=>luckStone(i))]);
 });
 
-test('出発画面は等級別の初踏破個数と指定した賞金首を表示し、未遭遇名を伏せる',async t=>{
+test('出発画面は初踏破の原石抽選・刻印石確定と指定した賞金首を表示し、未遭遇名を伏せる',async t=>{
   dom(t);
   const live=await loadLiveData({fixedEquipmentPublicRelease:true});
   const game=createNewGame(live,defaultPartySpecs(live));
@@ -220,7 +220,7 @@ test('出発画面は等級別の初踏破個数と指定した賞金首を表�
   for(const star of [1,5,9]){
     const node=live.worldRoutes.nodes.find(n=>!n.pending&&n.rank===star);
     const {panel}=departureAdventureV4(live,{game},node,{},()=>{});
-    assert.ok(panel.text.includes('原石'+Math.ceil(star/4)+'個・刻印石2個'));
+    assert.ok(panel.text.includes('初踏破報酬：刻印石2個確定、原石は抽選。'));
   }
   const node=live.worldRoutes.nodes.find(n=>n.bounties?.length===2),target=node.bounties[1].id;
   const draw=()=>departureAdventureV4(live,{game},node,{adventureSelection:[{key:'bounty',target}]},()=>{});

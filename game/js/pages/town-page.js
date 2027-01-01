@@ -1,5 +1,5 @@
 import { backupStatus } from '../save-backup.js?v=manual-backup-1';
-import { stoneWorkshop } from '../ui/stone-view.js?v=stone-craft-filter-1';
+import { stoneWorkshop } from '../ui/stone-view.js?v=magic-stone-economy-2';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=loot-search-1';
 import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
@@ -9,7 +9,7 @@ import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=loot-search-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=loot-search-1';
+import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
 import { GameSession } from '../save.js?v=item-carry-2';
 import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { availableJobs, jobChangeEquipmentLevelWarnings } from '../growth.js?v=loot-search-1';

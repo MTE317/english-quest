@@ -1,9 +1,9 @@
-import { LOOT_SEARCH_KEY, lootSearchCost, planLootSearchPayment } from './loot-search.js?v=loot-search-1';
+import { LOOT_SEARCH_KEY, lootSearchCost, planLootSearchPayment } from './loot-search.js?v=magic-stone-economy-2';
 import { PUBLIC_EXPLORATION_FEES } from './public-gold-economy.js';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { EXPLORATION_FEES, hasExplorationMonsters } from './exploration-effects.js';
 import { hasDiscoveryBoost } from './world-discovery.js?v=exploration-3';
-import { materialAActive, jewelPayment } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive, jewelPayment } from './material-economy-a.js?v=magic-stone-economy-2';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 // V4 direct-expedition payment engine. The caller must commit the returned state
 // together with expedition creation; quoting never mutates or consumes inventory.

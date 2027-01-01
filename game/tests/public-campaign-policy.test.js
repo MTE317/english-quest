@@ -139,7 +139,7 @@ test('戦利品探索の自然進行方策は実在庫のみを見積り、素�
  const g=fresh();
  const mode={...policy,mode:'loot-search'};
  assert.deepEqual(publicDepartureSelection(d,g,node,mode).chosen,[]);
- const id=LOOT_SEARCH_MATERIAL_IDS[0];g.storage.materials[id]=14;
+ const id=LOOT_SEARCH_MATERIAL_IDS[0];g.storage.materials[id]=24;
  const before=structuredClone(g);
  const result=publicDepartureSelection(d,g,node,mode);
  assert.deepEqual(result.chosen,[{key:'loot_search'}]);

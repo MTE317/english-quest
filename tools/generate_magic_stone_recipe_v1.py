@@ -62,8 +62,8 @@ def outputs():
         tier,e,g,ids=r['tier'],r['effectId'],r['group'],r['enemyIds']
         n=bands.index(tier)
         assert r['itemId']==f"gem_{g}_{e}_{tier}"
-        assert r['core']==(5,15,25)[n] and r['imprint']==(2,3,5)[n] and r['gold']==(1500,20000,100000)[n]
-        assert r['catalyst']==(0 if g=='all' else (2,4,6)[n])
+        assert r['core']==(5,15,25)[n] and r['imprint']==(1,2,3)[n] and r['gold']==(1500,20000,100000)[n]
+        assert r['catalyst']==(0 if g=='all' else (1,3,4)[n])
         assert len(ids)==len(set(ids))==n+1,r['itemId']
         roles=[uniques[id]['role'] for id in ids]
         assert all(band(uniques[id]['firstStar'])==n for id in ids),r['itemId']
@@ -103,7 +103,7 @@ def outputs():
     earlier=changed=0
     for r in recipes:
         old=prior_recipes[r['itemId']]
-        assert all(r[k]==v for k,v in old.items() if k not in ('enemyIds','firstStar')),r['itemId']
+        assert all(r[k]==v for k,v in old.items() if k not in ('enemyIds','firstStar','imprint','catalyst')),r['itemId']
         assert r['firstStar']<=old['firstStar'],r['itemId']
         earlier+=r['firstStar']<old['firstStar']
         changed+=r['enemyIds']!=old['enemyIds']

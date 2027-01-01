@@ -5,7 +5,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { magicStoneCatalog as catalog, MAGIC_STONE_SLOTS } from '../magic-stone-catalog.js';
 import { inventoryRows, filterInventoryRows, ownershipText, ownerText } from './stone-inventory-model.js';
 export { inventoryRows };
-import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
+import { magicStoneContext } from '../magic-stone-town.js?v=magic-stone-economy-2';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=stone-inventory-1';
@@ -170,7 +170,7 @@ export function stoneWorkshop(data,session,state,refresh) {
       el('details',{class:'panel'},el('summary',{},'魔石の集め方・装着容量'),
         note('初めて対象★のメインダンジョンから町へ帰ると、新しい魔石レシピが解放されます。'),
         note('原石は踏破・賞金首報酬、刻印石は戦闘・踏破、固有素材と触媒は対象の敵の討伐で入手。'),
-        note('下級原石3個で中級1個、中級5個で上級1個。制作時に下位から自動変換します。'),
+        note('下級原石3個で中級1個、中級3個で上級1個。制作時に下位から自動変換します。'),
         note('パーティーの「装備」→「魔石」で装着します。主武器や容量を問わず制作できます。'),
         note('Lv1・20・40・80・120で容量が1〜5に増加。下級・中級・上級はそれぞれ1・2・3を消費します。')));
   }

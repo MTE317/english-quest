@@ -51,7 +51,7 @@ test('first clear UI no longer requires a stone choice; effect quote and three s
   const g=game(),node=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
   const state={adventureSelection:[]};
   const first=departureAdventureV4(data,{game:g},node,state,()=>{});
-  assert.match(first.panel.text,/1個・刻印石2個確定/);
+  assert.match(first.panel.text,/刻印石2個確定、原石は抽選/);
   assert.ok(!first.panel.all().some(n=>n.attrs['aria-label']==='刻印素材'||n.attrs['aria-label']==='刻印石'));
   assert.equal(first.quote?.firstStoneChoice,undefined);
   assert.ok(!state.firstStoneChoice);

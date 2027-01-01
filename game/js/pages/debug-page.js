@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=loot-search-1';
+import { loadGameData } from '../gamedata.js?v=magic-stone-economy-2';
 import { GameSession } from '../save.js?v=item-carry-2';
 import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';

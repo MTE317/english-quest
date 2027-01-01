@@ -10,7 +10,7 @@ import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { stoneOwnershipRows, ownershipText, ownerText } from './stone-inventory-model.js';
 import { itemIcon,materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
-import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
+import { magicStoneContext } from '../magic-stone-town.js?v=magic-stone-economy-2';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipment-names-magic-1';

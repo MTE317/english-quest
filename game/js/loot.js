@@ -1,7 +1,7 @@
-import { LOOT_SEARCH_KEY } from './loot-search.js?v=loot-search-1';
+import { LOOT_SEARCH_KEY } from './loot-search.js?v=magic-stone-economy-2';
 import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
-import { materialAActive, rollBattleMaterialA } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive, rollBattleMaterialA } from './material-economy-a.js?v=magic-stone-economy-2';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { stoneV3Active, rollBattleStones } from './adventure-stones-v3.js';
 import { worldEconomyActive, worldEnemyGold } from './world-economy.js?v=loot-search-1';
@@ -18,7 +18,7 @@ import { rarityFirstForRun } from './rarity-first.js?v=ultimate-rarity-2';
 import { rollRarityCrystals } from './rarity-items.js?v=affix-transfer-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=loot-search-1';
 import { affixV4ForRun, AFFIX_DESIGN_V4, dungeonProfileV4, dungeonGearWeightV4 } from './affix-design-v4.js';
-import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=loot-search-1';
+import { adventureSearchWeight, adventureEffectV4, activeAdventureEffectsV4, convertStarLuckDrops, starLuckCrystalId } from './adventure-effects-v4.js?v=magic-stone-economy-2';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=step9-save-1';
 import { bossRushCommon, dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollRareGear, rollExtraNamedGear } from './drop-refresh.js?v=loot-search-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';

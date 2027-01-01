@@ -3,10 +3,10 @@ import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclo
 import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance} from './level-relative-playtest-balance.js';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
-import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js?v=loot-search-1';
+import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js?v=magic-stone-economy-2';
 import { recordMagicStoneRecipeReturn } from './magic-stone-unlocks.js';
 import { fixedEquipmentRun, assertFixedParty, fixedSiteForNode, legacyFixedSiteForNode, hasGroupDropRevision, assertFixedRewardRng } from './fixed-equipment-acquisition.js?v=loot-search-1';
-import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js?v=loot-search-1';
+import { materialAActive, jewelMultiplier, rollClearMaterialA, validFirstMaterialChoice } from './material-economy-a.js?v=magic-stone-economy-2';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { stoneV3Active, rollClearStones, STONE_V3 } from './adventure-stones-v3.js';
 import { activeDungeonLootGeneration } from './dungeon-loot-profile.js';
@@ -28,7 +28,7 @@ import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomO
 import { AFFIX_DESIGN_V4, affixV4Active, AFFIX_V4_GROUP_NAMES } from './affix-design-v4.js';
 import { adventureContextV4, quoteAdventureEffectsV4, commitAdventurePaymentV4, retainAdventurePaymentV4,
   adventureEffectV4, isAdventureCombatV4, adventureCombatEntryV4, adventureCombatBuffsV4,
-  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=loot-search-1';
+  ADVENTURE_SLOTS_V4 } from './adventure-effects-v4.js?v=magic-stone-economy-2';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ultimate-rarity-2';
 import { crystalDropSnapshot } from './rarity-items.js?v=affix-transfer-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=step9-save-1';

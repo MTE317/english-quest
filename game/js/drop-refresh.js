@@ -12,7 +12,7 @@ import { craftAccess } from './craft-access.js?v=loot-search-1';
 import { makeGear } from './character.js?v=loot-search-1';
 import { rollSet } from './enchantment-roll.js?v=alchemy-loot-1';
 import { rollCommonAffixesV4, AFFIX_DESIGN_V4 } from './affix-design-v4.js';
-import { adventureRarityWeights } from './adventure-effects-v4.js?v=loot-search-1';
+import { adventureRarityWeights } from './adventure-effects-v4.js?v=magic-stone-economy-2';
 import { pickWeighted } from './gear-drop-rules.js?v=gear12-1';
 
 const bodySlots = new Set(['head','body','arm']);

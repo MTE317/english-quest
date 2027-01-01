@@ -37,7 +37,7 @@ const formatGold=n=>n.toLocaleString()+' G';
 function setup(t,entries,stock={}){
   const body=mockDom(t),game=createNewGame(data,defaultPartySpecs(data));
   game.gold=100000;
-  game.storage.materials={...Object.fromEntries(JEWEL_MATERIALS.map(m=>[m.id,10])),ms_catalyst_blade:14,ms_catalyst_focus:6,ms_core_low:100,...stock};
+  game.storage.materials={...Object.fromEntries(JEWEL_MATERIALS.map(m=>[m.id,10])),ms_catalyst_blade:16,ms_catalyst_focus:14,ms_core_low:100,...stock};
   const state={adventureSelection:structuredClone(entries)},session={game,readOnly:false};
   let ui;
   const render=()=>{ui=departureAdventureV4(data,session,node,state,render);};
@@ -76,7 +76,7 @@ test('編集中の探索・戦闘効果は別枠の戦利品探索の素材を�
   assert.deepEqual(s.ui().quote,combined);
   const total=payment(s.ui().panel);
   assert.equal(goldText(total),'出発時の合計'+formatGold(combined.gold+data.worldRoutes.expeditionFee));
-  assert.match(total.text,/戦利品探索：必要 10個/);
+  assert.match(total.text,/戦利品探索：必要 20個/);
   assert.equal(materialRows(total).length,2);
   assert.deepEqual(s.game,before);
 });
@@ -87,7 +87,7 @@ test('戦利品探索の選択画面には自動消費だけを表示し、出�
   s.choose('loot_search');
   const preview=payment(s.dialog());
   assert.equal(goldText(preview),'追加効果費用0 G');
-  assert.match(preview.text,/戦利品探索：必要 10個 ／ 使用可能 12個/);
+  assert.match(preview.text,/戦利品探索：必要 20個 ／ 使用可能 22個/);
   assert.doesNotMatch(preview.text,/賞金首の宝珠|遠征費|出発時の合計/);
   assert.equal(materialRows(preview).length,2);
   button(s.dialog(),'設定する').events.click();
@@ -114,4 +114,13 @@ test('別枠が素材不足でも個別の費用と不足表示を混同せず�
   button(s.dialog(),'設定する').events.click();
   assert.equal(s.ui().quote,null);
   assert.match(payment(s.ui().panel).text,/戦利品探索の素材が不足/);
+});
+
+test('初踏破も原石は抽選、刻印石だけは2個確定と表示する',t=>{
+  const s=setup(t,[]);
+  assert.match(s.ui().panel.text,/初踏破報酬：刻印石2個確定、原石は抽選。/);
+  s.game.cleared[node.id]=1;
+  s.render();
+  assert.match(s.ui().panel.text,/踏破報酬：刻印石1個確定、原石は抽選。/);
+  assert.doesNotMatch(s.ui().panel.text,/初踏破報酬/);
 });
