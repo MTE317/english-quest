@@ -77,7 +77,7 @@ test('旧ルート用ファイルがなくても現行ワールドと比較用�
   assert.equal(data.worldRoutes.nodes.length, 123);
   assert.equal(data.dungeons.size,123);
   assert.equal(data.dropTables.size,123);
-  assert.equal(data.dungeonFloors.length,602);
+  assert.equal(data.dungeonFloors.length,604);
   assert.ok(data.dungeonFloors.every(row=>data.dungeons.has(row.dungeonId)));
   assert.ok(fetched.includes('world_source_templates.json'));
   assert.ok(!fetched.includes('job_mastery.csv'));

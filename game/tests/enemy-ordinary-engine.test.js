@@ -17,7 +17,9 @@ import {maxHp,maxMp} from '../js/character.js';
 const data=await loadPublicGameData(),initial=createNewGame(data,defaultPartySpecs(data));
 const placements=new Map();
 for(const [id,p] of Object.entries(ordinaryEnemyDesign))for(const star of p.stars){
-  const site=data.worldRoutes.nodes.find(s=>s.rank===star&&s.habitat?.some(h=>h.id===id));
+  const site=data.worldRoutes.nodes.find(s=>s.rank===star&&s.habitat?.some(h=>h.id===id))
+    // Removed live duplicate, but continue testing historical pinned behavior.
+    ??(id==='map4_melt_volk'&&star===6?data.worldRoutes.nodes.find(s=>s.id==='map5_alloy_vault'):null);
   assert.ok(site,id+'@'+star);
   placements.set(id+'@'+star,site);
 }

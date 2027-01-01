@@ -2925,7 +2925,7 @@ export const bossPlacements={
     "site": "map6_blizzard_gates",
     "star": 9,
     "floors": [
-      1
+      2
     ],
     "bounty": false,
     "actors": [
@@ -2939,7 +2939,7 @@ export const bossPlacements={
     "site": "map6_blizzard_gates",
     "star": 9,
     "floors": [
-      2
+      3
     ],
     "bounty": false,
     "actors": [
@@ -4082,7 +4082,7 @@ export const bossPlacements={
     "site": "map19_last_arena",
     "star": 12,
     "floors": [
-      1
+      2
     ],
     "bounty": false,
     "actors": [
@@ -4098,7 +4098,7 @@ export const bossPlacements={
     "site": "map19_last_arena",
     "star": 12,
     "floors": [
-      2
+      3
     ],
     "bounty": false,
     "actors": [
@@ -4480,10 +4480,10 @@ export const bossPlacementBySiteFloor={
   "map6_white_ravine@5": [
     "E065"
   ],
-  "map6_blizzard_gates@1": [
+  "map6_blizzard_gates@2": [
     "E066"
   ],
-  "map6_blizzard_gates@2": [
+  "map6_blizzard_gates@3": [
     "E067"
   ],
   "map6_ice_arena@5": [
@@ -4765,10 +4765,10 @@ export const bossPlacementBySiteFloor={
   "map19_blade_fort@6": [
     "E139"
   ],
-  "map19_last_arena@1": [
+  "map19_last_arena@2": [
     "E140"
   ],
-  "map19_last_arena@2": [
+  "map19_last_arena@3": [
     "E141"
   ],
   "map20_alien_nest@2": [

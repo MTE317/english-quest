@@ -45,7 +45,7 @@ export function installStrongEnemyExpansion(data) {
     actionCounts[d.id]=d.actions;
     data.rewardProfiles[d.id]={role:'strong'};
     data.monsters.set(d.id,{id:d.id,name:d.name,rank:d.star,role:'strong',types:[d.type],
-      ...structuredClone(d.affinity),statusAffinity:{...d.statusAffinity},fixedStats:stats,
+      ...Object.fromEntries(Object.entries(d.affinity).map(([k,v])=>[k,v.filter(element=>element!=='none')])),statusAffinity:{...d.statusAffinity},fixedStats:stats,
       baseExp:median(nearest.map(m=>m.baseExp)),baseAp:median(nearest.map(m=>m.baseAp)),
       dungeons:[d.site],season:'all',isBoss:false,icon:icons[d.type],appearance:d.appearance,
       hpMul:1,atkMul:1,defMul:1,resMul:1,spdMul:1,attackElement:d.skills[0].element,
@@ -58,6 +58,7 @@ export function installStrongEnemyExpansion(data) {
       for(const row of rows)row.floor++;
       node.fixedBattles=Object.fromEntries(Object.entries(node.fixedBattles).map(([f,v])=>[Number(f)+1,v]));
       node.battles++;
+      node.strongExpansionBossRush=true;
       data.dungeons.get(d.site).floors++;
       const row={dungeonId:d.site,floor:1,enemyLevel:node.level,battles:1,
         enemiesPerBattle:1,lastBattleIsBoss:false,returnPointAfter:false,bossEscorts:0};

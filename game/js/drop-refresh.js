@@ -162,7 +162,7 @@ export function rollRareGear(data,game,star,rng,weight,generations,weights) {
 // 通常戦のない連戦地点だけに、固有枠と独立した共通装備を戦闘単位で追加。
 export function bossRushCommon(data,node) {
   const rule=data.balance.loot_refresh.bossRushCommon?.[node.key];
-  return rule && rule.region===node.region && rule.star===node.rank && !node.pending && node.sections?.length===0 ? rule : null;
+  return rule && rule.region===node.region && rule.star===node.rank && !node.pending && (node.sections?.length===0||node.strongExpansionBossRush===true) ? rule : null;
 }
 
 // Run after all published regions have been assembled. A new fixed-only
@@ -171,7 +171,7 @@ export function validateBossRushCoverage(data) {
   const entries=data.balance.loot_refresh.bossRushCommon??{};
   const nodes=data.worldRoutes.nodes.filter(node=>!node.pending);
   for(const node of nodes) {
-    if (node.sections?.length===0 && !bossRushCommon(data,node))
+    if ((node.sections?.length===0||node.strongExpansionBossRush===true) && !bossRushCommon(data,node))
       throw Error('連戦の共通装備設定がありません：'+node.id);
   }
   for(const key of Object.keys(entries)) {

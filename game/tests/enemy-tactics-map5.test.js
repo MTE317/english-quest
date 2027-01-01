@@ -34,7 +34,7 @@ test('MAP5全9地点54種、およびMAP1〜5の45地点236体すべてで行動
   assert.equal(now.length,9);
   for(const n of now){
     const actual=enemyTacticsSitesV7[n.id];
-    assert.deepEqual(new Set(actual),new Set([...n.sections.flatMap(s=>s.pool),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
+    assert.deepEqual(new Set(actual.filter(id=>id!=='map4_melt_volk'||n.id!=='map5_alloy_vault')),new Set([...n.sections.flatMap(s=>s.pool).filter(id=>!d.monsters.get(id).skillProfile?.strongExpansion),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
     for(const id of actual){
       seen.add(id);
       const was=makeEnemy(d,id),next=structuredClone(was),prev=structuredClone(was);

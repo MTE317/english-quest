@@ -26,7 +26,7 @@ test('MAP4全9地点47種の行動を置換、世代・地点の範囲を保ち�
   assert.deepEqual(new Set(Object.keys(enemyTacticsSitesV6)),new Set(ns.map(n=>n.id)));
   for(const n of ns){
     const ids=enemyTacticsSitesV6[n.id];
-    assert.deepEqual(new Set(ids),new Set([...n.sections.flatMap(s=>s.pool),...n.bounties.map(x=>x.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
+    assert.deepEqual(new Set(ids.filter(id=>id!=='map4_melt_volk'||n.id!=='map5_alloy_vault')),new Set([...n.sections.flatMap(s=>s.pool).filter(id=>!d.monsters.get(id).skillProfile?.strongExpansion),...n.bounties.map(x=>x.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
     for(const id of ids){
       seen.add(id);
       const old=makeEnemy(d,id), latest=unit(id,n.id);

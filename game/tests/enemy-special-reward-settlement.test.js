@@ -129,5 +129,5 @@ test('all 233 material sources exactly match current formations, fixed battles a
    assert.deepEqual(live,[...source.sites].sort(),source.id);count+=live.length;
  }
  assert.equal(MAGIC_STONE_UNIQUE_MATERIALS.length,233);
- assert.equal(count,264);
+ assert.equal(count,262);
 });

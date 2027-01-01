@@ -50,9 +50,10 @@ test('新規配置版は4個体の指定能力のみ変更し、旧配置・他�
  const edited=[];
  for(const [star,rows] of a.encounterStatsByStar){
   const old=b.encounterStatsByStar.get(star);
-  assert.equal(rows.size,old.size);
+  const priorRows=[...rows].filter(([id])=>!d.monsters.get(id).skillProfile?.strongExpansion);
+  assert.equal(priorRows.length,[...old.keys()].filter(id=>!d.monsters.get(id).skillProfile?.strongExpansion).length);
   assert.equal(a.encounterCombatByStar.get(star),b.encounterCombatByStar.get(star));
-  for(const [id,values] of rows){
+  for(const [id,values] of priorRows){
    assert.deepEqual(values,{...old.get(id),...changes[id]},star+':'+id);
    if(changes[id])edited.push(id);
   }

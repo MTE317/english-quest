@@ -2382,9 +2382,7 @@
       "chance": 0.45,
       "firstStar": 5,
       "siteIds": [
-        "map4_meltcrystal_cavern",
-        "map5_alloy_vault",
-        "map12_wind_gate"
+        "map4_meltcrystal_cavern"
       ],
       "materialName": "ヴォルクの霊核"
     },

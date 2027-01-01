@@ -31,7 +31,7 @@ test('MAP2全9地点48種：行動以外は不変、旧遠征・他MAP対象外'
   const seen=new Set();
   for(const n of nodes){
     const ids=enemyTacticsSitesV4[n.id];
-    assert.deepEqual(new Set(ids),new Set([...n.sections.flatMap(s=>s.pool),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
+    assert.deepEqual(new Set(ids.filter(id=>id!=='map4_melt_volk'||n.id!=='map5_alloy_vault')),new Set([...n.sections.flatMap(s=>s.pool).filter(id=>!data.monsters.get(id).skillProfile?.strongExpansion),...n.bounties.map(b=>b.id),...Object.values(n.fixedBattles).flatMap(f=>f.enemies)]));
     for(const mid of ids){
       seen.add(mid);
       const before=makeEnemy(data,mid), now=freshUnit(mid,n.id);

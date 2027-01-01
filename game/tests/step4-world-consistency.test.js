@@ -16,7 +16,7 @@ import {rollBattleLoot} from '../js/loot.js';
 import {levelBasedEnemyXp} from '../js/expedition-experience.js';
 import {seededRng} from './helpers.js';
 
-const base=await loadLiveData(),pin={};pinEnemyStatPreview(base,pin);
+const base=await loadLiveData({legacyStrongEnemyFixtures:true}),pin={};pinEnemyStatPreview(base,pin);
 const data=encounterStatsForRun(base,pin),rules=activeWorldEnemyCombatRules(data);
 const nodes=data.worldRoutes.nodes;
 const game=()=>createNewGame(data,defaultPartySpecs(data));

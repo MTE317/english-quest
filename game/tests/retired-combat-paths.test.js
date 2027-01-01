@@ -12,7 +12,7 @@ import { GameSession, isRetiredTrialRun } from '../js/save.js';
 import { SAVE_KEY, LEARNING_KEY } from '../js/storage.js';
 import { MemoryStorage, seededRng } from './helpers.js';
 
-const current=await loadLiveData(), historical=await loadLiveData({legacyWorldFixtures:true});
+const current=await loadLiveData({legacyStrongEnemyFixtures:true}), historical=await loadLiveData({legacyWorldFixtures:true});
 const fresh=data=>createNewGame(data,defaultPartySpecs(data));
 const learning=JSON.stringify({v:2,words:{x:[1,2,3,4,1,0,1,1,1]}});
 const journal={version:1,entries:[{id:1,date:'2026-12-01',minutes:30}],ticketRanks:['star1'],draws:[],nextId:2};

@@ -11,7 +11,8 @@ const data=await loadPublicGameData();
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 function unit(key) {
   const [id,rank]=key.split('@'),star=Number(rank);
-  const node=data.worldRoutes.nodes.find(n=>n.rank===star&&n.habitat?.some(h=>h.id===id));
+  const node=data.worldRoutes.nodes.find(n=>n.rank===star&&n.habitat?.some(h=>h.id===id))
+    ??(id==='map4_melt_volk'&&star===6?data.worldRoutes.nodes.find(n=>n.id==='map5_alloy_vault'):null);
   assert.ok(node,key);
   const enemy=makeEnemy({...data,enemyProfileRevision:1},id,{dungeonId:node.id});
   applyEnemyBehaviors({enemyBehaviorRevision:1,dungeonId:node.id,floor:1},[enemy],star);

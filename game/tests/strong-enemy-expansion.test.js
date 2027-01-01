@@ -1,3 +1,4 @@
+import {bossPlacementFor} from '../js/enemy-redesign-bosses.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadPublicGameData} from '../verification/difficulty-design/live-data.mjs';
@@ -81,6 +82,12 @@ test('固定戦のみの2地点は前に通常分類の強敵1戦を挿入し、
     assert.equal(rows[0].lastBattleIsBoss,false);
     assert.equal(makeEncounter(live,d.site,1,()=>.5)[0].monsterId,d.id);
     assert.ok(rows[1].worldFixedEncounter);assert.ok(rows[2].worldFixedEncounter);
+    for(const row of rows.slice(1)){
+      const enemies=makeEncounter(live,d.site,row.floor,()=>.5);
+      const fresh=bossPlacementFor({dungeonId:d.site,floor:row.floor},enemies);
+      assert.ok(fresh);
+      assert.equal(bossPlacementFor({dungeonId:d.site,floor:row.floor-1},enemies),fresh);
+    }
   }
 });
 function setup(key){
