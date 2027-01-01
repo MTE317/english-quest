@@ -90,7 +90,7 @@ export function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,beforeResolve=null,onHit=null}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null,onAction=null,onStatusEnter=null,beforeResolve=null,onHit=null,actionPolicy=null}={}) {
   const answers=rngFor(seed^0x5f3759df);
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='advanced'||profile==='completionist';
   const entry=remaining(data,g,b);
@@ -172,6 +172,10 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,prior
       const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
       if(boss>=0&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind)))
         action=ensureAction(data,g,b,options,{...action,target:boss})??action;
+    }
+    if(actionPolicy){
+      const candidate=actionPolicy({data,game:g,battle:b,options,action,slot:i});
+      if(candidate)action=ensureAction(data,g,b,options,candidate)??action;
     }
     if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
     firstInputStarted=true;

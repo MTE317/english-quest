@@ -112,7 +112,7 @@ export function prepareFixture(d,star,cfg){
   g.gold=10000000;
   const supplies=supplyPlan(d,g,star,cfg);
   for(const m of g.party){
-    m.lv=star*10+(cfg.levelOffset??-5);m.ap=250*star;train(d,m);
+    m.lv=star*10+(cfg.levelOffset??-5);m.ap=250*star;if(!cfg.trainMember)train(d,m);
     m.equip={};m.equipmentLocks={};
     if(cfg.fixedGear){
       const entry=cfg.fixedGear.find(x=>x.job===m.job);assert(entry,'missing matched gear fixture');
@@ -128,10 +128,11 @@ export function prepareFixture(d,star,cfg){
     for(const [slot,item] of Object.entries(m.equip))if(item){
       item.quality=cfg.quality;
       const def=gearDef(d,item);
-      assert.equal(def.star,star);assert(m.lv>=equipmentRequiredLevel(def,d));
+      assert(def.star>=star&&def.star<=(cfg.maxGearStar??star));assert(m.lv>=equipmentRequiredLevel(def,d));
       assert(canEquip(d,m,slot,item).ok);
     }
     assert(equipmentWeight(d,m).ok);
+    if(cfg.trainMember)cfg.trainMember(d,m,star);
     m.hp=maxHp(d,m);m.mp=maxMp(d,m);
   }
   g.storage.gear=[];
@@ -153,6 +154,7 @@ export function prepareFixture(d,star,cfg){
     validateMagicStoneLoadout(stones.instances.filter(x=>x.ownerMemberId===m.id),{level:m.lv,group});
     m.hp=maxHp(d,m);m.mp=maxMp(d,m);
   }
+  if(cfg.postBuild)cfg.postBuild(d,g,star);
   const uids=g.party.flatMap(m=>Object.values(m.equip).filter(Boolean).map(item=>item.uid));
   assert.equal(new Set(uids).size,uids.length);
   const kit=g.party.map(m=>({job:m.job,lv:m.lv,ap:m.ap,loadout:m.loadout,learned:m.learned,skillLevels:m.skillLevels,
@@ -223,14 +225,18 @@ export function expedition(d,node,fixture,cfg,trial){
     // Ordinary recommendation AI, not an optimal player. No fabricated
     // questions are written to learning records; learning reward factor is 1.
     let outgoing=0,incoming=0;
+    const diagnostics=cfg.counterDiagnostics?{skills:{},statuses:{},policy:{}}:null;
     const carryBefore=carryRemaining(d,session),vitalsBefore=vitals(d,session.game);
     if(cfg.memo)assert(globalThis.__championObservationHook,'memo hook must be loaded');
     globalThis.__championMemo=!!cfg.memo;let r;
     try{r=runBattle(bd,session.game,b,battleSeed,cfg.accuracy,cfg.profile,{maxQuestions:cfg.maxQuestions,
+      actionPolicy:cfg.actionPolicy?(args)=>cfg.actionPolicy(args,diagnostics):null,
+      onAction:diagnostics?({skillId,blocked})=>{if(skillId&&!blocked)add(diagnostics.skills,skillId,1);}:null,
+      onStatusEnter:diagnostics?({side,id})=>{if(side==='enemy')add(diagnostics.statuses,id,1);}:null,
       onHit:hit=>{if(hit.target?.side==='ally')incoming+=hit.damage??0;else if(hit.source?.side==='ally'&&hit.target?.side==='enemy')outgoing+=hit.damage??0;}});}finally{globalThis.__championMemo=false;}
     remaining=carryRemaining(d,session);
     const record={carryBefore,carryRemaining:remaining,vitalsBefore,floor:session.run.floor,battleIndex:session.run.battleIndex,role,
-      encounter:b.encounterKind??null,enemies:b.enemies.map(e=>e.monsterId),incoming,outgoing,...r};
+      encounter:b.encounterKind??null,enemies:b.enemies.map(e=>e.monsterId),incoming,outgoing,...r,...(diagnostics?{diagnostics}:{})};
     finite(record);
     battles.push(record);
     for(const [id,n] of Object.entries(r.itemCounts))add(battleUse,id,n);
