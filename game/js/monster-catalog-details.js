@@ -1,11 +1,12 @@
 import { enemyHitPointsLabel, fixedEnemySkillHitPoints } from './enemy-skill-accuracy.js';
+import {applyLevelRelativePlaytestBalance} from './level-relative-playtest-balance.js';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import { fieldEnemyHpRate } from './encounter.js?v=loot-search-1';
 import { knownMonsterAffinities, observedMonsterActions } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { MONSTER_UNLOCK_THRESHOLDS } from './monster-catalog.js?v=enemy-category-icons-1';
 import { catalogSpecialActions } from './enemy-redesign-special.js?v=monster-disclosure-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=loot-search-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=item-carry-2';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=level-relative-playtest-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 
@@ -58,6 +59,7 @@ export function catalogEnemyProfiles(data, monster, site) {
     applyEnemyTacticsForRun(run,roster);
     applyEnemyBehaviors(run,roster,site.star);
     applyScopedBossBasicAttacks(run,roster);
+    applyLevelRelativePlaytestBalance(run,roster);
     const skills=enemy.skillProfile?.skills??[];
     const key=JSON.stringify([skills,enemy.redesignSpecial?.phase2Profile?.skills,catalogSpecialActions(enemy)]);
     const old=profiles.find(p=>p.key===key);

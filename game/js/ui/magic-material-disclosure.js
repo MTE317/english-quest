@@ -2,7 +2,7 @@ import { hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { magicUniqueSource } from '../magic-stone-economy.js?v=loot-search-1';
 import { catalogMonster, monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
-import { knownHabitatSites } from '../monster-catalog-details.js?v=loot-search-1';
+import { knownHabitatSites } from '../monster-catalog-details.js?v=level-relative-playtest-1';
 const uniqueById=new Map(MAGIC_STONE_UNIQUE_MATERIALS.map(row=>[row.id,row]));
 // Use the bestiary's drop-information unlock, not a separate kill threshold.
 function dropKnownMonster(data,game,row){

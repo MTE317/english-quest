@@ -21,7 +21,7 @@
 | 廃止済みエッセンス（履歴） | [素材とエッセンス（旧仕様）](../essence-materials.md) |
 | 廃止済みの分解・強化石・魔晶石（履歴） | [旧装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
-| ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) · [強敵STEP10](../design/strong-enemy-balance-step10.md) |
+| ★1〜12の敵能力・装備差・必要XP | [戦闘と育成](combat-and-jobs.md#配置別の敵能力と装備差) · [強敵STEP10](../design/strong-enemy-balance-step10.md) · [同レベル基準 暫定調整](../design/level-relative-playtest-v1.md) |
 | 敵ドット絵の制作・検査 | [制作基準D](../../game/assets/enemies/STYLE.md) |
 | 敵の複数回行動・行動順・状態異常 | [敵の複数回行動（分散方式）](enemy-multi-action.md) |
 | 味方の護衛・反撃・加護破壊・異常予防 | [プレイヤーの反応回数](player-reactions.md) |
