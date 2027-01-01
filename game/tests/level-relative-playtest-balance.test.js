@@ -6,7 +6,7 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty,afterBattle} from '../js/dungeon.js';
 import {catalogEnemyProfiles} from '../js/monster-catalog-details.js';
-import {applyLevelRelativePlaytestBalance,LEVEL_RELATIVE_PLAYTEST_REVISION} from '../js/level-relative-playtest-balance.js';
+import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance,LEVEL_RELATIVE_PLAYTEST_REVISION} from '../js/level-relative-playtest-balance.js';
 
 const data=await loadPublicGameData();
 const bounties=[
@@ -17,6 +17,8 @@ const bounties=[
   ['map3_surfsong_cave','map3_bounty_caelum',.8,.801],
   ['map5_central_elevator','map5_bounty_voldrant',.80,.75],
   ['map5_corrosion_lab','map5_bounty_asmod',.90,.95,2],
+  ['map9_pirate_haven','map9_reivo',.90,.80],
+  ['map16_inverted_mesa','map16_gargano',.90,.80],
 ];
 
 function fresh(site,old=false){
@@ -139,5 +141,40 @@ test('all public ★4–6 sites: first non-bounty battle and encounter RNG remai
     delete a.session.run.bounty;delete b.session.run.bounty;
     assert.deepEqual(startNextBattle(data,a.session),startNextBattle(data,b.session),id);
     assert.equal(a.session.run.rng,b.session.run.rng,id);
+  }
+});
+
+const fieldRules=[
+  ['map12_titan_village','map12_gairos',.82,.65],
+  ['map14_radiant_gallery','map14_lumiard',.90,.80],
+  ['map15_automaton_works','map15_axion',.95,.88],
+  ['map15_earth_forge','map15_zorken',.90,.80],
+  ['map15_mutant_waste','map15_carva',.82,.65],
+];
+for(const [site,id,hp,atk] of fieldRules)test(`${site}: fixed boss revision, prior departure, catalog and saved battle`,()=>{
+  const a=fresh(site),b=fresh(site);
+  b.session.run.levelRelativePlaytestRevision=2;
+  const row=data.dungeonFloors.find(r=>r.dungeonId===site&&r.worldFixedEncounter?.enemies.includes(id));
+  assert(row?.worldFixedEncounter);
+  for(const f of [a,b]){Object.assign(f.session.run,{floor:row.floor,battleIndex:0});delete f.session.run.bounty;delete f.session.run.bountyEncounter;f.session.save();}
+  const old=new GameSession({storage:b.storage});
+  const current=startNextBattle(data,a.session),prior=startNextBattle(data,old);
+  const e=current.enemies.find(e=>e.monsterId===id),before=prior.enemies.find(e=>e.monsterId===id);
+  assert(e?.boss&&before?.boss);
+  assert.deepEqual(stats(e),expected(before,hp,atk));
+  for(const key of ['lv','maxMp','weak','resist','immune','statusAffinity','skillProfile','redesignPassives','rewardProfile'])assert.deepEqual(e[key],before[key],key);
+  assert.deepEqual(current.enemies.filter(x=>x!==e),prior.enemies.filter(x=>x!==before));
+  assert.equal(a.session.run.rng,old.run.rng);
+  assert.deepEqual(stats(catalogEnemyProfiles(data,data.monsters.get(id),{id:site,star:a.node.rank,floors:[row.floor]})[0].enemy),stats(e));
+  const resumed=new GameSession({storage:a.storage});assert.deepEqual(resumed.run.battle,JSON.parse(JSON.stringify(current)));
+  for(const [patch,unit] of [[{levelRelativePlaytestRevision:2},before],[{dungeonId:'map1_grassland'},before],[{training:true},before],[{}, {...before,bounty:true}],[{}, {...before,boss:false}]]){
+    const copy=structuredClone(unit);applyLevelRelativeFieldPlaytestBalance({...a.session.run,...patch},[copy]);assert.deepEqual(copy,unit);
+  }
+});
+test('revision 2 does not retroactively apply the ★7–9 bounty rules',()=>{
+  for(const [site,id] of bounties.slice(-2)){
+    const a=fresh(site,true),b=fresh(site);b.session.run.levelRelativePlaytestRevision=2;
+    for(const f of [a,b]){schedule(f,id);startNextBattle(data,f.session);}
+    assert.deepEqual(a.session.run.bountyEncounter,b.session.run.bountyEncounter);
   }
 });

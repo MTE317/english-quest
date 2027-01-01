@@ -1,7 +1,32 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
+// 新規強敵のD方式64px PNG（専用絵の登録と表示サイズの正本）。
+const strongSpriteIds = new Set([
+  'map10_strong_068', 'map10_strong_069', 'map10_strong_071', 'map10_strong_072', 'map10_strong_073',
+  'map11_strong_074', 'map11_strong_075', 'map11_strong_076', 'map11_strong_078', 'map11_strong_079',
+  'map12_strong_080', 'map12_strong_081', 'map12_strong_082', 'map12_strong_083', 'map12_strong_084',
+  'map13_strong_085', 'map13_strong_086', 'map13_strong_087', 'map13_strong_089', 'map14_strong_090',
+  'map14_strong_091', 'map14_strong_092', 'map14_strong_093', 'map14_strong_095', 'map15_strong_096',
+  'map15_strong_097', 'map15_strong_098', 'map15_strong_100', 'map16_strong_101', 'map16_strong_102',
+  'map16_strong_103', 'map16_strong_104', 'map17_strong_106', 'map17_strong_107', 'map17_strong_108',
+  'map17_strong_109', 'map18_strong_111', 'map18_strong_113', 'map18_strong_114', 'map18_strong_115',
+  'map19_strong_117', 'map19_strong_118', 'map19_strong_119', 'map1_strong_001', 'map1_strong_002',
+  'map1_strong_003', 'map1_strong_004', 'map1_strong_015', 'map20_strong_120', 'map20_strong_122',
+  'map20_strong_123', 'map2_strong_005', 'map2_strong_007', 'map2_strong_009', 'map2_strong_010',
+  'map2_strong_011', 'map2_strong_012', 'map2_strong_016', 'map2_strong_017', 'map2_strong_018',
+  'map3_strong_019', 'map3_strong_020', 'map3_strong_021', 'map3_strong_022', 'map3_strong_024',
+  'map3_strong_025', 'map3_strong_026', 'map3_strong_027', 'map4_strong_028', 'map4_strong_031',
+  'map4_strong_034', 'map4_strong_035', 'map5_strong_038', 'map5_strong_039', 'map5_strong_040',
+  'map5_strong_041', 'map5_strong_042', 'map5_strong_043', 'map5_strong_044', 'map6_strong_046',
+  'map6_strong_048', 'map6_strong_049', 'map6_strong_050', 'map6_strong_051', 'map7_strong_052',
+  'map7_strong_053', 'map7_strong_055', 'map7_strong_056', 'map7_strong_057', 'map8_strong_058',
+  'map8_strong_059', 'map8_strong_060', 'map9_strong_062', 'map9_strong_063', 'map9_strong_065',
+  'map9_strong_066', 'map9_strong_067',
+]);
+
 // 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
+  ...Array.from(strongSpriteIds, id => [id, new URL('../../assets/enemies/'+id+'.png', import.meta.url).href]),
   ...['jewel','chest','hare','pearl','hermit','dolphin','ruby','eagle','goat','core','scrap','bee']
     .map(key=>['rare_'+key,new URL('../../assets/enemies/rare_'+key+'.png?v=rare-d-1',import.meta.url).href]),
   ...['map1_old_road_knight', 'map1_highway_fang_goblin', 'map1_field_great_mantis', 'map1_hill_crown_florula']
@@ -827,7 +852,7 @@ export function battleEnemyArt(dungeonId, enemy, { fallbackOnly = false } = {}) 
     const src=appearance?monsterSpriteUrl(id)??enemySpriteUrl(dungeonId,id):enemySpriteUrl(dungeonId,id);
     if(!src)return [];
     const champion=/^champion_trial_v1_(?:[1-9]|1[0-2])$/.test(id);
-    const size=small?48:champion||fusion?72:nativeSize[id]??48;
+    const size=small?48:champion||fusion?72:strongSpriteIds.has(id)?64:nativeSize[id]??48;
     return [el('img',{
       class:'battle-enemy-sprite','data-art-size':champion||/^map[0-9]+_/.test(dungeonId)?size:undefined,
       alt:'',width:size,height:size,decoding:'async',

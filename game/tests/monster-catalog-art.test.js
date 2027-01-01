@@ -12,16 +12,13 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 
 const data = await loadLiveData();
 
-test('公開図鑑の既存敵には共通画像、未制作の新規強敵には種族アイコンがある', () => {
+test('公開図鑑の全敵には戦闘と共通の専用画像がある', () => {
   const monsters = catalogMonsters(data);
   assert.ok(monsters.length > 0);
   for (const monster of monsters) {
     const src = monsterSpriteUrl(monster.id);
-    if (!src) {
-      assert.ok(monster.skillProfile?.strongExpansion && monster.icon, monster.id);
-    } else {
-      assert.ok(existsSync(new URL(src)), monster.id);
-    }
+    assert.ok(src, monster.id);
+    assert.ok(existsSync(new URL(src)), monster.id);
     for (const site of data.worldRoutes.nodes.filter(n => n.habitat?.some(entry => entry.id === monster.id))) {
       assert.equal(src, enemySpriteUrl(site.id, monster.id), site.id + '/' + monster.id);
     }
@@ -70,15 +67,20 @@ test('発見済みの画像を一覧と詳細に表示し、未発見の画像�
   assert.equal(portrait.textContent, '？');
   assert.equal(portrait.children.length, 0);
 
-  // Until the separate art pass, an encountered new strong uses the same
-  // species icon in the catalog portrait and battle; undiscovered ones stay hidden.
-  const strong = catalogMonsters(data).find(m=>m.skillProfile?.strongExpansion && !monsterSpriteUrl(m.id));
+  // Newly added strong enemies use their own sprite in both views.
+  const strong = catalogMonsters(data).find(m=>m.skillProfile?.strongExpansion);
   assert.ok(strong);
+  const strongSrc = monsterSpriteUrl(strong.id);
+  assert.ok(strongSrc);
   const strongNodes = descendants(monsterCatalogView(data, {catalog:{monsters:[strong.id],defeats:{[strong.id]:1}}}, {selected:strong.id}));
   const strongPortraits=strongNodes.filter(n=>n.className?.includes('monster-catalog-icon'));
-  assert.ok(strongPortraits.filter(n=>n.textContent===strong.icon).length>=2);
   assert.ok(strongPortraits.some(n=>n.textContent==='？'));
-  assert.equal(battleEnemyArt(strong.dungeons[0],{monsterId:strong.id,icon:strong.icon}).textContent,strong.icon);
+  assert.deepEqual(strongNodes.filter(n=>n.tag==='img'&&!n.attrs['data-monster-role']).map(n=>n.attrs.src),[strongSrc,strongSrc]);
+  const roleSrc=new URL('../art/items/enemy-roles/strong.png',import.meta.url).href;
+  assert.deepEqual(strongNodes.filter(n=>n.tag==='img'&&n.attrs['data-monster-role']==='strong').map(n=>n.attrs.src),[roleSrc,roleSrc]);
+  const strongArt=battleEnemyArt(strong.dungeons[0],{monsterId:strong.id,icon:strong.icon});
+  assert.deepEqual(strongArt.children.map(n=>[n.attrs.src,n.attrs.width,n.attrs.height]),[[strongSrc,64,64]]);
+  assert.equal(battleEnemyArt(strong.dungeons[0],{monsterId:strong.id,icon:strong.icon},{fallbackOnly:true}).textContent,strong.icon);
 
   const types = list => list.map(n=>n.attrs['data-monster-type']).filter(Boolean);
   const roles = list => list.map(n=>n.attrs['data-monster-role']).filter(Boolean);

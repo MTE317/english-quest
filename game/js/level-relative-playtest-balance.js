@@ -1,6 +1,6 @@
 // Level-relative playtest: only independently reviewed placements.
 // Keep this revision immutable for expeditions already underway.
-export const LEVEL_RELATIVE_PLAYTEST_REVISION = 2;
+export const LEVEL_RELATIVE_PLAYTEST_REVISION = 3;
 const placementsV1 = {
   map1_valley: {
     map1_bounty_grimgar: [.978, .948],
@@ -36,6 +36,26 @@ const arenaV2 = {
   job_arena_5: {job_trial_v2_5: [.80, .82, 2]},
 };
 
+// ★7–9 only. Paired same-level comparisons, independent seeds and actual
+// consecutive expeditions; old revisions retain their exact prior values.
+const placementsV3 = {
+  ...placementsV2,
+  map9_pirate_haven: {map9_reivo: [.90, .80]},
+  map16_inverted_mesa: {map16_gargano: [.90, .80]},
+};
+const fieldV3 = {
+  map12_titan_village: {map12_gairos: [.82, .65]},
+  map14_radiant_gallery: {map14_lumiard: [.90, .80]},
+  map15_automaton_works: {map15_axion: [.95, .88]},
+  map15_earth_forge: {map15_zorken: [.90, .80]},
+  map15_mutant_waste: {map15_carva: [.82, .65]},
+};
+const arenaV3 = {
+  ...arenaV2,
+  champion_arena_7: {champion_trial_v1_7: [.90, .80]},
+  champion_arena_8: {champion_trial_v1_8: [.82, .65, 2]},
+};
+
 function scaleInitialEnemy(enemy,[hp,atk,actions]) {
   enemy.hp=enemy.maxHp=Math.max(1,Math.round(enemy.maxHp*hp));
   enemy.str=Math.max(1,Math.round(enemy.str*atk));
@@ -50,7 +70,8 @@ function scaleInitialEnemy(enemy,[hp,atk,actions]) {
 export function applyLevelRelativePlaytestBalance(run,enemies) {
   if(run.training)return;
   const placements=run.levelRelativePlaytestRevision===1?placementsV1:
-    run.levelRelativePlaytestRevision===2?placementsV2:null;
+    run.levelRelativePlaytestRevision===2?placementsV2:
+    run.levelRelativePlaytestRevision===3?placementsV3:null;
   const site=placements?.[run.dungeonId];
   if(!site)return;
   for(const enemy of enemies) {
@@ -60,10 +81,23 @@ export function applyLevelRelativePlaytestBalance(run,enemies) {
   }
 }
 
+// Fresh fixed boss encounters only; no ordinary enemies, escorts, optional
+// bounties, rare species, training, saved offers or existing battle snapshots.
+export function applyLevelRelativeFieldPlaytestBalance(run,enemies) {
+  if(run.training||run.levelRelativePlaytestRevision!==3)return;
+  const site=fieldV3[run.dungeonId];
+  if(!site)return;
+  for(const enemy of enemies) {
+    const rule=site[enemy.monsterId];
+    if(rule&&enemy.boss&&!enemy.bounty&&!enemy.rare)scaleInitialEnemy(enemy,rule);
+  }
+}
+
 // New arena battles only. Battle snapshots are restored as-is, never regenerated.
 export function applyLevelRelativeArenaPlaytestBalance(run,enemies) {
-  if(run.challenge!=='arena'||run.levelRelativePlaytestRevision!==2)return;
-  const rules=arenaV2[run.arenaTier];
+  if(run.challenge!=='arena')return;
+  const revision=run.levelRelativePlaytestRevision;
+  const rules=(revision===2?arenaV2:revision===3?arenaV3:null)?.[run.arenaTier];
   if(!rules)return;
   for(const enemy of enemies) {
     const rule=rules[enemy.monsterId];

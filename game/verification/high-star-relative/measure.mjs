@@ -12,7 +12,7 @@ import {pinEnemyActionCounts,enemyActionDataForRun} from '../../js/enemy-action-
 import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
 import {applyEnemyBehaviors} from '../../js/enemy-redesign-runtime.js';
 import {makeEncounter,makeWorldBountyOffer} from '../../js/encounter.js';
-import {applyLevelRelativePlaytestBalance} from '../../js/level-relative-playtest-balance.js';
+import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance} from '../../js/level-relative-playtest-balance.js';
 import {currentEncounterRole} from '../../js/enemy-placement-role.js';
 import {makeArenaEnemies,pinArenaPlaytestBalance} from '../../js/arena-playtest-enemies.js';
 import {CHAMPION_TIERS,CHAMPION_ARENA_VERSION,championCanChallenge,settleChampionVictory} from '../../js/arena-champions.js';
@@ -47,7 +47,7 @@ function generate(node,row,pattern,bounty){
  let enemies;
  if(bounty){const {option,size,escorts,key}=bounty;const tmp={...bd,worldEnemyRedesign:{...bd.worldEnemyRedesign,bountyEscorts:{[key]:[[escorts,1]]}}};enemies=makeWorldBountyOffer(tmp,node.id,row,{...option,escortCounts:{[size]:1}},undefined,()=>0).enemies;}
  else{const actual=pattern?{...row,worldEncounter:{...row.worldEncounter,formation:{...row.worldEncounter.formation,counts:{[pattern.count]:1},patterns:[{...pattern,weight:1}]}}}:row;enemies=makeEncounter(bd,node.id,row.floor,()=>0,{rowOverride:actual});}
- applyEnemyTacticsForRun(run,enemies);applyEnemyBehaviors(run,enemies,node.rank);if(bounty)applyLevelRelativePlaytestBalance(run,enemies);applyScopedBossBasicAttacks(run,enemies);
+ applyEnemyTacticsForRun(run,enemies);applyEnemyBehaviors(run,enemies,node.rank);if(bounty)applyLevelRelativePlaytestBalance(run,enemies);else if(row.worldFixedEncounter)applyLevelRelativeFieldPlaytestBalance(run,enemies);applyScopedBossBasicAttacks(run,enemies);
  return {enemies,bd,run};
 }
 function enemyId(e){return {id:e.monsterId,lv:e.lv,hp:e.maxHp,str:e.str,mag:e.mag,def:e.def,res:e.res,spd:e.spd,mp:e.maxMp,actions:e.actionCount,boss:e.boss,bounty:e.bounty??false};}

@@ -16,7 +16,7 @@ import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-di
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=loot-search-1';
 import { groupIdenticalGear, rewardBreakdown } from './reward-summary.js';
-import { equipmentDetails } from './town-shops.js?v=stone-inventory-1';
+import { equipmentDetails } from './town-shops.js?v=level-relative-playtest-3';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
