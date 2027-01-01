@@ -1,8 +1,5 @@
 name: High star relative combat verification
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-relative.yml'
   workflow_dispatch:
 jobs:
   baseline:

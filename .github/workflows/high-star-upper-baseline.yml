@@ -1,8 +1,5 @@
 name: Upper star relative baseline
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-upper-baseline.yml'
   workflow_dispatch:
 jobs:
   screen:

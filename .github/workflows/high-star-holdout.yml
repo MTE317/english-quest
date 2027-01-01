@@ -1,8 +1,5 @@
 name: High star validated holdout
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-holdout.yml'
   workflow_dispatch:
 jobs:
   verify:
