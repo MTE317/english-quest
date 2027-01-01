@@ -1,8 +1,5 @@
 name: Upper star matched candidates
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/high-star-upper-candidates.yml'
   workflow_dispatch:
 jobs:
   compare:

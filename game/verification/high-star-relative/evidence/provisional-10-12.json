@@ -1,0 +1,131 @@
+{
+  "map7_mycelium_maze": {
+    "map7_kromil": [
+      0.95,
+      0.9
+    ],
+    "map7_micolard": [
+      0.9,
+      0.8
+    ]
+  },
+  "map10_sword_palace": {
+    "map10_fiora": [
+      0.9,
+      0.8
+    ],
+    "map10_seivan": [
+      0.9,
+      0.8
+    ]
+  },
+  "map13_eternal_gap": {
+    "map13_orvas": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_crimson_kiln": {
+    "map15_ignelard": [
+      0.86,
+      0.72
+    ]
+  },
+  "map17_sacred_garden": {
+    "map17_alegria": [
+      0.9,
+      0.8
+    ]
+  },
+  "map18_dead_wastes": {
+    "map18_rigva": [
+      0.95,
+      0.9
+    ]
+  },
+  "map18_demon_keep": {
+    "map18_vernas": [
+      1,
+      1.3
+    ]
+  },
+  "map19_last_arena": {
+    "map19_arvel": [
+      0.95,
+      0.9
+    ]
+  },
+  "map9_spear_hall": {
+    "map9_spinor": [
+      0.86,
+      0.72
+    ]
+  },
+  "map11_genesis_chamber": {
+    "map11_centra": [
+      0.82,
+      0.65
+    ]
+  },
+  "map12_dragon_peak": {
+    "map12_aerion": [
+      0.9,
+      0.8
+    ]
+  },
+  "map16_reversal_gate": {
+    "map16_galzea": [
+      0.9,
+      0.8,
+      2
+    ]
+  },
+  "map18_end_sanctum": {
+    "map18_elmuda": [
+      0.9,
+      0.8
+    ]
+  },
+  "map6_ice_arena": {
+    "map6_dorgan": [
+      0.82,
+      0.65
+    ]
+  },
+  "map14_forbidden_vault": {
+    "map14_eldris": [
+      0.9,
+      0.8
+    ]
+  },
+  "map17_wild_plains": {
+    "map17_valgar": [
+      0.9,
+      0.8
+    ]
+  },
+  "map20_void_core": {
+    "map20_ornesia": [
+      0.95,
+      0.9
+    ]
+  },
+  "champion_arena_10": {
+    "champion_trial_v1_10": [
+      0.82,
+      0.65
+    ]
+  },
+  "champion_arena_11": {
+    "champion_trial_v1_11": [
+      0.82,
+      0.65
+    ]
+  },
+  "champion_arena_12": {
+    "champion_trial_v1_12": [
+      0.9,
+      0.8
+    ]
+  }
+}
