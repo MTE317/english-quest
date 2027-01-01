@@ -13,17 +13,17 @@ import {applySpecialPlacement,specialActionChoice,initEnemySpecial} from '../js/
 import {bossPlacements,individualPlacements} from '../js/enemy-redesign-boss-data.js';
 import {applyBossRedesign,applyIndividualRedesign,bossPlacementFor,bossChoicePolicy,recordBossChoice,recordRedesignEnemyHit} from '../js/enemy-redesign-bosses.js';
 const d=await loadPublicGameData();
-const prepare=(site,floor)=>{
+const prepare=(site,floor,priorRoute=false)=>{
   const n=d.worldRoutes.nodes.find(n=>n.id===site);
   const run={...activeWorldEnemyCombatRules(d),dungeonId:site,floor,worldVersion:2,enemyBehaviorRevision:1};
-  pinEnemyStatPreview(d,run);pinEnemyStatsForSite(d,run,n);pinEnemyActionCounts(d,run);
+  pinEnemyStatPreview(d,run);if(priorRoute)delete run.star13RouteBalanceRevision;pinEnemyStatsForSite(d,run,n);pinEnemyActionCounts(d,run);
   return {n,run,data:enemyActionDataForRun(encounterStatsForRun(d,run),run)};
 };
 function authored(e,run){
   applyEnemyTacticsForRun(run,e);applyScopedBossBasicAttacks(run,e);return e;
 }
-function livePlacement(id,floor){
-  const p=bossPlacements[id],{n,run,data}=prepare(p.site,floor);
+function livePlacement(id,floor,priorRoute=false){
+  const p=bossPlacements[id],{n,run,data}=prepare(p.site,floor,priorRoute);
   const enemies=authored(p.bounty?makeWorldBountyOffer(data,p.site,floorRow(data,p.site,floor),n.bounties.find(x=>x.id===p.actors[0]),'all',()=>.123).enemies
     :makeEncounter(data,p.site,floor,()=>.123),run);
   return {run,enemies};
@@ -244,16 +244,22 @@ test('追加候補: E017/E031 予約前履歴と解決後単体、技能倍率�
   }
 });
 test('追加候補: E018 はR1とR3最終枠、次R初枠以外の溜めを認めない',()=>{
-  const {run,enemies}=livePlacement('E018',4);applyBossRedesign(run,enemies);
+  for(const priorRoute of [false,true]){
+  const {run,enemies}=livePlacement('E018',4,priorRoute);applyBossRedesign(run,enemies);
   const e=enemies[0],b={round:1,enemies,allies:[]},opts=()=>e.skillProfile.skills.map(skill=>({skill,targets:[0,1]}));
   const basic=e.skillProfile.skills.find(s=>s.basic),wind=e.skillProfile.skills.find(s=>s.name==='追い風');
-  recordBossChoice(b,0,basic);recordBossChoice(b,0,basic);
+  assert.equal(e.actionCount,priorRoute?3:2);
+  for(let slot=1;slot<e.actionCount;slot++){
+    assert.ok(bossChoicePolicy(b,0,opts()).every(o=>o.skill.name!=='追い風'));
+    recordBossChoice(b,0,basic);
+  }
   assert.equal(bossChoicePolicy(b,0,opts())[0].skill.name,'追い風');
   recordBossChoice(b,0,wind);e.buffs.spd=[.2,2];b.round=2;
   const charge=bossChoicePolicy(b,0,opts())[0].skill;
   assert.equal(charge.name,'嵐の翼');assert.equal(charge.kind,'charge');
   recordBossChoice(b,0,basic);
   assert.ok(bossChoicePolicy(b,0,opts()).every(o=>o.skill.name!=='嵐の翼'));
+  }
 });
 test('追加候補: E079 石化はR2の初枠1回のみ、同Rに大地の咆哮なし',()=>{
   const {run,enemies}=livePlacement('E079',bossPlacements.E079.floors[0]);applyBossRedesign(run,enemies);

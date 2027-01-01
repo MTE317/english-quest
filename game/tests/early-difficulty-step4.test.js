@@ -14,7 +14,7 @@ import {worldDataForRun} from '../js/world-journey.js';
 
 const d=await loadPublicGameData();
 const pin={}; pinEnemyStatPreview(d,pin);
-const previous={...pin,enemyStatRevisions:{...pin.enemyStatRevisions,1:6,2:6,3:8},enemyConceptRevision:1};
+const previous={...pin,star13RouteBalanceRevision:undefined,enemyStatRevisions:{...pin.enemyStatRevisions,1:6,2:6,3:8},enemyConceptRevision:1};
 const changes={
  map1_old_road_knight:{hp:3750},
  map2_catacombs_verm:{hp:4300,str:900},
@@ -35,8 +35,8 @@ function fieldRow(site,id) {
  const pattern=row.worldEncounter.formation.patterns.find(p=>p.enemies.includes(id));
  return {...row,worldEncounter:{...row.worldEncounter,formation:{counts:{[pattern.count]:1},patterns:[pattern]}}};
 }
-function projected(site,floor,id,old=false){
- const r=old?previous:pin,l=encounterStatsForRun(d,r),rank=l.dungeons.get(site).rank;
+function projected(site,floor,id,old=false,publicRoute=false){
+ const r=old?previous:publicRoute?pin:{...pin,star13RouteBalanceRevision:undefined},l=encounterStatsForRun(d,r),rank=l.dungeons.get(site).rank;
  const row=id==='map3_pearl_klav'?fieldRow(site,id):l.dungeonFloors.find(r=>r.dungeonId===site&&r.floor===floor);
  const ctx={...activeWorldEnemyCombatRules(l),...r,dungeonId:site,floor:row.floor};
  const enemies=makeEncounter(l,site,row.floor,()=>0,{rowOverride:row,boss:row.lastBattleIsBoss});
@@ -76,7 +76,8 @@ test('実際の戦闘生成と図鑑で5体の調整を一致させ、ノクス�
    assert.deepEqual(now[k],old[k],id+'/'+k);
   const catalog=catalogEnemyProfiles(d,d.monsters.get(id),{id:site,star:d.dungeons.get(site).rank,floors:[floor]}).find(p=>p.floors.includes(floor));
   assert.ok(catalog,id);
-  assert.equal(catalog.enemy.maxHp,now.maxHp,id);
+  const publicEnemy=projected(site,floor,id,false,true);
+  assert.deepEqual([catalog.enemy.maxHp,catalog.enemy.str,catalog.enemy.mag,catalog.enemy.actionCount],[publicEnemy.maxHp,publicEnemy.str,publicEnemy.mag,publicEnemy.actionCount],id);
   assert.deepEqual(catalog.skills,now.skillProfile.skills,id);
   if(id==='map2_pass_grondel'){
    assert.equal(catalogAction(d,catalog.skills.find(s=>s.name==='岩拳')).target,'最大2体');
@@ -95,7 +96,7 @@ test('新旧の遠征・戦闘を保存再開してもグランドルの範囲�
     route:structuredClone(d.dungeonFloors.filter(r=>r.dungeonId==='map2_stoneguard_pass')),
     floor:4,battleIndex:0,state:'ready'});
    delete run.bounty;delete run.bountyEncounter;delete run.battle;
-   if(old){run.enemyStatRevisions=previous.enemyStatRevisions;run.enemyConceptRevision=1;}
+   if(old){delete run.star13RouteBalanceRevision;run.enemyStatRevisions=previous.enemyStatRevisions;run.enemyConceptRevision=1;}
   });
   const resumed=new GameSession({storage}),b=startNextBattle(d,resumed),enemy=b.enemies.find(e=>e.monsterId==='map2_pass_grondel');
   assert.ok(enemy);

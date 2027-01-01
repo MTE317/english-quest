@@ -17,7 +17,7 @@ import {strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed,
 const data=await loadPublicGameData();
 const run={};pinEnemyStatPreview(data,run);pinEnemyActionCounts(data,run);
 const live=worldDataForRun(data,run);
-const step5=worldDataForRun(data,{...run,enemyStatRevisions:{...run.enemyStatRevisions,1:7,8:2,10:2,12:2}});
+const step5=worldDataForRun(data,{...run,star13RouteBalanceRevision:undefined,enemyStatRevisions:{...run.enemyStatRevisions,1:7,8:2,10:2,12:2}});
 const nodeFor=d=>data.worldRoutes.nodes.find(n=>n.id===d.site);
 const build=d=>makeEnemy(live,d.id,{dungeonId:d.site});
 const design=key=>strongEnemyDesigns.find(d=>d.key===key);
