@@ -10,7 +10,7 @@ import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=stone-inventory-1';
 import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
-import { materialIcon } from './item-icons.js?v=unique-trophies-1';
+import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { confirmStoneOperation } from './new-equipment-view.js?v=stone-inventory-1';
 
 const ranks = catalog.master.ranks;

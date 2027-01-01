@@ -1,4 +1,4 @@
-import { materialIcon, spriteIcon } from './item-icons.js?v=unique-trophies-1';
+import { materialIcon, spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';

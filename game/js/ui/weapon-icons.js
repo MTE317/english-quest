@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { spriteIcon } from './item-icons.js?v=unique-trophies-1';
+import { spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
 
 const types = new Set(['sword','greatsword','katana','dagger','axe','spear','bow','hammer',
   'fist','staff','tome','instrument','gun','whip','scythe','fan']);

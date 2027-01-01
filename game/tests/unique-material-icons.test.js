@@ -6,13 +6,16 @@ import { MAGIC_STONE_RECIPES as recipes } from '../js/magic-stone-recipe-data.js
 import { materialIcon, materialIconKey, spriteIcon } from '../js/ui/item-icons.js';
 import { magicMaterialPresentation } from '../js/ui/magic-material-disclosure.js';
 
-test('既存固有素材233件は個別絵を維持、新規122件は種類別の共通絵を使う', t => {
+test('全355種の固有素材に個別絵を割り当て、既存233種の配置と追加122種の区分を維持する', t => {
   const png = readFileSync(new URL('../art/items/unique-materials.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 7 * 64);
   assert.equal(png.readUInt32BE(20), 7 * 64);
   const crystals = readFileSync(new URL('../art/items/unique-crystals.png', import.meta.url));
   assert.equal(crystals.readUInt32BE(16), 13 * 64);
   assert.equal(crystals.readUInt32BE(20), 10 * 64);
+  const extra = readFileSync(new URL('../art/items/unique-crystals-extra.png', import.meta.url));
+  assert.equal(extra.readUInt32BE(16), 13 * 64);
+  assert.equal(extra.readUInt32BE(20), 10 * 64);
   const trophies = readFileSync(new URL('../art/items/unique-trophies.png', import.meta.url));
   assert.equal(trophies.readUInt32BE(16), 10 * 64);
   assert.equal(trophies.readUInt32BE(20), 6 * 64);
@@ -22,9 +25,12 @@ test('既存固有素材233件は個別絵を維持、新規122件は種類別�
   const positions = new Set(), materialIds = new Set();
   const originalSources = JSON.parse(readFileSync(new URL('../../docs/design/magic-stone-production-20261229/resolved.json', import.meta.url), 'utf8')).uniqueSources;
   const oldIds = new Set(originalSources.map(row => row.enemyId));
-  const placeholders = {魔晶: 0, 霊核: 0};
+  const added = {魔晶: 0, 霊核: 0};
   const counts = {魔晶: 0, 霊核: 0, 秘晶: 0, 討伐証: 0, 証片: 0};
   const samples = new Map([
+    ['スクルの魔晶', 0], ['ラメラの魔晶', 21], ['大鎌のカマバネの霊核', 22],
+    ['ハイドパウチの霊核', 44], ['グレイクリスタの霊核', 72],
+    ['クリオフィストの霊核', 99], ['シデラフェリスの霊核', 121],
     ['ニクテルの魔晶', 0], ['鉄牙のボルガの霊核', 24], ['ゼオンの魔晶', 48],
     ['虚面のゼルナの霊核', 81], ['朽門の騎士の秘晶', 84], ['戦王アーヴェルの秘晶', 129],
     ['アルミラージの討伐証', 0], ['底渦のナグラスの討伐証', 12], ['晶殻のガルドの討伐証', 24],
@@ -43,16 +49,14 @@ test('既存固有素材233件は個別絵を維持、新規122件は種類別�
     if (Object.hasOwn(counts, motif)) counts[motif]++;
     const [, x, y] = icon.style.match(/background-position:(-?\d+)px (-?\d+)px/);
     const col = (0 - x) / 32, line = (0 - y) / 32;
-    if (!oldIds.has(row.enemyId)) {
-      assert.ok(['魔晶', '霊核'].includes(motif), id);
-      assert.ok(icon.style.includes('/unique-materials.png'), id);
-      assert.equal(line * 7 + col, motif === '魔晶' ? 3 : 4, id);
-      placeholders[motif]++;
-      materialIds.add(id);
-      continue;
-    }
     let sheet, columns, rows;
-    if (motif === '討伐証' || motif === '証片') {
+    if (!oldIds.has(row.enemyId)) {
+      [sheet, columns, rows] = ['unique-crystals-extra', 13, 10];
+      const slot = line * columns + col;
+      assert.ok(['魔晶', '霊核'].includes(motif), id);
+      assert.ok(motif === '魔晶' ? slot < 22 : slot >= 22 && slot < 122, id);
+      added[motif]++;
+    } else if (motif === '討伐証' || motif === '証片') {
       [sheet, columns, rows] = ['unique-trophies', 10, 6];
       const slot = line * columns + col;
       assert.ok(motif === '討伐証' ? slot < 40 : slot >= 40 && slot < 59, id);
@@ -75,8 +79,8 @@ test('既存固有素材233件は個別絵を維持、新規122件は種類別�
   }
   assert.equal(materialIds.size, 355);
   assert.deepEqual(counts, {魔晶: 79, 霊核: 127, 秘晶: 46, 討伐証: 40, 証片: 19});
-  assert.equal(positions.size, 233);
-  assert.deepEqual(placeholders, {魔晶: 22, 霊核: 100});
+  assert.equal(positions.size, 355);
+  assert.deepEqual(added, {魔晶: 22, 霊核: 100});
   for (const {itemId, options} of recipes) {
     const ids = new Set(options.flat().map(m => m.id).filter(id => id.startsWith('ms_unique_')));
     for (const id of ids) assert.ok(materialIds.has(id), id);
