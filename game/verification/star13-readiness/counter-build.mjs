@@ -41,7 +41,7 @@ function elementsFor(data,m,skill){
  if(!skill||!e.base||e.base==='weapon')return [...new Set([...(wt?.elements??[]),...(def.addedElement?[def.addedElement]:[])])];
  return skill.elements?.length?skill.elements:['none'];
 }
-function trainCounter(data,m,target,mode){
+export function trainCounter(data,m,target,mode){
  const p=rolePrefs[m.job];
  const priority=s=>{
   if(s.isFinal)return 1000;
@@ -62,17 +62,17 @@ function trainCounter(data,m,target,mode){
  }
  const c=capacity(data,m),u=usedCapacity(data,m);assert(u.actions<=c.actions&&u.passives<=c.passives);
 }
-function replaceGear(data,g,m,star,target,mode,changes){
- if(mode.upper){
+export function replaceGear(data,g,m,star,target,mode,changes){
+ if(mode.upper||mode.lower){
   const slot=offense.has(m.job)?'weapon':Object.keys(m.equip).find(s=>s==='body'||s==='armor'||s==='chest')??'weapon';
   const old=m.equip[slot];if(old){
    const src=data.fixedEquipmentCatalog.get(old.id);
-   const candidates=data.fixedEquipmentCatalog.atStar(star+1).filter(r=>r.category===src.category&&r.slot===src.slot&&r.subtype===src.subtype&&r.fixed.hands===src.fixed.hands)
+   const candidates=data.fixedEquipmentCatalog.atStar(star+(mode.lower?-1:1)).filter(r=>r.category===src.category&&r.slot===src.slot&&r.subtype===src.subtype&&r.fixed.hands===src.fixed.hands)
     .sort((a,b)=>Number(b.series===src.series)-Number(a.series===src.series)||sum(b.qualityBase[0])-sum(a.qualityBase[0])||a.id.localeCompare(b.id));
    for(const r of candidates){
     const proposed=mintFixedEquipmentBatch(data.fixedEquipmentCatalog,g,[{id:r.id,quality:0}])[0],p=canEquip(data,m,slot,proposed);
     if(p.ok&&!p.returned&&m.lv>=equipmentRequiredLevel(gearDef(data,proposed),data)){
-     m.equip[slot]=proposed;changes.push({job:m.job,slot,from:old.id,to:r.id,reason:'upper'});break;
+     m.equip[slot]=proposed;changes.push({job:m.job,slot,from:old.id,to:r.id,reason:mode.lower?'lower':'upper'});break;
     }
    }
   }
@@ -94,7 +94,7 @@ function replaceGear(data,g,m,star,target,mode,changes){
  }
  assert(equipmentWeight(data,m).ok);m.hp=maxHp(data,m);m.mp=maxMp(data,m);
 }
-function chooseStone(data,g,m,star,node,target,mode,records){
+export function chooseStone(data,g,m,star,node,target,mode,records){
  if(!offense.has(m.job)||(mode.one&&m.job!=='black_mage'))return;
  const group=catalog.weaponGroup(gearDef(data,m.equip.weapon).kind);
  // One low-tier stone per damage dealer. Recipe availability includes the
@@ -118,7 +118,7 @@ function chooseStone(data,g,m,star,node,target,mode,records){
  records.push({job:m.job,item:i.itemId,kind:i.exclusive,target:i.target,unlock,unique,circular,future:unlock>star||circular});
  m.hp=maxHp(data,m);m.mp=maxMp(data,m);
 }
-function actionCounter(mode,primary){
+export function actionCounter(mode,primary){
  const count=new WeakMap();
  return ({data,game,battle,options,action,slot},diag)=>{
   const m=game.party[slot], base=action.skillId&&data.skills.get(action.skillId);

@@ -86,7 +86,7 @@ const stonesByJob={warrior:['atk_weapon_skill','atk_normal'],knight:['proc_taunt
 
 export function supplyPlan(d,g,star,cfg){
   const stock=itemShopStock(d,g);
-  const items=cfg.carryProfile?profileSelection(d,g,star,cfg.carryProfile):cfg.items??Object.fromEntries(['heal_hp','heal_mp','revive_pct'].map((effect,i)=>{
+  const items=cfg.carryProfile?profileSelection(d,g,star,cfg.carryProfile,cfg.carryMode??'dungeon'):cfg.items??Object.fromEntries(['heal_hp','heal_mp','revive_pct'].map((effect,i)=>{
     const entry=stock.filter(x=>x.item.effect===effect&&x.item.shopRank<=star)
       .sort((a,b)=>b.item.value-a.item.value||a.price-b.price||a.item.id.localeCompare(b.item.id))[0];
     assert(entry,'No shop item for '+effect);
@@ -112,7 +112,7 @@ export function prepareFixture(d,star,cfg){
   g.gold=10000000;
   const supplies=supplyPlan(d,g,star,cfg);
   for(const m of g.party){
-    m.lv=star*10+(cfg.levelOffset??-5);m.ap=250*star;if(!cfg.trainMember)train(d,m);
+    m.lv=star*10+(cfg.levelOffset??-5);m.ap=cfg.apBudget??250*star;if(!cfg.trainMember)train(d,m);
     m.equip={};m.equipmentLocks={};
     if(cfg.fixedGear){
       const entry=cfg.fixedGear.find(x=>x.job===m.job);assert(entry,'missing matched gear fixture');
@@ -221,6 +221,7 @@ export function expedition(d,node,fixture,cfg,trial){
     if(session.run.state==='bounty_choice')continue;
     const b=session.run.battle,bd=worldDataForRun(d,session.run);
     assert(b,'Native run did not create battle');
+    const tuning=cfg.enemyPreview?.(b,bd,node)??[];
     const role=battleRole(bd,b),battleSeed=seedFor(seed,'battle',attempts++);
     // Ordinary recommendation AI, not an optimal player. No fabricated
     // questions are written to learning records; learning reward factor is 1.
@@ -235,7 +236,7 @@ export function expedition(d,node,fixture,cfg,trial){
       onStatusEnter:diagnostics?({side,id})=>{if(side==='enemy')add(diagnostics.statuses,id,1);}:null,
       onHit:hit=>{if(hit.target?.side==='ally')incoming+=hit.damage??0;else if(hit.source?.side==='ally'&&hit.target?.side==='enemy')outgoing+=hit.damage??0;}});}finally{globalThis.__championMemo=false;}
     remaining=carryRemaining(d,session);
-    const record={carryBefore,carryRemaining:remaining,vitalsBefore,floor:session.run.floor,battleIndex:session.run.battleIndex,role,
+    const record={...(cfg.enemyPreview?{tuning}:{}),carryBefore,carryRemaining:remaining,vitalsBefore,floor:session.run.floor,battleIndex:session.run.battleIndex,role,
       encounter:b.encounterKind??null,enemies:b.enemies.map(e=>e.monsterId),incoming,outgoing,...r,...(diagnostics?{diagnostics}:{})};
     finite(record);
     battles.push(record);
