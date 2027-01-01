@@ -72,7 +72,7 @@ test('new run stores the route pin and materialized combat reloads without reapp
  assert.deepEqual(resumed.run.battle.enemies,b.enemies);
  assert.equal(old.star13RouteBalanceRevision,undefined);
 });
-test('approved arena rows change only HP and attacks; Ornea is deliberately still unmodified in production',()=>{
+test('approved arena rows include the STEP8 AE adjustment for Ornea',()=>{
  const rows=[['job_trial_v2_1','J',4785,240,109],['job_trial_v2_2','K',12320,779,489],['job_trial_v2_3','L',26235,1430,2420],['champion_trial_v1_1','H',13506,468,311],['champion_trial_v1_2','U',27448,1080,756]];
  for(const [id,plan,hp,str,mag] of rows){
   const m=d.monsters.get(id),e=makeEnemy(d,id,{boss:true,lv:m.fixedStats.level}),p=ARENA_PLANS[plan];
@@ -80,5 +80,6 @@ test('approved arena rows change only HP and attacks; Ornea is deliberately stil
   assert.equal(e.actionCount,d.balance.enemy_action_counts[id]??m.actionCount??1);
  }
  const e=makeEnemy(d,'champion_trial_v1_3',{boss:true,lv:30});
- assert.deepEqual([e.hp,e.str,e.mag,e.actionCount],[32224,1346,1820,2]);
+ assert.deepEqual([e.hp,e.maxHp,e.str,e.mag,e.actionCount],[27713,27713,848,1147,2]);
+ assert.deepEqual([e.baseStats.hp,e.baseStats.str,e.baseStats.mag],[27713,848,1147]);
 });
