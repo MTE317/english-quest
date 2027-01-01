@@ -1,11 +1,11 @@
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { GameSession } from '../save.js?v=loot-search-1';
-import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { dayToString } from '../srs.js?v=adventure-learning-1';
+import { Scheduler } from '../srs.js?v=learning-variety-1';
+import { dayToString } from '../srs.js?v=learning-variety-1';
 import { DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -36,15 +36,16 @@ async function show() {
   const initialPage = pages.find(([id]) => id === tabQuery)?.[0] ?? 'log';
   const settingsPanel = () => el('section', { class: 'panel journal-panel' },
     el('h2', {}, 'ダンジョンの出題設定'),
-    control('1日の新規単語上限', 'newDailyLimit', [['50', '50語'], ['100', '100語（標準）'], ['150', '150語']]),
-    el('p', { class: 'muted small' }, '全教材・全遠征で共通。午前4時に切り替わります。上限後も復習をしながら冒険できます。'),
+    control('1日の新規単語上限', 'newDailyLimit', scheduler.newDailyOptions.map(n => [String(n), n + '語' + (n === scheduler.newDailyDefault ? '（標準）' : '')])),
+    el('p', { class: 'muted small' }, '全教材・全遠征で共通。午前4時に切り替わります。上限は新規単語のみ。上限後も復習・練習で冒険を続けられます。'),
     control('翻訳の方向', 'direction', [[DIRECTION.EN_JA, '英→日'], [DIRECTION.JA_EN, '日→英'], ['mixed', '混ぜる']]),
     control('出題形式', 'format', [['meaning', '意味の4択'], ['mixed', '意味・空欄・場面を混ぜる'], ['cloze', '空欄を優先'], ['situation', '場面を優先']]),
     el('h2', {}, '音の設定'),
     control('BGM', 'music', [['on', 'オン'], ['off', 'オフ']]),
     control('ボタン・戦闘・勝利の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
     el('h2', {}, 'セーブ管理'),
-    el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'));
+    el('a', {class:'btn',href:'save.html'}, 'ゲーム進行の確認・初期化'),
+    el('a', {class:'btn',href:'backup.html'}, 'バックアップ'));
   function log() {
     store.refresh();
     settings.newDailyLimit=String(scheduler.dailyNewLimit(loadSettings().newDailyLimit));

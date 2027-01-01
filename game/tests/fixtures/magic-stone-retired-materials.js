@@ -34,7 +34,7 @@ export const PRIOR_MAGIC_MATERIAL_IDS=Object.freeze([
   "ms_unique_mid_map8_garm","ms_unique_mid_map9_albar","ms_unique_mid_map9_elyua","ms_unique_mid_map9_varik",
 ]);
 const priorIds=new Set(PRIOR_MAGIC_MATERIAL_IDS);
-// Existing saves retain their stock without registering it as obtainable or spendable.
+// Historical release-only IDs. Runtime no longer accepts these obsolete stocks.
 for(const grade of ['low','mid','high']){
   priorIds.add('exploration_crystal_'+grade);
   priorIds.add('star_luck_'+grade);

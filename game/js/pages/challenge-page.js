@@ -1,6 +1,8 @@
+import { carryPreparation } from '../ui/item-carry-view.js?v=carry-favorites-1';
+import { initializeItemCarry, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { materialIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import {activeEnemyConceptRevision,applyEnemyConcepts} from '../enemy-concepts.js';
 import {pinEnemyActionCounts,enemyActionDataForRun} from '../enemy-action-order.js';
 import {horizonAllowance} from '../horizon-skill-refresh.js?v=loot-search-1';
@@ -10,14 +12,14 @@ import {recoverTownParty} from '../town-recovery.js?v=loot-search-1';
 import {loadGameData} from '../gamedata.js?v=loot-search-1';
 import {loadJson} from '../data.js?v=skill-growth-2';
 import {loadWordCatalog} from '../learning-catalog.js?v=step7-word-only-1';
-import {Scheduler} from '../srs.js?v=adventure-learning-1';
-import {LearningStore} from '../storage.js?v=step9-debug-cleanup-1';
-import {GameSession} from '../save.js?v=loot-search-1';
-import {normalizeSessionGame} from '../game-state.js?v=loot-search-1';
+import {Scheduler} from '../srs.js?v=learning-variety-1';
+import {LearningStore} from '../storage.js?v=learning-variety-1';
+import {GameSession} from '../save.js?v=item-carry-2';
+import {normalizeSessionGame} from '../game-state.js?v=item-carry-2';
 import {createBattle,makeEnemy,finishBattle} from '../battle.js?v=loot-search-1';
 import {partyCanAct} from '../character.js?v=loot-search-1';
 import {arenaReviewWords} from '../study.js?v=retired-runtime-1';
-import {createBattleView} from '../ui/battle-view.js?v=enemy-category-icons-1';
+import {createBattleView} from '../ui/battle-view.js?v=item-carry-2';
 import {el,render} from '../dom.js?v=step9-debug-cleanup-1';
 import {setSceneMusic,finishBattleMusic} from '../battle-music.js?v=final-bgm-1';
 import {installGameShell} from '../ui/game-shell.js?v=step9-debug-cleanup-1';
@@ -41,13 +43,14 @@ function shuffle(values){
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
   return out;
 }
-function start(tier){
+function start(tier,carry){
   const champion=Boolean(championTier(tier.id));
   if(champion?!championCanChallenge(data,session.game,tier.id):!inheritanceCanChallenge(session.game,tier.id))throw Error(champion?'該当★の地域ボスを討伐してください。':'対象地点のいずれかの最終ボス討伐'+(tier.rank>1?'と前階級の制覇':'')+'が必要です。');
   if(session.readOnly||session.run)throw Error('町で挑戦してください。');
   const pool=arenaReviewWords(lex,store).map(w=>w.id);
   if(!pool.length)throw Error('教材を学習してから挑戦してください。');
   assertExpeditionWeight(data,session.game,session.run);
+  validateCarrySelection(data,session.game.items,carry.selection,'arena');
   recoverTownParty(data,session.game);
   if(!partyCanAct(session.game))throw Error('出発できる仲間がいません。');
   const horizonMpBudget=horizonAllowance(data,session.game);
@@ -57,7 +60,9 @@ function start(tier){
     if(game.fixedEquipmentSchema)run.fixedEquipmentSchema=game.fixedEquipmentSchema;
     pinEnemyActionCounts(data,run);
     run.enemyConceptRevision=activeEnemyConceptRevision(data);
+    initializeItemCarry(data,game,run,carry.selection,'arena');
   });
+  carry.remember();
   startBattle();
 }
 function startBattle(){
@@ -130,9 +135,10 @@ function draw({keepBattleMusic=false,freshBattle=false}={}){
     render(view,banner,el('h2',{},run.label),button('戦闘開始',startBattle),
       button('挑戦を中止',()=>{session.rollbackRun(game=>recoverTownParty(data,game));message='挑戦を中止しました。';draw();}));return;
   }
-  render(view,banner,arenaMenu({data,game,active:activeTab,disabled:session.readOnly||!partyCanAct(game),
+  const carry=carryPreparation(data,session,'arena',()=>draw());
+  render(view,banner,carry.panel,arenaMenu({data,game,active:activeTab,disabled:session.readOnly||!partyCanAct(game),
     onSelect:tab=>{activeTab=tab;draw();document.getElementById('arena-tab-'+tab)?.focus();},onStart:tier=>{
-      try{start(tier);}catch(error){message=error.message;draw();}
+      try{start(tier,carry);}catch(error){message=error.message;draw();}
     }}));
 }
 (async()=>{

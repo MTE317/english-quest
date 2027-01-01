@@ -1,28 +1,30 @@
+import { carryPreparation, remainingCarryPanel } from '../ui/item-carry-view.js?v=carry-favorites-1';
+import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { siteUniqueMaterialPanel } from '../ui/unique-material-hints.js?v=material-source-hints-2';
 import { siteDropLabel } from '../fixed-drop-sites.js';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { departureAdventureV4, fieldAdventureV4 } from '../ui/adventure-effects-view.js?v=effect-preview-1';
 import { canResumeWorldExpedition } from '../ui/current-run-view.js?v=d-route-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet, partyStatus, supplies, showFieldItems } from '../ui/expedition-ui.js?v=loot-search-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
+import { button, note, openSheet, partyStatus, showFieldItems } from '../ui/expedition-ui.js?v=loot-search-1';
 import { itemIcon } from '../ui/item-icons.js?v=unique-crystals-extra-1';
 // 現行遠征：発見済み地点から出発 → 戦闘 → 踏破・発見結果 → 町へ
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadWordCatalog } from '../learning-catalog.js?v=step7-word-only-1';
-import { Scheduler } from '../srs.js?v=adventure-learning-1';
-import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
-import { QuestionPicker } from '../picker.js?v=step9-debug-cleanup-1';
-import { BattleSettlementSaveError, GameSession } from '../save.js?v=loot-search-1';
-import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=loot-search-1';
+import { Scheduler } from '../srs.js?v=learning-variety-1';
+import { LearningStore, loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
+import { QuestionPicker } from '../picker.js?v=learning-variety-1';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=item-carry-2';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import {
   allowedStones, startRun, startNextBattle, chooseWorldBounty, afterBattle, returnToTown,
   runFloorCount,
   flushPendingLoot, discardBountyRetry,
-} from '../dungeon.js?v=loot-search-1';
+} from '../dungeon.js?v=item-carry-2';
 import { backpackSummary } from '../loot.js?v=loot-search-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=loot-search-1';
-import { createBattleView } from '../ui/battle-view.js?v=enemy-category-icons-1';
+import { createBattleView } from '../ui/battle-view.js?v=item-carry-2';
 import { rewardBreakdown } from '../ui/reward-summary.js';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=stone-inventory-1';
 import { expeditionCarry } from '../ui/expedition-carry.js?v=loot-search-1';
@@ -134,6 +136,7 @@ function showJourneyDeparture(message) {
   } }, lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const purchased = hasGuildHabitat(game, node.id);
   const adventure=departureAdventureV4(data,session,node,state,()=>showJourneyDeparture());
+  const carry=carryPreparation(data,session,'dungeon',()=>showJourneyDeparture());
   const depart = button('出発する', async () => {
     if (advancing || session.inDungeon) return;
     advancing = true;
@@ -143,7 +146,8 @@ function showJourneyDeparture(message) {
       const incense = {adventureSelection:adventure.selection,adventureQuote:adventure.quote,adventureQuoteOptions:adventure.options};
       startRun(data, session, { dungeonId: node.id, worldStoneId: state.stoneId, stoneId: state.lessonId,
         quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
-        ...incense });
+        itemCarrySelection:carry.selection, ...incense });
+      carry.remember();
       syncNavigation();
       Object.assign(state, { dungeonId: null, adventureSelection: [] });
       await playDungeonEntrance(node.name, () => showRun());
@@ -160,7 +164,7 @@ function showJourneyDeparture(message) {
     siteUniqueMaterialPanel(data,game,node.id),
     el('label', { class: 'ex-box ex-lesson' }, '学習する教材', lessonSelect),
     adventure.panel,
-    partyStatus(data, game.party, partyPanel, { preparing: true }), supplies(data, session),
+    partyStatus(data, game.party, partyPanel, { preparing: true }), carry.panel,
     el('div', { class: 'ex-dock' }, depart)));
 }
 
@@ -259,8 +263,8 @@ function recoveryButtons(result) {
         finally { advancing = false; }
       }, 30);
     }, { class: 'auto-recovery', disabled: session.readOnly }));
-  return [controls, el('div', { class: 'ex-tools' },
-    button([itemIcon('heal_hp'), '道具'], () => showFieldItems(data, session, refresh), { 'aria-label': '道具を使う' }),
+  return [controls, run.itemCarry?remainingCarryPanel(data,session.game):null, el('div', { class: 'ex-tools' },
+    button([itemIcon('heal_hp'), '道具'+(run.itemCarry?' ×'+carrySummary(data,session.game.items).total:'')], () => showFieldItems(data, session, refresh), { 'aria-label': '道具を使う' }),
     incense.open?button([incense.icon, '追加効果'], incense.open):null, fieldReturnButtons(run)), incense.panel];
 }
 

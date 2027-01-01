@@ -14,7 +14,7 @@ function fixture() {
   ]);
   const items=new Map([['potion',{id:'potion',name:'回復薬',effect:'heal_hp',description:'HP回復'}]]);
   const data={materials,items};
-  const game={party:[{id:'member-1',name:'仲間A'}],storage:{gear:[],materials:{[unique]:3,ms_core_low:2,imprint_stone_element_fire_low:4,adventure_jewel_bounty:5,ms_unique_removed:6,unowned:0}},
+  const game={party:[{id:'member-1',name:'仲間A'}],storage:{gear:[],materials:{[unique]:3,ms_core_low:2,imprint_stone_element_fire_low:4,adventure_jewel_bounty:5,unowned:0}},
     items:{potion:7},magicStoneV1:{instances:[
       {itemId:stone,ownerMemberId:null},{itemId:stone,ownerMemberId:null},{itemId:stone,ownerMemberId:'member-1'},
     ]}};
@@ -24,7 +24,7 @@ test('素材・道具・宝珠・全所有魔石を重複も欠落もなく分�
   const {data,game}=fixture(),before=structuredClone(game);
   const rows=fixedStockRows(data,game);
   assert.deepEqual(rows.materials.map(r=>[r.name,r.category,r.count]),[
-    ['下級原石','core',2],['炎の刻印石','imprint',4],['アルミラージの討伐証','unique',3],['旧素材','retired',6]]);
+    ['下級原石','core',2],['炎の刻印石','imprint',4],['アルミラージの討伐証','unique',3]]);
   assert.deepEqual(rows.items.map(r=>[r.name,r.category,r.count]),[['回復薬','consumable',7],['賞金首の宝珠','jewel',5]]);
   assert.equal(rows.stones.length,1);
   assert.equal(rows.stones[0].count,3);
@@ -70,7 +70,7 @@ test('3タブ、分類、アイコン選択、所持数、ページ送りと選�
   assert.ok(root.all().some(n=>n.textContent==='次へ'));
   root.all().find(n=>n.tag==='button'&&n.textContent==='次へ').click();
   assert.equal(state.inventoryViews.materials.page,1);
-  assert.equal(root.all().filter(n=>n.attrs['data-stock-id']).length,6);
+  assert.equal(root.all().filter(n=>n.attrs['data-stock-id']).length,5);
   find('data-storage-category','unique').click();
   const tile=find('data-stock-id','material:'+unique);
   assert.equal(tile.textContent,'×3');
@@ -84,8 +84,7 @@ test('3タブ、分類、アイコン選択、所持数、ページ送りと選�
   find('data-storage-tab','materials').click();
   assert.equal(find('data-storage-category','unique').attrs['aria-pressed'],'true');
   assert.equal(selected()[0].attrs['data-stock-id'],'material:'+unique);
-  find('data-storage-category','retired').click();
-  assert.match(detail().textContent,/旧素材.*売却不可.*所持数：6個/);
+  assert.equal(find('data-storage-category','retired'),undefined);
   find('data-storage-category','core').click();
   assert.match(detail().textContent,/下級原石/);
   find('data-storage-tab','items').click();
@@ -105,4 +104,11 @@ test('空の所持品でも3タブと魔石・素材・宝珠の分類を開け�
     assert.match(root.textContent,/この種類の所持品はありません/);
     assert.equal(root.all().filter(n=>n.attrs['data-stock-id']).length,0);
   }
+});
+
+test('未登録の旧素材は描画で復活・集約せず、原本を変えず初期化を案内する',()=>{
+  const {data,game}=fixture();game.storage.materials.ms_unique_removed=6;
+  const before=structuredClone(game);
+  assert.throws(()=>fixedStockRows(data,game),/初期化/);
+  assert.deepEqual(game,before);
 });

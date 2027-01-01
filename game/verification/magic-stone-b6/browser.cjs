@@ -35,7 +35,6 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
      if(uniqueIds.length!==3||new Set(uniqueIds).size!==3)throw Error('上級の固有素材は異なる3種です。');
      for(const m of recipe.options[0])game.storage.materials[m.id]=m.qty*2;
      if(recipe.options[0].find(m=>m.id==='ms_core_high')?.qty!==25)throw Error('上級原石必要数が不一致');
-     game.storage.materials.ms_imprint_warrior=7; // retained old-generation material, never convertible
      game.storage.materials.ms_core_low=14;game.storage.materials.ms_core_mid=1;game.storage.materials.ms_core_high=49;
      game.gold=recipe.gold*2+500;game.party[1].lv=40;game.party[2].lv=120;
      for(const [i,itemId] of lowIds.entries())game.magicStoneV1.instances.push({uid:'ms:'+(i+1),itemId,ownerMemberId:null,slotIndex:null});
@@ -96,7 +95,7 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    const after=await game();
    assert.equal(after.gold,500);
    assert.equal(after.storage.materials.ms_core_low,2);
-   assert.equal(after.storage.materials.ms_imprint_warrior,7);
+   assert.equal(after.storage.materials.ms_imprint_warrior,undefined);
    assert.equal(after.storage.materials.ms_core_mid??0,0);
    assert.equal(after.storage.materials.ms_core_high??0,0);
    for(const id of fixture.uniqueIds)assert.equal(after.storage.materials[id]??0,0,id);
@@ -205,9 +204,8 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.equal(await uniqueTile.locator('[data-item-icon]').getAttribute('data-item-icon'),fixture.spareId);
    assert.match(await uniqueTile.innerText(),/×3/);
    assert.ok((await stockDetail.innerText()).includes(fixture.spareName));
-   await category('retired').click();
-   await stock('retired').click();
-   assert.match(await stockDetail.innerText(),/旧素材[\s\S]*新レシピ対象外・売却不可[\s\S]*所持数：7個/);
+   assert.equal(await category('retired').count(),0);
+   assert.equal(await stock('retired').count(),0);
    assert.ok(await overflow());
 
    await tabs.filter({hasText:'道具'}).click();
@@ -219,6 +217,18 @@ const lowIds=['gem_all_atk_normal_low','gem_all_atk_weapon_skill_low','gem_all_a
    assert.deepEqual(await game(),beforeInventory);
    assert.ok(await overflow());
    assert.deepEqual(errors,[]);
+   // In this disposable browser, simulate a retired-stock save from the old
+   // release. The public page must stop before an automatic write.
+   const incompatible=await page.evaluate(key=>{
+     const saved=JSON.parse(localStorage.getItem(key));
+     saved.game.storage.materials.ms_imprint_warrior=7;
+     const raw=JSON.stringify(saved);localStorage.setItem(key,raw);
+     return {raw,learning:localStorage.getItem('englishQuest.learning.v2')};
+   },key);
+   await page.goto(base+'/game/index.html?facility=workshop');
+   await page.getByText(/現行マスターにない素材.*初期化/).waitFor();
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),incompatible.raw);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),incompatible.learning);
    console.log('magic stone B6 '+width+'px: hidden info, alternative x2, exact conversion, cancel/double tap, transfer by UID, Lv1/40/120 capacity, fifth slot, reload, inventory tabs and counts OK');
    await ctx.close();
   }

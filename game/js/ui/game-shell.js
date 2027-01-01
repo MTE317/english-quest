@@ -1,7 +1,7 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { installErrorBanner } from './error-banner.js?v=step9-debug-cleanup-1';
-import { requestPersistentStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { requestPersistentStorage } from '../storage.js?v=learning-variety-1';
 
 const destinations = [
   ['town', '町', 'temple', 'index.html'],

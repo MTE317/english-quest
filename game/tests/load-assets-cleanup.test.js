@@ -38,10 +38,17 @@ test('公開JSは現行HTMLから到達し、旧交換モジュール・旧訓�
   }
   // The previous guard data URL intentionally remains available for browser sessions
   // that loaded the preceding release's module graph before a deployment.
-  // New HTML must reach the updated table; no other orphan JS is allowed.
-  const cachedGuardData=['magic-stone-skill-guard-data.js','magic-stone-skill-guard-data-v885.js'].map(name=>resolve(gameRoot,'js',name));
+  // New HTML must reach the updated table. The five retired catalog/storage
+  // modules are retained for historical comparisons and previously cached
+  // module graphs, but must not be reachable from any current HTML entry point.
+  // Keep an exact allowlist: any new orphan or retired public route fails.
+  const cachedAndHistoricalModules=[
+    'magic-stone-skill-guard-data.js','magic-stone-skill-guard-data-v885.js',
+    'enchant-catalog.js','ui/enchant-catalog-view.js',
+    'ui/equipment-catalog-view.js','ui/loot-catalog-view.js','ui/storage-view.js',
+  ].map(name=>resolve(gameRoot,'js',name));
   assert.ok(seen.has(resolve(gameRoot,'js/magic-stone-skill-guard-data-v895.js')));
-  assert.deepEqual((await files(resolve(gameRoot,'js'))).filter(path=>!seen.has(path)).sort(),cachedGuardData.sort());
+  assert.deepEqual((await files(resolve(gameRoot,'js'))).filter(path=>!seen.has(path)).sort(),cachedAndHistoricalModules.sort());
   const records=await readFile(resolve(gameRoot,'records.html'),'utf8');
   assert.match(records,/css\/records\.css/);
   const css=await readFile(resolve(gameRoot,'css/records.css'),'utf8');

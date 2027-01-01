@@ -12,6 +12,7 @@
 | 闘技場・各★の任意高難度戦 | [覇者への挑戦（ネタバレなし）](champion-arena.md) |
 | 1遠征1地点、踏破後の発見と地域解放、戦利品、帰還 | [地域名と遠征画面](dungeon-flow-ui.md) · [旧地図整理](../design/legacy-cleanup-world-20261219.md) |
 | 全20地域の戦闘BGM・音量・ループ・再生位置 | [BGMの仕様と検証](../../game/audio/README.md) ・ [戦闘BGMの選択](dungeon-flow-ui.md#戦闘bgm) |
+| ダンジョン・闘技場共通の道具持ち込み上限と精算 | [持ち込み道具](item-carry.md) |
 | 全滅の損失・町の完全回復・宿屋廃止 | [全滅と町の回復](town-recovery.md) |
 | 現行の素材449種類・魔石制作・宝珠・ゴールド経済 | [固定装備・魔石の公開仕様](fixed-equipment-magic-stone-release.md) · [旧素材経済Aの履歴](material-economy-a.md) |
 | 冒険追加効果・素材の直接消費・共通3枠 | [現行リリース](current-release.md) · [探索系追加効果](material-economy-a.md#探索系追加効果復活追加) · [固定装備の無料絞り込み](fixed-equipment-magic-stone-release.md) |
@@ -34,7 +35,7 @@
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
 | STEP7：UI・学習・保存と負荷検証 | [検証手順](../../game/verification/step7/README.md) |
 | STEP8：テストプレイ前の軽量化 | [現行の処理・計測条件](current-release.md#step8テストプレイ前の軽量化) |
-| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護](current-release.md#保存契約) |
+| 現行v5保存契約 | [現行形式のみ・現行学習履歴の保護・手動バックアップ](current-release.md#保存契約) |
 | セーブ・旧遠征と個体の互換（履歴） | [保存と旧処理の棚卸し履歴](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。

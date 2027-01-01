@@ -1,0 +1,29 @@
+name: Item carry browser
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/js/item-carry.js'
+      - 'game/js/item-carry-favorites.js'
+      - 'game/js/ui/item-carry-view.js'
+      - 'game/js/pages/dungeon-page.js'
+      - 'game/js/pages/challenge-page.js'
+      - 'game/js/save.js'
+      - 'game/css/item-carry.css'
+      - 'game/dungeon.html'
+      - 'game/challenge.html'
+      - 'scripts/verify-item-carry.cjs'
+      - '.github/workflows/item-carry-browser.yml'
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependencies
+        run: npm install --prefix "$RUNNER_TEMP/eq-item-carry" --no-audit --no-fund playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+      - name: Verify common carry UI and arena departure at mobile widths
+        run: NODE_PATH="$RUNNER_TEMP/eq-item-carry/node_modules" node scripts/verify-item-carry.cjs

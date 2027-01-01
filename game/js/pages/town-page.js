@@ -1,36 +1,30 @@
+import { backupStatus } from '../save-backup.js?v=manual-backup-1';
 import { stoneWorkshop } from '../ui/stone-view.js?v=stone-craft-filter-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=loot-search-1';
-import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedCatalogView, magicStoneCatalogView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { blockedSaveMessage } from '../ui/save-access.js?v=final-step7-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { equippedUltimateIds } from '../ultimate-slots.js?v=ultimate-rarity-2';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
-import { equipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { availableAp } from '../ap.js?v=step9-save-1';
 import { baseStat, STAT_LABEL } from '../character.js?v=loot-search-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
-import { GameSession } from '../save.js?v=loot-search-1';
-import { normalizeSessionGame } from '../game-state.js?v=loot-search-1';
-import { seededRng } from '../dungeon.js?v=loot-search-1';
-import { availableJobs, changeJobAndRecommend, jobChangeEquipmentLevelWarnings, skillWeaponBlock } from '../growth.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
+import { availableJobs, jobChangeEquipmentLevelWarnings } from '../growth.js?v=loot-search-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench } from '../ui/facility-view.js?v=stone-inventory-1';
+import { itemShopWithWorkbench } from '../ui/facility-view.js?v=stone-inventory-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=material-detail-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=material-source-hints-2';
 import { buyGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=material-source-hints-2';
-import { lootCatalogView } from '../ui/loot-catalog-view.js?v=loot-search-1';
 import { claimHabitatReward } from '../guild-habitat-rewards.js?v=loot-search-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=step9-debug-cleanup-1';
 import { portraitIcon } from '../ui/portrait.js?v=step9-debug-cleanup-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
-import { equipmentCatalogView } from '../ui/equipment-catalog-view.js?v=loot-search-1';
 import { materialCatalogView } from '../ui/material-catalog-view.js?v=material-source-hints-2';
-import { enchantCatalogView } from '../ui/enchant-catalog-view.js?v=loot-search-1';
 import { showReturnNotices } from '../ui/return-notices.js?v=loot-search-1';
 import { recoverTownParty } from '../town-recovery.js?v=loot-search-1';
 import { setSceneMusic } from '../battle-music.js?v=final-bgm-1';
@@ -70,15 +64,14 @@ const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
 const guildTabs = [['habitat', 'ダンジョン情報'],
   ['catalog', '図鑑'], ['achievements', '実績・称号']];
 let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'habitat');
-const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityCards = [
   { href: 'dungeon.html', name: 'ワールドマップ', icon: 'world-map', detail: '冒険先を選ぶ' },
   { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
-  { id: 'workshop', name: '工房', icon: 'workshop', detail: fixedEquipmentRun(session.game)?'魔石の制作':'装備の強化・分解',
-    show: () => fixedEquipmentRun(session.game)?[stoneWorkshop(data,session,workshopSelection,draw)]:workshopView(data, session.game, act, rng, workshopSelection) },
+  { id: 'workshop', name: '工房', icon: 'workshop', detail: '魔石の制作',
+    show: () => [stoneWorkshop(data,session,workshopSelection,draw)] },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
@@ -129,9 +122,12 @@ function facilityDirectory() {
 }
 
 function townUtilityLinks() {
+  const overdue = backupStatus(safeStorage()).overdue;
   return el('nav', { class: 'town-footer town-utility-links', 'aria-label': '補助メニュー' },
     el('a', { href: 'records.html' }, '手帳'),
-    el('a', { href: 'debug.html' }, 'デバッグメニュー'));
+    el('a', { href: 'debug.html' }, 'デバッグメニュー'),
+    el('a', { href: 'backup.html' }, 'バックアップ'),
+    overdue ? el('p', {class:'town-backup-reminder small error', role:'status'}, '7日以上バックアップを取っていません。') : null);
 }
 
 function showHome(g) {
@@ -139,7 +135,7 @@ function showHome(g) {
     const run = session.run;
     const detail = run.label ?? data.dungeons.get(run.dungeonId)?.name;
     render(view, sceneHeader(run.challenge ? '挑戦の途中' : '遠征の途中', 'wilds',
-      { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }));
+      { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }), townUtilityLinks());
     return;
   }
   const header = sceneHeader('冒険者の町', 'town', {
@@ -249,21 +245,8 @@ function temple() {
   const levelWarning = levelWarnings.length ? `必要Lvに達していないため、転職後は次の装備を付け直せません：${levelWarnings.map(({name,required})=>`${name}（Lv${required}）`).join('、')}` : '';
   const equipmentNotice = '装備枠の固定を解除し、新しいジョブでおまかせ装備を実行します。';
   const submit = el('button', { class: 'primary', disabled: current || !selected, onclick: () => {
-    const index = templeMember;
     const message = `${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n${equipmentNotice}${levelWarning ? '\n'+levelWarning : ''}`;
-    if (fixedEquipmentRun(g)) {
-      return confirmStoneOperation(session, data, 'changeJob', {memberId:member.id, jobId:selected.id}, message, draw);
-    }
-    if (!confirm(message)) return;
-    act(gg => {
-      changeJobAndRecommend(data, gg, index, selected.id);
-      const changed = gg.party[index];
-      const weight = equipmentWeight(data, changed);
-      const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), ...equippedUltimateIds(changed)].filter(Boolean);
-      const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
-      return [`${member.name}は${selected.name}になった。装備を自動で変更しました。`,
-        weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
-    });
+    return confirmStoneOperation(session, data, 'changeJob', {memberId:member.id, jobId:selected.id}, message, draw);
   } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`);
   const detail = selected ? el('section', { id: 'job-payment', class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
@@ -293,7 +276,7 @@ function catalog(onHabitat) {
   const tabs = [
     ['monsters', 'モンスター図鑑'],
     ['items', '装備図鑑'],
-    ['enchant',fixedEquipmentRun(session.game)?'魔石図鑑':'エンチャント図鑑'],
+    ['enchant','魔石図鑑'],
     ['materials','素材図鑑'],
     ['loot','戦利品図鑑'],
   ];
@@ -305,13 +288,13 @@ function catalog(onHabitat) {
     for (const button of nav.children) button.setAttribute('aria-pressed', String(button.dataset.catalog === id));
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
-      : id === 'enchant' ? (fixedEquipmentRun(session.game)?magicStoneCatalogView(data,session,enchantCatalogSelection):enchantCatalogView(data, session.game, enchantCatalogSelection, onHabitat))
+      : id === 'enchant' ? magicStoneCatalogView(data,session,enchantCatalogSelection)
       : id === 'materials' ? materialCatalogView(data,session.game,materialCatalogSelection,onHabitat,monsterId=>{
         Object.assign(monsterCatalogSelection,{selected:monsterId,page:undefined,star:'',region:'',essence:'',uniqueDrop:'',discoveredOnly:true});
         select('monsters');
       })
-      : id === 'loot' ? (fixedEquipmentRun(session.game)?fixedLootCatalogView(data,session.game,lootCatalogSelection,onHabitat):lootCatalogView(data, session.game, lootCatalogSelection, onHabitat))
-      : (fixedEquipmentRun(session.game)?fixedCatalogView(data,session.game,equipmentCatalogSelection):equipmentCatalogView(data, session.game, equipmentCatalogSelection)));
+      : id === 'loot' ? fixedLootCatalogView(data,session.game,lootCatalogSelection,onHabitat)
+      : fixedCatalogView(data,session.game,equipmentCatalogSelection));
   }
   for (const [id, label] of tabs) {
     nav.append(el('button', {
@@ -354,9 +337,9 @@ function draw() {
 async function refresh() {
   if (blockedSaveMessage(session) || (!session.game && !session.run)) { draw(); return; }
   data ??= await loadGameData({fixedEquipmentPublicRelease:true});
-  if (session.game && !session.readOnly) {
+  if (session.game) {
     normalizeSessionGame(data, session);
-    if (session.inDungeon || session.store.isCurrent()) session.save();
+    if (!session.readOnly && (session.inDungeon || session.store.isCurrent())) session.save();
   }
   draw();
   showReturnNotices(view, data, session);

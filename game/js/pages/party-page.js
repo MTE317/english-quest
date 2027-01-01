@@ -8,7 +8,7 @@ import { fixedGearDetails, fixedDisplayName, fixedHandsLabel } from '../ui/fixed
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedPicker, fixedStorageView, confirmStoneOperation } from '../ui/new-equipment-view.js?v=stone-inventory-1';
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
-import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
+import { safeStorage } from '../storage.js?v=learning-variety-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { equippedProficiency } from '../f2.js';
 import { learningView } from '../ui/skill-learning-view.js?v=skill-icons-live-2';
@@ -19,17 +19,16 @@ import { openRecommendedEquipmentDialog } from '../ui/recommended-equipment-dial
 import { jobSpecialtyView } from '../ui/job-specialties-view.js?v=material-detail-1';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js?v=gear12-1';
 import { recoverTownParty } from '../town-recovery.js?v=loot-search-1';
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=loot-search-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=learning-variety-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=loot-search-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=equipment-ui2-1';
-import { storageView } from '../ui/storage-view.js?v=loot-search-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=step9-debug-cleanup-1';
 // パーティーの画面：キャラメイク・スキル・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
-import { GameSession } from '../save.js?v=loot-search-1';
-import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { startingShield } from '../fixed-equipment-starter.js?v=loot-search-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
@@ -92,15 +91,10 @@ function renderPartyTabs() {
 function showStorage() {
   partyTab = 'storage';
   renderPartyTabs();
-  render(view, el('h2', { class: 'chapter-title' }, '所持品'), (fixedEquipmentRun(session.game) ? fixedStorageView(data,session.game,storageSelection,session.inDungeon||session.readOnly?null:(uid,locked)=>{session.transactTown(g=>setStoredGearProtection(g,uid,locked));showStorage();}) : storageView(data, session.game, storageSelection, {
-    onProtect: session.inDungeon || session.readOnly ? null : (uid,locked) => {
-      try {
-        session.transactTown(game=>setStoredGearProtection(game,uid,locked));
-        showStorage();
-        view.querySelector('[data-gear-protection]')?.focus({preventScroll:true});
-      } catch(error) { alert(error.message); }
-    },
-  })));
+  render(view, el('h2', { class: 'chapter-title' }, '所持品'),
+    fixedStorageView(data,session.game,storageSelection,session.inDungeon||session.readOnly?null:(uid,locked)=>{
+      session.transactTown(g=>setStoredGearProtection(g,uid,locked));showStorage();
+    }));
 }
 
 const jobName = (id) => data.jobsById.get(id)?.name ?? id;
@@ -638,7 +632,7 @@ function showSlot(index, slot, container, refresh) {
   try {
     if (showBlockedSave(view, session)) return;
     data = await loadGameData({fixedEquipmentPublicRelease:true});
-    if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
+    if (session.game?.party) { normalizeSessionGame(data, session); if (!session.readOnly) session.save(); }
     if (session.hasSave && session.game?.party) {
       const url = new URL(location.href);
       const itemId = url.searchParams.get('stone');

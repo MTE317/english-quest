@@ -5,8 +5,9 @@ import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-s
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {SAVE_KEY} from '../js/save-format.js';
+import {LEARNING_KEY} from '../js/storage.js';
 import {startRun,startNextBattle} from '../js/dungeon.js';
-import {PRIOR_MAGIC_MATERIAL_IDS,priorMagicMaterialId} from '../js/magic-stone-retired-materials.js';
+import {PRIOR_MAGIC_MATERIAL_IDS,priorMagicMaterialId} from './fixtures/magic-stone-retired-materials.js';
 import {stackSellStock,stackSellPrice} from '../js/shop-selling.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 
@@ -14,7 +15,7 @@ const data=await loadLiveData({fixedEquipmentPublicRelease:true});
 const old=PRIOR_MAGIC_MATERIAL_IDS.filter(id=>!data.materials.has(id));
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 
-test('allowlist is restricted to 109 actual former materials; removed stock is not a drop, recipe or shop material',()=>{
+test('historical ID ledger contains 109 former materials; removed stock is not a drop, recipe or shop material',()=>{
   assert.equal(PRIOR_MAGIC_MATERIAL_IDS.filter(id=>id.startsWith('ms_imprint_')).length,34);
   assert.equal(PRIOR_MAGIC_MATERIAL_IDS.filter(id=>id.startsWith('ms_unique_')).length,75);
   assert.equal(new Set(PRIOR_MAGIC_MATERIAL_IDS).size,109);
@@ -29,24 +30,34 @@ test('allowlist is restricted to 109 actual former materials; removed stock is n
     assert.ok(option.every(m=>!old.includes(m.id)),item.itemId);
 });
 
-test('old actual material quantities survive town save/reopen and in-progress expedition snapshot/backpack exactly',()=>{
-  const storage=new MemoryStorage(),session=new GameSession({storage});
-  const game=fresh();
-  for(const [i,id] of old.entries())game.storage.materials[id]=i+1;
-  const oldStock=structuredClone(game.storage.materials);
-  assert.ok(session.startNew(game));
-  const reopened=new GameSession({storage});normalizeSessionGame(data,reopened);
-  assert.deepEqual(reopened.game.storage.materials,oldStock);
-  assert.ok(reopened.save());
-  startRun(data,reopened,{dungeonId:'map1_grassland',stoneId:'00',seed:317});
-  startNextBattle(data,reopened);
-  for(const [i,id] of old.entries())reopened.run.backpack.materials[id]=i+2;
-  const bag=structuredClone(reopened.run.backpack.materials);
-  assert.ok(reopened.save());
-  const resumed=new GameSession({storage});normalizeSessionGame(data,resumed);
-  assert.deepEqual(resumed.game.storage.materials,oldStock);
-  assert.deepEqual(resumed.run.snapshot.storage.materials,oldStock);
-  assert.deepEqual(resumed.run.backpack.materials,bag);
+test('retired material stock requires explicit reset; town, expedition snapshot and backpack are never silently changed',()=>{
+  for(const scope of ['town','snapshot','backpack']){
+    const storage=new MemoryStorage(),session=new GameSession({storage});
+    const learning=JSON.stringify({v:2,words:{one:[1,2,3,4,1,0,1,1,1]}});
+    storage.setItem(LEARNING_KEY,learning);
+    const game=fresh();
+    assert.ok(session.startNew(game));
+    if(scope==='town')for(const [i,id] of old.entries())session.game.storage.materials[id]=i+1;
+    else {
+      startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:317});
+      startNextBattle(data,session);
+      const target=scope==='snapshot'?session.run.snapshot.storage.materials:session.run.backpack.materials;
+      for(const [i,id] of old.entries())target[id]=i+1;
+    }
+    assert.ok(session.save());
+    const raw=storage.getItem(SAVE_KEY),reopened=new GameSession({storage});
+    const original=structuredClone(reopened.state);
+    assert.throws(()=>normalizeSessionGame(data,reopened),/初期化/);
+    assert.equal(reopened.save(),false);
+    assert.deepEqual(reopened.state,original);
+    assert.equal(storage.getItem(SAVE_KEY),raw);
+    assert.equal(storage.getItem(LEARNING_KEY),learning);
+    // Reset only the synthetic save, using the existing explicit path.
+    assert.ok(reopened.deleteSave());const next=new GameSession({storage});
+    assert.ok(next.startNew(fresh()));normalizeSessionGame(data,next);
+    assert.deepEqual(next.game.storage.materials,{});
+    assert.equal(storage.getItem(LEARNING_KEY),learning);
+  }
 });
 
 test('unregistered impostor IDs and invalid quantities remain rejected, with raw save untouched',()=>{

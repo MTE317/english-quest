@@ -197,7 +197,7 @@ test('全教材を複数回出題して4択・全6組の非重複・組み合わ
 
 test('初回から新規と反復を混ぜ、1日の上限後は練習を続ける', () => {
   const store = new LearningStore(new MemoryStorage());
-  const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0, newDailyLimit: 50 });
+  const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0, newDailyLimit: 100 });
   const reasons = [];
   for (let i = 0; i < 200; i++) {
     const { word, reason } = p.next();
@@ -205,10 +205,10 @@ test('初回から新規と反復を混ぜ、1日の上限後は練習を続け�
     store.recordAnswer(word.id, sch.review(store.get(word.id), true, T0), sch.dayOf(T0), true);
     p.report(word.id, true);
   }
-  assert.equal(reasons.filter(r => r === REASON.NEW).length, 50);
-  assert.ok(reasons.slice(0, 10).includes(REASON.PRACTICE));
+  assert.equal(reasons.filter(r => r === REASON.NEW).length, 100);
+  assert.ok(reasons.slice(0, 21).every(r => r === REASON.NEW));
   assert.ok(reasons.slice(-20).every(r => r === REASON.PRACTICE));
-  assert.equal(store.introducedCount(sch.dayOf(T0)), 50);
+  assert.equal(store.introducedCount(sch.dayOf(T0)), 100);
 });
 
 test('復習優先：かすれたルーン（ほかの石も）を先に出す', () => {
@@ -232,7 +232,7 @@ test('復習が多くても設定した日次上限は変えない', () => {
     store.words.set(w.id, sch.review(null, true, T0));
   }
   const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0 + 60 * DAY });
-  assert.equal(p.newLimit, 100);
+  assert.equal(p.newLimit, 300);
 });
 
 test('間違えた単語はあとでもう一度出る', () => {

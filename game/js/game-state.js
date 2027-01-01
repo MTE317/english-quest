@@ -1,6 +1,5 @@
-import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js?v=loot-search-1';
-import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=loot-search-1';
+import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=item-carry-2';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js?v=loot-search-1';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
 import { emptyMagicStoneState, returnRetiredLures } from './magic-stone-state.js';
@@ -182,7 +181,7 @@ function assertGameProgress(data, game, run) {
           || state.party.some(m => m.apVersion !== 1 || !Number.isFinite(m.ap))) {
         throw Error('現行v5の進行形式ではありません。セーブ管理から初期化してください。');
       }
-      if(materialCleanupActive(data)&&(state.materialCleanupVersion!==data.materialCleanupVersion||Object.keys(state.storage?.materials??{}).some(id=>!data.materials.has(id)&&!(fixedEquipmentRun(state)&&priorMagicMaterialId(id)))))throw Error('素材整理後の新規セーブが必要です。セーブ管理から初期化してください。');
+      if(materialCleanupActive(data)&&(state.materialCleanupVersion!==data.materialCleanupVersion||Object.keys(state.storage?.materials??{}).some(id=>!data.materials.has(id))))throw Error('素材整理後の新規セーブが必要です。セーブ管理から初期化してください。');
       if(stoneV3Active(data)&&state.adventureStoneVersion!==3)throw Error('冒険素材の新方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       if(affixV4Active(data)&&state.adventureDesignVersion!==4)throw Error('新しい装備厳選方式ではセーブの初期化が必要です。セーブ管理から初期化してください。');
       const last = state.worldJourney?.lastDeparture;
@@ -373,14 +372,18 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     ? cleanRetiredEquipmentFields(game) : retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
-    m.learned = m.learned ?? []; m.common = m.common ?? [];
+    m.learned = m.learned ?? [];
     if (data.commonPassivesRetired) {
-      m.common = [];
+      // Public saves no longer need the retired common-tree storage field.
+      // Keep the comparison fixture's historical empty-array contract.
+      if (data.fixedEquipmentPublicRelease) delete m.common;
+      else m.common = [];
       delete m.commonPassiveRefund;
-    }
+    } else m.common ??= [];
     if (data.currentSkillCatalogOnly) cleanRetiredJobSkillFields(data, m);
     else retireManaAfterglow(data, m);
-    // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
+    // 廃止した武器熟練度は公開セーブに残さない。旧比較fixtureは保持する。
+    if (data.fixedEquipmentPublicRelease) delete m.mastery;
     m.masteredJobs ??= [];
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
     if (!data.currentEquipmentOnly) for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);

@@ -9,7 +9,7 @@ import { fixedGearView,fixedInventoryForSlot,compareFixedEquipment,previewRemova
 import { createTownStoneBridge,readTownStoneView } from './magic-stone-bridge.js?v=stone-inventory-1';
 import { magicStoneCatalog } from '../magic-stone-catalog.js';
 import { stoneOwnershipRows, ownershipText, ownerText } from './stone-inventory-model.js';
-import { itemIcon,materialIcon,spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
+import { itemIcon,materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { magicStoneContext } from '../magic-stone-town.js?v=loot-search-1';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
@@ -83,7 +83,7 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
   };draw();return root;
 }
 const inventoryTabs = [['gear','武具'],['materials','素材'],['items','道具']];
-const materialCategories = [['','すべて'],['core','原石'],['imprint','刻印石'],['unique','固有素材'],['other','その他'],['retired','旧素材']];
+const materialCategories = [['','すべて'],['core','原石'],['imprint','刻印石'],['unique','固有素材'],['other','その他']];
 const itemCategories = [['','すべて'],['consumable','消耗品'],['jewel','宝珠']];
 const gearCategories = [['','全装備'],['weapon','武器'],['armor','防具'],['accessory','装飾品'],['stone','魔石']];
 
@@ -97,12 +97,12 @@ function materialCategory(id) {
 // Display-only projection. Jewels live in storage.materials but belong to the
 // tools tab; all owned magic stones belong to the equipment tab.
 export function fixedStockRows(data,game) {
-  const materials=[],items=[],stones=[],retired=[];
+  const materials=[],items=[],stones=[];
   const materialStock=game.storage.materials??{};
   const addMaterial=(id,def)=>{
     const count=materialStock[id];
     if (!(count>0)) return;
-    if (!def && /^(ms_imprint_|ms_unique_)/.test(id)) {retired.push(count);return;}
+    if (!def) throw Error('現行マスターにない素材です。セーブ管理から初期化してください。');
     const jewel=id.startsWith('adventure_jewel_');
     const category=jewel?'jewel':materialCategory(id);
     const label=materialCategories.find(([key])=>key===category)?.[1]??'素材';
@@ -115,8 +115,6 @@ export function fixedStockRows(data,game) {
   for (const id of Object.keys(materialStock).filter(id=>!data.materials.has(id)).sort()) addMaterial(id,null);
   const categories=new Map(materialCategories.map(([key],index)=>[key,index]));
   materials.sort((a,b)=>categories.get(a.category)-categories.get(b.category));
-  if (retired.length) materials.push({id:'retired',name:'旧素材',category:'retired',count:retired.reduce((sum,n)=>sum+n,0),
-    icon:()=>spriteIcon('material'),description:'新レシピ対象外・売却不可。'+retired.length+'種の所持数を保持しています。'});
   const toolStock=game.items??{};
   const consumables=[];
   const addItem=(id,def)=>{

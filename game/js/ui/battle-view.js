@@ -1,3 +1,4 @@
+import { carrySummary } from '../item-carry.js?v=item-carry-2';
 import { displaySignedPoints } from '../ui-number-format.js';
 import { monsterNameParts } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { AFFIX_V4_GROUP_NAMES } from '../affix-design-v4.js';
@@ -13,9 +14,9 @@ import { skillCuresPetrify } from '../skill-cure-targets.js';
 import { battleEnemyArt, prepareEntranceEnemyArt } from './enemy-sprite.js?v=enemy-redesign-runtime-1';
 import { prepareEntranceCssArt } from './battle-entrance-visuals.js?v=battle-entrance-layout-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { newAnswerId, withLearningLock } from '../storage.js?v=step9-debug-cleanup-1';
+import { newAnswerId, withLearningLock } from '../storage.js?v=learning-variety-1';
 import { battleCheckpoint } from '../battle-checkpoint.js';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=step9-debug-cleanup-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=learning-variety-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=quiz-choice-v2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=final-bgm-1';
 import { battleMaxHp, canAct, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, expandedChoices, battleSkillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, forcedTauntTarget, ENEMY_TACTIC_NAMES } from '../battle.js?v=loot-search-1';
@@ -721,7 +722,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn))
         ? intent.cue : '';
       const specials=visibleEnemyMechanics(enemy,b.round).map(s=>s.label);
-      const specialPending=pendingEnemyMechanic(enemy);
+      const specialPending=pendingEnemyMechanic(enemy,b.round);
       const appearance=enemyAppearanceLabel(enemy);
       const urgent=specials.filter(label=>/反射|吸収|障壁|護衛/.test(label));
       const specialLabels=[...new Set([...urgent,appearance,...specials].filter(Boolean))];
@@ -852,7 +853,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       command('guard', '防御', ready(() => choose({ type: 'redesignGuard' })), {detail:playerSupport(b)?'次巡終了まで、正解：被害60%・異常／弱体付与率50%軽減、不正解：被害30%・付与率25%軽減':'次巡終了まで直接被害を軽減'}),
       command('skill', 'スキル', ready(() => showCommand('skill'))),
       command('ultimate', '奥義', ready(() => showCommand('ultimate'))),
-      command('item', '道具', ready(() => showCommand('item'))),
+      command('item', '道具', ready(() => showCommand('item')), {detail:run.itemCarry?'残り'+carrySummary(data,g.items,run.challenge?'arena':'dungeon').total+'個':undefined}),
       command('flee', '逃亡', ready(() => choose({ type: 'flee' })), { detail: fleeReason, disabled: !!fleeReason }));
   }
 
@@ -926,7 +927,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),
-      ], { back, detail: isItem ? null : el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) });
+      ], { back, detail: isItem ? (run.itemCarry?el('span',{class:'battle-panel-detail'},'持ち込み残り '+carrySummary(data,g.items,run.challenge?'arena':'dungeon').total+'個'):null) : el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) });
       return;
     }
 

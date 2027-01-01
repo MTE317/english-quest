@@ -1,0 +1,26 @@
+{
+  "distribution": {
+    "sites": 123,
+    "tables": 458,
+    "rows": 56805
+  },
+  "materials": 355,
+  "crafting": {
+    "exact": 1476,
+    "replay": 1476,
+    "insufficientGold": 1476,
+    "locked": 1344
+  },
+  "settlement": {
+    "sites": 123,
+    "battles": 1208,
+    "reloads": 1208,
+    "returns": 246,
+    "gear": 1738,
+    "materials": 2662,
+    "boostDebits": 2510,
+    "staleRejected": 1208,
+    "paired": 123
+  },
+  "failures": []
+}

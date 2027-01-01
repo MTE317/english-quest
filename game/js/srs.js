@@ -18,8 +18,10 @@ export const FALLBACK = Object.freeze({
   familiar_streak: 1,
   // 1回の遠征の中で、間違えた単語をもう一度出すまでにはさむ問題数
   retry_gap: 3,
-  new_daily_options: [50, 100, 150],
-  new_daily_default: 100,
+  new_daily_options: [100, 300, 500],
+  new_daily_default: 300,
+  practice_gap: 20,
+  no_review_new_question_ratio: 0.7,
   review_backlog_threshold: 50,
   new_question_ratio: 0.3,
   backlog_new_question_ratio: 0.1,
@@ -70,6 +72,8 @@ export class Scheduler {
     this.retryGap = pick('retry_gap');
     this.newDailyOptions = pick('new_daily_options');
     this.newDailyDefault = pick('new_daily_default');
+    this.practiceGap = pick('practice_gap');
+    this.noReviewNewRatio = pick('no_review_new_question_ratio');
     this.backlogThreshold = pick('review_backlog_threshold');
     this.newRatio = pick('new_question_ratio');
     this.backlogNewRatio = pick('backlog_new_question_ratio');
@@ -194,6 +198,6 @@ export class Scheduler {
     return this.newDailyOptions.includes(limit) ? limit : this.newDailyDefault;
   }
   newQuestionRatio(dueCount) {
-    return dueCount > this.backlogThreshold ? this.backlogNewRatio : this.newRatio;
+    return dueCount === 0 ? this.noReviewNewRatio : dueCount > this.backlogThreshold ? this.backlogNewRatio : this.newRatio;
   }
 }
