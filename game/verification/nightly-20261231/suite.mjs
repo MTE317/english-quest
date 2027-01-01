@@ -2,6 +2,7 @@
 // Use a fresh output directory per scenario. Battle output is synthetic legal
 // fixture evidence; campaign output is earned natural progression.
 import assert from 'node:assert/strict';
+import {CARRY_PROFILES} from '../star13-readiness/carry-profiles.mjs';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
@@ -20,7 +21,7 @@ function list(x,parse){const r=x.split(',').map(parse);assert(new Set(r).size===
 function enums(x,values){assert(values.includes(x),'invalid option '+x);return x;}
 const opt=argumentMap(cli);
 assert(['battle','campaign'].includes(mode),'use battle or campaign; see README');
-const allowed=mode==='battle'?['--out','--stars','--runs','--seed','--accuracy','--mode','--quality','--stones','--supplies','--jobs','--scope']:['--out','--trips','--seed','--accuracy','--profile','--effects','--bounty','--resume','--max-battles','--route-cap'];
+const allowed=mode==='battle'?['--out','--stars','--runs','--seed','--accuracy','--mode','--quality','--stones','--supplies','--carry-profile','--jobs','--scope']:['--out','--trips','--seed','--accuracy','--profile','--effects','--bounty','--resume','--max-battles','--route-cap','--carry-profile'];
 assert(Object.keys(opt).every(x=>allowed.includes(x)),'unknown option');
 assert(opt['--out'],'--out requires a dedicated output directory');
 const out=resolve(opt['--out']),manifestPath=join(out,'manifest.json'),raw=join(out,'raw.jsonl'),log=join(out,'diagnostics.log');
@@ -28,8 +29,10 @@ const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).tr
 const production=['data','game/js','sim','game/verification/difficulty-design','game/verification/step8-natural'];
 assert.equal(execFileSync('git',['status','--porcelain','--',...production],{cwd:root,encoding:'utf8'}).trim(),'','source engine/shared dependency modified');
 const fingerprint=Object.fromEntries(production.map(path=>[path,execFileSync('git',['rev-parse','HEAD:'+path],{cwd:root,encoding:'utf8'}).trim()]));
-const deps=['game/verification/nightly-20261231/suite.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs','game/verification/phase-bf/native-comparison.mjs','game/verification/phase-bf/gear-comparison.mjs','game/verification/phase-bf/party-comparison.mjs','game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs'];
+const deps=['game/verification/nightly-20261231/suite.mjs','game/verification/step2-simulation/replay-combat.mjs','game/verification/step2-simulation/policy.mjs','game/verification/phase-bf/native-comparison.mjs','game/verification/phase-bf/gear-comparison.mjs','game/verification/phase-bf/party-comparison.mjs','game/verification/magic-b7/campaign.mjs','game/verification/magic-b7/public-campaign-policy.mjs','game/verification/star13-readiness/carry-profiles.mjs'];
 const runnerHashes=Object.fromEntries(deps.map(path=>[path,createHash('sha256').update(readFileSync(join(root,path))).digest('hex')]));
+const carryProfile=opt['--carry-profile']??null;
+if(carryProfile)assert(Object.hasOwn(CARRY_PROFILES,carryProfile)&&!opt['--supplies'],'invalid/conflicting carry profile');
 const seed=opt['--seed']??'20261231-night',resume=opt['--resume']==='yes';
 let cmd, env, config;
 if(mode==='battle'){
@@ -42,7 +45,7 @@ if(mode==='battle'){
  const jobs=opt['--jobs']??null;
  if(jobs)assert(arm==='parties'&&jobs.split(',').length===6,'--jobs needs parties and six IDs');
  assert(scope!=='all'||arm==='matched','all-site mode is supported by matched arm');
- config={stars,runs,accuracy:acc,arm,quality,stones,supplies,jobs,scope,seed};
+ config={carryProfile,stars,runs,accuracy:acc,arm,quality,stones,supplies,jobs,scope,seed};
  cmd=['game/verification/phase-bf/native-comparison.mjs',...stars.map(String)];
  env={DRAWS:String(runs),ACCURACIES:acc.join(','),MODE:arm,SEED_SALT:seed,STONES:stones,REPRESENTATIVE:scope==='representative'?'1':'0',ROLE_SITES:'2',OUT:raw,KITS:join(out,'kits.jsonl'),FIXTURE_OUTPUT:join(out,'fixtures.jsonl'),...(quality===null?{}:{QUALITY:String(quality)}),...(supplies===null?{}:{SUPPLIES_JSON:JSON.stringify(supplies)}),...(jobs?{PARTY_JOBS:jobs}:{})};
 }else{
@@ -51,12 +54,12 @@ if(mode==='battle'){
  const effects=enums(opt['--effects']??'none',['none','standard','loot-search']);
  const bounty=enums(opt['--bounty']??'safe',['skip','all','safe']);
  const maxBattles=ints(opt['--max-battles']??'10000',1,1000000),routeCap=ints(opt['--route-cap']??'12',1,12);
- config={trips,accuracy:acc,profile,effects,bounty,maxBattles,routeCap,seed};
+ config={carryProfile,trips,accuracy:acc,profile,effects,bounty,maxBattles,routeCap,seed};
  cmd=['game/verification/magic-b7/campaign.mjs',String(acc),seed];
  env={PUBLIC_CAMPAIGN:'1',FIXED_RELEASE:'1',NEW_MAGIC:'1',BASE_SHA:sha,PROFILE:profile,MAX_TRIPS:String(trips),MAX_BATTLES:String(maxBattles),ROUTE_CAP:String(routeCap),STOP_TARGET:'map20-main',FOCUS:'none',EFFECTS:effects,BOUNTY_POLICY:bounty,CHECKPOINT:join(out,'checkpoint.json')};
 }
 // Do not inherit any old simulation knobs implicitly.
-const childEnv={PATH:process.env.PATH,HOME:process.env.HOME,LANG:'C.UTF-8',TZ:'UTC',...env};
+const childEnv={PATH:process.env.PATH,HOME:process.env.HOME,LANG:'C.UTF-8',TZ:'UTC',...(carryProfile?{CARRY_PROFILE:carryProfile}:{}),...env};
 const manifest={version:1,mode,kind:mode==='battle'?'synthetic_legal_fixed_kit':'earned_natural_campaign',gitCommit:sha,fingerprint,runnerHashes,node:process.version,config};
 if(resume){
  assert(mode==='campaign','battle resume should start a new output directory or replay frozen cases');

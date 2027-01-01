@@ -58,11 +58,14 @@ test('synthetic high-level legal party wins with real engine and first/repeat re
  for(const tier of [JOB_ARENA_TIERS[0],CHAMPION_TIERS[0]]){
    const c=synthetic({clearedSite:true});
    c.source.kind='synthetic-high-level-reward-test';
+   c.row.game.items={potion:50,ether:40,return_feather:5};
    // Deliberate test-only growth, normal legal initial equipment and native
    // unmodified enemy. Never passed through the CLI's earned checkpoint path.
    for(const member of c.row.game.party)gainXp(data,member,1e9);
    const f=openArenaFixture(data,lex,c);
-   const first=measureNativeArena(data,f,tier,745,1,{maxQuestions:240});
+   const first=measureNativeArena(data,f,tier,745,1,{maxQuestions:240,selection:{potion:2,ether:1}});
+   assert.equal(first.after.items.return_feather,5);
+   assert.equal(first.after.items.potion,50-(first.carry.used.potion??0));
    assert.equal(first.outcome,'win',tier.id+':'+JSON.stringify([first.rounds,first.questions,first.hpRemainingPct]));
    if(tier===JOB_ARENA_TIERS[0])assert.equal(first.unlocked.length,tier.jobs.length);
    else assert.ok(first.reward?.gold>0);
@@ -87,4 +90,19 @@ test('earned checkpoint rejects mismatched recorded production tree',()=>{
      config:{accuracy:.8,engineTrees:{data:tree('data'),'game/js':tree('game/js')}}}));
    assert.throws(()=>readEarnedCheckpoint(path,baseline),/synthetic fixture/);
  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('both arena replays isolate town stock, reject illegal selection and preserve reserve on rollback',()=>{
+ for(const tier of [JOB_ARENA_TIERS[0],CHAMPION_TIERS[0]]){
+   const c=synthetic({clearedSite:true});c.row.game.items={potion:50,ether:40,return_feather:5};
+   const f=openArenaFixture(data,lex,c),before=arenaInventory(f.session.game);
+   assert.throws(()=>startNativeArena(data,f,tier,12,{return_feather:1}),/持ち込めません/);
+   assert.throws(()=>startNativeArena(data,f,tier,12,{potion:21}),/合計20個まで/);
+   assert.deepEqual(arenaInventory(f.session.game),before);
+   startNativeArena(data,f,tier,12,{potion:20});
+   assert.deepEqual(f.session.game.items,{potion:20});
+   assert.deepEqual(f.session.run.snapshot.items,before.items);
+   const r=settleNativeArena(data,f,tier);
+   assert.equal(r.rollbackVerified,true);assert.deepEqual(arenaInventory(f.session.game),before);
+ }
 });
