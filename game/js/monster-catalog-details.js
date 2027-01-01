@@ -67,16 +67,16 @@ export function catalogEnemyProfiles(data, monster, site) {
   return profiles;
 }
 
-const kinds={attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走',reflect:'反射',special:'特殊行動',cleanse:'状態異常解除',speedDisrupt:'弱体化'};
+const kinds={strongPrepare:'予告',attack:'攻撃',charge:'溜め攻撃',heal:'回復',buff:'強化',debuff:'弱体化',cover:'かばう',barrier:'障壁',resource:'資源操作',escape:'逃走',reflect:'反射',special:'特殊行動',cleanse:'状態異常解除',speedDisrupt:'弱体化'};
 const targets={all:'全体',self:'自身',otherEnemy:'敵側の味方1体',ally:'敵側の味方1体',enemySide:'敵側1体'};
 export function catalogAction(data, skill) {
   const attack=['attack','charge'].includes(skill.kind);
   const raw=skill.targets??skill.target??(skill.sweep?'all':attack?1:null);
-  const target=typeof raw==='number' ? (raw===1?'単体':`最大${raw}体`) : targets[raw]??'';
+  const target=typeof raw==='number' ? (raw===0?'':raw===1?'単体':`最大${raw}体`) : targets[raw]??'';
   const element=attack ? (Array.isArray(skill.element)?skill.element:String(skill.element??'none').split('|'))
     .map(id=>id==='none'?'無属性':data.elements.get(id)?.name??id).join('・') : '';
   const statuses=[...new Set([...(skill.ailments??[]).map(a=>a.id),skill.status].filter(Boolean))]
-    .map(id=>data.statusEffects?.get(id)?.name??id);
+    .map(id=>data.statusEffects?.get(id)?.name??(id==='statdown'?'弱体':id));
   const stats={str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'};
   const statName=stats[skill.stat];
   const statEffect=statName && ['buff','debuff'].includes(skill.kind) ? statName+(skill.kind==='buff'?'上昇':'低下') : '';

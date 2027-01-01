@@ -15,6 +15,7 @@ export function applyEnemyProfile(enemy,star) {
 
 // Snapshot the same patterns for the initial draw, escape rerolls and save/resume.
 export function applyFormationChanges(row) {
+  if(row.strongExpansionRevision===1)return;
   const formation=row.worldEncounter?.formation;
   if(!formation||row.worldFixedEncounter) return;
   const change=formationPatches[row.dungeonId]?.find(c=>row.floor>=c.from&&row.floor<=c.to);

@@ -1,3 +1,4 @@
+import {strongExpansionRoundStart,strongExpansionEndRound,strongExpansionDamageFactor,strongExpansionOnHit,strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed} from './strong-enemy-expansion-combat.js';
 import {extraCStatusResult,extraCGravityResult,extraCBarrierSetup,extraCBarrierBroken} from './enemy-redesign-boss-extra-c.js?v=enemy-redesign-runtime-3';
 import {extraDChargeReady} from './enemy-redesign-boss-extra-d.js?v=enemy-redesign-runtime-3';
 import {extraBChargeSkillAllowed,extraBStatusApplied,extraBConditionalPower} from './enemy-redesign-boss-extra-b.js?v=enemy-redesign-runtime-3';
@@ -332,7 +333,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false 
     types: m.types, weak: m.weak, resist: m.resist, strongWeak: m.strongWeak, immune: m.immune, magicRate: m.magicRate,
     status: m.status, statusRate: m.statusRate,
     attackElement: m.attackElement,
-    ...(data.fixedEquipmentPublicRelease && !m.arenaOnly
+    ...(m.strongExpansionEvade!=null ? {evasion:m.strongExpansionEvade} : data.fixedEquipmentPublicRelease && !m.arenaOnly
       ? enemyAccuracy(monsterId, star, dungeonId) : { evasion: 0 }), regen: 0,
     hp: maxHpV, maxHp: maxHpV, str: atk, mag: atk,
     def: evaluate(f(data, 'enemy_def'), env), res: evaluate(f(data, 'enemy_res'), env), spd: evaluate(E.spd, env),
@@ -386,7 +387,7 @@ const carriesBetweenBattles = (data, id, state) => id !== 'stun' && id !== 'taun
  * @param seed 乱数の種（整数）
  */
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null, fixedPhoenixUsed = null, expeditionStoneSnapshot = null } = {}) {
-  for (const enemy of enemies) if(!enemy.skillProfile?.redesignOrdinary&&!enemy.redesignBossPlacement&&!enemy.redesignIndividual) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
+  for (const enemy of enemies) if(!enemy.skillProfile?.strongExpansion&&!enemy.skillProfile?.redesignOrdinary&&!enemy.redesignBossPlacement&&!enemy.redesignIndividual) reassessEnemyProfile(enemy, data.monsters.get(enemy.monsterId)?.rank);
   const magicStoneLoadouts=expeditionStoneSnapshot?.members?.some(row=>row.stones?.length)
     ? magicStoneBattleLoadouts(game,expeditionStoneSnapshot,{groupFor:m=>m?.equip?.weapon?magicStoneCatalog.weaponGroup(gearDef(data,m.equip.weapon).kind):null}) : null;
   if(magicStoneLoadouts)enemies.forEach((enemy,index)=>{enemy.magicStoneTargetId=`enemy:${index+1}`;});
@@ -567,6 +568,11 @@ function startRound(data, game, b) {
   delete b.dawn;
   passiveBeforeRound(b);
   specialRoundStart(b,{log:message=>log(b,message)});
+  strongExpansionRoundStart(b,message=>log(b,message));
+  for(const enemy of b.enemies){
+    const special=enemy.skillProfile?.strongExpansion&&enemy.skillProfile.special;
+    if(special?.reduction||special?.alternateAt||special?.hpThreshold&&enemy.strongExpansionState?.phase==='open')learnMonsterPassive(game,enemy,{name:special.name,description:special.description});
+  }
   ensureSpecialAttackPath(b,()=>legalDirectPath(data,game,b),{log:message=>log(b,message)});
   for(const enemy of b.enemies)if(enemy.stoneLockUntil<b.round)delete enemy.stoneLockUntil;
   if(b.allies.some(industryMachine))industryMachineRound(data,game,b);
@@ -684,6 +690,7 @@ function endRound(data, game, b, onEnemyAction) {
   }
   extraAEndRound(b);
   passiveEndRound(b);
+  strongExpansionEndRound(b,message=>log(b,message));
 }
 
 function expireDoom(data, b, unit, name) {
@@ -2811,6 +2818,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
         cut=damageParts.reduce((sum,p)=>sum+p.damage,0)/total;}
     }
     cut*=passiveCoverFactor(b,enemy);
+    cut*=strongExpansionDamageFactor(enemy,attackMagic,elements,damageParts);
     if (cut!==1) damage=Math.max(0,Math.round(damage*cut));
   }
   const wasAlive = enemy.hp > 0;
@@ -2841,6 +2849,9 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if(attackDirect&&!playerReaction&&i!=null){
     const dominant=damageParts?.length?[...damageParts].sort((a,c)=>c.damage-a.damage)[0].element:elements[0];
     const damagingElements=damageParts?.length?damageParts.filter(p=>p.damage>0).map(p=>p.element):elements;
+    strongExpansionOnHit(enemy,b.round,{elements:damagingElements,magic:attackMagic,damage:hpLost},message=>log(b,message));
+    const strongSpecial=enemy.skillProfile?.strongExpansion&&enemy.skillProfile.special;
+    if(strongSpecial?.triggerMode&&enemy.strongExpansionState?.specialUsed)learnMonsterPassive(game,enemy,{name:strongSpecial.name,description:strongSpecial.description});
     recordRedesignPlayerHit(b,e,{element:dominant,magic:attackMagic,damage:hpLost,landed:true});
     recordIndividualExtraPlayerHit(b,e,{element:dominant,elements:damagingElements,magic:attackMagic,damage:hpLost,landed:true,evaded:evadedAny});
     bossRecordDirectPlayerHit(b,e,{element:dominant,elements:damagingElements,magic:attackMagic,damage:hpLost,landed:true,log:message=>log(b,message)});
@@ -5858,6 +5869,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     .map(x=>({...x,skill:specialSkillVariant(b,e,passiveEnemySkillVariant(b,enemy,x.skill))}));
   if(enemy.redesignPassives?.length)options=options.map(x=>({...x,skill:{...x.skill,priority:passiveEnemyPriority(b,enemy,x.skill)??x.skill.priority}}));
   options=passiveForcedChoice(b,enemy,options)??bossChoicePolicy(b,e,options,{individualPolicy:(bb,ii,oo)=>individualExtraPolicy(bb,ii,oo,individualChoicePolicy)});
+  options=strongExpansionOptions(data,b,e,options);
   const priority=options.filter(x=>x.skill.priority>0&&(!x.skill.priorityOnce||!enemy.redesignPrioritiesUsed?.[x.skill.id])).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
   const weightedOptions=options.filter(x=>x.skill.weight>0);
   const selected=priority??(weightedOptions.length?weighted(b,weightedOptions,x=>x.skill.weight):null);
@@ -5886,6 +5898,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   resolvedSkill=skill;
   if(redesigned&&skill)recordBossChoice(b,e,skill,{charge:!!charge});
   if(redesigned&&skill&&!charge){recordIndividualExtraEnemySkill(b,e,skill);recordOrdinarySkill(enemy,skill,b.round);if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;}
+  if(enemy.skillProfile?.strongExpansion&&skill.kind==='strongPrepare'){
+    spendEnemySkill(enemy,skill,b.round);observe(skill);announce(skill.name);
+    strongExpansionPrepared(enemy,skill,b.round,message=>log(b,message));
+    if(skill.specialPrepare){const p=enemy.skillProfile.special;learnMonsterPassive(game,enemy,{name:p.name,description:p.description});}
+    finish({performed:true});return;
+  }
   if(redesigned&&skill.kind==='charge'&&!charge){
     const targets=v2Targets(selected);bossRecordEnemyTargets(b,e,skill,targets);
     if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;
@@ -5912,6 +5930,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
   if (skill) {
     if(!charge){spendEnemySkill(enemy,skill,b.round);specialSkillPerformed(b,e,skill,{log:message=>log(b,message)});}
     enemy.lastSkillId = skill.id;
+    strongExpansionPerformed(enemy,skill,b.round,message=>log(b,message));
     if (skill.kind === 'heal') {
       const friend = redesigned?b.enemies[selected.friend]:enemyHealTarget(data,b.enemies);
       const amount = Math.min(friend.maxHp-friend.hp,Math.max(1,Math.round(friend.maxHp*skill.rate)));

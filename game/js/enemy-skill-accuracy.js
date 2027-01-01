@@ -1,3 +1,4 @@
+import {strongEnemyDesigns} from './strong-enemy-expansion-data.js';
 import { displaySignedPoints } from './ui-number-format.js';
 import { effectiveEvasion } from './weapon-combat-v6.js';
 
@@ -42,6 +43,8 @@ export const ENEMY_SKILL_HIT_POINTS = Object.freeze({
   "rock_troll|岩腕振り下ろし": -10,
 });
 
+const expansionHitPoints = new Map(strongEnemyDesigns.flatMap(d=>d.skills.filter(s=>s.strongHitPoints).map(s=>[d.id+'|'+s.name,s.strongHitPoints])));
+
 function physicalSpecial(skill) {
   return skill && !skill.basic && !skill.magic && skill.type !== 'magic'
     && (skill.kind === 'attack' || skill.kind === 'charge');
@@ -54,7 +57,7 @@ export function fixedEnemySkillHitPoints(enemy, skill) {
   // The approved base-master name and the current battle name are one skill.
   const canonical = key === 'map4_bounty_obsidurn|黒晶の重撃'
     ? 'map4_bounty_obsidurn|打撃の重撃' : key;
-  return Object.hasOwn(ENEMY_SKILL_HIT_POINTS, canonical) ? ENEMY_SKILL_HIT_POINTS[canonical] : 0;
+  return expansionHitPoints.get(key) ?? (Object.hasOwn(ENEMY_SKILL_HIT_POINTS, canonical) ? ENEMY_SKILL_HIT_POINTS[canonical] : 0);
 }
 
 // The existing conditional modifier (e.g. Zenrak S20) is a fraction on the
