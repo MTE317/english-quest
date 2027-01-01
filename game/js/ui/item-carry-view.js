@@ -2,7 +2,7 @@ import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { loadSettings, saveSettings } from '../storage.js?v=learning-variety-1';
 import { CARRY_CATEGORIES, CARRY_TOTAL, carryCategory, carrySummary, prepareCarrySelection, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
 import { loadCarryFavorites, saveCarryFavorite, restoreCarryFavorite } from '../item-carry-favorites.js?v=carry-favorites-1';
-import { button, note, openSheet } from './expedition-ui.js?v=level-relative-playtest-4-d1';
+import { button, note, openSheet } from './expedition-ui.js?v=level-relative-playtest-5-star1-1';
 import { itemIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
 import { sortItemShopStock } from './item-shop-order.js';
