@@ -31,9 +31,23 @@ export function strongExpansionRoundStart(b,log){
     if(p?.alternateAt==='roundStart')phase(e,b.round%2?'near':'far',log);
     if(p?.hpThreshold){
       if(!s.phase)phase(e,'closed',log);
-      if(s.phase==='closed'&&e.hp/e.maxHp<=p.hpThreshold)phase(e,'open',log);
+      if(s.phase==='closed'&&(s.phasePendingRound!=null&&s.phasePendingRound<=b.round||e.hp/e.maxHp<=p.hpThreshold)){
+        phase(e,'open',log);delete s.phasePendingRound;
+      }
     }
     if(p?.reduction&&b.round===1)log(e.name+'の'+p.name+'が展開された');
+  }
+}
+// Observe the threshold after any resolved action (including status ticks).
+// Record it once; the actual affinity/skill change still happens next round.
+export function strongExpansionNoticeTransitions(b,log){
+  for(const e of b.enemies){
+    const p=spec(e);
+    if(!p?.hpThreshold||e.hp<=0||e.hp/e.maxHp>p.hpThreshold)continue;
+    const s=state(e);
+    if(s.phase!=='closed'||s.phasePendingRound!=null)continue;
+    s.phasePendingRound=b.round+1;
+    log(e.name+'は形態変化の兆しを見せた');
   }
 }
 function clearPending(e){
@@ -45,11 +59,11 @@ function clearPending(e){
   delete s.pending;
 }
 export function strongExpansionEndRound(b,log){
+  strongExpansionNoticeTransitions(b,log);
   for(const e of b.enemies){
     if(!profile(e))continue;
     const p=spec(e),s=state(e);
     if(p?.expireEndRound===b.round)shieldDown(e,b.round,log);
-    if(s.pending?.id&&b.round>s.pending.round)clearPending(e);
   }
 }
 export function strongExpansionDamageFactor(e,magic,elements,parts){
@@ -98,7 +112,14 @@ export function strongExpansionOptions(data,b,index,options){
         ?named(options,s.pending.countered?special.weakSkill:special.strongSkill)
         :options.find(o=>o.skill.releaseOf===s.pending.id);
       if(release)return force(release);
-      clearPending(e);return normal();
+      // The authored release waits for the first usable slot, not merely the
+      // next calendar round. Insufficient MP or an exhausted use limit cancels it.
+      const authored=s.pending.special
+        ? p.skills.find(k=>k.name===(s.pending.countered?special.weakSkill:special.strongSkill))
+        : p.skills.find(k=>k.releaseOf===s.pending.id);
+      if(!authored||e.mp<authored.mp||
+         (authored.maxUses!=null&&(e.skillUses?.[authored.id]??0)>=authored.maxUses))clearPending(e);
+      return normal();
     }
     return normal();
   }
@@ -158,6 +179,11 @@ export function strongExpansionPerformed(e,skill,round,log){
   if(!profile(e)||!skill)return;
   const s=state(e),p=spec(e);
   if(skill.kind==='attack'){s.actions=(s.actions??0)+1;s.phaseActions=(s.phaseActions??0)+1;}
-  if(s.pending&&round>s.pending.round)clearPending(e);
+  if(s.pending&&round>s.pending.round){
+    const released=s.pending.special
+      ? skill.name===(s.pending.countered?p.weakSkill:p.strongSkill)
+      : skill.releaseOf===s.pending.id;
+    if(released)clearPending(e);
+  }
   if(p?.expireAfterSkill===skill.name)shieldDown(e,round,log);
 }

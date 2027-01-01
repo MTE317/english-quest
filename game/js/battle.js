@@ -1,4 +1,4 @@
-import {strongExpansionRoundStart,strongExpansionEndRound,strongExpansionDamageFactor,strongExpansionOnHit,strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed} from './strong-enemy-expansion-combat.js';
+import {strongExpansionRoundStart,strongExpansionEndRound,strongExpansionDamageFactor,strongExpansionOnHit,strongExpansionOptions,strongExpansionPrepared,strongExpansionPerformed,strongExpansionNoticeTransitions} from './strong-enemy-expansion-combat.js';
 import {extraCStatusResult,extraCGravityResult,extraCBarrierSetup,extraCBarrierBroken} from './enemy-redesign-boss-extra-c.js?v=enemy-redesign-runtime-3';
 import {extraDChargeReady} from './enemy-redesign-boss-extra-d.js?v=enemy-redesign-runtime-3';
 import {extraBChargeSkillAllowed,extraBStatusApplied,extraBConditionalPower} from './enemy-redesign-boss-extra-b.js?v=enemy-redesign-runtime-3';
@@ -5586,6 +5586,7 @@ function enemyStatusOnAlly(data,game,b,e,t,{id:attackStatus,rate:attackStatusRat
 }
 
 function endEnemyRedesignAction(data,game,b) {
+  strongExpansionNoticeTransitions(b,message=>log(b,message));
   let reflected=0;
   if(b.enemySpecialState) {
     const actionId=b.enemySpecialState.actionId;
