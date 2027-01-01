@@ -28,6 +28,8 @@ import {createBattle,makeEnemy,finishBattle,nextTurn,prepareQuizAction,setPendin
 import {recordMonsterDefeats} from '../../js/monster-knowledge.js';
 import {availableJobs} from '../../js/growth.js';
 import {runBattle,seedFor} from '../step2-simulation/replay-combat.mjs';
+import {initializeItemCarry,prepareCarrySelection,validateCarrySelection} from '../../js/item-carry.js';
+import {CARRY_PROFILES,profileSelection,purchaseProfile,carryStart,carryRemaining,carryAudit} from '../star13-readiness/carry-profiles.mjs';
 import {rngFor} from '../../../sim/balance.mjs';
 
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
@@ -98,12 +100,13 @@ function reopen(f,expected) {
   assert.deepEqual(fresh.state,expected,'arena save/reopen differs');
   f.session=fresh;
 }
-export function startNativeArena(data,f,t,seed) {
+export function startNativeArena(data,f,t,seed,selection=undefined) {
   const {session,words}=f,champion=isChampion(t);
   assert(!session.readOnly&&!session.run,'town admission only');
   assert(admission(data,session.game,t,champion),'native gate unavailable');
   assert(words.length>0,'no earned vocabulary review pool');
   const before=arenaInventory(session.game);
+  const selected=validateCarrySelection(data,session.game.items,selection??prepareCarrySelection(data,session.game.items,null,'arena').selection,'arena');
   assertExpeditionWeight(data,session.game,session.run);recoverTownParty(data,session.game);
   assert(partyCanAct(session.game),'party cannot act');
   const horizonMpBudget=horizonAllowance(data,session.game);
@@ -116,12 +119,14 @@ export function startNativeArena(data,f,t,seed) {
     ...(horizonMpBudget&&{horizonMpBudget})},(run,game)=>{
       if(game.fixedEquipmentSchema)run.fixedEquipmentSchema=game.fixedEquipmentSchema;
       pinEnemyActionCounts(data,run);run.enemyConceptRevision=activeEnemyConceptRevision(data);
+      initializeItemCarry(data,game,run,selected,'arena');
     });
   const run=session.run;
   assert.equal(activeArenaTier(run)?.id,t.id);
   assert.equal(run.fixedEquipmentSchema,session.game.fixedEquipmentSchema);
   assert.ok(run.expeditionStoneSnapshot,'current expedition stone snapshot missing');
   assert.deepEqual(arenaInventory(run.snapshot),before);
+  carryStart(data,session,selected,'arena');
   const enemies=[makeEnemy(enemyActionDataForRun(data,run),t.enemyId,{lv:t.recommendedLevel,boss:true})];
   applyEnemyConcepts(run,enemies);
   session.setBattle(createBattle(data,session.game,{enemies,seed,canFlee:true,
@@ -129,6 +134,7 @@ export function startNativeArena(data,f,t,seed) {
     horizonMpBudget:run.horizonMpBudget??null,expeditionStoneSnapshot:run.expeditionStoneSnapshot??null}));
   assert(session.save());
   reopen(f,JSON.parse(JSON.stringify(session.state)));
+  carryStart(data,f.session,selected,'arena');
   return f.session.run.battle;
 }
 export function settleNativeArena(data,f,t) {
@@ -142,6 +148,10 @@ export function settleNativeArena(data,f,t) {
     return {outcome,unlocked:[],reward:null,rollbackVerified:true,diagnosticAbort:!['lose','fled'].includes(outcome)};
   }
   const preSettlement=arenaInventory(session.game);
+  const initial=session.run.itemCarry.initial,remaining=carryRemaining(data,session);
+  const expectedItems=Object.fromEntries(Object.entries(before.items).flatMap(([id,n])=>{
+    const left=n-(initial[id]??0)+(remaining[id]??0);return left>0?[[id,left]]:[];
+  }));
   session.endBattle((g,run)=>{finishBattle(data,g,run.battle);recordMonsterDefeats(g,run.battle.enemies,{won:true});});
   assert(session.save());
   reopen(f,JSON.parse(JSON.stringify(session.state)));
@@ -163,6 +173,7 @@ export function settleNativeArena(data,f,t) {
   const after=arenaInventory(f.session.game);
   for(const key of ['gear','equipped','magicStoneV1','xp','ap','lv','jobs','learned','loadouts','cleared'])
     assert.deepEqual(after[key],preReward[key],key+' changed in arena reward settlement');
+  assert.deepEqual(Object.fromEntries(Object.entries(after.items).filter(([,n])=>n>0)),expectedItems,'arena victory lost uncarried stock');
   assert.equal(after.gold,preReward.gold+(reward?.gold??0));
   const mats=object(preReward.materials);
   for(const [id,n]of Object.entries(reward?.materials??{}))mats[id]=(mats[id]??0)+n;
@@ -176,8 +187,19 @@ export function settleNativeArena(data,f,t) {
   }
   return {outcome,unlocked,reward,rollbackVerified:false,diagnosticAbort:false};
 }
-export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQuestions=240}={}) {
-  const before=arenaInventory(f.session.game),b=startNativeArena(data,f,t,seed),g=f.session.game;
+export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQuestions=240,selection=undefined,carryProfile=null}={}) {
+  let provision=null;
+  if(carryProfile){
+    assert(!selection,'explicit and named arena carry plans conflict');
+    // Reject unavailable admission before spending earned gold.
+    assert(!f.session.run&&!f.session.readOnly&&admission(data,f.session.game,t,isChampion(t))&&f.words.length,'arena gate unavailable');
+    const game=f.session.game;
+    provision=purchaseProfile(data,game,profileSelection(data,game,t.rank,carryProfile,'arena'),Math.floor(game.gold*.5),'arena');
+    selection=provision.selection;
+    assert(f.session.save());
+  }
+  const before=arenaInventory(f.session.game),b=startNativeArena(data,f,t,seed,selection),g=f.session.game;
+  const departure=carryStart(data,f.session,f.session.run.itemCarry.initial,'arena');
   const pool=f.session.run.questionPool;
   let i=0,m,incoming=0,outgoing=0;const skillUses={},verified={},wordIds=new Set();
   function useReviewWord() {
@@ -205,9 +227,12 @@ export function measureNativeArena(data,f,t,seed,accuracy,{mode='standard',maxQu
       }});}finally{globalThis.__championMemo=false;}
   }
   assert.equal(i,m.questions,'every counted answer must belong to earned pool');
+  const remaining=carryRemaining(data,f.session);
+  const use=m.itemCounts??Object.fromEntries(Object.entries(departure.initial).map(([id,n])=>[id,n-(remaining[id]??0)]));
+  const carry=carryAudit(data,departure,remaining,use);
   const status=settleNativeArena(data,f,t);
   const after=arenaInventory(f.session.game);
-  return {type:'arena',source:f.source,tier:t.id,kind:isChampion(t)?'champion':'job',rank:t.rank,seed,accuracy,mode,
+  return {type:'arena',carry,carryProvision:provision,source:f.source,tier:t.id,kind:isChampion(t)?'champion':'job',rank:t.rank,seed,accuracy,mode,
     questions:m.questions,correct:m.correct,rounds:m.rounds,enemyActions:m.enemyActions??null,
     blocked:m.blocked??null,knockouts:m.endingKnockouts??null,itemsUsed:m.itemsUsed??null,
     hpRemainingPct:m.hpRemainingPct??null,mpRemainingPct:m.mpRemainingPct??null,reviewWordsUsed:wordIds.size,
@@ -224,13 +249,18 @@ async function main(paths) {
   assert(sources.length>0,'no current earned checkpoints');
   const {data,catalog}=await loadPublicAdventureData(),lex=catalog.lexicon;
   const accuracies=(process.env.ARENA_ACCURACIES??'1,.9,.8').split(',').map(Number);
+  const carryProfile=process.env.ARENA_CARRY_PROFILE??null;
+  const maxRank=Number(process.env.ARENA_MAX_RANK??12);assert(Number.isInteger(maxRank)&&maxRank>=1&&maxRank<=12);
+  if(carryProfile)assert(Object.hasOwn(CARRY_PROFILES,carryProfile),'invalid arena carry profile');
+  const measure=(...args)=>{const opts=args.length===6?args.pop():{};return measureNativeArena(...args,{...opts,carryProfile});};
   const trials=Number(process.env.ARENA_TRIALS??3),retries=Number(process.env.ARENA_RETRIES??3);
   assert(accuracies.every(v=>v>0&&v<=1)&&Number.isInteger(trials)&&trials>=1&&trials<=100&&Number.isInteger(retries)&&retries>=1&&retries<=10);
   const runnerHash=createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url)))
-    .update(readFileSync(new URL('../step2-simulation/replay-combat.mjs',import.meta.url))).digest('hex');
-  print({type:'manifest',...baseline,runnerHash,mode:'earned-only',sources:sources.map(c=>c.source),accuracies,trials,retries,
+    .update(readFileSync(new URL('../step2-simulation/replay-combat.mjs',import.meta.url)))
+    .update(readFileSync(new URL('../star13-readiness/carry-profiles.mjs',import.meta.url))).digest('hex');
+  print({type:'manifest',...baseline,runnerHash,mode:'earned-only',carryProfile,maxRank,sources:sources.map(c=>c.source),accuracies,trials,retries,
     caveat:'independent checkpoint replays, not a full campaign; answer correctness seeded within actually earned review pool; no checkpoint writes'});
-  for(const target of JOB_ARENA_TIERS){
+  for(const target of JOB_ARENA_TIERS.filter(t=>t.rank<=maxRank)){
     const c=sources.find(c=>arenaGateStatus(c.row.game,target.id)?.bossDefeated||arenaGateStatus(c.row.game,target.id)?.cleared);
     if(!c){print({type:'unavailable',kind:'job',tier:target.id,reason:'no source checkpoint earned required site clear'});continue;}
     for(const accuracy of accuracies)for(let trial=0;trial<trials;trial++){
@@ -244,34 +274,34 @@ async function main(paths) {
         // lacks their earned victories. Already-cleared prerequisites need no replay.
         if(t.id!==target.id&&f.session.game.jobArenaClears?.[t.id])continue;
         if(target.rank===1&&trial===0&&accuracy===accuracies[0])
-          print({...measureNativeArena(data,f,t,seedFor('job-escape',c.source.sha256,t.id),accuracy,{mode:'escape'}),trial,target:target.id});
+          print({...measure(data,f,t,seedFor('job-escape',c.source.sha256,t.id),accuracy,{mode:'escape'}),trial,target:target.id});
         let success=false;
         for(let retry=0;retry<retries;retry++){
-          const row=measureNativeArena(data,f,t,seedFor('job',c.source.sha256,target.id,t.id,trial,retry),accuracy);
+          const row=measure(data,f,t,seedFor('job',c.source.sha256,target.id,t.id,trial,retry),accuracy);
           print({...row,trial,retry,target:target.id});
           if(row.outcome==='win'){success=true;break;}
         }
         if(!success)break;
         if(t.id===target.id){
-          print({...measureNativeArena(data,f,t,seedFor('job-repeat',c.source.sha256,t.id,trial),accuracy),trial,target:target.id,repeat:true});
+          print({...measure(data,f,t,seedFor('job-repeat',c.source.sha256,t.id,trial),accuracy),trial,target:target.id,repeat:true});
         }
       }
     }
   }
-  for(const t of CHAMPION_TIERS){
+  for(const t of CHAMPION_TIERS.filter(t=>t.rank<=maxRank)){
     const c=sources.find(c=>championCanChallenge(data,c.row.game,t.id));
     if(!c){print({type:'unavailable',kind:'champion',tier:t.id,reason:'no source checkpoint earned regional boss clear'});continue;}
     for(const accuracy of accuracies)for(let trial=0;trial<trials;trial++){
       const f=openArenaFixture(data,lex,c);
       if(!f.words.length){print({type:'unavailable',source:f.source,kind:'champion',tier:t.id,reason:'earned review pool empty'});continue;}
       if(t.rank===1&&trial===0&&accuracy===accuracies[0])
-        print({...measureNativeArena(data,f,t,seedFor('champion-escape',c.source.sha256,t.id),accuracy,{mode:'escape'}),trial});
+        print({...measure(data,f,t,seedFor('champion-escape',c.source.sha256,t.id),accuracy,{mode:'escape'}),trial});
       let success=false;
       for(let retry=0;retry<retries;retry++){
-        const row=measureNativeArena(data,f,t,seedFor('champion',c.source.sha256,t.id,trial,retry),accuracy);
+        const row=measure(data,f,t,seedFor('champion',c.source.sha256,t.id,trial,retry),accuracy);
         print({...row,trial,retry});if(row.outcome==='win'){success=true;break;}
       }
-      if(success)print({...measureNativeArena(data,f,t,seedFor('champion-repeat',c.source.sha256,t.id,trial),accuracy),trial,repeat:true});
+      if(success)print({...measure(data,f,t,seedFor('champion-repeat',c.source.sha256,t.id,trial),accuracy),trial,repeat:true});
     }
   }
 }
