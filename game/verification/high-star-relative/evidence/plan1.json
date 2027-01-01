@@ -1,0 +1,210 @@
+{
+  "map8_crystal_palace": {
+    "map8_terragal": [
+      0.9,
+      0.8
+    ]
+  },
+  "map10_fairy_grove": {
+    "map10_elphine": [
+      0.9,
+      0.8
+    ],
+    "map10_arme": [
+      1,
+      1.15
+    ]
+  },
+  "map11_tidal_tunnel": {
+    "map11_luvora": [
+      0.9,
+      0.8
+    ]
+  },
+  "map13_still_corridor": {
+    "map13_enros": [
+      0.9,
+      0.8
+    ]
+  },
+  "map6_blizzard_gates": {
+    "map6_rivel": [
+      0.9,
+      0.8
+    ]
+  },
+  "map7_insect_nest": {
+    "map7_velgaza": [
+      0.9,
+      0.8
+    ]
+  },
+  "map9_dragon_reef": {
+    "map9_aqueris": [
+      0.9,
+      0.8
+    ]
+  },
+  "map10_black_chapel": {
+    "map10_negrad": [
+      0.9,
+      0.8
+    ]
+  },
+  "map10_twin_temple": {
+    "map10_luciam": [
+      0.9,
+      0.8
+    ]
+  },
+  "map13_rift_gate": {
+    "map13_tonerio": [
+      0.9,
+      0.8
+    ]
+  },
+  "map14_radiant_gallery": {
+    "map14_lumiard": [
+      0.9,
+      0.8
+    ]
+  },
+  "map14_three_rings": {
+    "map14_ignia": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_mutant_waste": {
+    "map15_carva": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_earth_forge": {
+    "map15_zorken": [
+      0.9,
+      0.8
+    ]
+  },
+  "map15_automaton_works": {
+    "map15_axion": [
+      0.9,
+      0.8
+    ]
+  },
+  "map16_falling_steps": {
+    "map16_dolvan": [
+      0.9,
+      0.8
+    ]
+  },
+  "map5_sector_zero": {
+    "map5_null_azravel": [
+      0.9,
+      0.8
+    ],
+    "map5_bounty_nullox": [
+      0.9,
+      0.8
+    ]
+  },
+  "map12_lightning_pass": {
+    "map12_volnia": [
+      0.9,
+      0.8
+    ]
+  },
+  "map12_titan_village": {
+    "map12_gairos": [
+      0.9,
+      0.8
+    ]
+  },
+  "map16_shadow_depths": {
+    "map16_noctalis": [
+      0.9,
+      0.8
+    ]
+  },
+  "map6_white_ravine": {
+    "map6_guld": [
+      1,
+      1.2
+    ]
+  },
+  "map7_dream_garden": {
+    "map7_faremia": [
+      1,
+      1.2
+    ],
+    "map7_lyche": [
+      1,
+      1.15
+    ]
+  },
+  "map9_pirate_haven": {
+    "map9_reivo": [
+      0.9,
+      0.8
+    ]
+  },
+  "map11_predator_house": {
+    "map11_gloria": [
+      1,
+      1.2
+    ]
+  },
+  "map14_archive_court": {
+    "map14_lufelis": [
+      1,
+      1.2
+    ]
+  },
+  "map14_warded_hall": {
+    "map14_maldia": [
+      1,
+      1.2
+    ]
+  },
+  "map15_scorched_lab": {
+    "map15_beligana": [
+      1,
+      1.2
+    ],
+    "map15_strong_098": [
+      1,
+      1.15
+    ]
+  },
+  "map16_inverted_mesa": {
+    "map16_gargano": [
+      0.9,
+      0.8
+    ]
+  },
+  "map13_twin_clocktower": {
+    "map13_merx": [
+      1,
+      1.15
+    ]
+  },
+  "champion_arena_7": {
+    "champion_trial_v1_7": [
+      0.9,
+      0.8
+    ]
+  },
+  "champion_arena_8": {
+    "champion_trial_v1_8": [
+      0.9,
+      0.8
+    ]
+  },
+  "champion_arena_9": {
+    "champion_trial_v1_9": [
+      0.9,
+      0.8
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+name: High star relative combat verification
+on:
+  pull_request:
+    paths:
+      - 'game/verification/high-star-relative/**'
+      - '.github/workflows/high-star-relative.yml'
+  workflow_dispatch:
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Real-engine screen
+        env:
+          STARS: '7,8,9'
+          TRIALS: '8,9'
+          CASES: game/verification/high-star-relative/evidence/candidates.json
+          SHARD: '${{ matrix.shard }}/6'
+          OUT: evidence.jsonl
+          QUIET: '1'
+        run: node --import ./game/verification/champion-arena/memoize.mjs game/verification/high-star-relative/measure.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-${{ matrix.shard }}
+          path: evidence.jsonl
+  routes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native consecutive expeditions
+        env:
+          KIND: route
+          STARS: '7,8,9'
+          STAGES: 'standard,counter,rich'
+          TRIALS: '8,9'
+          SHARD: '${{ matrix.shard }}/6'
+          OUT: routes.jsonl
+          QUIET: '1'
+        run: node --import ./game/verification/champion-arena/memoize.mjs game/verification/high-star-relative/measure.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: route-${{ matrix.shard }}
+          path: routes.jsonl
+  arena:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Champion trial native battle and settlement
+        env:
+          KIND: arena
+          STARS: '7,8,9'
+          STAGES: 'standard,counter,rich'
+          TRIALS: '8,9,10,11'
+          SHARD: '${{ matrix.shard }}/3'
+          OUT: arena.jsonl
+          QUIET: '1'
+          KITS: '1'
+        run: node --import ./game/verification/champion-arena/memoize.mjs game/verification/high-star-relative/measure.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-${{ matrix.shard }}
+          path: arena.jsonl
