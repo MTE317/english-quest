@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 import { loadSettings, saveSettings } from '../storage.js?v=step9-debug-cleanup-1';
-import { CARRY_CATEGORIES, CARRY_TOTAL, carryCategory, carrySummary, prepareCarrySelection, validateCarrySelection } from '../item-carry.js?v=item-carry-1';
+import { CARRY_CATEGORIES, CARRY_TOTAL, carryCategory, carrySummary, prepareCarrySelection, validateCarrySelection } from '../item-carry.js?v=item-carry-2';
 import { button, note, openSheet } from './expedition-ui.js?v=loot-search-1';
 import { itemIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { uiIcon } from './pixel-icons.js?v=step9-debug-cleanup-1';
@@ -33,7 +33,7 @@ export function carryPreparation(data, session, mode, refresh) {
     el('div',{class:'carry-category-grid'},CARRY_CATEGORIES.map(category=>{
       const icon=mode==='arena'&&category.id==='other'?'smoke_ball':category.icon;
       return el('span',{},itemIcon(data.items.get(icon)??icon),
-        el('span',{},category.label),el('strong',{},summary.counts[category.id]+'/'+category.max));
+        el('span',{},category.label),el('strong',{},summary.counts[category.id]+'個'));
     })),
     mode==='arena'?note('帰還の羽は闘技場に持ち込めません。'):null,
     missing.length?el('p',{class:'carry-missing',role:'status'},'在庫不足（自動補充できない道具）：'+missing.join('・')):null);
@@ -66,13 +66,13 @@ function editCarry(data,session,mode,selection,refresh) {
       const summary=carrySummary(data,draft,mode);
       total.textContent=summary.total+' / '+CARRY_TOTAL+'個';
       progress.value=summary.total;
-      status.textContent=summary.total===CARRY_TOTAL?'持ち込み上限に達しました。':'選択した道具のみ使用できます。';
-      for(const {cat,tab} of tabs)tab.textContent=cat.label+' '+summary.counts[cat.id]+'/'+cat.max;
+      status.textContent=summary.total===CARRY_TOTAL?'持ち込み上限に達しました。':'合計'+CARRY_TOTAL+'個まで自由に選択できます。';
+      for(const {cat,tab} of tabs)tab.textContent=cat.label+' '+summary.counts[cat.id]+'個';
       for(const {item,minus,plus,numeric} of rows){
-        const n=draft[item.id]??0,cat=CARRY_CATEGORIES.find(c=>c.id===category);
+        const n=draft[item.id]??0;
         numeric.textContent=String(n);
         minus.disabled=!n;
-        plus.disabled=n>=stock[item.id]||summary.total>=CARRY_TOTAL||summary.counts[category]>=cat.max;
+        plus.disabled=n>=stock[item.id]||summary.total>=CARRY_TOTAL;
       }
     }
     function change(id,delta){

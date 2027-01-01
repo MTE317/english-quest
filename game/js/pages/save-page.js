@@ -1,9 +1,9 @@
 import { showBlockedSave } from '../ui/save-access.js?v=final-step7-1';
 import { canResumePublicRun } from '../ui/current-run-view.js?v=d-route-1';
 import { safeStorage } from '../storage.js?v=step9-debug-cleanup-1';
-import { normalizeGame } from '../game-state.js?v=loot-search-1';
+import { normalizeGame } from '../game-state.js?v=item-carry-2';
 // セーブの確認と通常画面への移動。仮戦闘・仮の報酬付与は廃止。
-import { GameSession } from '../save.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-2';
 import { LearningStore } from '../storage.js?v=step9-debug-cleanup-1';
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';

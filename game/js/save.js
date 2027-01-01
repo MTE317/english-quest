@@ -1,4 +1,4 @@
-import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-carry-1';
+import { restoreCarryStock, carryStockAfterWipe } from './item-carry.js?v=item-carry-2';
 // ゲームの進み具合のセーブ（自動保存は1つだけ、いつも上書き）。
 //
 // 決まりごと（docs/checklist.md 4章）

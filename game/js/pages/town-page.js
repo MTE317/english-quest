@@ -9,8 +9,8 @@ import { baseStat, STAT_LABEL } from '../character.js?v=loot-search-1';
 import { activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=loot-search-1';
-import { GameSession } from '../save.js?v=loot-search-1';
-import { normalizeSessionGame } from '../game-state.js?v=loot-search-1';
+import { GameSession } from '../save.js?v=item-carry-2';
+import { normalizeSessionGame } from '../game-state.js?v=item-carry-2';
 import { availableJobs, jobChangeEquipmentLevelWarnings } from '../growth.js?v=loot-search-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { itemShopWithWorkbench } from '../ui/facility-view.js?v=stone-inventory-1';
