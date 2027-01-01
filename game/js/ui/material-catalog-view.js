@@ -2,7 +2,7 @@ import { materialASite,jewelId } from '../material-economy-a.js?v=loot-search-1'
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=loot-search-1';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
-import { monsterUniqueDropHint } from './unique-material-hints.js?v=material-source-hints-1';
+import { monsterUniqueDropHint } from './unique-material-hints.js?v=material-source-hints-2';
 import { revealedUniqueMaterialSites, magicMaterialPresentation } from './magic-material-disclosure.js?v=loot-search-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';

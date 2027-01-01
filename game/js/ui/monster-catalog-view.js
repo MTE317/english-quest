@@ -1,4 +1,4 @@
-import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-1';
+import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=material-source-hints-2';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';

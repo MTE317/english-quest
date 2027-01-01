@@ -1,5 +1,5 @@
-// Public, read-only material hints. A discovered dungeon may reveal its total
-// number of unique drops, but never links a hidden drop to a specific enemy.
+// Public, read-only material hints. Never expose totals or unknown drops.
+// Only already disclosed, never-acquired sources are eligible.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { monsterUnlocks } from '../monster-catalog.js?v=enemy-category-icons-1';
@@ -25,40 +25,38 @@ export function monsterUniqueDropHint(data,game,monster){
   return row?{status:'material',id:row.id,name:row.name,chance:row.chance}:{status:'none'};
 }
 
-export function siteUniqueMaterialHint(data,game,siteId){
-  if(!active(data,game))return null;
+export function siteUncollectedMaterials(data,game,siteId){
+  if(!active(data,game))return [];
   const node=data.worldRoutes?.nodes?.find(n=>n.id===siteId&&!n.pending);
-  if(!node||!game.worldJourney?.seen?.includes(node.key))return null;
-  const rows=sourcesBySite.get(siteId)??[];
-  const known=[];
-  for(const row of rows){
-    // Reuse the exact location-disclosure rule (five defeats and observed or
-    // purchased site), even if already owning the material.
+  if(!node||!game.worldJourney?.seen?.includes(node.key))return [];
+  const uncollected=[];
+  for(const row of sourcesBySite.get(siteId)??[]){
+    // Acquisition history, not current stock: crafting and sale must never
+    // revive a hint. Positive stock also covers an older, not yet recorded save.
+    if(game.discoveredMaterials?.[row.id]===true||game.storage?.materials?.[row.id]>0)continue;
+    // Use the existing five-defeat and observed/purchased habitat disclosure.
     const site=revealedUniqueMaterialSites(data,game,row.id).find(s=>s.id===siteId);
     if(!site)continue;
-    known.push({id:row.id,name:row.name,enemyName:site.enemyName,chance:row.chance,owned:game.storage?.materials?.[row.id]??0});
+    uncollected.push({id:row.id,name:row.name,enemyName:site.enemyName,chance:row.chance});
   }
-  known.sort((a,b)=>a.name.localeCompare(b.name,'ja'));
-  return {total:rows.length,unknown:rows.length-known.length,known};
+  return uncollected.sort((a,b)=>a.name.localeCompare(b.name,'ja'));
 }
 
 const pct=chance=>Math.round(chance*100)+'%';
 export function siteUniqueMaterialSummary(data,game,siteId){
-  const hint=siteUniqueMaterialHint(data,game,siteId);
-  if(!hint)return null;
-  return el('span',{class:'unique-source-summary'},hint.total?'固有素材 '+hint.known.length+'/'+hint.total+'種判明':'固有素材 なし');
+  if(!siteUncollectedMaterials(data,game,siteId).length)return null;
+  return el('span',{class:'journey-discovery-status unique-source-summary'},'未入手素材');
 }
 
 export function siteUniqueMaterialPanel(data,game,siteId){
-  const hint=siteUniqueMaterialHint(data,game,siteId);
-  if(!hint)return null;
+  const rows=siteUncollectedMaterials(data,game,siteId);
+  if(!rows.length)return null;
   return el('details',{class:'unique-source-panel'},
-    el('summary',{},hint.total?'固有素材 '+hint.known.length+'/'+hint.total+'種判明':'固有素材 なし'),
-    hint.known.length?el('ul',{class:'unique-source-list'},hint.known.map(row=>
+    el('summary',{},'未入手素材'),
+    el('ul',{class:'unique-source-list'},rows.map(row=>
       el('li',{},materialIcon(row.id),el('div',{},el('strong',{},row.name),
-        el('small',{},row.enemyName+' ／ 所持 '+row.owned+'個')),el('strong',{},pct(row.chance))))):null,
-    hint.unknown?el('p',{class:'small muted'},'未確認 '+hint.unknown+'種。対象の敵を5体討伐し、この地点で遭遇するかダンジョン情報を購入すると入手先が判明します。'):null,
-    hint.total?el('p',{class:'small muted'},'固有素材の基礎ドロップ率（敵1体あたり）。'):null);
+        el('small',{},row.enemyName)),el('strong',{},pct(row.chance))))),
+    el('p',{class:'small muted'},'固有素材の基礎ドロップ率（敵1体あたり）。'));
 }
 
 export function monsterUniqueDropBadge(data,game,monster){

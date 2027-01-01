@@ -1,4 +1,4 @@
-import { siteUniqueMaterialSummary } from './unique-material-hints.js?v=material-source-hints-1';
+import { siteUniqueMaterialSummary } from './unique-material-hints.js?v=material-source-hints-2';
 import { expeditionBattleScene } from './scenery.js?v=astraea-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
@@ -153,12 +153,14 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     hasGuildHabitat(game, node.id)
       ? el('small', { class: 'ex-rank' }, '★' + node.rank, node.battles ? `　${node.battles}戦` : null)
       : null,
-    data.worldDiscovery ? el('span', {id:pathStatusId,class:'journey-discovery-status'}, discoveryStatus(data,game,node)) : [el('span', { class: 'journey-paths', 'aria-hidden': 'true' },
+    data.worldDiscovery ? el('span', {class:'journey-destination-statuses'},
+      el('span', {id:pathStatusId,class:'journey-discovery-status'}, discoveryStatus(data,game,node)),
+      siteUniqueMaterialSummary(data,game,node.id)) : [el('span', { class: 'journey-paths', 'aria-hidden': 'true' },
       paths.map(({ label, chosen }) => el('span', { class: `journey-path${chosen ? ' is-chosen' : ''}` },
         chosen ? `✓${label}` : label))),
     el('span', { id: pathStatusId, hidden: true },
-      paths.map(({ label, chosen }) => `${label}の道は${chosen ? '選択済み' : '未選択'}`).join('、'))],
-    siteUniqueMaterialSummary(data,game,node.id),
+      paths.map(({ label, chosen }) => `${label}の道は${chosen ? '選択済み' : '未選択'}`).join('、')),
+      siteUniqueMaterialSummary(data,game,node.id)],
     season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
