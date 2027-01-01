@@ -445,6 +445,7 @@ const key = 'englishQuest.save.v5';
           const stone=view.querySelector('[data-map-focus]').getBoundingClientRect();
           if (stone.left < viewport.left || stone.right > viewport.right) throw Error('転移石が画面外です');
           const ids = new Set();
+          const newStrongIds = new Set();
           const scenes = [];
           for (const node of nodes) {
             const scene = expeditionBattleScene(node.id);
@@ -457,17 +458,27 @@ const key = 'englishQuest.save.v5';
             if (!getComputedStyle(layer).getPropertyValue('--scene').includes(scene+'.webp')) throw Error(scene);
             scenes.push([bg.naturalWidth,bg.naturalHeight]);
             for (const {id} of node.habitat) {
-              if (!id.startsWith('map'+region+'_') || ids.has(id)) continue;
-              const sprite = battleEnemyArt(node.id,{monsterId:id}).querySelector('img');
+              if (!id.startsWith('map'+region+'_') || ids.has(id) || newStrongIds.has(id)) continue;
+              const monster=data.monsters.get(id);
+              const newStrong=monster?.skillProfile?.strongExpansion===true;
+              if(newStrong)newStrongIds.add(id);
+              const art=battleEnemyArt(node.id,{monsterId:id,icon:monster?.icon});
+              const sprite=art.querySelector('img');
+              if (!sprite) {
+                // STEP5 の新強敵は専用絵が未制作。既存絵の欠落は引き続き失敗とする。
+                if (!newStrong || !monster.icon || art.textContent!==monster.icon) throw Error('画像または新強敵の絵文字がありません: '+id);
+                continue;
+              }
               await sprite.decode();
               if (sprite.naturalWidth!==sprite.width || sprite.naturalHeight!==sprite.height) throw Error(id);
-              ids.add(id);
+              if(!newStrong)ids.add(id);
             }
           }
-          return {sprites:ids.size, scenes, nodes:view.querySelectorAll('.journey-node').length};
+          return {sprites:ids.size, newStrongIds:[...newStrongIds].sort(), scenes, nodes:view.querySelectorAll('.journey-node').length};
         }, {game:(await state()).game,region});
         assert.equal(sizes.nodes,region===6?8:9);
         assert.equal(sizes.sprites,region===6?25:34);
+        assert.deepEqual(sizes.newStrongIds,region===6?['map6_strong_046','map6_strong_048','map6_strong_049','map6_strong_050','map6_strong_051']:['map7_strong_052','map7_strong_053','map7_strong_055','map7_strong_056','map7_strong_057']);
         assert.deepEqual(sizes.scenes,Array(6).fill([320,180]));
         await overflow();
       });
