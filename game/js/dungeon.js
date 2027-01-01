@@ -1,5 +1,6 @@
 import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-2';
 import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
+import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance} from './level-relative-playtest-balance.js';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js?v=loot-search-1';
@@ -295,6 +296,7 @@ export function activeWorldEnemyCombatRules(data) {
     ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION, 'world-enemy-v4'].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
     ...(data.seasonCalendarRetired ? {worldEncounterRevision:data.worldRoutes.encounterRevision} : {}),
     enemyConceptRevision: activeEnemyConceptRevision(data),
+    ...(data.currentBattleOnly&&data.fixedEquipmentPublicRelease?{levelRelativePlaytestRevision:LEVEL_RELATIVE_PLAYTEST_REVISION}:{}),
     ...snapshotForestGateApproach(data), ...snapshotThundercrestBasicScope(data),
     ...snapshotOrionBasicScope(data), ...snapshotLateBossBasicScopes(data),
   };
@@ -714,6 +716,7 @@ function prepareNextBattle(data, run, game) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
     applyEnemyTacticsForRun(run, option.enemies);
     applyEnemyBehaviors(run,option.enemies,data.dungeons.get(run.dungeonId).rank);
+    applyLevelRelativePlaytestBalance(run,option.enemies);
     run.bountyEncounter={...option,instanceId:`${run.enteredAt}:${run.worldVisit}:${run.floor}:${scheduled.id}`,state:'offered'};
     run.bounty.state='offered';
     (run.presentedBounties ??= []).push(scheduled.id);
