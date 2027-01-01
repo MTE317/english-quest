@@ -1,7 +1,6 @@
 // 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
 import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { validateFocus } from './fixed-equipment-drops.js?v=loot-search-1';
-import { priorMagicMaterialId } from './magic-stone-retired-materials.js';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
 import { computeStats, offhandWeapon } from './character.js?v=loot-search-1';
 import { fixedLoadout } from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
@@ -14,8 +13,8 @@ const record = value => value !== null && typeof value === 'object' && !Array.is
 function assertStock(data, stock) {
   if (!record(stock) || !Array.isArray(stock.gear)) throw Error('所持装備の保存形式が不正です。');
   if (!record(stock.materials) || Object.entries(stock.materials).some(([id, n]) =>
-    (!data.materials.has(id) && !priorMagicMaterialId(id)) || !validCount(n)))
-    throw Error('新素材の保存情報が不正です。');
+    !data.materials.has(id) || !validCount(n)))
+    throw Error('現行マスターにない素材、または不正な所持数です。セーブ管理から初期化してください（学習記録は保持されます）。');
 }
 
 function assertHoldings(data, game, run = null) {

@@ -481,7 +481,7 @@ async function checkTemple(browser, width) {
       await warrior.waitFor();
       assert.equal(await page.getByText(/旧スキルのAP返還履歴/).count(),0);
       assert.equal((await state()).game.party[0].ap, 0);
-      assert.deepEqual((await state()).game.party[0].common, []);
+      assert.equal(Object.hasOwn((await state()).game.party[0],'common'),false);
       const skillDetails = await checkAllJobDetails(page, warrior, state);
       assert.equal((await state()).game.party[0].ap, 0);
       await checkLearningFlow(page, warrior, state, width);

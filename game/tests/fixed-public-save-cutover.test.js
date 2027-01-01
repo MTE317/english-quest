@@ -96,20 +96,23 @@ test('固定装備の公開遠征は同一保存チェックポイントから�
 });
 
 // Preview recipes/master are complete only after the approved B5.5 integration.
-test('旧結晶を持つ既存セーブを読み込める。学習日記と覇者報酬は対象★の刻印石だけを配る',async()=>{
+test('旧結晶セーブは原本を守って初期化を案内する。学習日記と覇者報酬は対象★の刻印石だけを配る',async()=>{
   const {magicStarImprints}=await import('../js/magic-stone-economy.js');
   const {recordStudy,drawStudyReward,studyMaterialKinds}=await import('../js/study-journal.js');
   const {readJson}=await import('./helpers.js');
   const game=initial(),storage=new MemoryStorage(),s=new GameSession({storage});
   game.storage.materials={star_luck_low:5,exploration_crystal_high:2};
   assert.ok(s.startNew(game));
-  const resumed=new GameSession({storage});normalizeSessionGame(data,resumed);
-  assert.deepEqual(resumed.game.storage.materials,game.storage.materials);
+  const raw=storage.getItem(SAVE_KEY),resumed=new GameSession({storage});
+  assert.throws(()=>normalizeSessionGame(data,resumed),/初期化/);
+  assert.equal(resumed.save(),false);assert.equal(storage.getItem(SAVE_KEY),raw);
+  assert.ok(resumed.deleteSave());
+  const clean=initial();
   assert.deepEqual(studyMaterialKinds(data).map(x=>x[0]),['gold','imprint']);
   const cfg=readJson('study_rewards.json');
-  recordStudy(game,cfg,{date:'2026-12-06',category:'英会話',minutes:60},'2026-12-06',data);
-  assert.throws(()=>drawStudyReward(game,data,cfg,'luck'));
-  const reward=drawStudyReward(game,data,cfg,'imprint',()=>0);
+  recordStudy(clean,cfg,{date:'2026-12-06',category:'英会話',minutes:60},'2026-12-06',data);
+  assert.throws(()=>drawStudyReward(clean,data,cfg,'luck'));
+  const reward=drawStudyReward(clean,data,cfg,'imprint',()=>0);
   assert.equal(reward.count,1);
   assert.ok(magicStarImprints(data,1).includes(reward.id));
   for(let rank=1;rank<=12;rank++){
