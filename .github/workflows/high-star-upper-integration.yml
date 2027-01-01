@@ -1,0 +1,45 @@
+name: Integrated upper current-main paired regression
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/high-star-upper-integration.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [single,bounty,route,arena]
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare pinned previous and new revisions with current XP and battle rules
+        env:
+          TYPE: ${{ matrix.kind }}
+          SHARD: ${{ matrix.shard }}/6
+          STARS: '10,11,12'
+          QUIET: '1'
+          KITS: '1'
+        shell: bash
+        run: |
+          mkdir -p results
+          runner=game/verification/high-star-relative/measure.mjs
+          src=game/verification/high-star-relative/evidence
+          export TRIALS=8,9,10,11 STAGES=standard KIND=single CASES=$src/candidates-10-12.json
+          if [ "$TYPE" = bounty ]; then export STAGES=plus2 CASES=$src/bounties-10-12.json; fi
+          if [ "$TYPE" = arena ]; then export KIND=arena STAGES=standard,counter,rich; unset CASES; fi
+          if [ "$TYPE" = route ]; then export KIND=route STAGES=standard,counter,rich TRIALS=8,9; unset CASES; fi
+          for revision in 3 4; do
+            PIN_BALANCE=$revision LABEL=revision$revision OUT=results/revision$revision.jsonl node --import ./game/verification/champion-arena/memoize.mjs "$runner"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-upper-${{ matrix.kind }}-${{ matrix.shard }}
+          path: results/
