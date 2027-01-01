@@ -1,6 +1,6 @@
 // All state belongs to the serialized enemy snapshot. No extra queue entries.
 import {currentMonsterRole} from './enemy-placement-role.js';
-import {redesignAvailable} from './enemy-actions-v2.js';
+import {redesignAvailable} from './enemy-actions-v2.js?v=enemy-redesign-runtime-3';
 
 const profile=e=>e.skillProfile?.strongExpansion?e.skillProfile:null;
 const state=e=>e.strongExpansionState??={};

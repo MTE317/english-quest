@@ -202,7 +202,8 @@ test('希少種は共通図鑑に表示し、名前・地点は遭遇分だけ�
   const s=sessionFor(siteFor('crystal')), e=s.run.battle.enemies.at(-1);
   const other=rareSpecies.find(m=>m.id!==e.monsterId);
   const catalog=monsterCatalogView(data,s.game,{selected:e.monsterId});
-  assert.ok(catalog.textContent.includes(' / 698種'));
+  assert.equal(catalogMonsters(data).length,795);
+  assert.ok(catalog.textContent.includes(' / 795種'));
   assert.ok(catalog.textContent.includes(s.run.battle.enemies[0].name));
   assert.ok(catalog.textContent.includes(e.name));
   assert.ok(!catalog.textContent.includes(other.name));
