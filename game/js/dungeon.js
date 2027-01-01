@@ -1,6 +1,6 @@
 import { initializeItemCarry, validateCarrySelection } from './item-carry.js?v=item-carry-2';
 import {specialRewardEnemies} from './enemy-redesign-special.js?v=monster-disclosure-1';
-import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-4-d1';
+import {LEVEL_RELATIVE_PLAYTEST_REVISION,applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance,applyLevelRelativeStar1PlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-5-star1-1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import {applyFormationChanges,limitGateAttacks} from './enemy-profile-v1.js';
 import { magicCoreId, rollMagicBountyCore } from './magic-stone-economy.js?v=magic-stone-economy-2';
@@ -721,6 +721,7 @@ function prepareNextBattle(data, run, game) {
     applyEnemyTacticsForRun(run, option.enemies);
     applyEnemyBehaviors(run,option.enemies,data.dungeons.get(run.dungeonId).rank);
     applyLevelRelativePlaytestBalance(run,option.enemies);
+    applyLevelRelativeStar1PlaytestBalance(data,run,option.enemies,'bounty');
     run.bountyEncounter={...option,instanceId:`${run.enteredAt}:${run.worldVisit}:${run.floor}:${scheduled.id}`,state:'offered'};
     run.bounty.state='offered';
     (run.presentedBounties ??= []).push(scheduled.id);
@@ -746,6 +747,7 @@ function prepareNextBattle(data, run, game) {
     if(fixedBattle)applyLevelRelativeFieldPlaytestBalance(run,enemies);
   }
   const approach=applyScopedBossBasicAttacks(run,enemies);
+  if(!bountyFight&&!retryBoss)applyLevelRelativeStar1PlaytestBalance(data,run,enemies,fixedBattle?'fixed':'field');
   if (usesDropRefreshRewards(data, run.dungeonId)) {
     const material = materialAActive(data)?null:manaMaterialId(data.dungeons.get(run.dungeonId).rank);
     for (const enemy of enemies) enemy.dropRefreshStealMaterial = enemy.bounty || enemy.bountyUniqueMaterial ? null : material;

@@ -9,9 +9,9 @@ import { magicStoneContext } from '../magic-stone-town.js?v=collection-xp-d-1';
 import { quoteMagicStoneCraft } from '../magic-stone-transactions.js';
 import { magicStoneRecipeUnlocked } from '../magic-stone-unlocks.js';
 import { readTownStoneView } from './magic-stone-bridge.js?v=collection-xp-d-1';
-import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-4-d1';
+import { magicMaterialLabel, magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-5-star1-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
-import { confirmStoneOperation } from './new-equipment-view.js?v=level-relative-playtest-4-d1';
+import { confirmStoneOperation } from './new-equipment-view.js?v=level-relative-playtest-5-star1-1';
 
 const ranks = catalog.master.ranks;
 const groups = { all:'共通', ...Object.fromEntries(Object.entries(catalog.master.group_map).map(([k,v])=>[k,v.name])) };

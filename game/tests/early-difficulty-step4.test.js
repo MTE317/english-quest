@@ -11,6 +11,7 @@ import {applyEnemyTacticsForRun} from '../js/enemy-tactics-rollout.js';
 import {applyEnemyBehaviors} from '../js/enemy-redesign-runtime.js';
 import {catalogEnemyProfiles,catalogAction} from '../js/monster-catalog-details.js';
 import {worldDataForRun} from '../js/world-journey.js';
+import {applyLevelRelativeStar1PlaytestBalance} from '../js/level-relative-playtest-balance.js';
 
 const d=await loadPublicGameData();
 const pin={}; pinEnemyStatPreview(d,pin);
@@ -41,6 +42,7 @@ function projected(site,floor,id,old=false,publicRoute=false){
  const ctx={...activeWorldEnemyCombatRules(l),...r,dungeonId:site,floor:row.floor};
  const enemies=makeEncounter(l,site,row.floor,()=>0,{rowOverride:row,boss:row.lastBattleIsBoss});
  applyEnemyTacticsForRun(ctx,enemies);applyEnemyBehaviors(ctx,enemies,rank);applyScopedBossBasicAttacks(ctx,enemies);
+ if(publicRoute)applyLevelRelativeStar1PlaytestBalance(l,ctx,enemies,row.worldFixedEncounter?'fixed':'field');
  return enemies.find(e=>e.monsterId===id);
 }
 
@@ -78,7 +80,7 @@ test('実際の戦闘生成と図鑑で5体の調整を一致させ、ノクス�
   assert.ok(catalog,id);
   const publicEnemy=projected(site,floor,id,false,true);
   assert.deepEqual([catalog.enemy.maxHp,catalog.enemy.str,catalog.enemy.mag,catalog.enemy.actionCount],[publicEnemy.maxHp,publicEnemy.str,publicEnemy.mag,publicEnemy.actionCount],id);
-  assert.deepEqual(catalog.skills,now.skillProfile.skills,id);
+  assert.deepEqual(catalog.skills,publicEnemy.skillProfile.skills,id);
   if(id==='map2_pass_grondel'){
    assert.equal(catalogAction(d,catalog.skills.find(s=>s.name==='岩拳')).target,'最大2体');
    assert.equal(catalogAction(d,catalog.skills.find(s=>s.name==='薙ぎ払い斬撃')).target,'最大4体');

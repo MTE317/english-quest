@@ -1,12 +1,12 @@
 import { enemyHitPointsLabel, fixedEnemySkillHitPoints } from './enemy-skill-accuracy.js';
-import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-4-d1';
+import {applyLevelRelativePlaytestBalance,applyLevelRelativeFieldPlaytestBalance,applyLevelRelativeStar1PlaytestBalance} from './level-relative-playtest-balance.js?v=level-relative-playtest-5-star1-1';
 import {applyEnemyBehaviors} from './enemy-redesign-runtime.js?v=enemy-redesign-runtime-3';
 import { fieldEnemyHpRate } from './encounter.js?v=collection-xp-d-1';
 import { knownMonsterAffinities, observedMonsterActions } from './monster-knowledge.js?v=enemy-redesign-runtime-1';
 import { MONSTER_UNLOCK_THRESHOLDS } from './monster-catalog.js?v=enemy-category-icons-1';
 import { catalogSpecialActions } from './enemy-redesign-special.js?v=monster-disclosure-1';
 import { makeEnemy, enemyStatusTier } from './battle.js?v=collection-xp-d-1';
-import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=level-relative-playtest-4-d1';
+import { activeWorldEnemyCombatRules, applyScopedBossBasicAttacks } from './dungeon.js?v=level-relative-playtest-5-star1-1';
 import { applyEnemyTacticsForRun } from './enemy-tactics-rollout.js?v=season-calendar-1';
 import { pinEnemyStatPreview, encounterStatsForRun } from './encounter-stat-preview.js?v=enemy-redesign-runtime-3';
 
@@ -50,7 +50,13 @@ export function catalogEnemyProfiles(data, monster, site) {
     const fixed=rows.find(r=>r.floor===floor)?.worldFixedEncounter;
     const enemy=makeEnemy(live,monster.id,{dungeonId:site.id,lv:monster.fixedStats?.level??1,
       boss:fixed?.boss===monster.id||monster.isBoss,formationSize:fixed?.enemies?.length??1});
-    if(monster.role==='bounty'||live.monsterMaterialDrops?.drops.get(monster.id)?.role==='bounty') enemy.bounty=true;
+    if(monster.role==='bounty'||live.monsterMaterialDrops?.drops.get(monster.id)?.role==='bounty') {
+      enemy.bounty=true;
+      // Optional bounty encounters use boss:false even when the fixed monster
+      // master has isBoss. Match the two newly reviewed ★1 bounty placements.
+      if(site.star===1&&rules.levelRelativePlaytestRevision===5&&
+         ['map1_bounty_almiraj','map1_bounty_oberon'].includes(monster.id))enemy.boss=false;
+    }
     if (!fixed && !enemy.boss && !enemy.bounty) {
       enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * fieldEnemyHpRate(live, site.star)));
     }
@@ -61,6 +67,7 @@ export function catalogEnemyProfiles(data, monster, site) {
     applyScopedBossBasicAttacks(run,roster);
     applyLevelRelativePlaytestBalance(run,roster);
     if(fixed)applyLevelRelativeFieldPlaytestBalance(run,roster);
+    applyLevelRelativeStar1PlaytestBalance(live,run,roster,enemy.bounty?'bounty':fixed?'fixed':'field');
     const skills=enemy.skillProfile?.skills??[];
     const key=JSON.stringify([skills,enemy.redesignSpecial?.phase2Profile?.skills,catalogSpecialActions(enemy)]);
     const old=profiles.find(p=>p.key===key);

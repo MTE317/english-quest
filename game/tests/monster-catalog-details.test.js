@@ -78,6 +78,24 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
   }
 });
 
+test('★1 STEP5: 初討伐前の観測属性を現行配置の相性で表示する',async()=>{
+  const data=await loadPublicGameData(), id='map1_strong_001', monster=data.monsters.get(id);
+  const game=createNewGame(data,defaultPartySpecs(data));
+  game.catalog={monsters:[id],encounterSites:{[id]:{map1_grassland:[2]}},
+    affinities:{[id]:{elements:['thunder'],scanned:false}}};
+  const previous=installCatalogDom();
+  try {
+    const view=monsterCatalogDetail(data,game,monster,{dungeonId:'map1_grassland'})
+      .filter(Boolean).map(n=>n.textContent).join(' ');
+    assert.match(view,/大弱点.*雷/);
+    assert.doesNotMatch(view,/大弱点.*地|弱点.*突/);
+    assert.deepEqual(game.catalog.affinities[id],{elements:['thunder'],scanned:false});
+  } finally {
+    globalThis.Node=previous.Node;
+    globalThis.document=previous.document;
+  }
+});
+
 test('全解放後だけ通常を集約し、部分判明時は確認した属性名を残す',()=>{
   const groups={strongWeak:[],weak:[],resist:[],immune:[],normal:['風','水']};
   assert.deepEqual(catalogAffinityGroups(groups,false)[0].names,['風','水']);

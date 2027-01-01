@@ -1,6 +1,8 @@
 // Level-relative playtest: only independently reviewed placements.
 // Keep this revision immutable for expeditions already underway.
-export const LEVEL_RELATIVE_PLAYTEST_REVISION = 4;
+import {currentEncounterRole} from './enemy-placement-role.js';
+
+export const LEVEL_RELATIVE_PLAYTEST_REVISION = 5;
 const placementsV1 = {
   map1_valley: {
     map1_bounty_grimgar: [.978, .948],
@@ -97,7 +99,7 @@ export function applyLevelRelativePlaytestBalance(run,enemies) {
   const placements=run.levelRelativePlaytestRevision===1?placementsV1:
     run.levelRelativePlaytestRevision===2?placementsV2:
     run.levelRelativePlaytestRevision===3?placementsV3:
-    run.levelRelativePlaytestRevision===4?placementsV4:null;
+    [4,5].includes(run.levelRelativePlaytestRevision)?placementsV4:null;
   const site=placements?.[run.dungeonId];
   if(!site)return;
   for(const enemy of enemies) {
@@ -112,7 +114,7 @@ export function applyLevelRelativePlaytestBalance(run,enemies) {
 export function applyLevelRelativeFieldPlaytestBalance(run,enemies) {
   if(run.training)return;
   const revision=run.levelRelativePlaytestRevision;
-  const site=(revision===3?fieldV3:revision===4?fieldV4:null)?.[run.dungeonId];
+  const site=(revision===3?fieldV3:[4,5].includes(revision)?fieldV4:null)?.[run.dungeonId];
   if(!site)return;
   for(const enemy of enemies) {
     const rule=site[enemy.monsterId];
@@ -124,10 +126,100 @@ export function applyLevelRelativeFieldPlaytestBalance(run,enemies) {
 export function applyLevelRelativeArenaPlaytestBalance(run,enemies) {
   if(run.challenge!=='arena')return;
   const revision=run.levelRelativePlaytestRevision;
-  const rules=(revision===2?arenaV2:revision===3?arenaV3:revision===4?arenaV4:null)?.[run.arenaTier];
+  const rules=(revision===2?arenaV2:revision===3?arenaV3:[4,5].includes(revision)?arenaV4:null)?.[run.arenaTier];
   if(!rules)return;
   for(const enemy of enemies) {
     const rule=rules[enemy.monsterId];
     if(rule&&enemy.boss&&!enemy.bounty&&!enemy.rare)scaleInitialEnemy(enemy,rule);
+  }
+}
+
+
+// ★1 STEP5 (2027-01-02): the reviewed, per-monster final candidates.
+// Site + encounter kind + role constrain changes to the intended placement.
+// Rules are relative to the fully generated revision-4 enemy, not the master
+// stats; position, level, discovery, reward, resistance and escorts stay as-is.
+const star1Step5 = {
+  map1_strong_001: {
+    sites:['map1_grassland'],kind:'field',role:'strong',
+    hp:2.15,str:3.7,mag:3.7,actions:2,basicPower:1.02,releasePower:2,
+    promote:['thunder','earth'],addWeak:['pierce'],
+  },
+  map1_strong_002: {
+    sites:['map1_well'],kind:'field',role:'strong',
+    hp:2.1,str:3.6,mag:3.6,actions:2,basicPower:.92,releasePower:1.85,
+    promote:['slash','fire'],
+  },
+  map1_strong_003: {
+    sites:['map1_woods'],kind:'field',role:'strong',
+    hp:1.95,str:2.85,mag:2.85,actions:2,basicPower:.86,
+    skillPower:{map1_strong_003_skill1:1.35},promote:['pierce'],
+  },
+  map1_strong_004: {
+    sites:['map1_old_road'],kind:'field',role:'strong',
+    hp:1.5,str:3.1,mag:3.1,actions:2,basicPower:.98,releasePower:1.95,
+    promote:['ice','wind'],addWeak:['pierce'],
+  },
+  map1_hill_crown_florula: {
+    sites:['map1_hill'],kind:'field',role:'strong',
+    hp:1.08,skillPower:{map1_hill_crown_florula_seed:1.1,map1_hill_crown_florula_bloom:.98},
+  },
+  map1_old_road_knight: {
+    sites:['map1_old_road'],kind:'fixed',role:'boss',
+    hp:.94,power:.88,skillPower:{map1_old_road_knight_crush:1.38},
+  },
+  map1_bounty_almiraj: {
+    sites:['map1_grassland','map1_woods'],kind:'bounty',role:'bounty',
+    hp:.9,power:.99,promote:['pierce'],
+  },
+  map1_bounty_oberon: {
+    sites:['map1_hill','map1_field'],kind:'bounty',role:'bounty',
+    hp:.95,power:.86,
+  },
+};
+
+function applyStar1Step5Rule(enemy,rule) {
+  for(const key of ['hp','str','mag']) {
+    if(rule[key]===undefined)continue;
+    const value=Math.max(1,Math.round((key==='hp'?enemy.maxHp:enemy[key])*rule[key]));
+    if(key==='hp')enemy.hp=enemy.maxHp=value;
+    else enemy[key]=value;
+    if(enemy.baseStats)enemy.baseStats[key]=value;
+  }
+  if(rule.actions!==undefined)enemy.actionCount=rule.actions;
+  // Replace arrays (makeEnemy initially points to the master affinity arrays).
+  for(const element of rule.promote??[]) {
+    if(!enemy.weak?.includes(element))continue;
+    enemy.weak=enemy.weak.filter(id=>id!==element);
+    enemy.strongWeak=[...new Set([...(enemy.strongWeak??[]),element])];
+  }
+  for(const element of rule.addWeak??[]) {
+    if(enemy.resist?.includes(element)||enemy.immune?.includes(element)||enemy.strongWeak?.includes(element))continue;
+    enemy.weak=[...new Set([...(enemy.weak??[]),element])];
+  }
+  if(enemy.skillProfile)enemy.skillProfile={...enemy.skillProfile,skills:(enemy.skillProfile.skills??[]).map(skill=>{
+    let power=skill.power;
+    if(typeof power==='number'&&power>0&&['attack','charge'].includes(skill.kind)) {
+      if(rule.power!==undefined)power=Math.round(power*rule.power*100)/100;
+      if(rule.basicPower!==undefined&&skill.basic)power=rule.basicPower;
+      if(rule.releasePower!==undefined&&skill.releaseOf)power=rule.releasePower;
+    }
+    if(rule.skillPower?.[skill.id]!==undefined)power=rule.skillPower[skill.id];
+    return power===skill.power?skill:{...skill,power};
+  })};
+}
+
+// Call only on freshly generated enemies (before capturing an offer/retry or
+// battle snapshot). Catalog previews use the same rule at the same scope.
+export function applyLevelRelativeStar1PlaytestBalance(data,run,enemies,kind) {
+  if(run.levelRelativePlaytestRevision!==5||run.training||run.challenge||
+     data.dungeons.get(run.dungeonId)?.rank!==1)return;
+  for(const enemy of enemies) {
+    const rule=star1Step5[enemy.monsterId];
+    if(!rule||enemy.rare||enemy.redesignDerived||rule.kind!==kind||
+       !rule.sites.includes(run.dungeonId)||currentEncounterRole(data,enemy)!==rule.role||
+       (kind==='bounty'?!enemy.bounty:enemy.bounty)||
+       (kind==='fixed'?!enemy.boss:enemy.boss))continue;
+    applyStar1Step5Rule(enemy,rule);
   }
 }

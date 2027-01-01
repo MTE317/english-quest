@@ -1,5 +1,5 @@
-import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-4-d1';
-import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-4-d1';
+import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-5-star1-1';
+import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
@@ -15,10 +15,10 @@ import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v
 import { el, render } from '../dom.js?v=step9-debug-cleanup-1';
 import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=enemy-category-icons-1';
 import { stoneProfileView, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-xp-d-1';
-import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-4-d1';
+import { catalogSites, catalogEnemyProfiles, catalogAction, catalogMonsterActions, enemyAffinityGroups } from '../monster-catalog-details.js?v=level-relative-playtest-5-star1-1';
 import { levelBasedEnemyXp, usesLevelBasedExpeditionXp, recordExpeditionBossXpWins, collectionExpeditionXpRate } from '../expedition-experience.js?v=collection-xp-d-1';
 import { expeditionBattleAp } from '../battle.js?v=collection-xp-d-1';
-import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-4-d1';
+import { affinityView } from './enemy-affinity-view.js?v=level-relative-playtest-5-star1-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=collection-xp-d-1';
 import { catalogPagination } from './catalog-pagination.js?v=step9-debug-cleanup-1';
 
@@ -182,7 +182,12 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
   function draw(site) {
     const profiles=(count>=1||known.hp)&&site?catalogEnemyProfiles(data,monster,site):[];
     const enemy=profiles[0]?.enemy??(monster.arenaOnly&&(count>=1||known.hp)?previewArenaEnemy(data,monster):undefined);
-    const {groups,statusGroups}=enemyAffinityGroups(data,game,enemy??{...monster,boss:monster.isBoss},known);
+    // A hit can reveal an element before the first victory/HP disclosure.
+    // Use the current placement affinity, but keep all other unlocks unchanged.
+    const affinityEnemy=enemy??(site?.star===1&&
+      (known.elements||game.catalog?.affinities?.[monster.id]?.elements?.length)
+      ?catalogEnemyProfiles(data,monster,site)[0]?.enemy:undefined);
+    const {groups,statusGroups}=enemyAffinityGroups(data,game,affinityEnemy??{...monster,boss:monster.isBoss},known);
     const reward=publicMonsterReward(data,monster);
     const byLevel = site && usesLevelBasedExpeditionXp(data, site.id);
     // 旧記録で遭遇地点が不明な場合も、現行遠征の戦闘APは敵の区分から分かる。
