@@ -1,0 +1,46 @@
+name: High star candidate comparisons
+on:
+  workflow_dispatch:
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [single, bounty, arena, sensitivity]
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Matched verification
+        env:
+          TYPE: ${{ matrix.kind }}
+          SHARD: ${{ matrix.shard }}/6
+          STARS: '7,8,9'
+          QUIET: '1'
+          KITS: '1'
+        shell: bash
+        run: |
+          mkdir -p results
+          runner=game/verification/high-star-relative/measure.mjs
+          src=game/verification/high-star-relative/evidence
+          if [ "$TYPE" = sensitivity ]; then
+            KIND=single CASES=$src/sensitivity-7-9.json TRIALS=2 STAGES=minus2,standard,plus2,plus4,q1,q2,partial,stones,tactics,physical,magic OUT=results/sensitivity.jsonl node --import ./game/verification/champion-arena/memoize.mjs "$runner"
+          else
+            export TRIALS=4,5,6,7 STAGES=standard KIND=single CASES=$src/candidates.json
+            if [ "$TYPE" = bounty ]; then export STAGES=plus2 CASES=$src/bounties.json; fi
+            if [ "$TYPE" = arena ]; then export KIND=arena STAGES=standard,counter,rich; unset CASES; fi
+            for plan in base plan1 plan2; do
+              if [ "$plan" = base ]; then unset RULES; else export RULES=$src/$plan.json; fi
+              LABEL=$plan OUT=results/$plan.jsonl node --import ./game/verification/champion-arena/memoize.mjs "$runner"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare-${{ matrix.kind }}-${{ matrix.shard }}
+          path: results/

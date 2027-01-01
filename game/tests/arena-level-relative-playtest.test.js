@@ -19,6 +19,8 @@ const rules={
   champion_arena_6:[.76,.77,2],
   job_arena_4:[.76,.77,2],
   job_arena_5:[.80,.82,2],
+  champion_arena_7:[.90,.80],
+  champion_arena_8:[.82,.65,2],
 };
 const stats=e=>[e.maxHp,e.hp,e.str,e.mag,e.actionCount];
 function fresh(tier,pin=true){
@@ -48,10 +50,12 @@ for(const tier of tiers)test(tier.id+': only verified changes, ready and battle 
     expected.hp=expected.maxHp=Math.max(1,Math.round(base.maxHp*hp));
     expected.str=Math.max(1,Math.round(base.str*atk));
     expected.mag=Math.max(1,Math.round(base.mag*atk));
-    expected.actionCount=actions;
+    expected.actionCount=actions??base.actionCount;
     if(expected.baseStats)Object.assign(expected.baseStats,{hp:expected.maxHp,str:expected.str,mag:expected.mag});
   }
   assert.deepEqual(enemy,expected);
+  const v2=makeArenaEnemies(data,{...ready.run,levelRelativePlaytestRevision:2},tier)[0];
+  assert.deepEqual(v2,['champion_arena_7','champion_arena_8'].includes(tier.id)?base:expected);
   assert.deepEqual(master,masterBefore);
   assert.deepEqual(stats(previewArenaEnemy(data,master)),stats(enemy));
   ready.setBattle(createBattle(data,ready.game,{enemies:[enemy],seed:123}));

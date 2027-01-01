@@ -182,6 +182,7 @@ export function expedition(d,node,fixture,cfg,trial){
   const stone=d.worldRoutes.stones.find(s=>s.region===(node.region??1));
   assert(stone&&worldEntries(d,session.game,stone.id).some(n=>n.id===node.id),'Synthetic discovered fixture cannot enter '+node.id);
   startRun(d,session,{dungeonId:node.id,worldStoneId:stone.id,stoneId:'00',seed,quizState:{},itemCarrySelection:fixture.supplies.items});
+  cfg.prepareRun?.(session.run);
   const carry=carryStart(d,session,fixture.supplies.items);let remaining=carryRemaining(d,session);
   const departure={fee:beforeGold-session.game.gold,enemyProfile:session.run.enemyProfileRevision,enemyBehavior:session.run.enemyBehaviorRevision,enemyBoss:session.run.enemyBossRevision};
   let outcome='unresolved',bounties=0,attempts=0,wiped=null,arrival=null,backpackGear=0,awardedXp=0,awardedAp=0,drawnGear=0;

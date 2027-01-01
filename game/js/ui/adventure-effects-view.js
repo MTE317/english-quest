@@ -2,12 +2,12 @@ import { LOOT_SEARCH_KEY, lootSearchCost, lootSearchAvailable } from '../loot-se
 import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
-import { button, note, openSheet } from './expedition-ui.js?v=collection-xp-d-1';
+import { button, note, openSheet } from './expedition-ui.js?v=level-relative-playtest-3-d1';
 import { ADVENTURE_DESIGN_V4 as design } from '../adventure-design-v4-data.js';
 import { AFFIX_V4_GROUP_NAMES, V4_THEME_NAMES, affixV4Candidates, dungeonProfileV4 } from '../affix-design-v4.js';
 import { adventureContextV4, adventureRequirementsV4, quoteAdventureEffectsV4, adventureSearchMatches,
   adventureSearchMultiplier, ADVENTURE_SLOTS_V4, ADVENTURE_COMBAT_KEYS_V4 } from '../adventure-effects-v4.js?v=collection-xp-d-1';
-import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=collection-xp-d-1';
+import { incenseActive, incenseMatchesStar, updateAdventureCombatV4 } from '../dungeon.js?v=level-relative-playtest-3-d1';
 import { effectLabel } from '../equipment-effects.js?v=rarity-release-1';
 import { DUNGEON_LOOT_CATEGORIES as categories } from '../dungeon-loot-profile.js';
 import { materialIcon, materialIconKey, spriteIcon } from './item-icons.js?v=unique-crystals-extra-1';
