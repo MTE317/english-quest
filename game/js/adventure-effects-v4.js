@@ -1,3 +1,4 @@
+import { craftingRecipesActive, planCraftLootSearchPayment } from './crafting-recipes-v1.js';
 import { LOOT_SEARCH_KEY, lootSearchCost, planLootSearchPayment } from './loot-search.js?v=magic-stone-economy-2';
 import { PUBLIC_EXPLORATION_FEES } from './public-gold-economy.js';
 import { fixedEquipmentRun } from './fixed-equipment-acquisition.js?v=loot-search-1';
@@ -34,7 +35,7 @@ export function adventureContextV4(data,game,siteId) {
   need(node,'遠征先が存在しません。');
   const fixed=fixedEquipmentRun(game);
   const pool=fixed?[]:dropRefreshPool(data,node.rank).flatMap(row=>row.defs.map(def=>({category:row.category,kind:row.kind,def})));
-  return {star:node.rank,siteId,pool,fixedEquipment:fixed,stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
+  return {star:node.rank,siteId,pool,fixedEquipment:fixed,...(fixed&&craftingRecipesActive(data)?{craftingSearchData:data}:{}),stoneV3:stoneV3Active(data),materialCleanup:materialCleanupActive(data),materialEconomyA:materialAActive(data),cleared:(game.cleared?.[siteId]??0)>0,
     hasMonster:materialAActive(data)&&hasExplorationMonsters(data,game,siteId), hasDiscovery:materialAActive(data)&&hasDiscoveryBoost(data,game,node),
     bountyTargets:fixed&&node.bounties?.length>1?node.bounties.map(b=>b.id):[],
     hasBounty:!node.bounties||node.bounties.length>0};
@@ -212,7 +213,7 @@ export function quoteAdventureEffectsV4(game,context,selection,{reserve={}}={}) 
   const assigned=context.materialCleanup?{used:{},chosen:entries.map(()=>null)}:assignEssences(entries,stock,reserve,essenceGrade(star));
   for(const [id,count] of Object.entries(assigned.used))add(materialPayment,id,count);
   if(entries.some(e=>e.key===LOOT_SEARCH_KEY)){
-    const plan=planLootSearchPayment(stock,star);
+    const plan=context.craftingSearchData?planCraftLootSearchPayment(context.craftingSearchData,game,star,materialPayment):planLootSearchPayment(stock,star);
     need(plan.available>=plan.cost,'戦利品探索の素材が不足しています。必要 '+plan.cost+'個 ／ 使用可能 '+plan.available+'個');
     for(const [id,count] of Object.entries(plan.materials))add(materialPayment,id,count);
   }

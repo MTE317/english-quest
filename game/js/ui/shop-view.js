@@ -23,6 +23,7 @@ function confirmTrade(dialog, entry, action) {
   render(dialog,
     el('h2', { id: 'shop-confirm-title' }, action.title),
     el('p', { id: 'shop-confirm-summary' }, `${entry.name} ×${action.count} ／ 合計 ${goldText(action.total)}`),
+    action.warning&&el('p',{class:'error',role:'alert'},action.warning),
     el('div', { class: 'shop-actions' },
       el('button', { type: 'button', autofocus: true, onclick: () => dialog.close() }, 'キャンセル'),
       el('button', { type: 'button', class: 'primary', onclick: () => {

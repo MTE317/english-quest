@@ -1,3 +1,4 @@
+import { targetMaterialRequirements } from '../crafting-recipes-v1.js';
 import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { stoneEffectText } from './stone-effect-text.js';
@@ -99,6 +100,7 @@ function materialCategory(id) {
 export function fixedStockRows(data,game) {
   const materials=[],items=[],stones=[];
   const materialStock=game.storage.materials??{};
+  const target=targetMaterialRequirements(data,game);
   const addMaterial=(id,def)=>{
     const count=materialStock[id];
     if (!(count>0)) return;
@@ -108,7 +110,7 @@ export function fixedStockRows(data,game) {
     const label=materialCategories.find(([key])=>key===category)?.[1]??'素材';
     const description=def?.description??(def?(category==='other'?'素材':label+'・魔石制作に使用'):'未対応の素材');
     (jewel?items:materials).push({id:'material:'+id,name:def?.name??'未対応の素材',count,category,
-      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description});
+      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description,...(target[id]?{extra:['制作目標：'+target[id]+'個必要']}:{})});
   };
   // Stable master order rather than the order in which items were collected.
   for (const [id,def] of data.materials) addMaterial(id,def);

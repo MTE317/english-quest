@@ -720,6 +720,8 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         if(craftingLootV1){
           const {installCraftingLootV1}=await import('./crafting-loot-v1.js');
           installCraftingLootV1(data);
+          const {installCraftingRecipesV1}=await import('./crafting-recipes-v1.js');
+          await installCraftingRecipesV1(data);
         }
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);

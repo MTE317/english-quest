@@ -1,3 +1,4 @@
+import { targetMaterialConflicts } from '../crafting-recipes-v1.js';
 import { stoneEffectText } from './stone-effect-text.js';
 export { stoneEffectText };
 import { magicStoneIcon } from './magic-stone-icon.js';
@@ -116,7 +117,8 @@ function recipeDetail(data,session,context,entry,editable,refresh) {
     function craft(){
       return confirmStoneOperation(session,data,'craft',fields,quote=>
         x.name+'を'+qty+'個制作しますか？\n必要G：'+fmt(quote.gold)+'\n'+
-        quote.payments.map(m=>magicMaterialLabel(data,game,m.id)+' ×'+m.qty).join('\n'),
+        quote.payments.map(m=>magicMaterialLabel(data,game,m.id)+' ×'+m.qty).join('\n')+
+        (targetMaterialConflicts(data,session.game,Object.fromEntries(quote.payments.map(m=>[m.id,m.qty]))).length?'\n制作目標に必要な素材が不足します。このまま制作しますか？':''),
         ()=>refresh(x.itemId,qty),undefined,q.quoteToken);
     }
     render(body,

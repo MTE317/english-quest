@@ -1,5 +1,6 @@
+import { CRAFT_RARE_ROWS } from '../crafting-loot-v1-data.js';
 import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-5-star1-1';
-import { monsterUniqueDropHint, monsterUniqueDropBadge } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
+import { monsterUniqueDropHint, monsterUniqueDropBadge, craftingMonsterDropsAtSite } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
 import { monsterNameParts, monsterCategoryIcon, monsterCategoryLabel } from './monster-type-icons.js?v=enemy-category-icons-1';
 import { FIXED_CATALYST_MATERIALS } from '../fixed-equipment-economy.js?v=loot-search-1';
@@ -90,7 +91,13 @@ function actionSection(data,game,monster,profiles=[]) {
     count<threshold?note('未確認の技は討伐'+threshold+'体で解放（'+count+'/'+threshold+'）'):null);
 }
 
-function uniqueDropSection(game,monster,known,locked) {
+function uniqueDropSection(data,game,monster,known,locked,site) {
+  if(data.craftingRecipesV1===true){
+    const hint=monsterUniqueDropHint(data,game,monster);
+    const rows=known.drops?craftingMonsterDropsAtSite(data,game,monster,site?.id):[];
+    return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):
+      rows.length?[note('通常素材・レア素材の独立抽選'),dropRows(rows)]:hint?.status==='material'?[dropRows([hint]),note('通常素材は地点の情報判明後に表示')]:note('なし'));
+  }
   const unique=known.drops&&!monster.arenaOnly?magicUniqueSource(monster.id):null;
   return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):
     dropRows(unique?[{id:unique.id,name:unique.name,chance:unique.chance}]:[]));
@@ -107,7 +114,7 @@ function rareDetail(data,game,monster,dungeonId) {
     const e=makeRare(site);
     if (e?.monsterId!==id) return [];
     const {weights,ap}=rareRewards(e.star);
-    const prize=e.rare.reward==='ap' ? note('対象の仲間ごとに ＋'+ap+' AP') :
+    let prize=e.rare.reward==='ap' ? note('対象の仲間ごとに ＋'+ap+' AP') :
       fixedEquipmentRun(game) ? (e.rare.reward==='crystal'
         ? [note('3回独立抽選（重複あり）：刻印石40%・触媒40%・なし20%'),
            el('details',{},el('summary',{},'同じ★の全刻印石候補'),rareMaterialImprints(e.star).map(mid=>el('div',{},materialIcon(data.materials.get(mid),mid),data.materials.get(mid).name))),
@@ -117,6 +124,12 @@ function rareDetail(data,game,monster,dungeonId) {
       [note('同★の共通装備を3点。各枠エピック以上。'),
         dropRows(['エピック','レジェンダリー','アーティファクト','オリジン']
           .map((name,i)=>({name,chance:weights[i+3]/100})))];
+    if(data.craftingRecipesV1===true){
+      const row=CRAFT_RARE_ROWS.find(r=>r[0]===site&&r[2]===id);
+      if(row?.[3]==='gold')prize=note('追加ゴールド ＋'+row[4].toLocaleString('ja-JP')+' G');
+      else if(row?.[3]==='equipment')prize=[note('通常素材4回×80%／レア素材2回×60%（独立抽選）'),note('入手候補は該当地点の素材から抽選')];
+      else if(row?.[3]==='magic')prize=[prize,note('追加：'+data.materials.get(row[4][0]).name+' '+row[4][1]+'回×'+Math.round(row[4][2]*100)+'%')];
+    }
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),
       known.stats ? pairs([['MP',e.mp],['攻撃',e.str],['魔力',e.mag],['防御',e.def],['魔防',e.res],['素早さ',e.spd],['回避率',displayPercent(e.evasion)]]) : locked('stats'),
@@ -231,7 +244,7 @@ export function monsterCatalogDetail(data, game, monster, {dungeonId} = {}) {
           : note('基礎報酬の記録なし'),
         known.stats && battleAp != null ? note('APは敵の中で最も高い区分を1戦につき1回付与。戦闘不能・石化中の仲間は対象外です。') : null,
         known.stats && (exp != null || reward) ? note('基礎経験値は遠征補正前。初回・再戦・地点補正と、各仲間のLv・装備・回答条件によって獲得量は変動。') : null),
-      fixedEquipmentRun(game)?uniqueDropSection(game,monster,known,locked):section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
+      fixedEquipmentRun(game)?uniqueDropSection(data,game,monster,known,locked,site):section('ドロップアイテム',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):rewardMissing?note('地点別のドロップは未確認です。'):dropRows(materialRows),
         !fixedEquipmentRun(game)&&known.drops&&rr?note('敵1体あたりの基礎ドロップ率（戦闘報酬は別）。'):null,
         !fixedEquipmentRun(game)&&known.drops&&rr?catalogDropNotes(data,dropInfo,rr).map(note):null),
       !fixedEquipmentRun(game)&&known.drops&&!monster.arenaOnly?stoneProfileView(data,monster.id,true):null,

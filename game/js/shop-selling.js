@@ -54,6 +54,7 @@ export function sellStack(data, game, kind, id, count = 1) {
   const total = price * count;
   if (!Number.isSafeInteger(total) || total < 0 || !Number.isSafeInteger(game.gold + total)) throw new Error('売却金額が正しくない');
   const left = owned - count;
+  if(kind==='material'&&data.craftingRecipesV1===true)(game.discoveredMaterials??={})[id]=true;
   if (left) stock[id] = left;
   else delete stock[id];
   game.gold += total;

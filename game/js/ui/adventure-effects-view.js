@@ -1,3 +1,4 @@
+import { planCraftLootSearchPayment } from '../crafting-recipes-v1.js';
 import { LOOT_SEARCH_KEY, lootSearchCost, lootSearchAvailable } from '../loot-search.js?v=magic-stone-economy-2';
 import { materialASite, jewelFamily, jewelId } from '../material-economy-a.js?v=magic-stone-economy-2';
 import { STONE_V3, stoneGrade, stoneFocusChance, equipStone, imprintStone, stoneFamily } from '../adventure-stones-v3.js';
@@ -60,7 +61,7 @@ function targetLabel(data,key,target,ctx){
 }
 function entryLabel(data,e,ctx){return labels[e.key]+(e.target===undefined?'':'：'+targetLabel(data,e.key,e.target,ctx));}
 function detail(ctx,e,showDuration=true){
-  if(e.key===LOOT_SEARCH_KEY)return '装備・敵固有素材のドロップ率 90%';
+  if(e.key===LOOT_SEARCH_KEY)return ctx.craftingSearchData?'レア素材のドロップ率2倍（上限90%）':'装備・敵固有素材のドロップ率 90%';
   if(e.key==='precise')return '対象の抽選重み ×'+adventureSearchMultiplier(e.target,e.key==='precise');
   if(e.key==='enchant'){
     const matched=dungeonProfileV4(ctx.siteId)?.theme===design.families[design.targets[e.target].family].theme;
@@ -118,6 +119,7 @@ function options(data,ctx,key,others){
 function quotePreview(data,game,ctx,selection,{departure=false}={}){
   const options={};
   const stock=rawStock(game);
+  const searchPlan=ctx.craftingSearchData&&selection.some(e=>e.key===LOOT_SEARCH_KEY)?planCraftLootSearchPayment(ctx.craftingSearchData,game,ctx.star):null;
   let requirements,quote,error;
   try{requirements=adventureRequirementsV4(ctx,selection);quote=quoteAdventureEffectsV4(game,ctx,selection,options);
     if(departure&&game.gold<quote.gold+data.worldRoutes.expeditionFee)throw Error('遠征費と追加効果の合計ゴールドが不足しています。');
@@ -133,7 +135,9 @@ function quotePreview(data,game,ctx,selection,{departure=false}={}){
     note([departure ? `遠征費 ${formatGold(fee)}` : null,
       departure && gold !== undefined && gold > 0 ? `追加効果 ${formatGold(gold)}` : null,
       `所持 ${formatGold(game.gold)}`].filter(Boolean).join(' ／ ')),
+    searchPlan?note('戦利品探索：必要 '+searchPlan.cost+'個 ／ 使用可能 '+searchPlan.available+'個（通常保護＋制作目標の必要数を除く）'):
     selection.some(e=>e.key===LOOT_SEARCH_KEY)?note('戦利品探索：必要 '+lootSearchCost(ctx.star)+'個 ／ 使用可能 '+lootSearchAvailable(stock)+'個（各素材を4個残し、多い順に自動消費）'):null,
+    searchPlan&&el('details',{},el('summary',{},'探索用素材・保護数'),searchPlan.details.filter(r=>r.held>0).map(r=>note(matName(data,r.id)+'：所持 '+r.held+' ／ 通常保護 '+r.base+' ／ 目標 '+r.target+' ／ 使用可能 '+r.usable+(searchPlan.materials[r.id]?' ／ 消費 '+searchPlan.materials[r.id]:'')))),
     ...(!quote?(requirements??[]).filter(r=>r.jewel).map(r=>materialLine(r.jewel.id,matName(data,r.jewel.id),r.jewel.count,stock[r.jewel.id]??0)):[]),
     ...(!quote?(requirements??[]).filter(r=>r.stones?.length).map(r=>{
       const label=entryLabel(data,r,ctx)+'：'+r.stones.map(id=>matName(data,id)+'（'+(stock[id]??0)+'個）').join(' または ')+' ×1';
