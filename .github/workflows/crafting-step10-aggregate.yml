@@ -1,0 +1,70 @@
+name: Crafting STEP10 completed shard summary
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/crafting-step10-aggregate.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: craft-combat-*
+          path: results/
+          run-id: 53254683683
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Aggregate already completed route and natural evidence
+        shell: bash
+        run: |
+          mapfile -t raw < <(find results -name '*.jsonl.gz' | sort)
+          node game/verification/crafting-step10-combat/summarize.mjs "${raw[@]}" > results/summary.json
+          node --input-type=module - "${raw[@]}" <<'JS'
+          import fs from 'node:fs';
+          import {gunzipSync} from 'node:zlib';
+          import assert from 'node:assert/strict';
+          const f=process.argv.slice(2);
+          const s=JSON.parse(fs.readFileSync('results/summary.json'));
+          const all=f.flatMap(file=>gunzipSync(fs.readFileSync(file)).toString().trim().split('\n').filter(Boolean).map(JSON.parse));
+          const routes=all.filter(x=>x.arm), campaign=all.filter(x=>x.trip);
+          const mean=a=>a.reduce((s,n)=>s+n,0)/a.length;
+          const dist=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return [mean(a),a.length%2?a[m]:(a[m-1]+a[m])/2,a[Math.ceil(.9*a.length)-1]].map(n=>Math.round(n*100)/100)};
+          console.log('ROUTE COVERAGE',s.routeSiteCount,s.routes,s.matchedPairs);
+          for(const [key,v] of Object.entries(s.routeGroups)){
+            const [arm,acc,star]=key.split('/');
+            const a=routes.filter(r=>r.arm===arm&&r.accuracy===+acc&&r.star===+star);
+            const first=a.flatMap(r=>r.battles?.slice(0,1)??[]);
+            const firstWins=first.filter(b=>b.outcome==='win').length;
+            const siteRates=Object.values(Object.groupBy(a,r=>r.site)).map(rows=>rows.filter(r=>r.outcome==='clear').length/rows.length);
+            console.log('ROUTE',JSON.stringify({key,n:v.n,sites:v.sites,clears:v.outcomes.clear??0,battles:v.battles,wins:v.battleWins,first:first.length,firstWins,siteRate:dist(siteRates),questions:dist(a.map(r=>r.questions)),rounds:dist(a.map(r=>r.rounds)),ko:dist(a.map(r=>r.boardKnockouts)),hp:dist(a.map(r=>r.hpSpent)),mp:dist(a.map(r=>r.mpSpent)),supply:dist(a.map(r=>Object.values(r.carry.used).reduce((s,n)=>s+n,0))),correct:dist(a.map(r=>r.correct)),role:Object.fromEntries(Object.entries(v.roles).map(([k,x])=>[k,{n:x.n,win:x.winRate}]))}));
+          }
+          for(const [key,v] of Object.entries(s.matched))console.log('PAIR',JSON.stringify({key,n:v.n,old:v.publicClear,new:v.craftClear,questionDelta:v.questionDelta,koDelta:v.koDelta,roundDelta:v.roundDelta,transition:v.clearTransitions}));
+          for(const n of s.naturalRuns)console.log('NATURAL',JSON.stringify({key:n.key,trips:n.trips,highest:n.highestClear,maxStar:n.maxStar,outcomes:n.outcomes,battles:n.battles,wins:n.wins,questions:n.questions,correct:n.correct,xp:n.xp,ap:n.ap,apSpent:n.apSpent,crafted:n.crafted,stones:n.stoneCrafted,gold:n.last.gold,lv:n.last.lv,weapon:n.last.weapon,supply:n.goldSpentSupplies,craftGold:n.craftGold,stoneGold:n.stoneGold,byStar:n.byStar,milestones:n.milestones}));
+          const long=campaign.filter(r=>r.conf.seed===20270105).sort((a,b)=>a.trip-b.trip);
+          if(long.length){
+            const r=long.at(-1),g=r.after;
+            console.log('LONG_FINAL',JSON.stringify({trip:r.trip,star:r.star,outcome:r.outcome,lv:g.lv,ap:g.ap,gold:g.gold,gear:g.slotStars,slots:g.slots,stock:g.materials,gearInventory:g.inventoryGear,stoneInstances:g.stoneInstances,stoneEquipped:g.stoneEquipped,craftStar:g.craftStar,known:g.known,cleared:g.cleared,regions:g.regions,carry:r.carry,lootSearch:long.filter(r=>r.chosen.some(e=>e.key==='loot_search')).length,gearSaleGold:long.reduce((n,r)=>n+r.saleGold,0)}));
+          }
+          for(const [k,a] of Object.entries(Object.groupBy(routes,r=>r.accuracy+'/'+r.star+'/'+r.arm))){
+            const roles=a.flatMap(r=>r.battles.slice(0,1));
+            console.log('FIRST',k,roles.length,roles.filter(b=>b.outcome==='win').length);
+          }
+          for(const f of fs.readdirSync('results')){const p='results/'+f; if(fs.statSync(p).isDirectory()) for(const q of fs.readdirSync(p)){if(q.endsWith('.status.json'))console.log('STATUS',fs.readFileSync(p+'/'+q,'utf8').trim())}}
+          assert.equal(s.routeSiteCount,123);assert.equal(Object.entries(s.matched).filter(([k])=>k.startsWith('0.8/')).reduce((a,[,v])=>a+v.n,0),246);
+          assert(s.naturalRuns.length>=3);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craft-combat-completed-shards-summary
+          path: results/summary.json
+          retention-days: 30
