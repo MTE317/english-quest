@@ -35,7 +35,7 @@ export function fixedGearHeading(g, { catalog = false, count = 1, compact = fals
   return span('fg-heading', span('fg-art', fixedGearIcon(g)),
     span('fg-copy',
       span('fg-title', span('fg-star', '★' + g.star), el('strong', {}, fixedDisplayName(g.name)),
-        !catalog && !g.bossUnique && span('fg-quality', '品質 +' + g.quality), count > 1 && span('fg-count', '×' + count)),
+        !catalog && !g.bossUnique && !g.noQuality && span('fg-quality', '品質 +' + g.quality), count > 1 && span('fg-count', '×' + count)),
       !compact && span('fg-meta', meta.filter(Boolean).map(t => el('span', {}, t)))));
 }
 
@@ -120,7 +120,7 @@ export function fixedGearDetails(data, g, { heading = true, versions, count } = 
   const stats = Object.keys(g.base);
   return el('div', { class:'fg-details' },
     heading && fixedGearHeading(g, { count }),
-    versions ? el('div', { class:'fg-scroll' }, el('table', { class:'fg-versions' },
+    versions&&!g.noQuality ? el('div', { class:'fg-scroll' }, el('table', { class:'fg-versions' },
       el('thead', {}, el('tr', {}, el('th', {}, '品質'), versions.map(v => el('th', {}, '+' + v.quality)))),
       el('tbody', {}, stats.map(key => el('tr', {}, el('th', { scope:'row' }, labels[key]),
         versions.map(v => el('td', {}, v.base[key])))))))

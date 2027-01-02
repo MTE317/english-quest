@@ -13,7 +13,7 @@ export function bulkSellTargets(data, game, { stars = [], rarities = [], qualiti
     if(fixed!==isFixedEquipmentGear(gear))return false;
     if(fixed){
       const def=data.fixedEquipmentCatalog?.get(gear.id);
-      return def && !equipped.has(gear.uid)&&!gear.locked&&starSet.has(def.star)&&qualitySet.has(gear.quality);
+      return def && !equipped.has(gear.uid)&&!gear.locked&&starSet.has(def.star)&&(data.craftingNoQualityV1===true?gear.quality===0:qualitySet.has(gear.quality));
     }
     const def = data.equipment.get(gear.id);
     return def && !equipped.has(gear.uid) && !gear.locked

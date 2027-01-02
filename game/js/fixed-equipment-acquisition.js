@@ -68,6 +68,7 @@ export function fixedDropOptionsForRun(run,siteId,star,role) {
 // not finalize this special reward; staged conservative choice = boss quality,
 // same-star generic pool, no site, focus, quantity or quality boost.
 export function rollFixedRareEquipment(catalog,star,rng,oldPool=false,legacy=oldPool) {
+  if(catalog?.noQualityV1===true)return [];
   const models=fixedDropDistribution(catalog,star,star,{oldPool,legacy}), weights=FIXED_ROLE_QUALITY.boss;
   const pick=(rows,weight)=>{
     let draw=rng();
@@ -78,6 +79,7 @@ export function rollFixedRareEquipment(catalog,star,rng,oldPool=false,legacy=old
   return Array.from({length:3},()=>({id:pick(models,r=>r.probability).id,quality:pick([0,1,2,3],q=>weights[q])}));
 }
 export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,defeatedRoles,rng,{rareEquipment=false,lootSearch=false}={}) {
+  if(catalog?.noQualityV1===true)return [];
   const roles=Array.isArray(defeatedRoles)?defeatedRoles:defeatedRoles===null?[]:[defeatedRoles];
   const highest=fixedVictoryRole(roles);
   const options=fixedDropOptionsForRun(run,siteId,star,highest);
@@ -86,6 +88,9 @@ export function fixedVictoryEquipmentDescriptors(catalog,run,siteId,star,defeate
     ...(rareEquipment?rollFixedRareEquipment(catalog,star,rng,options.oldPool,options.legacy):[])];
 }
 export function assertFixedParty(data,game,run=null) {
+  const noQuality=data.craftingNoQualityV1===true;
+  if(noQuality!==(game.craftingNoQualityV1===true)||(run&&noQuality!==(run.craftingNoQualityV1===true)))
+    throw Error('品質廃止の検証セーブは専用です。既存の進行データは変更せず、別の新規セーブで確認してください。');
   if(!fixedEquipmentRun(game))throw Error('固定装備専用の新規セーブが必要です。');
   if(data.fixedEquipmentCatalog?.schema!==FIXED_EQUIPMENT_SCHEMA||!data.fixedEquipmentHpMp)
     throw Error('固定装備のマスターが未読込です。');
@@ -96,7 +101,7 @@ export function assertFixedParty(data,game,run=null) {
   // 装備中の空き枠だけを除く。所持品・遠征袋の空要素は破損として扱う。
   const equipped = game.party.flatMap(m => Object.values(m.equip ?? {})).filter(g => g != null);
   const gear = [...equipped, ...(game.storage?.gear ?? []), ...(run?.backpack?.gear ?? [])];
-  if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3||(data.fixedEquipmentCatalog.get(g.id)?.bossUnique&&g.quality!==0)))
+  if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3||((noQuality||data.fixedEquipmentCatalog.get(g.id)?.bossUnique)&&g.quality!==0)))
     throw Error('新旧装備の混在または不正な品質です。');
   return gear;
 }

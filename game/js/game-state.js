@@ -67,6 +67,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedE
     ...(stoneV3Active(data)?{adventureStoneVersion:3}:{}),
     ...(materialCleanupActive(data)?{materialCleanupVersion:data.materialCleanupVersion}:{}),
     nextUid: 1,
+    ...(data.craftingNoQualityV1===true?{craftingNoQualityV1:true}:{}),
     ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C,...(data.introEquipmentTrial.decor&&{cloakAccessoryTrial:INTRO_EQUIPMENT_V1}),...(data.introEquipmentTrial.maxStar>1&&{introEquipmentTrialMaxStar:data.introEquipmentTrial.maxStar})}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),

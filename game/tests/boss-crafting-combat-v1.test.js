@@ -14,7 +14,7 @@ import {convertMagicStoneParts} from '../js/magic-stone-combat.js';
 import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 import {effectiveSkill} from '../js/growth.js';
 import {skillEquipmentBlock} from '../js/skill-equipment.js';
-const dp=loadLiveData({fixedEquipmentPublicRelease:true,craftingLootV1:true,bossCraftingV1:true});
+const dp=loadLiveData({fixedEquipmentPublicRelease:true,craftingLootV1:true,bossCraftingV1:true,craftingNoQualityV1:process.env.EQ_NO_QUALITY==="1"});
 const byKind=(k)=>BOSS_GEAR.filter(r=>r.specialEffect.kind===k);
 const one=(k)=>byKind(k)[0];
 const OFF=(d,row,{staticTraits=false}={})=>{

@@ -575,11 +575,12 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false, craftingLootV1 = false, bossCraftingV1 = false } = {}) {
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false, craftingLootV1 = false, bossCraftingV1 = false, craftingNoQualityV1 = false } = {}) {
+  if(craftingNoQualityV1&&!bossCraftingV1)throw Error("品質廃止には固有装備検証が必要です。");
   if(bossCraftingV1&&!craftingLootV1)throw Error("固有装備には制作検証が必要です。");
   if (craftingLootV1 && !fixedEquipmentPublicRelease) throw Error('制作素材の検証には固定装備公開版が必要です。');
   if (fixedEquipmentPublicRelease) includeFixedEquipmentCatalog = true;
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease, craftingLootV1, bossCraftingV1]);
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease, craftingLootV1, bossCraftingV1, craftingNoQualityV1]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -724,12 +725,13 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
           if(bossCraftingV1){const {installBossCraftingV1}=await import("./boss-crafting-v1.js");installBossCraftingV1(data);}
           const {installCraftingRecipesV1}=await import('./crafting-recipes-v1.js');
           await installCraftingRecipesV1(data);
+          if(craftingNoQualityV1){const {installCraftingNoQualityV1}=await import("./crafting-no-quality-v1.js");installCraftingNoQualityV1(data);}
         }
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
         if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
         // Preview never mints rewards. Historical staging retains its previous RNG/count contract.
-        data.previewFixedEquipmentDrops = (options, rng) =>
+        data.previewFixedEquipmentDrops = (options, rng) => data.craftingNoQualityV1===true?[]:
           rollFixedEquipmentDrops(data.fixedEquipmentCatalog, fixedEquipmentPublicRelease
             ? options : {independent:false,...options}, rng);
       }

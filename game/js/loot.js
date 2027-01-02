@@ -258,6 +258,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   const fixed=fixedEquipmentRun(ruleSnapshot);
   const crafting=ruleSnapshot?.craftingLootV1===true;
   const boss=ruleSnapshot?.bossCraftingV1===true;
+  if(data.craftingNoQualityV1===true&&(!boss||!crafting||ruleSnapshot?.craftingNoQualityV1!==true))throw Error("品質廃止の検証遠征では装備を直接抽選できません。");
   if(boss&&(!crafting||data.bossCraftingV1!==true))throw Error("固有素材の遠征スナップショットが不正です。");
   if(crafting&&(!fixed||data.craftingLootV1!==true||!hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision)||typeof magicRng!=='function'||magicRng===rng||magicRng===equipmentRng))
     throw Error('制作素材の遠征スナップショットが不正です。');

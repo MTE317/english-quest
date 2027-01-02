@@ -18,7 +18,7 @@ import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipm
 import { gearTile } from './fixed-gear-dialog.js?v=equipment-names-magic-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
-const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+(fixedHandsLabel(g)?'・'+fixedHandsLabel(g):'')+'）';
+const quality=g=>fixedDisplayName(g.name)+(g.noQuality||g.bossUnique?'':' +'+g.quality)+'（★'+g.star+(fixedHandsLabel(g)?'・'+fixedHandsLabel(g):'')+'）';
 const note=text=>el('p',{class:'small muted'},text);
 const row=(label,content)=>el('label',{},label,content);
 const select=(options,value,change,label)=>el('select',{class:'select','aria-label':label,onchange:e=>change(e.target.value)},options.map(([id,text])=>el('option',{value:id,selected:String(id)===String(value)},text)));
@@ -214,7 +214,7 @@ export function fixedCatalogView(data,game,state){
       ...gearPage(draw,all,state,g=>{
         if(!known.has(g.id))return el('span',{class:'fg-unknown'},'未入手');
         const version=quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
-        return gearTile(data,version(0),{catalog:true,inspect:()=>g.bossUnique?{}:({versions:[0,1,2,3].map(version)})});
+        return gearTile(data,version(0),{catalog:true,inspect:()=>g.bossUnique||data.craftingNoQualityV1===true?{}:({versions:[0,1,2,3].map(version)})});
       }));};
   draw();return root;
 }
@@ -259,13 +259,13 @@ import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../bulk-gear-selli
 export function fixedDisposalView(data,game,state,act){
   const root=el('section',{class:'panel'});
   const draw=()=>{
-    const filter={stars:state.star?[Number(state.star)]:Array.from({length:12},(_,i)=>i+1),qualities:state.quality!==undefined&&state.quality!==''?[Number(state.quality)]:[0,1,2,3]};
+    const filter={stars:state.star?[Number(state.star)]:Array.from({length:12},(_,i)=>i+1),qualities:data.craftingNoQualityV1===true?[0]:state.quality!==undefined&&state.quality!==''?[Number(state.quality)]:[0,1,2,3]};
     const targets=bulkSellTargets(data,game,filter);
     const quote=bulkSellQuote(data,targets);
     const summary=quote.total+' G';
     render(root,el('h3',{},'装備売却'),note('武器・防具などを売却できます。装備中・保護中は対象外です。'),
       row('★',select([['','すべて'],...Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)])],state.star??'',v=>{state.star=v;state.page=0;draw();},'処分対象★')),
-      row('品質',select([['','すべて'],...[0,1,2,3].map(i=>[i,'+'+i])],state.quality??'',v=>{state.quality=v;state.page=0;draw();},'処分対象品質')),
+      data.craftingNoQualityV1!==true&&row('品質',select([['','すべて'],...[0,1,2,3].map(i=>[i,'+'+i])],state.quality??'',v=>{state.quality=v;state.page=0;draw();},'処分対象品質')),
       button('選択条件で一括売却（'+targets.length+'個）',()=>{
         if(!confirm(targets.length+'個を売却しますか？\n'+summary))return;
         act(g=>'売却：'+sellGearMany(data,g,filter,quote).total+' G');

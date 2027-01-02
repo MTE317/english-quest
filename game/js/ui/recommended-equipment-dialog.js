@@ -27,7 +27,7 @@ function statsTable(rows) {
 function gearName(data, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data, gear);
-  if(isFixedEquipmentGear(gear))return fixedDisplayName(def.name)+' +'+gear.quality+'（★'+def.star+(fixedHandsLabel(def)?'・'+fixedHandsLabel(def):'')+'）';
+  if(isFixedEquipmentGear(gear))return fixedDisplayName(def.name)+(data.craftingNoQualityV1===true||data.fixedEquipmentCatalog.get(gear.id)?.bossUnique?'':' +'+gear.quality)+'（★'+def.star+(fixedHandsLabel(def)?'・'+fixedHandsLabel(def):'')+'）';
   return def.name + (gear.enh ? ' +' + gear.enh : '') + '（★' + def.star + '・' + rarityLabel(data, rarityOf(gear)) + '）';
 }
 

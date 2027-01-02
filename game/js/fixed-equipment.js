@@ -177,7 +177,7 @@ function modelFor(catalog, id) {
  * Acquisition/save transaction commits remain the responsibility of the caller. */
 export function mintFixedEquipmentBatch(catalog, game, descriptors) {
   if(!Array.isArray(descriptors)) throw new TypeError('固定装備の個体配列が必要です');
-  const checked=descriptors.map(({id,quality})=>{const row=modelFor(catalog,id),q=validateEquipmentQuality(quality);if(row.bossUnique&&q!==0)throw Error("固有装備の品質が不正");return {id:row.id,quality:q};});
+  const checked=descriptors.map(({id,quality})=>{const row=modelFor(catalog,id),q=validateEquipmentQuality(quality);if((catalog.noQualityV1||row.bossUnique)&&q!==0)throw Error("この装備では品質を指定できません。");return {id:row.id,quality:q};});
   if(!checked.length) return [];
   const uid=game.nextUid??1;
   if(!Number.isSafeInteger(uid)||uid<1||!Number.isSafeInteger(uid+checked.length)) throw new RangeError('固定装備UIDが不正です');
@@ -194,12 +194,12 @@ export function fixedEquipmentPerformance(catalog, gear) {
   if(!isFixedEquipmentGear(gear)) throw new Error('新固定装備ではありません');
   const row=modelFor(catalog,gear.id);
   const q=validateEquipmentQuality(gear.quality);
-  if(row.bossUnique&&q!==0)throw Error("固有装備の品質が不正");
+  if((catalog.noQualityV1||row.bossUnique)&&q!==0)throw Error("この装備では品質を指定できません。");
   // Separate scythe-specific spell power from general spell power.
   const base=Object.fromEntries(Object.entries(row.qualityBase[q]).map(([k,v])=>[k==='scythe_spell'?'scytheSpell':k,v]));
   return Object.freeze({
     id:row.id, name:row.name, star:row.star, requiredLevel:1,
-    quality:q, ...(row.bossUnique?{bossUnique:true}:{}), category:row.category, slot:row.slot, subtype:row.subtype,
+    quality:q, ...(catalog.noQualityV1?{noQuality:true}:{}), ...(row.bossUnique?{bossUnique:true}:{}), category:row.category, slot:row.slot, subtype:row.subtype,
     series:row.series, legacySourceId:row.legacySourceId, base:Object.freeze(base),
     fixed:row.fixed, canEnhance:false,
   });
