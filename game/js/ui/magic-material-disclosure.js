@@ -16,10 +16,12 @@ function dropKnownMonster(data,game,row){
 }
 export function revealedUniqueMaterialSites(data,game,id){
   const craft=craftRareSource(data,id);
-  const row=craft??uniqueById.get(id);
+  const legend=data.legendSource?.(id);
+  if(legend&&game.discoveredMaterials?.[id]!==true&&!(game.storage?.materials?.[id]>0))return [];
+  const row=legend?{enemyId:legend.source_enemy_id,sites:legend.sites}:craft??uniqueById.get(id);
   const monster=dropKnownMonster(data,game,row);
   if(!monster)return [];
-  return knownHabitatSites(data,game,monster).filter(site=>(site.observed||hasGuildHabitat(game,site.id))&&row.sites.includes(site.id)&&(craft?CRAFT_DROP_ROWS.some(r=>r[0]===row.enemyId&&r[1]===site.star&&r[3]===id):magicUniqueSource(row.enemyId,site.star)?.id===id))
+  return knownHabitatSites(data,game,monster).filter(site=>(site.observed||hasGuildHabitat(game,site.id))&&row.sites.includes(site.id)&&(legend?legend.source_stars.includes(site.star):craft?CRAFT_DROP_ROWS.some(r=>r[0]===row.enemyId&&r[1]===site.star&&r[3]===id):magicUniqueSource(row.enemyId,site.star)?.id===id))
     .map(site=>({...site,enemyId:monster.id,enemyName:monster.name}));
 }
 // Do not expose site or enemy identity in the regional hint.
@@ -33,6 +35,11 @@ function uniqueMaterialRegions(data,game,row){
 }
 // 工房と魔石図鑑は、名称・絵柄・等級の公開条件をすべて共有する。
 export function magicMaterialPresentation(data,game,id){
+  const legend=data.legendSource?.(id);
+  if(legend){
+    const known=game.discoveredMaterials?.[id]===true||game.storage?.materials?.[id]>0;
+    return {label:known?data.materials.get(id).name:'？？？（未発見素材）',iconId:'material',sites:known?revealedUniqueMaterialSites(data,game,id):[],regions:[]};
+  }
   const craft=craftRareSource(data,id);
   const unique=craft??uniqueById.get(id);
   if(data.craftingRecipesV1===true&&id.startsWith('craft_common_')){

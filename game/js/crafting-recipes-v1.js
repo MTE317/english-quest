@@ -10,12 +10,12 @@ const integer=n=>Number.isSafeInteger(n)&&n>=0;
 const validStar=n=>integer(n)&&n>=1&&n<=12;
 const freeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 const buildRows=(a,b,c,d)=>freeze([...a,...b,...c,...d].map(([id,star,routes])=>({id,star,routes:routes.map(([id,type,sourceStar,requiredProgressStar,gold,options])=>({id,type,sourceStar,requiredProgressStar,gold,options:options.map(([id,unlockMaterialId,ingredients])=>({id,unlockMaterialId,ingredients:ingredients.map(([id,qty])=>({id,qty}))}))}))})));
-let rows=Object.freeze([]),map=new Map(),search=new Map();
+let rows=Object.freeze([]),map=new Map(),search=new Map(),bossRows=Object.freeze([]),bossMap=new Map();
 const stock=game=>game.storage?.materials??{};
 const acquired=(game,id)=>game.discoveredMaterials?.[id]===true||(stock(game)[id]??0)>0;
 export const EQUIPMENT_CRAFT_MAX=1000;
 export const craftingRecipesActive=data=>data?.craftingLootV1===true&&data.craftingRecipesV1===true;
-export const equipmentRecipe=id=>map.get(id);
+export const equipmentRecipe=id=>map.get(id)??bossMap.get(id);
 export async function installCraftingRecipesV1(data){
   need(data.craftingLootV1===true&&!data.craftingRecipesV1,'装備制作の検証モードが不正です。');
   // Public/legacy profiles never download the staged recipe packs.
@@ -25,9 +25,10 @@ export async function installCraftingRecipesV1(data){
     import('./crafting-recipe-support-v1-data.js'),
   ]);
   const candidateRows=buildRows(a.rows,b.rows,c.rows,d.rows);
+  const candidateBoss=data.bossCraftingV1===true?data.bossRecipeRows:[];
   const candidateMap=new Map(candidateRows.map(r=>[r.id,r]));
   const candidateSearch=new Map(support.SEARCH_ROWS.map(([star,eligible])=>[star,freeze(eligible)]));
-  need(candidateRows.length===1457&&candidateMap.size===candidateRows.length&&candidateRows.length===data.fixedEquipmentCatalog.size,'装備制作レシピの件数が不正です。');
+  need(candidateRows.length===1457&&candidateMap.size===candidateRows.length&&candidateRows.length+candidateBoss.length===data.fixedEquipmentCatalog.size,'装備制作レシピの件数が不正です。');
   let options=0;
   const routeIds=new Set(),optionIds=new Set();
   for(const recipe of candidateRows){
@@ -53,6 +54,14 @@ export async function installCraftingRecipesV1(data){
     need(validStar(star)&&new Set(eligible.map(([id])=>id)).size===eligible.length,'探索素材一覧が不正です。');
     for(const [id,reserve] of eligible)need(data.materials.has(id)&&(/^(craft_rare_|ms_unique_|ms_imprint_|ms_catalyst_)/.test(id))&&reserve===(id.startsWith('ms_catalyst_')?6:4),'戦利品探索の保護素材が不正です。');
   }
+  if(data.bossCraftingV1===true){
+    need(candidateBoss.length===42,'固有装備のレシピ件数が不正');
+    for(const r of candidateBoss){
+      const route=r.routes[0],o=route.options[0];
+      need(!candidateMap.has(r.id)&&data.fixedEquipmentCatalog.get(r.id)?.bossUnique===true&&route.type==='boss'&&route.requiredProgressStar===null&&route.gold>0&&o.unlockMaterialId&&o.ingredients.some(i=>i.id===o.unlockMaterialId)&&o.ingredients.every(i=>data.materials.has(i.id)&&integer(i.qty)&&i.qty>0),'固有装備のレシピが不正');
+    }
+    bossRows=freeze(candidateBoss);bossMap=new Map(bossRows.map(r=>[r.id,r]));
+  }
   rows=candidateRows;map=candidateMap;search=candidateSearch;
   data.craftingRareSourceSitesV1=new Map(support.RARE_SOURCE_SITES);
   data.craftingRecipesV1=true;
@@ -61,14 +70,14 @@ export async function installCraftingRecipesV1(data){
 
 export function unlockedEquipmentRoutes(data,game,id){
   if(!craftingRecipesActive(data)||!fixedEquipmentRun(game))return [];
-  const recipe=map.get(id);
+  const recipe=map.get(id)??(data.bossCraftingV1===true?bossMap.get(id):null);
   if(!recipe)return [];
   const progress=magicStoneReturnedStar(data,game);
-  return recipe.routes.filter(r=>progress>=r.requiredProgressStar).map(r=>({...r,options:r.options.filter(o=>!o.unlockMaterialId||acquired(game,o.unlockMaterialId))})).filter(r=>r.options.length);
+  return recipe.routes.filter(r=>r.type==="boss"||progress>=r.requiredProgressStar).map(r=>({...r,options:r.options.filter(o=>!o.unlockMaterialId||acquired(game,o.unlockMaterialId))})).filter(r=>r.options.length);
 }
 export function visibleEquipmentRecipes(data,game){
   if(!craftingRecipesActive(data)||!fixedEquipmentRun(game))return [];
-  return rows.flatMap(recipe=>{
+  return [...rows,...(data.bossCraftingV1===true?bossRows:[])].flatMap(recipe=>{
     const routes=unlockedEquipmentRoutes(data,game,recipe.id);
     return routes.length?[{id:recipe.id,star:recipe.star,model:data.fixedEquipmentCatalog.get(recipe.id),routes}]:[];
   });
@@ -81,13 +90,13 @@ function findChoice(data,game,{itemId,routeId,optionId}={}){
 }
 function lookupTarget(target){
   if(target?.version!==1||typeof target.itemId!=='string'||typeof target.routeId!=='string'||typeof target.optionId!=='string')return null;
-  const route=map.get(target.itemId)?.routes.find(r=>r.id===target.routeId);
+  const route=equipmentRecipe(target.itemId)?.routes.find(r=>r.id===target.routeId);
   const option=route?.options.find(o=>o.id===target.optionId);
   return option?{route,option}:null;
 }
 export function normalizeEquipmentCraftTarget(data,game){
   if(!craftingRecipesActive(data))return;
-  if(game.craftingTargetV1!=null&&!lookupTarget(game.craftingTargetV1)){
+  if(game.craftingTargetV1!=null&&(!lookupTarget(game.craftingTargetV1)||(data.bossCraftingV1!==true&&bossMap.has(game.craftingTargetV1.itemId)))){
     game.craftingTargetV1=null;game.craftingTargetInvalidatedV1=true;
   }
 }

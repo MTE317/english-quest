@@ -36,6 +36,7 @@ function assertHoldings(data, game, run = null) {
 }
 
 function assertDropState(data, run) {
+  if(Object.hasOwn(run,"bossCraftingV1")&&(run.bossCraftingV1!==true||data.bossCraftingV1!==true||run.craftingLootV1!==true))throw Error("固有装備の遠征スナップショットが不正です。");
   if(Object.hasOwn(run,'craftingLootV1')&&(run.craftingLootV1!==true||data.craftingLootV1!==true||!hasIndividualDropRevision(run.fixedEquipmentDropSite?.revision)))
     throw Error('制作素材の遠征スナップショットが不正です。');
   assertFixedRewardRng(run);

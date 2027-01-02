@@ -5,12 +5,12 @@ import { magicStoneReturnedStar } from '../magic-stone-unlocks.js';
 import { visibleEquipmentRecipes, defaultEquipmentChoice, quoteEquipmentCraft, executeEquipmentCraft,
   equipmentCraftTarget,setEquipmentCraftTarget } from '../crafting-recipes-v1.js';
 import { fixedGearView } from './fixed-equipment-bridge.js?v=collection-xp-d-1';
-import { fixedGearHeading, fixedGearDetails, fixedDisplayName } from './fixed-gear-card.js';
+import { fixedGearHeading, fixedGearDetails, fixedDisplayName } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-5-star1-1';
 
 const categories=[['weapon','武器'],['armor','防具・盾・マント'],['accessory','装飾品'],['all','全装備']];
-const routeNames={normal:'通常',special:'固有派生',advance:'先行制作'};
+const routeNames={normal:'通常',special:'固有派生',advance:'先行制作',boss:'ボス固有'};
 const fmt=n=>n.toLocaleString('ja-JP');
 const note=s=>el('small',{class:'muted'},s);
 const btn=(label,onclick,disabled=false,attrs={})=>el('button',{type:'button',onclick,disabled,...attrs},label);

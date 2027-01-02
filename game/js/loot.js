@@ -257,6 +257,8 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
 export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game, equipmentRng = null, magicRng = rng } = {}) {
   const fixed=fixedEquipmentRun(ruleSnapshot);
   const crafting=ruleSnapshot?.craftingLootV1===true;
+  const boss=ruleSnapshot?.bossCraftingV1===true;
+  if(boss&&(!crafting||data.bossCraftingV1!==true))throw Error("固有素材の遠征スナップショットが不正です。");
   if(crafting&&(!fixed||data.craftingLootV1!==true||!hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision)||typeof magicRng!=='function'||magicRng===rng||magicRng===equipmentRng))
     throw Error('制作素材の遠征スナップショットが不正です。');
   if(fixed){assertFixedParty(data,game,ruleSnapshot);if(typeof equipmentRng!=='function'||equipmentRng===rng)throw Error('装備専用の乱数が必要です。');}
@@ -312,6 +314,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
         const extra=rollCraftRareBonus(dungeonId,star,special?.monsterId,equipmentRng);
         gold+=extra.gold;
         for(const [id,count] of Object.entries(extra.materials))mats[id]=(mats[id]??0)+count;
+        if(boss)for(const [id,count] of Object.entries(data.rollBossLegendDrops(dungeonId,star,floor,enemies,equipmentRng)))mats[id]=(mats[id]??0)+count;
         return rewards();
       }
       const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,defeated.map(e=>e.role),equipmentRng,

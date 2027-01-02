@@ -96,7 +96,7 @@ export function assertFixedParty(data,game,run=null) {
   // 装備中の空き枠だけを除く。所持品・遠征袋の空要素は破損として扱う。
   const equipped = game.party.flatMap(m => Object.values(m.equip ?? {})).filter(g => g != null);
   const gear = [...equipped, ...(game.storage?.gear ?? []), ...(run?.backpack?.gear ?? [])];
-  if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3))
+  if(gear.some(g=>!isFixedEquipmentGear(g)||!data.fixedEquipmentCatalog.get(g.id)||!Number.isInteger(g.quality)||g.quality<0||g.quality>3||(data.fixedEquipmentCatalog.get(g.id)?.bossUnique&&g.quality!==0)))
     throw Error('新旧装備の混在または不正な品質です。');
   return gear;
 }

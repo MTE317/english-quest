@@ -575,10 +575,11 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false, craftingLootV1 = false } = {}) {
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false, craftingLootV1 = false, bossCraftingV1 = false } = {}) {
+  if(bossCraftingV1&&!craftingLootV1)throw Error("固有装備には制作検証が必要です。");
   if (craftingLootV1 && !fixedEquipmentPublicRelease) throw Error('制作素材の検証には固定装備公開版が必要です。');
   if (fixedEquipmentPublicRelease) includeFixedEquipmentCatalog = true;
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease, craftingLootV1]);
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease, craftingLootV1, bossCraftingV1]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -720,6 +721,7 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         if(craftingLootV1){
           const {installCraftingLootV1}=await import('./crafting-loot-v1.js');
           installCraftingLootV1(data);
+          if(bossCraftingV1){const {installBossCraftingV1}=await import("./boss-crafting-v1.js");installBossCraftingV1(data);}
           const {installCraftingRecipesV1}=await import('./crafting-recipes-v1.js');
           await installCraftingRecipesV1(data);
         }

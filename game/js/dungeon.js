@@ -427,6 +427,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     if(fixedEquipmentRun(game)){
       run.fixedEquipmentSchema=game.fixedEquipmentSchema;
       if(data.craftingLootV1===true)run.craftingLootV1=true;
+      if(data.bossCraftingV1===true)run.bossCraftingV1=true;
       run.fixedEquipmentRng=Math.imul((seed>>>0)^0xa9e2041d,0x9e3779b1)>>>0;
       run.magicStoneRewardRng=Math.imul((seed>>>0)^0x715cb9e3,0x9e3779b1)>>>0;
     }

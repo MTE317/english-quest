@@ -35,7 +35,7 @@ export function fixedGearHeading(g, { catalog = false, count = 1, compact = fals
   return span('fg-heading', span('fg-art', fixedGearIcon(g)),
     span('fg-copy',
       span('fg-title', span('fg-star', '★' + g.star), el('strong', {}, fixedDisplayName(g.name)),
-        !catalog && span('fg-quality', '品質 +' + g.quality), count > 1 && span('fg-count', '×' + count)),
+        !catalog && !g.bossUnique && span('fg-quality', '品質 +' + g.quality), count > 1 && span('fg-count', '×' + count)),
       !compact && span('fg-meta', meta.filter(Boolean).map(t => el('span', {}, t)))));
 }
 
@@ -81,6 +81,35 @@ function traits(data, g) {
     ...resistances(f.status_resist_pp, k => k === 'death' ? '即死' : data.statusEffects.get(k).name, true));
   for (const [key,n] of Object.entries(f.stat_penalty_pct ?? {})) {
     if (n) rows.push([labels[key], displaySignedPoints(n), n]);
+  }
+  const e=f.bossEffect, status=id=>data.statusEffects.get(id)?.name??id, species=id=>data.monsterTypes.get(id)?.name??id;
+  if(e){
+    const plus=e.value==null?'':displayPercentPoints(e.value);
+    const text=({
+      normal_attack_element_replace:()=> '通常攻撃を'+attribute(data,e.element)+'に変更',
+      normal_attack_def_ignore_pct:()=> '通常攻撃の物防無視 '+plus,
+      species_normal_damage_add_pct:()=>species(e.species)+'への通常攻撃ダメージ +'+plus,
+      target_status_direct_damage_add_pct:()=>status(e.status)+'の敵への直接攻撃ダメージ +'+plus,
+      normal_attack_status_add_pp:()=> '通常攻撃の'+status(e.status)+'付与率 '+plus,
+      species_crit_pp:()=> species(e.species)+'への武器攻撃会心率 +'+plus,
+      debuffed_or_ailment_target_attack_magic_damage_add_pct:()=> '弱体・状態異常の敵への直接魔法ダメージ +'+plus,
+      buffed_target_normal_damage_add_pct:()=> '強化中の敵への通常攻撃ダメージ +'+plus,
+      incoming_single_target_direct_physical_damage_reduction_pct:()=> '単体直接物理ダメージ '+plus+'軽減',
+      element_direct_magic_mp_cost_reduction_pct:()=>e.elements.map(x=>attribute(data,x)).join('・')+'の直接攻撃魔法 MP消費 '+plus+'軽減',
+      guarding_direct_damage_reduction_pct:()=> '防御中の直接ダメージ '+plus+'軽減',
+      incoming_critical_damage_reduction_pct:()=> '会心ダメージ '+plus+'軽減（検証中）',
+      target_low_hp_normal_damage_add_pct:()=> 'HP50%未満の敵への通常攻撃ダメージ +'+plus,
+      species_direct_weapon_damage_add_pct:()=>species(e.species)+'への直接武器攻撃ダメージ +'+plus,
+      own_low_hp_direct_damage_reduction_pct:()=> 'HP50%以下で直接ダメージ '+plus+'軽減',
+      lethal_survival_hp:()=> '遠征中1回、直接ダメージの致命傷をHP1で耐える',
+      element_direct_attack_magic_res_ignore_pct:()=>attribute(data,e.element)+'の直接攻撃魔法 魔防無視 '+plus,
+      incoming_element_direct_magic_damage_reduction_pct:()=>attribute(data,e.element)+'の直接魔法ダメージ '+plus+'軽減',
+      single_target_weapon_attack_crit_pp:()=> '単体武器攻撃の会心率 +'+plus,
+      low_hp_recipient_heal_add_pct:()=> 'HP50%未満の味方への直接回復量 +'+plus,
+      after_guard_next_normal_damage_add_pct:()=> '防御後の次の通常攻撃ダメージ +'+plus,
+      covering_direct_damage_reduction_pct:()=> 'かばった直接ダメージ '+plus+'軽減',
+    })[e.kind]?.();
+    if(text)rows.push(['固有能力',text]);
   }
   return rows;
 }
