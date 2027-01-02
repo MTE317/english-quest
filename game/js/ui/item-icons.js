@@ -1,3 +1,4 @@
+import { CRAFT_MATERIAL_ICONS } from './crafting-material-icons-v1-data.js';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
 import { el } from '../dom.js?v=step9-debug-cleanup-1';
 
@@ -260,7 +261,9 @@ for (const {id, name, enemyId} of MAGIC_STONE_UNIQUE_MATERIALS) {
   if (index >= 0) uniqueIcons.set(id, [uniqueAtlas, index, 7, 7]);
 }
 
+const craftIcons=new Map(CRAFT_MATERIAL_ICONS.map(([id,cell,hue,saturation])=>[id,{cell,hue,saturation}]));
 function spriteSheet(key) {
+  if(craftIcons.has(key))return [uniqueAtlas,craftIcons.get(key).cell,7,7];
   if (uniqueIcons.has(key)) return uniqueIcons.get(key);
   if (coreSprites.includes(key)) return [coreAtlas, coreSprites.indexOf(key), 3, 1];
   const material = MATERIAL_SPRITES.indexOf(key);
@@ -271,12 +274,13 @@ function spriteSheet(key) {
 export function spriteIcon(key, className = 'equipment-icon') {
   const [sheet, index, columns, rows] = spriteSheet(key);
   if (index < 0) return null;
+  const craft=craftIcons.get(key);
   return el('span', {
     class: className + ' item-pixel-icon',
     'data-item-icon': key,
     'aria-hidden': 'true',
     style: 'display:inline-block;width:32px;height:32px;min-width:32px;flex:0 0 32px;vertical-align:middle;image-rendering:pixelated;background-image:url("' + sheet.href + '");background-repeat:no-repeat;background-size:' + (columns*32) + 'px ' + (rows*32) + 'px;background-position:' +
-      (-32 * (index % columns)) + 'px ' + (-32 * Math.floor(index / columns)) + 'px;',
+      (-32 * (index % columns)) + 'px ' + (-32 * Math.floor(index / columns)) + 'px;'+(craft?'filter:hue-rotate('+craft.hue+'deg) saturate('+craft.saturation+'%);':''),
   });
 }
 export function itemIconKey(item) {
@@ -292,6 +296,7 @@ export function itemIconKey(item) {
 export const itemIcon = item => spriteIcon(itemIconKey(item));
 export function materialIconKey(material, fallbackId = '') {
   const id = typeof material === 'string' ? material : material?.id ?? fallbackId;
+  if(craftIcons.has(id))return id;
   if (id === 'enchant_powder') return 'powder';
   if (coreSprites.includes(id) || MATERIAL_SPRITES.includes(id)) return id;
   const imprint = id.replace(/_(low|mid|high)$/, '');

@@ -38,7 +38,7 @@ export function magicMaterialPresentation(data,game,id){
   const legend=data.legendSource?.(id);
   if(legend){
     const known=game.discoveredMaterials?.[id]===true||game.storage?.materials?.[id]>0;
-    return {label:known?data.materials.get(id).name:'？？？（未発見素材）',iconId:'material',sites:known?revealedUniqueMaterialSites(data,game,id):[],regions:[]};
+    return {label:known?data.materials.get(id).name:'？？？（未発見素材）',iconId:known&&data.craftingNoQualityV1===true?id:'material',sites:known?revealedUniqueMaterialSites(data,game,id):[],regions:[]};
   }
   const craft=craftRareSource(data,id);
   const unique=craft??uniqueById.get(id);
