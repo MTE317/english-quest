@@ -5,7 +5,7 @@ import {createNewGame,defaultPartySpecs,normalizeSessionGame} from '../js/game-s
 import {GameSession} from '../js/save.js';
 import {visibleEquipmentRecipes,unlockedEquipmentRoutes,equipmentRecipe,defaultEquipmentChoice,
   quoteEquipmentCraft,executeEquipmentCraft,setEquipmentCraftTarget,equipmentCraftTarget,
-  normalizeEquipmentCraftTarget,targetMaterialRequirements,targetMaterialConflicts,planCraftLootSearchPayment} from '../js/crafting-recipes-v1.js';
+  normalizeEquipmentCraftTarget,equipmentEverCrafted,targetMaterialRequirements,targetMaterialConflicts,planCraftLootSearchPayment} from '../js/crafting-recipes-v1.js';
 import {SEARCH_ROWS,RARE_SOURCE_SITES} from '../js/crafting-recipe-support-v1-data.js';
 import {CRAFT_DROP_ROWS} from '../js/crafting-loot-v1-data.js';
 import {magicMaterialPresentation} from '../js/ui/magic-material-disclosure.js';
@@ -245,4 +245,36 @@ test('actual save session: pin/restore/clear and craft are town transactions, fa
   failWrite=false;reload.transactTown(g=>executeEquipmentCraft(data,g,c,q.token));
   assert.equal(reload.game.craftingTargetV1,null);
   assert.equal(reload.game.storage.gear.length,snapshot.storage.gear.length+1);
+});
+
+test('crafting history is distinct from starting gear and persists through selling the last copy, reload and UI',async()=>{
+  const data=await dataPromise,game=gameFor(data),publicData=await loadPublicGameData();
+  const starter=game.party[0].equip.weapon.id;
+  assert.equal(equipmentEverCrafted(data,game,starter),false);
+  assert.equal(gameFor(publicData).craftedEquipmentV1,undefined);
+  fill(game,[...data.materials.keys()],100);
+  const recipe=visibleEquipmentRecipes(data,game).find(r=>!game.catalog.gear.includes(r.id));
+  const c=defaultEquipmentChoice(data,game,recipe.id);
+  const storage=new Map(),ss={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)};
+  const session=new GameSession({storage:ss});assert.equal(session.startNew(game),true);normalizeSessionGame(data,session);
+  const q=quoteEquipmentCraft(data,session.game,c);
+  assert.equal(equipmentEverCrafted(data,session.game,recipe.id),false);
+  session.transactTown(g=>executeEquipmentCraft(data,g,c,q.token));
+  assert.equal(equipmentEverCrafted(data,session.game,recipe.id),true);
+  assert.ok(session.game.catalog.gear.includes(recipe.id));
+  const {bulkSellTargets,bulkSellQuote,sellGearMany}=await import('../js/bulk-gear-selling.js?v=collection-xp-d-1');
+  const filter={stars:[recipe.star],qualities:[0]};
+  const quote=bulkSellQuote(data,bulkSellTargets(data,session.game,filter));
+  session.transactTown(g=>sellGearMany(data,g,filter,quote));
+  const loaded=new GameSession({storage:ss});normalizeSessionGame(data,loaded);
+  assert.equal(equipmentEverCrafted(data,loaded.game,recipe.id),true);
+  assert.ok(loaded.game.catalog.gear.includes(recipe.id));
+  assert.ok(!loaded.game.storage.gear.some(g=>g.id===recipe.id));
+  const originalDocument=globalThis.document,originalNode=globalThis.Node;
+  globalThis.Node=FakeNode;globalThis.document={createElement:t=>new FakeNode(t),createTextNode:t=>new FakeNode('#text',t)};
+  try{
+    const root=equipmentCraftingWorkshop(data,loaded,{id:recipe.id,star:recipe.star},()=>{});
+    assert.ok(root.textContent.includes('制作済み ／ 所持 0個'));
+    assert.ok(root.textContent.includes('所持 ')&&root.textContent.includes('必要 '));
+  }finally{globalThis.document=originalDocument;globalThis.Node=originalNode;}
 });

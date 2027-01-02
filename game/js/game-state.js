@@ -1,4 +1,4 @@
-import { normalizeEquipmentCraftTarget } from './crafting-recipes-v1.js';
+import { normalizeEquipmentCraftTarget, normalizeEquipmentCraftHistory } from './crafting-recipes-v1.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=collection-xp-d-1';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js?v=collection-xp-d-1';
@@ -208,6 +208,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (!game) return game;
   assertGameProgress(data, game, run);
   normalizeEquipmentCraftTarget(data,game);
+  normalizeEquipmentCraftHistory(data,game);
   if(magicStoneRecipeProgressActive(data)&&game.magicStoneRecipeProgress===undefined){
     // The departure snapshot is the last town state for an in-progress v5 save.
     game.magicStoneRecipeProgress={star:magicStoneReturnedStar(data,run?.snapshot??game),pendingFrom:null};

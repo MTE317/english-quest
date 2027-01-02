@@ -94,6 +94,17 @@ function lookupTarget(target){
   const option=route?.options.find(o=>o.id===target.optionId);
   return option?{route,option}:null;
 }
+// Only accepted, completed crafts count; starter gear and currently-owned gear
+// do not imply a craft. Retain the fact after selling or moving a copy.
+export function equipmentEverCrafted(data,game,id){
+  return craftingRecipesActive(data)&&!!data.fixedEquipmentCatalog.get(id)&&game.craftedEquipmentV1?.[id]===true;
+}
+export function normalizeEquipmentCraftHistory(data,game){
+  if(!craftingRecipesActive(data))return;
+  const raw=game.craftedEquipmentV1;
+  game.craftedEquipmentV1=Object.fromEntries(Object.entries(raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{})
+    .filter(([id,value])=>value===true&&!!data.fixedEquipmentCatalog.get(id)));
+}
 export function normalizeEquipmentCraftTarget(data,game){
   if(!craftingRecipesActive(data))return;
   if(game.craftingTargetV1!=null&&(!lookupTarget(game.craftingTargetV1)||(data.bossCraftingV1!==true&&bossMap.has(game.craftingTargetV1.itemId)))){
@@ -159,6 +170,11 @@ export function executeEquipmentCraft(data,game,choice,expectedToken){
   for(const [id,count] of Object.entries(q.payments)){discovered[id]=true;materials[id]-=count;if(!materials[id])delete materials[id];}
   game.storage={...game.storage,materials,gear:[...game.storage.gear,...gear]};
   game.gold-=q.gold;game.nextUid=mintState.nextUid;game.discoveredMaterials=discovered;
+  game.craftedEquipmentV1={...game.craftedEquipmentV1,[q.itemId]:true};
+  // The town transaction commits discovery with the item, rather than waiting
+  // for the next reload to fill the gear catalog from current inventory.
+  const catalog=game.catalog??={};
+  catalog.gear=[...new Set([...(catalog.gear??[]),q.itemId])];
   if(game.craftingTargetV1?.itemId===q.itemId)game.craftingTargetV1=null;
   return {itemId:q.itemId,qty:q.qty,gear};
 }

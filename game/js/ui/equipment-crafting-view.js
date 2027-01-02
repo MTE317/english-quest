@@ -3,7 +3,7 @@ import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
 import { FIXED_EQUIPMENT_SCHEMA } from '../fixed-equipment.js?v=fixed-equipment-v1';
 import { magicStoneReturnedStar } from '../magic-stone-unlocks.js';
 import { visibleEquipmentRecipes, defaultEquipmentChoice, quoteEquipmentCraft, executeEquipmentCraft,
-  equipmentCraftTarget,setEquipmentCraftTarget } from '../crafting-recipes-v1.js';
+  equipmentCraftTarget,setEquipmentCraftTarget,equipmentEverCrafted } from '../crafting-recipes-v1.js';
 import { fixedGearView } from './fixed-equipment-bridge.js?v=collection-xp-d-1';
 import { fixedGearHeading, fixedGearDetails, fixedDisplayName } from './fixed-gear-card.js?v=equipment-names-magic-1';
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
@@ -19,7 +19,7 @@ const sameChoice=(a,b)=>a&&b&&a.itemId===b.itemId&&a.routeId===b.routeId&&a.opti
 const pageSize=24;
 
 export function equipmentCraftingWorkshop(data,session,state,refresh){
-  const root=el('section',{class:'stone-ui','aria-label':'装備制作'});
+  const root=el('section',{class:'stone-ui equipment-crafting-workshop','aria-label':'装備制作'});
   const game=session.game,editable=!session.readOnly&&!session.inDungeon;
   const progress=magicStoneReturnedStar(data,game),all=visibleEquipmentRecipes(data,game);
   const stars=[...new Set(all.map(r=>r.star))].sort((a,b)=>a-b);
@@ -59,13 +59,13 @@ export function equipmentCraftingWorkshop(data,session,state,refresh){
       select('装備分類',categories,state.category,v=>update('category',v)),
       select('装備★',stars.map(star=>[star,'★'+star]),state.star,v=>update('star',Number(v))),
       state.category==='weapon'&&select('武器種',[['','全武器種'],...weaponTypes],state.weapon,v=>update('weapon',v)),
-      el('label',{},el('input',{type:'checkbox',checked:state.only,onchange:e=>update('only',e.target.checked)}),'制作可能のみ'));
+      el('label',{class:'stone-check'},el('input',{type:'checkbox',checked:!!state.only,onchange:e=>update('only',e.target.checked)}),'制作可能のみ'));
     const tiles=el('div',{class:'stone-grid','aria-label':'装備制作一覧'},page.map(row=>{
       const g=gearView(row.id),count=owned(row.id);
       return btn([fixedGearHeading(g,{catalog:true,compact:true,count:1}),
         note(row.routes.map(r=>routeNames[r.type]).join('／')),
         note(Object.entries(g.base).slice(0,2).map(([k,n])=>({weapon:'武器威力',spell:'魔法補助',hp:'HP',mp:'MP',str:'筋力',dex:'器用さ',mag:'魔力',mnd:'精神',def:'物防',res:'魔防',spd:'速度',luk:'運'}[k]??k)+' '+n).join(' ／ ')),
-        count>0&&note('所持 '+count+'個'),el('small',{class:row.ok?'stone-ok':'muted'},row.ok?'制作可':'素材・G不足')],
+        equipmentEverCrafted(data,game,row.id)&&note('制作済み'),count>0&&note('所持 '+count+'個'),el('small',{class:row.ok?'stone-ok':'muted'},row.ok?'制作可':'素材・G不足')],
         ()=>pick(row),false,{class:'stone-tile'+(row.ok?'':' unavailable'),'aria-pressed':String(row===selected)});
     }));
     const pager=selectedRows.length>pageSize&&el('div',{class:'stone-pager'},
@@ -89,12 +89,13 @@ export function equipmentCraftingWorkshop(data,session,state,refresh){
       }
       render(details,fixedGearHeading(g,{catalog:true}),fixedGearDetails(data,g,{heading:false}),
         note('装備条件：Lv.'+g.requiredLevel+'（制作時のLv制限なし）'),
+        note((equipmentEverCrafted(data,game,selected.id)?'制作済み':'未制作')+' ／ 所持 '+owned(selected.id)+'個'),
         selected.routes.length>1&&select('制作経路',selected.routes.map(r=>[r.id,routeNames[r.type]+'（素材★'+r.sourceStar+'）']),route.id,v=>{state.choice=defaultEquipmentChoice(data,game,selected.id,v);state.qty=1;draw();}),
         note('素材の★：'+route.sourceStar),
         route.options.length>1&&select('素材の組み合わせ',route.options.map((o,i)=>[o.id,'組み合わせ '+(i+1)+'：'+labelOption(o)]),option.id,v=>{state.choice.optionId=v;state.qty=1;draw();}),
-        el('div',{class:'stone-costs'},el('ul',{},q.materials.map(m=>{const p=magicMaterialPresentation(data,game,m.id);return el('li',{},materialIcon(p.iconId),el('div',{},p.label,
+        el('div',{class:'stone-costs'},el('ul',{},q.materials.map(m=>{const p=magicMaterialPresentation(data,game,m.id);return el('li',{},materialIcon(p.iconId),el('div',{class:'stone-material'},p.label,
           p.sites?.map(s=>note(s.name+'・'+s.enemyName)),p.regions?.length&&!p.sites?.length&&p.regions.map(r=>note('入手地域：'+r.name+(r.unlocked?'':'（未解放地域）')))),
-          el('strong',{class:m.missing?'error':'stone-ok'},m.owned+' / '+m.qty));})),
+          el('strong',{class:m.missing?'error':'stone-ok'},'所持 '+fmt(m.owned)+' / 必要 '+fmt(m.qty)));})),
           el('div',{},el('div',{class:'stone-qty'},btn('−',()=>qty(q.qty-1),q.qty<=1),el('output',{'aria-label':'制作数'},q.qty),btn('＋',()=>qty(q.qty+1),q.qty>=q.maxCraftable),btn('MAX',()=>qty(q.maxCraftable),q.maxCraftable<=q.qty)),
             el('p',{},'制作費 '+fmt(q.gold)+' G ／ 所持 '+fmt(q.goldOwned)+' G',q.affordable&&note(' 残り '+fmt(q.goldOwned-q.gold)+' G')),
             q.conflicts.length>0&&note('制作目標に必要な素材が不足します。'),
