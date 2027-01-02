@@ -213,7 +213,7 @@ function confirmReturn(run, id) {
     cleared ? null : el('p', {},
       `${data.items.get(id).name}を1個使います（残り${session.game.items[id] - 1}個）。この地点の攻略は途中で終了します。`),
     el('h3', {}, '持ち帰る戦利品'), el('p',{class:'return-reward-summary'},
-      el('strong',{},pack.gold.toLocaleString('ja-JP')+' G'),el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
+      el('strong',{},pack.gold.toLocaleString('ja-JP')+' G'),(data.craftingNoQualityV1!==true||totals.gearCount>0)&&el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
     createLootIcons(data, pack, gearName, session.game),
   ], [button('探索に戻る', sheet.close), button(cleared ? '町へ戻る' : '使って帰還', () => {
     if (advancing || session.readOnly || run !== session.run || run.battle) return;
@@ -375,7 +375,7 @@ function showReturned(pack) {
     el('div', { class: 'panel small' },
       el('h2',{},'遠征精算完了'),
       el('p',{class:'return-reward-summary'},el('strong',{},pack.gold.toLocaleString('ja-JP')+' G'),
-        el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
+        (data.craftingNoQualityV1!==true||totals.gearCount>0)&&el('span',{},'装備 '+totals.gearCount+'個'),el('span',{},'素材 '+totals.materialCount+'個')),
       pack.gear?.length ? [
         el('h3', {}, '持ち帰った装備'),
         createLootIcons(data, { gear: pack.gear }, gearName, session.game),

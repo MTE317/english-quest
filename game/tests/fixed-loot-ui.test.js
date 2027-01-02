@@ -87,3 +87,46 @@ test('戦利品図鑑も購入済み地点に同じカードを表示し、遷�
   catalog.all().find(n=>n.tag==='button').events.click();
   assert.equal(selected,id);
 });
+
+test('creation profile: all sites omit obsolete direct-gear rates, known sources and acquired legend only',async t=>{
+  dom(t);
+  const {loadLiveData}=await import('../verification/difficulty-design/live-data.mjs');
+  const {LEGEND_DROPS}=await import('../js/boss-crafting-v1-data.js');
+  const {CRAFT_DROP_ROWS}=await import('../js/crafting-loot-v1-data.js');
+  const {materialCatalogRows}=await import('../js/ui/material-catalog-view.js');
+  const {fixedStockRows}=await import('../js/ui/new-equipment-view.js');
+  const staged=await loadLiveData({fixedEquipmentPublicRelease:true,craftingLootV1:true,bossCraftingV1:true,craftingNoQualityV1:true});
+  const game=createNewGame(staged,defaultPartySpecs(staged));
+  const sites=staged.worldRoutes.nodes.filter(n=>!n.pending);
+  for(const site of sites){
+    const view=fixedSiteLootView(staged,site.id,game);
+    assert.ok(view);
+    assert.match(view.textContent,/装備は工房で制作/);
+    assert.doesNotMatch(view.textContent,/装備優遇|同★装備の種類別割合|品質/);
+    assert.equal(byClass(view,'fixed-loot-rate').length,0);
+    assert.ok(!view.all().some(n=>n.attrs['data-material-id']?.startsWith('craft_legend_')));
+  }
+  const legend=LEGEND_DROPS[0],site=sites.find(n=>n.id===legend.sites[0]);
+  const [enemy,star,common,rare]=CRAFT_DROP_ROWS.find(r=>r[0]===legend.source_enemy_id&&r[1]===site.rank);
+  game.worldJourney.seen=[site.key];game.habitatPurchases=[site.id];
+  game.catalog.monsters=[enemy];game.catalog.defeats={[enemy]:4};game.catalog.encounterSites={[enemy]:{[site.id]:[legend.fixed_floor]}};
+  const ids=()=>fixedSiteLootView(staged,site.id,game).all().map(n=>n.attrs['data-material-id']).filter(Boolean);
+  assert.ok(!ids().includes(common)&&!ids().includes(rare)&&!ids().includes(legend.id));
+  game.catalog.defeats[enemy]=5;
+  assert.ok(ids().includes(common)&&ids().includes(rare)&&!ids().includes(legend.id));
+  assert.ok(!materialCatalogRows(staged,game).some(r=>r.id===legend.id));
+  game.storage.materials={[legend.id]:1,[common]:1,[rare]:1};
+  assert.ok(ids().includes(legend.id));
+  const rows=materialCatalogRows(staged,game);
+  assert.equal(rows.find(r=>r.id===legend.id).kind,'レジェンド素材');
+  assert.ok(rows.find(r=>r.id===legend.id).sources.some(s=>s.siteId===site.id));
+  const stock=fixedStockRows(staged,game).materials;
+  assert.equal(stock.find(r=>r.id==='material:'+legend.id).category,'legend');
+  assert.equal(stock.find(r=>r.id==='material:'+common).category,'craft-common');
+  assert.ok(['craft-rare','unique'].includes(stock.find(r=>r.id==='material:'+rare).category));
+  game.discoveredMaterials[legend.id]=true;delete game.storage.materials[legend.id];
+  assert.ok(ids().includes(legend.id));
+  game.catalog.encounterSites={};game.habitatPurchases=[];
+  assert.ok(!ids().includes(legend.id));
+  assert.ok(materialCatalogRows(staged,game).find(r=>r.id===legend.id).collected);
+});

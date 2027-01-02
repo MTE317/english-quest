@@ -1,3 +1,4 @@
+import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=level-relative-playtest-5-star1-1';
 import { CRAFT_RARE_ROWS } from '../crafting-loot-v1-data.js';
 import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-5-star1-1';
 import { monsterUniqueDropHint, monsterUniqueDropBadge, craftingMonsterDropsAtSite } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
@@ -95,8 +96,14 @@ function uniqueDropSection(data,game,monster,known,locked,site) {
   if(data.craftingRecipesV1===true){
     const hint=monsterUniqueDropHint(data,game,monster);
     const rows=known.drops?craftingMonsterDropsAtSite(data,game,monster,site?.id):[];
-    return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):
-      rows.length?[note('通常素材・レア素材の独立抽選'),dropRows(rows)]:hint?.status==='material'?[dropRows([hint]),note('通常素材は地点の情報判明後に表示')]:note('なし'));
+    const legends=data.craftingNoQualityV1===true&&known.drops?[...new Set([...Object.keys(game.discoveredMaterials??{}),...Object.keys(game.storage?.materials??{})])].flatMap(id=>{
+      const legend=data.legendSource?.(id);
+      if(!legend||legend.source_enemy_id!==monster.id||!revealedUniqueMaterialSites(data,game,id).some(s=>!site||s.id===site.id))return [];
+      return [{id,name:data.materials.get(id).name,chance:legend.drop_rate,detail:'レジェンド素材・指定固定戦のみ'}];
+    }):[];
+    return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):[
+      rows.length?[note('通常素材・レア素材の独立抽選'),dropRows(rows)]:hint?.status==='material'?[dropRows([hint]),note('通常素材は地点の情報判明後に表示')]:note('なし'),
+      legends.length?[note('レジェンド素材（独立抽選）'),dropRows(legends)]:null]);
   }
   const unique=known.drops&&!monster.arenaOnly?magicUniqueSource(monster.id):null;
   return section('固有ドロップ',monster.arenaOnly?note('なし'):!known.drops?locked('drops'):

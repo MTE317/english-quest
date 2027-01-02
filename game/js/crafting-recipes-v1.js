@@ -64,6 +64,7 @@ export async function installCraftingRecipesV1(data){
   }
   rows=candidateRows;map=candidateMap;search=candidateSearch;
   data.craftingRareSourceSitesV1=new Map(support.RARE_SOURCE_SITES);
+  data.equipmentCraftMaterialIdsV1=new Set([...candidateRows,...candidateBoss].flatMap(e=>e.routes.flatMap(r=>r.options.flatMap(o=>o.ingredients.map(m=>m.id)))));
   data.craftingRecipesV1=true;
   return data;
 }

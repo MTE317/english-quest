@@ -141,7 +141,7 @@ export function createVictoryView({ data, game, dungeon, party, result, backpack
     el('header', { class: 'victory-header' },
       el('p', {}, dungeon.name, floorLabel ? `　${floorLabel}` : null),
       el('h2', { tabindex: '-1' }, '勝利！'),
-      el('strong', {}, `＋${loot.gold} G　装備 ×${totals.gearCount}　素材 ×${totals.materialCount}`)),
+      el('strong', {}, `＋${loot.gold} G${data.craftingNoQualityV1===true&&!totals.gearCount?'':'　装備 ×'+totals.gearCount}　素材 ×${totals.materialCount}`)),
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
     el('section', { class: 'victory-rewards', 'aria-labelledby': 'victory-rewards-title' },
       el('div', { class: 'victory-rewards-head' },

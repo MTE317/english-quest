@@ -14,7 +14,7 @@ import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-x
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 
-const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
+const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',legend:'レジェンド素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
 const materialKind=def=>kindName[def.stoneType]??(def.id?.startsWith('ms_catalyst_')?'武器触媒':kindName[def.kind])??'その他の素材';
 // The existing acquisition history and already unlocked bestiary drop rows are
 // the only disclosure boundaries. Never enumerate undiscovered master names.
@@ -64,6 +64,11 @@ export function materialCatalogRows(data,game) {
     if(!row)continue;
     row.regions=magicMaterialPresentation(data,game,hint.id).regions??[];
     row.dropMonster={id:monster.id,name:monster.name,chance:hint.chance};
+  }
+  if(data.craftingNoQualityV1===true)for(const row of rows.values()){
+    if(!row.collected||!data.legendSource?.(row.id))continue;
+    for(const site of revealedUniqueMaterialSites(data,game,row.id))
+      if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===site.enemyId))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});
   }
   // A purchased site explains its independent site rewards without exposing
   // any hidden encounter. Known/owned material names alone do not reveal sites.

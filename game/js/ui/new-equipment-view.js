@@ -85,10 +85,17 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
 }
 const inventoryTabs = [['gear','武具'],['materials','素材'],['items','道具']];
 const materialCategories = [['','すべて'],['core','原石'],['imprint','刻印石'],['unique','固有素材'],['other','その他']];
+const craftingMaterialCategories=[...materialCategories.slice(0,-1),['craft-common','通常素材'],['craft-rare','レア素材'],['legend','レジェンド素材'],['other','その他']];
+const materialCategoryOptions=data=>data.craftingNoQualityV1===true?craftingMaterialCategories:materialCategories;
 const itemCategories = [['','すべて'],['consumable','消耗品'],['jewel','宝珠']];
 const gearCategories = [['','全装備'],['weapon','武器'],['armor','防具'],['accessory','装飾品'],['stone','魔石']];
 
-function materialCategory(id) {
+function materialCategory(id,data) {
+  if(data.craftingNoQualityV1===true){
+    if(id.startsWith('craft_common_'))return 'craft-common';
+    if(id.startsWith('craft_rare_'))return 'craft-rare';
+    if(data.legendSource?.(id))return 'legend';
+  }
   if (id.startsWith('ms_core_')) return 'core';
   if (/^(ms_imprint_|imprint_stone_)/.test(id)) return 'imprint';
   if (id.startsWith('ms_unique_')) return 'unique';
@@ -106,16 +113,16 @@ export function fixedStockRows(data,game) {
     if (!(count>0)) return;
     if (!def) throw Error('現行マスターにない素材です。セーブ管理から初期化してください。');
     const jewel=id.startsWith('adventure_jewel_');
-    const category=jewel?'jewel':materialCategory(id);
-    const label=materialCategories.find(([key])=>key===category)?.[1]??'素材';
+    const category=jewel?'jewel':materialCategory(id,data);
+    const label=materialCategoryOptions(data).find(([key])=>key===category)?.[1]??'素材';
     const description=def?.description??(def?(category==='other'?'素材':label+'・魔石制作に使用'):'未対応の素材');
     (jewel?items:materials).push({id:'material:'+id,name:def?.name??'未対応の素材',count,category,
-      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description,...(target[id]?{extra:['制作目標：'+target[id]+'個必要']}:{})});
+      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description,...((target[id]||data.craftingNoQualityV1===true&&['unique','legend'].includes(category))?{extra:[target[id]&&'制作目標：'+target[id]+'個必要',data.craftingNoQualityV1===true&&category==='unique'&&data.equipmentCraftMaterialIdsV1?.has(id)&&'装備・魔石制作で共有',data.craftingNoQualityV1===true&&category==='legend'&&'売却・戦利品探索の支払い対象外'].filter(Boolean)}:{})});
   };
   // Stable master order rather than the order in which items were collected.
   for (const [id,def] of data.materials) addMaterial(id,def);
   for (const id of Object.keys(materialStock).filter(id=>!data.materials.has(id)).sort()) addMaterial(id,null);
-  const categories=new Map(materialCategories.map(([key],index)=>[key,index]));
+  const categories=new Map(materialCategoryOptions(data).map(([key],index)=>[key,index]));
   materials.sort((a,b)=>categories.get(a.category)-categories.get(b.category));
   const toolStock=game.items??{};
   const consumables=[];
@@ -176,7 +183,7 @@ export function fixedStorageView(data,game,state,onProtect){
     state.inventoryTab=tab;
     const view=state.inventoryViews[tab]??={};
     const entries=tab==='materials'?stock.materials:stock.items;
-    const options=tab==='gear'?gearCategories:(tab==='materials'?materialCategories:itemCategories)
+    const options=tab==='gear'?gearCategories:(tab==='materials'?materialCategoryOptions(data):itemCategories)
       .filter(([id])=>!['other','retired'].includes(id)||entries.some(entry=>entry.category===id));
     if (!options.some(([id])=>id===view.category)) view.category='';
     const tabs=el('div',{class:'district-switch storage-tabs',role:'group','aria-label':'所持品の種類'},
