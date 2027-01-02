@@ -1,0 +1,68 @@
+name: Crafting STEP10 earned checkpoint recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/crafting-step10-recovery.yml'
+      - 'game/verification/crafting-step10-combat/diagnostics/natural-recovery.mjs.txt'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        from: [a,b]
+        variant: [base,rebuild]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: 9eb6db9169418adc40d36a2fefc2b506be80a2f7
+          path: engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: craft-combat-natural-standard-${{ matrix.from }}
+          path: checkpoint/
+          run-id: 53254247315
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Continue same earned checkpoint using declared policy only
+        shell: bash
+        env:
+          FROM: ${{ matrix.from }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          export FORK_FROM="$GITHUB_WORKSPACE/checkpoint/natural-standard-$FROM.jsonl.checkpoint.json"
+          export OUT="$GITHUB_WORKSPACE/results/$FROM-$VARIANT.jsonl"
+          export SEED=20270102
+          if [ "$FROM" = b ]; then export SEED=20270103; fi
+          export TRIPS=138 MAX_WALL_MS=300000
+          sha256sum "$FORK_FROM"
+          cp evidence/game/verification/crafting-step10-combat/diagnostics/natural-recovery.mjs.txt engine/game/verification/crafting-step10-combat/natural.mjs
+          cd engine
+          git rev-parse HEAD
+          node --check game/verification/crafting-step10-combat/natural.mjs
+          node --import ./game/verification/champion-arena/memoize.mjs game/verification/crafting-step10-combat/natural.mjs
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          const out=process.env.OUT;
+          const a=fs.readFileSync(out,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse),end=a.at(-1),status=JSON.parse(fs.readFileSync(out+'.status.json'));
+          const g=end.after;
+          console.log('FORK_RESULT',JSON.stringify({from:process.env.FROM,variant:process.env.VARIANT,rows:a.length,status,stars:Object.fromEntries(Object.entries(Object.groupBy(a,r=>r.star+':'+r.outcome)).map(([k,v])=>[k,v.length])),firstTrip:a[0].trip,lastTrip:end.trip,highest:g.highestClear,recipe:g.craftStar,lv:g.lv,gold:g.gold,weapon:g.weapon,stone:g.stoneEquipped,crafted:a.reduce((n,r)=>n+r.upgrades.crafted.length,0),feather:a.reduce((n,r)=>n+(r.carry.used.return_feather??0),0),questions:a.reduce((n,r)=>n+r.questions,0),xp:a.reduce((n,r)=>n+r.xp,0)}));
+          JS
+          gzip "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craft-combat-recovery-${{ matrix.from }}-${{ matrix.variant }}
+          path: results/
+          retention-days: 30
