@@ -1,0 +1,6259 @@
+{
+  "schema": "english-quest-boss-unique-equipment-handoff-v1",
+  "status": "design-only, user-approved C recipe direction, pending integrated STEP6 verification and implementation",
+  "baseline_commit": "b5b08ccbde7d661212fede5b41a8f4992111c721",
+  "spoiler_warning": "Internal enemy and material IDs identify actual bosses; do not show in player-facing summaries.",
+  "related_design_files": [
+    "EnglishQuest_Crafting_Recipe_Master_STEP2-4.json",
+    "EnglishQuest_Crafting_STEP3_Design.json",
+    "EnglishQuest_Crafting_STEP5_Design.json",
+    "EnglishQuest_RareRewards_Balance_Design.json (separate-chat STEP6 context; not revalidated here)"
+  ],
+  "scope": {
+    "map_count": 20,
+    "dungeon_count": 123,
+    "fixed_battle_count": 87,
+    "fixed_boss_individuals_excluding_midboss": 70,
+    "boss_battle_groups_excluding_midboss": 61,
+    "selected_groups": 30,
+    "reserve_groups": 18,
+    "selected_items": 42,
+    "legend_group_count": 27,
+    "excludes_arena": true
+  },
+  "rules": {
+    "quality": "abolished; round((old_q0+old_q1)/2) fixed integer basis, consistent with STEP3",
+    "base": "weapon attribute replacement 100% of star+1 standard reference; weapon other 95%; armor/shield/cloak 90%; accessory same-star 70%, one lethal-survival 50%; cap at star12",
+    "gear_level": "inherit reference requiredLevel; no level reduction",
+    "rolls": "existing common and rare rolls unchanged; each selected main group gets one additional independent legend roll, no pity or guarantee; simultaneous co-bosses do not have a separate legend roll",
+    "legend_excluded_from_search_bonus_and_payment": true,
+    "legend_excluded_from_magic_stones": true,
+    "duplicate_effect_rule": "same unique effect/series does not stack across duplicate equipment or dual wield; distinct effects need integrated verification",
+    "damage_effect_rule": "use existing applicable additive modifier category; no independent final damage multiplier; exact stacking to validate in STEP6",
+    "status_effect_rule": "per action on surviving main target only, resistance and existing boss modifiers apply; do not multiply by hit count or splash",
+    "unlock": "provisional: recipe revealed after first main boss clear, undiscovered materials shown as ???, legend name/graphic after first acquire; no undiscovered boss names",
+    "recipe": "source-star rules C; no additional common materials proposed; gold fee undecided in STEP6",
+    "effects_target_mapping": "Concrete concealed target attributes/species/statuses chosen from source mechanics where possible. For S07-B-2 the two status targets curse+seal are thematic provisional decisions, not confirmed existing boss actions; confirm in integrated review.",
+    "implementation": "do not alter runtime or merge until integrated STEP6 validation"
+  },
+  "recipe_variants": {
+    "A": {
+      "legend_rates_by_tier": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "main_quantities": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "B": {
+      "legend_rates_by_tier": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "main_quantities": [
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    "C": {
+      "legend_rates_by_tier": [
+        0,
+        0.25,
+        0.2,
+        0.15
+      ],
+      "main_quantities": [
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    "tiers": [
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        12
+      ]
+    ],
+    "support_count": "1 at ★2; 2 elsewhere",
+    "support_quantities": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "co_boss_quantity_each": 1
+  },
+  "groups": [
+    {
+      "code": "S02-A",
+      "source_star": 2,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B02-01",
+        "enemy_id": "map2_catacombs_nox",
+        "dungeon_id": "map2_old_catacombs",
+        "fixed_battle_floor": 6,
+        "star": 2,
+        "existing_rare_material_id": "ms_unique_low_map2_catacombs_nox",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": null
+    },
+    {
+      "code": "S03-A",
+      "source_star": 3,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B03-02",
+        "enemy_id": "map2_gate_sylvan",
+        "dungeon_id": "map2_forest_king_gate",
+        "fixed_battle_floor": 6,
+        "star": 3,
+        "existing_rare_material_id": "ms_unique_low_map2_gate_sylvan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": null
+    },
+    {
+      "code": "S03-B",
+      "source_star": 3,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B03-01",
+        "enemy_id": "map2_trail_valstorm",
+        "dungeon_id": "map2_windward_trail",
+        "fixed_battle_floor": 4,
+        "star": 3,
+        "existing_rare_material_id": "ms_unique_low_map2_trail_valstorm",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": null
+    },
+    {
+      "code": "S04-A",
+      "source_star": 4,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B04-03",
+        "enemy_id": "map3_palace_neptos",
+        "dungeon_id": "map3_ocean_palace",
+        "fixed_battle_floor": 6,
+        "star": 4,
+        "existing_rare_material_id": "ms_unique_low_map3_palace_neptos",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s04_a",
+        "rate": 0.25,
+        "source_enemy_id": "map3_palace_neptos",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S04-B",
+      "source_star": 4,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B04-04",
+        "enemy_id": "map8_salvan",
+        "dungeon_id": "map8_salt_crypt",
+        "fixed_battle_floor": 5,
+        "star": 4,
+        "existing_rare_material_id": "ms_unique_low_map8_salvan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s04_b",
+        "rate": 0.25,
+        "source_enemy_id": "map8_salvan",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S05-A",
+      "source_star": 5,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B05-01",
+        "enemy_id": "map1_castle_lord",
+        "dungeon_id": "map1_castle",
+        "fixed_battle_floor": 9,
+        "star": 5,
+        "existing_rare_material_id": "ms_unique_mid_map1_castle_lord",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s05_a",
+        "rate": 0.25,
+        "source_enemy_id": "map1_castle_lord",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S05-B",
+      "source_star": 5,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B05-05",
+        "enemy_id": "map7_tirne",
+        "dungeon_id": "map7_wind_glade",
+        "fixed_battle_floor": 4,
+        "star": 5,
+        "existing_rare_material_id": "ms_unique_mid_map7_tirne",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s05_b",
+        "rate": 0.25,
+        "source_enemy_id": "map7_tirne",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S05-C",
+      "source_star": 5,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B05-03",
+        "enemy_id": "map4_spring_aster",
+        "dungeon_id": "map4_starfall_spring",
+        "fixed_battle_floor": 3,
+        "star": 5,
+        "existing_rare_material_id": "ms_unique_mid_map4_spring_aster",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s05_c",
+        "rate": 0.25,
+        "source_enemy_id": "map4_spring_aster",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S06-A",
+      "source_star": 6,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B06-05",
+        "enemy_id": "map6_gracil",
+        "dungeon_id": "map6_azure_cave",
+        "fixed_battle_floor": 5,
+        "star": 6,
+        "existing_rare_material_id": "ms_unique_mid_map6_gracil",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s06_a",
+        "rate": 0.25,
+        "source_enemy_id": "map6_gracil",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S06-B",
+      "source_star": 6,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B06-01",
+        "enemy_id": "map4_canopy_caeloth",
+        "dungeon_id": "map4_firmament_altar",
+        "fixed_battle_floor": 6,
+        "star": 6,
+        "existing_rare_material_id": "ms_unique_mid_map4_canopy_caeloth",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s06_b",
+        "rate": 0.25,
+        "source_enemy_id": "map4_canopy_caeloth",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S07-A",
+      "source_star": 7,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B07-07",
+        "enemy_id": "map15_carva",
+        "dungeon_id": "map15_mutant_waste",
+        "fixed_battle_floor": 4,
+        "star": 7,
+        "existing_rare_material_id": "ms_unique_mid_map15_carva",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s07_a",
+        "rate": 0.2,
+        "source_enemy_id": "map15_carva",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S07-B",
+      "source_star": 7,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B07-01",
+        "enemy_id": "map5_null_azravel",
+        "dungeon_id": "map5_sector_zero",
+        "fixed_battle_floor": 10,
+        "star": 7,
+        "existing_rare_material_id": "ms_unique_mid_map5_null_azravel",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s07_b",
+        "rate": 0.2,
+        "source_enemy_id": "map5_null_azravel",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S08-A",
+      "source_star": 8,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B08-02",
+        "enemy_id": "map8_terragal",
+        "dungeon_id": "map8_crystal_palace",
+        "fixed_battle_floor": 8,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map8_terragal",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s08_a",
+        "rate": 0.2,
+        "source_enemy_id": "map8_terragal",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S08-B",
+      "source_star": 8,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B08-03",
+        "enemy_id": "map9_aqueris",
+        "dungeon_id": "map9_dragon_reef",
+        "fixed_battle_floor": 7,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map9_aqueris",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s08_b",
+        "rate": 0.2,
+        "source_enemy_id": "map9_aqueris",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S08-C",
+      "source_star": 8,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B08-06",
+        "enemy_id": "map13_procros",
+        "dungeon_id": "map13_twin_clocktower",
+        "fixed_battle_floor": 5,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map13_procros",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [
+        {
+          "anonymous_code": "B08-07",
+          "enemy_id": "map13_retrocros",
+          "dungeon_id": "map13_twin_clocktower",
+          "fixed_battle_floor": 5,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map13_retrocros",
+          "existing_rare_rate": 0.5
+        }
+      ],
+      "legend": {
+        "id": "craft_legend_s08_c",
+        "rate": 0.2,
+        "source_enemy_id": "map13_procros",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S09-A",
+      "source_star": 9,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B09-04",
+        "enemy_id": "map13_tonerio",
+        "dungeon_id": "map13_rift_gate",
+        "fixed_battle_floor": 3,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map13_tonerio",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s09_a",
+        "rate": 0.2,
+        "source_enemy_id": "map13_tonerio",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S09-B",
+      "source_star": 9,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B09-05",
+        "enemy_id": "map14_lumiard",
+        "dungeon_id": "map14_radiant_gallery",
+        "fixed_battle_floor": 5,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s09_b",
+        "rate": 0.2,
+        "source_enemy_id": "map14_lumiard",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S09-C",
+      "source_star": 9,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B09-11",
+        "enemy_id": "map16_noctalis",
+        "dungeon_id": "map16_shadow_depths",
+        "fixed_battle_floor": 6,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map16_noctalis",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s09_c",
+        "rate": 0.2,
+        "source_enemy_id": "map16_noctalis",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S09-D",
+      "source_star": 9,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B09-06",
+        "enemy_id": "map14_ignia",
+        "dungeon_id": "map14_three_rings",
+        "fixed_battle_floor": 5,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map14_ignia",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [
+        {
+          "anonymous_code": "B09-07",
+          "enemy_id": "map14_glacia",
+          "dungeon_id": "map14_three_rings",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_glacia",
+          "existing_rare_rate": 0.5
+        },
+        {
+          "anonymous_code": "B09-08",
+          "enemy_id": "map14_tonia",
+          "dungeon_id": "map14_three_rings",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_tonia",
+          "existing_rare_rate": 0.5
+        }
+      ],
+      "legend": {
+        "id": "craft_legend_s09_d",
+        "rate": 0.2,
+        "source_enemy_id": "map14_ignia",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S10-A",
+      "source_star": 10,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B10-06",
+        "enemy_id": "map12_aerion",
+        "dungeon_id": "map12_dragon_peak",
+        "fixed_battle_floor": 6,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map12_aerion",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s10_a",
+        "rate": 0.15,
+        "source_enemy_id": "map12_aerion",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S10-B",
+      "source_star": 10,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B10-08",
+        "enemy_id": "map15_ignelard",
+        "dungeon_id": "map15_crimson_kiln",
+        "fixed_battle_floor": 8,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map15_ignelard",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s10_b",
+        "rate": 0.15,
+        "source_enemy_id": "map15_ignelard",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S10-C",
+      "source_star": 10,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B10-02",
+        "enemy_id": "map7_micolard",
+        "dungeon_id": "map7_mycelium_maze",
+        "fixed_battle_floor": 8,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map7_micolard",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s10_c",
+        "rate": 0.15,
+        "source_enemy_id": "map7_micolard",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S10-D",
+      "source_star": 10,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B10-03",
+        "enemy_id": "map9_spinor",
+        "dungeon_id": "map9_spear_hall",
+        "fixed_battle_floor": 5,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map9_spinor",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s10_d",
+        "rate": 0.15,
+        "source_enemy_id": "map9_spinor",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S10-E",
+      "source_star": 10,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B10-09",
+        "enemy_id": "map16_galzea",
+        "dungeon_id": "map16_reversal_gate",
+        "fixed_battle_floor": 3,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map16_galzea",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s10_e",
+        "rate": 0.15,
+        "source_enemy_id": "map16_galzea",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S11-A",
+      "source_star": 11,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B11-01",
+        "enemy_id": "map17_valgar",
+        "dungeon_id": "map17_wild_plains",
+        "fixed_battle_floor": 6,
+        "star": 11,
+        "existing_rare_material_id": "ms_unique_high_map17_valgar",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s11_a",
+        "rate": 0.15,
+        "source_enemy_id": "map17_valgar",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S11-B",
+      "source_star": 11,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B11-02",
+        "enemy_id": "map18_zalvan",
+        "dungeon_id": "map18_army_graves",
+        "fixed_battle_floor": 6,
+        "star": 11,
+        "existing_rare_material_id": "ms_unique_high_map18_zalvan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [
+        {
+          "anonymous_code": "B11-03",
+          "enemy_id": "map18_dolve",
+          "dungeon_id": "map18_army_graves",
+          "fixed_battle_floor": 6,
+          "star": 11,
+          "existing_rare_material_id": "ms_unique_high_map18_dolve",
+          "existing_rare_rate": 0.5
+        },
+        {
+          "anonymous_code": "B11-04",
+          "enemy_id": "map18_morgna",
+          "dungeon_id": "map18_army_graves",
+          "fixed_battle_floor": 6,
+          "star": 11,
+          "existing_rare_material_id": "ms_unique_high_map18_morgna",
+          "existing_rare_rate": 0.5
+        }
+      ],
+      "legend": {
+        "id": "craft_legend_s11_b",
+        "rate": 0.15,
+        "source_enemy_id": "map18_zalvan",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S12-A",
+      "source_star": 12,
+      "category": "dragon",
+      "main": {
+        "anonymous_code": "B12-09",
+        "enemy_id": "map20_elnagis",
+        "dungeon_id": "map20_dragon_expanses",
+        "fixed_battle_floor": 8,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map20_elnagis",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s12_a",
+        "rate": 0.15,
+        "source_enemy_id": "map20_elnagis",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S12-B",
+      "source_star": 12,
+      "category": "royal",
+      "main": {
+        "anonymous_code": "B12-07",
+        "enemy_id": "map19_arvel",
+        "dungeon_id": "map19_last_arena",
+        "fixed_battle_floor": 2,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map19_arvel",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s12_b",
+        "rate": 0.15,
+        "source_enemy_id": "map19_arvel",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S12-C",
+      "source_star": 12,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B12-01",
+        "enemy_id": "map17_arcelion",
+        "dungeon_id": "map17_origin_tree",
+        "fixed_battle_floor": 10,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map17_arcelion",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [],
+      "legend": {
+        "id": "craft_legend_s12_c",
+        "rate": 0.15,
+        "source_enemy_id": "map17_arcelion",
+        "rolls": 1,
+        "independent": true
+      }
+    },
+    {
+      "code": "S12-D",
+      "source_star": 12,
+      "category": "special",
+      "main": {
+        "anonymous_code": "B12-03",
+        "enemy_id": "map19_regva",
+        "dungeon_id": "map19_blade_fort",
+        "fixed_battle_floor": 6,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map19_regva",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [
+        {
+          "anonymous_code": "B12-04",
+          "enemy_id": "map19_sein",
+          "dungeon_id": "map19_blade_fort",
+          "fixed_battle_floor": 6,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_sein",
+          "existing_rare_rate": 0.5
+        },
+        {
+          "anonymous_code": "B12-05",
+          "enemy_id": "map19_dolk",
+          "dungeon_id": "map19_blade_fort",
+          "fixed_battle_floor": 6,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_dolk",
+          "existing_rare_rate": 0.5
+        },
+        {
+          "anonymous_code": "B12-06",
+          "enemy_id": "map19_verdi",
+          "dungeon_id": "map19_blade_fort",
+          "fixed_battle_floor": 6,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_verdi",
+          "existing_rare_rate": 0.5
+        }
+      ],
+      "legend": {
+        "id": "craft_legend_s12_d",
+        "rate": 0.15,
+        "source_enemy_id": "map19_regva",
+        "rolls": 1,
+        "independent": true
+      }
+    }
+  ],
+  "reserve_groups": [
+    {
+      "category": "dragon",
+      "source_star": 5,
+      "main": {
+        "anonymous_code": "B05-02",
+        "enemy_id": "map4_ridge_zaig",
+        "dungeon_id": "map4_thundercrest",
+        "fixed_battle_floor": 4,
+        "star": 5,
+        "existing_rare_material_id": "ms_unique_mid_map4_ridge_zaig",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "dragon",
+      "source_star": 6,
+      "main": {
+        "anonymous_code": "B06-02",
+        "enemy_id": "map4_den_ryuzan",
+        "dungeon_id": "map4_primeval_dragon_den",
+        "fixed_battle_floor": 9,
+        "star": 6,
+        "existing_rare_material_id": "ms_unique_mid_map4_den_ryuzan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "royal",
+      "source_star": 10,
+      "main": {
+        "anonymous_code": "B10-01",
+        "enemy_id": "map6_dorgan",
+        "dungeon_id": "map6_ice_arena",
+        "fixed_battle_floor": 5,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map6_dorgan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "royal",
+      "source_star": 7,
+      "main": {
+        "anonymous_code": "B07-02",
+        "enemy_id": "map7_velgaza",
+        "dungeon_id": "map7_insect_nest",
+        "fixed_battle_floor": 6,
+        "star": 7,
+        "existing_rare_material_id": "ms_unique_mid_map7_velgaza",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "royal",
+      "source_star": 9,
+      "main": {
+        "anonymous_code": "B09-02",
+        "enemy_id": "map10_elphine",
+        "dungeon_id": "map10_fairy_grove",
+        "fixed_battle_floor": 6,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map10_elphine",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "royal",
+      "source_star": 10,
+      "main": {
+        "anonymous_code": "B10-04",
+        "enemy_id": "map10_seivan",
+        "dungeon_id": "map10_sword_palace",
+        "fixed_battle_floor": 7,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map10_seivan",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 4,
+      "main": {
+        "anonymous_code": "B04-02",
+        "enemy_id": "map3_altar_selene",
+        "dungeon_id": "map3_moontide_altar",
+        "fixed_battle_floor": 4,
+        "star": 4,
+        "existing_rare_material_id": "ms_unique_low_map3_altar_selene",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 6,
+      "main": {
+        "anonymous_code": "B06-04",
+        "enemy_id": "map5_core_lumegis",
+        "dungeon_id": "map5_ancient_city_heart",
+        "fixed_battle_floor": 7,
+        "star": 6,
+        "existing_rare_material_id": "ms_unique_mid_map5_core_lumegis",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 4,
+      "main": {
+        "anonymous_code": "B04-05",
+        "enemy_id": "map9_ecrio",
+        "dungeon_id": "map9_tidal_canal",
+        "fixed_battle_floor": 4,
+        "star": 4,
+        "existing_rare_material_id": "ms_unique_low_map9_ecrio",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 8,
+      "main": {
+        "anonymous_code": "B08-04",
+        "enemy_id": "map10_luciam",
+        "dungeon_id": "map10_twin_temple",
+        "fixed_battle_floor": 5,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map10_luciam",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": [
+        {
+          "anonymous_code": "B08-05",
+          "enemy_id": "map10_noxiam",
+          "dungeon_id": "map10_twin_temple",
+          "fixed_battle_floor": 5,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map10_noxiam",
+          "existing_rare_rate": 0.5
+        }
+      ]
+    },
+    {
+      "category": "special",
+      "source_star": 10,
+      "main": {
+        "anonymous_code": "B10-05",
+        "enemy_id": "map11_centra",
+        "dungeon_id": "map11_genesis_chamber",
+        "fixed_battle_floor": 9,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map11_centra",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 7,
+      "main": {
+        "anonymous_code": "B07-05",
+        "enemy_id": "map12_volnia",
+        "dungeon_id": "map12_lightning_pass",
+        "fixed_battle_floor": 6,
+        "star": 7,
+        "existing_rare_material_id": "ms_unique_mid_map12_volnia",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 9,
+      "main": {
+        "anonymous_code": "B09-03",
+        "enemy_id": "map12_gairos",
+        "dungeon_id": "map12_titan_village",
+        "fixed_battle_floor": 5,
+        "star": 9,
+        "existing_rare_material_id": "ms_unique_high_map12_gairos",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 10,
+      "main": {
+        "anonymous_code": "B10-07",
+        "enemy_id": "map14_eldris",
+        "dungeon_id": "map14_forbidden_vault",
+        "fixed_battle_floor": 7,
+        "star": 10,
+        "existing_rare_material_id": "ms_unique_high_map14_eldris",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 8,
+      "main": {
+        "anonymous_code": "B08-08",
+        "enemy_id": "map15_zorken",
+        "dungeon_id": "map15_earth_forge",
+        "fixed_battle_floor": 5,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map15_zorken",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 8,
+      "main": {
+        "anonymous_code": "B08-09",
+        "enemy_id": "map16_balkran",
+        "dungeon_id": "map16_stone_gate",
+        "fixed_battle_floor": 5,
+        "star": 8,
+        "existing_rare_material_id": "ms_unique_mid_map16_balkran",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 12,
+      "main": {
+        "anonymous_code": "B12-02",
+        "enemy_id": "map18_zolmadia",
+        "dungeon_id": "map18_end_sanctum",
+        "fixed_battle_floor": 10,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map18_zolmadia",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    },
+    {
+      "category": "special",
+      "source_star": 12,
+      "main": {
+        "anonymous_code": "B12-08",
+        "enemy_id": "map20_ornesia",
+        "dungeon_id": "map20_void_core",
+        "fixed_battle_floor": 9,
+        "star": 12,
+        "existing_rare_material_id": "ms_unique_high_map20_ornesia",
+        "existing_rare_rate": 0.5
+      },
+      "co_bosses": []
+    }
+  ],
+  "equipment": [
+    {
+      "code": "S02-A-1",
+      "provisional_item_id": "boss_unique_s02_a_1",
+      "group": "S02-A",
+      "source_star": 2,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "necklace",
+      "gear_star": 2,
+      "required_level": 10,
+      "reference_item_id": "acc_stat_mnd_s2",
+      "reference_base_after_quality_removal": {
+        "mnd": 8
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "mnd": 6
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "dark",
+        "value": 12
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B02-01",
+          "enemy_id": "map2_catacombs_nox",
+          "dungeon_id": "map2_old_catacombs",
+          "fixed_battle_floor": 6,
+          "star": 2,
+          "existing_rare_material_id": "ms_unique_low_map2_catacombs_nox",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B02-02",
+            "enemy_id": "map2_pass_grondel",
+            "dungeon_id": "map2_stoneguard_pass",
+            "fixed_battle_floor": 4,
+            "star": 2,
+            "existing_rare_material_id": "ms_unique_low_map2_pass_grondel",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": null,
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 11.99999999992388,
+          "p50": 11,
+          "p90": 17,
+          "p95": 18,
+          "prob30": 0.9998375428840518,
+          "nodes": 2
+        },
+        "B": {
+          "mean": 14.694214875748663,
+          "p50": 12,
+          "p90": 27,
+          "p95": 33,
+          "prob30": 0.9337608543148511,
+          "nodes": 2
+        },
+        "C": {
+          "mean": 9.999999999936632,
+          "p50": 9,
+          "p90": 14,
+          "p95": 16,
+          "prob30": 0.99997026193887,
+          "nodes": 2
+        },
+        "C_search_upper_bound": {
+          "mean": 5.555555555536466,
+          "p50": 5,
+          "p90": 7,
+          "p95": 7,
+          "prob30": 0.9999999999988776,
+          "nodes": 2
+        }
+      }
+    },
+    {
+      "code": "S03-A-1",
+      "provisional_item_id": "boss_unique_s03_a_1",
+      "group": "S03-A",
+      "source_star": 3,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "hammer",
+      "gear_star": 4,
+      "required_level": 30,
+      "reference_item_id": "weapon_hammer_2h_s4",
+      "reference_base_after_quality_removal": {
+        "weapon": 225
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 214
+      },
+      "fixed_reference": {
+        "type": "hammer",
+        "hands": 2,
+        "weight": 6,
+        "spd_pct": -10,
+        "hit_pp": 3,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "blunt",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_def_ignore_pct",
+        "value": 10
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B03-02",
+          "enemy_id": "map2_gate_sylvan",
+          "dungeon_id": "map2_forest_king_gate",
+          "fixed_battle_floor": 6,
+          "star": 3,
+          "existing_rare_material_id": "ms_unique_low_map2_gate_sylvan",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B02-02",
+            "enemy_id": "map2_pass_grondel",
+            "dungeon_id": "map2_stoneguard_pass",
+            "fixed_battle_floor": 4,
+            "star": 2,
+            "existing_rare_material_id": "ms_unique_low_map2_pass_grondel",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B03-03",
+            "enemy_id": "map3_coral_shelka",
+            "dungeon_id": "map3_coral_shoals",
+            "fixed_battle_floor": 3,
+            "star": 3,
+            "existing_rare_material_id": "ms_unique_low_map3_coral_shelka",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": null,
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 15.999999999891791,
+          "p50": 15,
+          "p90": 21,
+          "p95": 23,
+          "prob30": 0.9973885603249073,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 13.999999999904544,
+          "p50": 13,
+          "p90": 19,
+          "p95": 21,
+          "prob30": 0.9992845468223095,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 7.777777777756495,
+          "p50": 8,
+          "p90": 9,
+          "p95": 10,
+          "prob30": 0.9999999999987413,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S03-B-1",
+      "provisional_item_id": "boss_unique_s03_b_1",
+      "group": "S03-B",
+      "source_star": 3,
+      "category": "cloak",
+      "slot": "cloak",
+      "subtype": "cloak",
+      "gear_star": 4,
+      "required_level": 30,
+      "reference_item_id": "cloak_fast_s4",
+      "reference_base_after_quality_removal": {
+        "res": 12
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "res": 11
+      },
+      "fixed_reference": {
+        "group": "cloak",
+        "weight": 0,
+        "spd_pct": 5,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "mobility",
+        "spd_pct": 8,
+        "eva_pp": 2,
+        "replace_reference_stats": true
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B03-01",
+          "enemy_id": "map2_trail_valstorm",
+          "dungeon_id": "map2_windward_trail",
+          "fixed_battle_floor": 4,
+          "star": 3,
+          "existing_rare_material_id": "ms_unique_low_map2_trail_valstorm",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B03-02",
+            "enemy_id": "map2_gate_sylvan",
+            "dungeon_id": "map2_forest_king_gate",
+            "fixed_battle_floor": 6,
+            "star": 3,
+            "existing_rare_material_id": "ms_unique_low_map2_gate_sylvan",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B02-01",
+            "enemy_id": "map2_catacombs_nox",
+            "dungeon_id": "map2_old_catacombs",
+            "fixed_battle_floor": 6,
+            "star": 2,
+            "existing_rare_material_id": "ms_unique_low_map2_catacombs_nox",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": null,
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 15.999999999891791,
+          "p50": 15,
+          "p90": 21,
+          "p95": 23,
+          "prob30": 0.9973885603249073,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 13.999999999904544,
+          "p50": 13,
+          "p90": 19,
+          "p95": 21,
+          "prob30": 0.9992845468223095,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 7.777777777756495,
+          "p50": 8,
+          "p90": 9,
+          "p95": 10,
+          "prob30": 0.9999999999987413,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S04-A-1",
+      "provisional_item_id": "boss_unique_s04_a_1",
+      "group": "S04-A",
+      "source_star": 4,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "spear",
+      "gear_star": 5,
+      "required_level": 40,
+      "reference_item_id": "weapon_spear_2h_s5",
+      "reference_base_after_quality_removal": {
+        "weapon": 298
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 283
+      },
+      "fixed_reference": {
+        "type": "spear",
+        "hands": 2,
+        "weight": 6,
+        "spd_pct": -5,
+        "hit_pp": 4,
+        "crit_pp": 0,
+        "str_ref": 0.6,
+        "dex_ref": 0.4,
+        "mag_ref": 0,
+        "native_element": "pierce",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "species_normal_damage_add_pct",
+        "species": "aquatic",
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B04-03",
+          "enemy_id": "map3_palace_neptos",
+          "dungeon_id": "map3_ocean_palace",
+          "fixed_battle_floor": 6,
+          "star": 4,
+          "existing_rare_material_id": "ms_unique_low_map3_palace_neptos",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B04-05",
+            "enemy_id": "map9_ecrio",
+            "dungeon_id": "map9_tidal_canal",
+            "fixed_battle_floor": 4,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map9_ecrio",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B04-02",
+            "enemy_id": "map3_altar_selene",
+            "dungeon_id": "map3_moontide_altar",
+            "fixed_battle_floor": 4,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map3_altar_selene",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s04_a",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map3_palace_neptos",
+          "dungeon_id": "map3_ocean_palace"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S04-B-1",
+      "provisional_item_id": "boss_unique_s04_b_1",
+      "group": "S04-B",
+      "source_star": 4,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "necklace",
+      "gear_star": 4,
+      "required_level": 30,
+      "reference_item_id": "acc_stat_mnd_s4",
+      "reference_base_after_quality_removal": {
+        "mnd": 16
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "mnd": 11
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "status_resistance_pp",
+        "statuses": [
+          "curse"
+        ],
+        "value": 45
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B04-04",
+          "enemy_id": "map8_salvan",
+          "dungeon_id": "map8_salt_crypt",
+          "fixed_battle_floor": 5,
+          "star": 4,
+          "existing_rare_material_id": "ms_unique_low_map8_salvan",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B04-01",
+            "enemy_id": "map3_city_neris",
+            "dungeon_id": "map3_drowned_quarter",
+            "fixed_battle_floor": 6,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map3_city_neris",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B02-01",
+            "enemy_id": "map2_catacombs_nox",
+            "dungeon_id": "map2_old_catacombs",
+            "fixed_battle_floor": 6,
+            "star": 2,
+            "existing_rare_material_id": "ms_unique_low_map2_catacombs_nox",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s04_b",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map8_salvan",
+          "dungeon_id": "map8_salt_crypt"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S05-A-1",
+      "provisional_item_id": "boss_unique_s05_a_1",
+      "group": "S05-A",
+      "source_star": 5,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "scythe",
+      "gear_star": 6,
+      "required_level": 50,
+      "reference_item_id": "weapon_scythe_2h_s6",
+      "reference_base_after_quality_removal": {
+        "weapon": 386,
+        "scythe_spell": 116
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 367,
+        "scythe_spell": 110
+      },
+      "fixed_reference": {
+        "type": "scythe",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.6,
+        "dex_ref": 0.4,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "target_status_direct_damage_add_pct",
+        "status": "bleed",
+        "value": 15
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B05-01",
+          "enemy_id": "map1_castle_lord",
+          "dungeon_id": "map1_castle",
+          "fixed_battle_floor": 9,
+          "star": 5,
+          "existing_rare_material_id": "ms_unique_mid_map1_castle_lord",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B04-01",
+            "enemy_id": "map3_city_neris",
+            "dungeon_id": "map3_drowned_quarter",
+            "fixed_battle_floor": 6,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map3_city_neris",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B04-04",
+            "enemy_id": "map8_salvan",
+            "dungeon_id": "map8_salt_crypt",
+            "fixed_battle_floor": 5,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map8_salvan",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s05_a",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map1_castle_lord",
+          "dungeon_id": "map1_castle"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S05-B-1",
+      "provisional_item_id": "boss_unique_s05_b_1",
+      "group": "S05-B",
+      "source_star": 5,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "instrument",
+      "gear_star": 6,
+      "required_level": 50,
+      "reference_item_id": "weapon_instrument_2h_s6",
+      "reference_base_after_quality_removal": {
+        "weapon": 293,
+        "spell": 133,
+        "mp": 29
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 278,
+        "spell": 126,
+        "mp": 28
+      },
+      "fixed_reference": {
+        "type": "instrument",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0.3,
+        "mag_ref": 0.7,
+        "native_element": "none",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_status_add_pp",
+        "status": "sleep",
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B05-05",
+          "enemy_id": "map7_tirne",
+          "dungeon_id": "map7_wind_glade",
+          "fixed_battle_floor": 4,
+          "star": 5,
+          "existing_rare_material_id": "ms_unique_mid_map7_tirne",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B03-01",
+            "enemy_id": "map2_trail_valstorm",
+            "dungeon_id": "map2_windward_trail",
+            "fixed_battle_floor": 4,
+            "star": 3,
+            "existing_rare_material_id": "ms_unique_low_map2_trail_valstorm",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B05-01",
+            "enemy_id": "map1_castle_lord",
+            "dungeon_id": "map1_castle",
+            "fixed_battle_floor": 9,
+            "star": 5,
+            "existing_rare_material_id": "ms_unique_mid_map1_castle_lord",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s05_b",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map7_tirne",
+          "dungeon_id": "map7_wind_glade"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S05-C-1",
+      "provisional_item_id": "boss_unique_s05_c_1",
+      "group": "S05-C",
+      "source_star": 5,
+      "category": "armor",
+      "slot": "head",
+      "subtype": "light",
+      "gear_star": 6,
+      "required_level": 50,
+      "reference_item_id": "light_head_s6",
+      "reference_base_after_quality_removal": {
+        "def": 20,
+        "res": 54
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 18,
+        "res": 49
+      },
+      "fixed_reference": {
+        "group": "light",
+        "weight": 1,
+        "spd_pct": 1,
+        "eva_pp": 1
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "light",
+        "value": 18
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B05-03",
+          "enemy_id": "map4_spring_aster",
+          "dungeon_id": "map4_starfall_spring",
+          "fixed_battle_floor": 3,
+          "star": 5,
+          "existing_rare_material_id": "ms_unique_mid_map4_spring_aster",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B04-02",
+            "enemy_id": "map3_altar_selene",
+            "dungeon_id": "map3_moontide_altar",
+            "fixed_battle_floor": 4,
+            "star": 4,
+            "existing_rare_material_id": "ms_unique_low_map3_altar_selene",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B05-02",
+            "enemy_id": "map4_ridge_zaig",
+            "dungeon_id": "map4_thundercrest",
+            "fixed_battle_floor": 4,
+            "star": 5,
+            "existing_rare_material_id": "ms_unique_mid_map4_ridge_zaig",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s05_c",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map4_spring_aster",
+          "dungeon_id": "map4_starfall_spring"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S06-A-1",
+      "provisional_item_id": "boss_unique_s06_a_1",
+      "group": "S06-A",
+      "source_star": 6,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "sword",
+      "gear_star": 7,
+      "required_level": 60,
+      "reference_item_id": "weapon_sword_1h_s7",
+      "reference_base_after_quality_removal": {
+        "weapon": 384
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 384
+      },
+      "fixed_reference": {
+        "type": "sword",
+        "hands": 1,
+        "weight": 3,
+        "spd_pct": 0,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.8,
+        "dex_ref": 0.2,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": true
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "ice"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B06-05",
+          "enemy_id": "map6_gracil",
+          "dungeon_id": "map6_azure_cave",
+          "fixed_battle_floor": 5,
+          "star": 6,
+          "existing_rare_material_id": "ms_unique_mid_map6_gracil",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B06-01",
+            "enemy_id": "map4_canopy_caeloth",
+            "dungeon_id": "map4_firmament_altar",
+            "fixed_battle_floor": 6,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map4_canopy_caeloth",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B06-02",
+            "enemy_id": "map4_den_ryuzan",
+            "dungeon_id": "map4_primeval_dragon_den",
+            "fixed_battle_floor": 9,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map4_den_ryuzan",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s06_a",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map6_gracil",
+          "dungeon_id": "map6_azure_cave"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S06-A-2",
+      "provisional_item_id": "boss_unique_s06_a_2",
+      "group": "S06-A",
+      "source_star": 6,
+      "category": "cloak",
+      "slot": "cloak",
+      "subtype": "cloak",
+      "gear_star": 7,
+      "required_level": 60,
+      "reference_item_id": "cloak_travel_s7",
+      "reference_base_after_quality_removal": {
+        "res": 26
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "res": 23
+      },
+      "fixed_reference": {
+        "group": "cloak",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "ice",
+        "value": 35
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B06-05",
+          "enemy_id": "map6_gracil",
+          "dungeon_id": "map6_azure_cave",
+          "fixed_battle_floor": 5,
+          "star": 6,
+          "existing_rare_material_id": "ms_unique_mid_map6_gracil",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B06-06",
+            "enemy_id": "map10_glichet",
+            "dungeon_id": "map10_frozen_lake",
+            "fixed_battle_floor": 4,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map10_glichet",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B05-02",
+            "enemy_id": "map4_ridge_zaig",
+            "dungeon_id": "map4_thundercrest",
+            "fixed_battle_floor": 4,
+            "star": 5,
+            "existing_rare_material_id": "ms_unique_mid_map4_ridge_zaig",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s06_a",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map6_gracil",
+          "dungeon_id": "map6_azure_cave"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S06-B-1",
+      "provisional_item_id": "boss_unique_s06_b_1",
+      "group": "S06-B",
+      "source_star": 6,
+      "category": "shield",
+      "slot": "shield",
+      "subtype": "great_shield",
+      "gear_star": 7,
+      "required_level": 60,
+      "reference_item_id": "resist_great_shield_s7",
+      "reference_base_after_quality_removal": {
+        "def": 80,
+        "res": 13
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 72,
+        "res": 12
+      },
+      "fixed_reference": {
+        "group": "great_shield",
+        "weight": 5,
+        "spd_pct": -10,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "light",
+        "value": 24
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B06-01",
+          "enemy_id": "map4_canopy_caeloth",
+          "dungeon_id": "map4_firmament_altar",
+          "fixed_battle_floor": 6,
+          "star": 6,
+          "existing_rare_material_id": "ms_unique_mid_map4_canopy_caeloth",
+          "existing_rare_rate": 0.5,
+          "quantity": 3
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B05-03",
+            "enemy_id": "map4_spring_aster",
+            "dungeon_id": "map4_starfall_spring",
+            "fixed_battle_floor": 3,
+            "star": 5,
+            "existing_rare_material_id": "ms_unique_mid_map4_spring_aster",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          },
+          {
+            "anonymous_code": "B06-05",
+            "enemy_id": "map6_gracil",
+            "dungeon_id": "map6_azure_cave",
+            "fixed_battle_floor": 5,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map6_gracil",
+            "existing_rare_rate": 0.5,
+            "quantity": 2
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s06_b",
+          "quantity": 1,
+          "rate": 0.25,
+          "source_enemy_id": "map4_canopy_caeloth",
+          "dungeon_id": "map4_firmament_altar"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 17.99999999988391,
+          "p50": 17,
+          "p90": 24,
+          "p95": 26,
+          "prob30": 0.991937599144876,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 18.694214875716575,
+          "p50": 16,
+          "p90": 31,
+          "p95": 37,
+          "prob30": 0.8964214724020267,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 14.863999999859033,
+          "p50": 14,
+          "p90": 20,
+          "p95": 22,
+          "prob30": 0.9965028106026945,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 9.332118093176438,
+          "p50": 8,
+          "p90": 13,
+          "p95": 15,
+          "prob30": 0.9993436212490747,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S07-A-1",
+      "provisional_item_id": "boss_unique_s07_a_1",
+      "group": "S07-A",
+      "source_star": 7,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "dagger",
+      "gear_star": 8,
+      "required_level": 70,
+      "reference_item_id": "weapon_dagger_1h_s8",
+      "reference_base_after_quality_removal": {
+        "weapon": 397
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 377
+      },
+      "fixed_reference": {
+        "type": "dagger",
+        "hands": 1,
+        "weight": 2,
+        "spd_pct": 15,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.2,
+        "dex_ref": 0.8,
+        "mag_ref": 0,
+        "native_element": "slash|pierce",
+        "dual_eligible": true
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "species_crit_pp",
+        "species": "insect",
+        "value": 12,
+        "scope": "own direct weapon attacks"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B07-07",
+          "enemy_id": "map15_carva",
+          "dungeon_id": "map15_mutant_waste",
+          "fixed_battle_floor": 4,
+          "star": 7,
+          "existing_rare_material_id": "ms_unique_mid_map15_carva",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B07-02",
+            "enemy_id": "map7_velgaza",
+            "dungeon_id": "map7_insect_nest",
+            "fixed_battle_floor": 6,
+            "star": 7,
+            "existing_rare_material_id": "ms_unique_mid_map7_velgaza",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B05-04",
+            "enemy_id": "map5_foundry_bastion",
+            "dungeon_id": "map5_abandoned_foundry",
+            "fixed_battle_floor": 4,
+            "star": 5,
+            "existing_rare_material_id": "ms_unique_mid_map5_foundry_bastion",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s07_a",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map15_carva",
+          "dungeon_id": "map15_mutant_waste"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S07-B-1",
+      "provisional_item_id": "boss_unique_s07_b_1",
+      "group": "S07-B",
+      "source_star": 7,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "tome",
+      "gear_star": 8,
+      "required_level": 70,
+      "reference_item_id": "weapon_tome_2h_s8",
+      "reference_base_after_quality_removal": {
+        "weapon": 446,
+        "spell": 220
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 424,
+        "spell": 209
+      },
+      "fixed_reference": {
+        "type": "tome",
+        "hands": 2,
+        "weight": 4,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0,
+        "mag_ref": 1,
+        "native_element": "none",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "debuffed_or_ailment_target_attack_magic_damage_add_pct",
+        "value": 12
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B07-01",
+          "enemy_id": "map5_null_azravel",
+          "dungeon_id": "map5_sector_zero",
+          "fixed_battle_floor": 10,
+          "star": 7,
+          "existing_rare_material_id": "ms_unique_mid_map5_null_azravel",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B07-03",
+            "enemy_id": "map10_negrad",
+            "dungeon_id": "map10_black_chapel",
+            "fixed_battle_floor": 5,
+            "star": 7,
+            "existing_rare_material_id": "ms_unique_mid_map10_negrad",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B06-04",
+            "enemy_id": "map5_core_lumegis",
+            "dungeon_id": "map5_ancient_city_heart",
+            "fixed_battle_floor": 7,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map5_core_lumegis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s07_b",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map5_null_azravel",
+          "dungeon_id": "map5_sector_zero"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S07-B-2",
+      "provisional_item_id": "boss_unique_s07_b_2",
+      "group": "S07-B",
+      "source_star": 7,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "necklace",
+      "gear_star": 7,
+      "required_level": 60,
+      "reference_item_id": "acc_stat_mnd_s7",
+      "reference_base_after_quality_removal": {
+        "mnd": 32
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "mnd": 22
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "status_resistance_pp",
+        "statuses": [
+          "curse",
+          "seal"
+        ],
+        "value": 35
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B07-01",
+          "enemy_id": "map5_null_azravel",
+          "dungeon_id": "map5_sector_zero",
+          "fixed_battle_floor": 10,
+          "star": 7,
+          "existing_rare_material_id": "ms_unique_mid_map5_null_azravel",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B07-03",
+            "enemy_id": "map10_negrad",
+            "dungeon_id": "map10_black_chapel",
+            "fixed_battle_floor": 5,
+            "star": 7,
+            "existing_rare_material_id": "ms_unique_mid_map10_negrad",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B07-04",
+            "enemy_id": "map11_luvora",
+            "dungeon_id": "map11_tidal_tunnel",
+            "fixed_battle_floor": 4,
+            "star": 7,
+            "existing_rare_material_id": "ms_unique_mid_map11_luvora",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s07_b",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map5_null_azravel",
+          "dungeon_id": "map5_sector_zero"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S08-A-1",
+      "provisional_item_id": "boss_unique_s08_a_1",
+      "group": "S08-A",
+      "source_star": 8,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "hammer",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "weapon_hammer_1h_s9",
+      "reference_base_after_quality_removal": {
+        "weapon": 682
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 682
+      },
+      "fixed_reference": {
+        "type": "hammer",
+        "hands": 1,
+        "weight": 4,
+        "spd_pct": -5,
+        "hit_pp": 3,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "blunt",
+        "dual_eligible": true
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "earth"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B08-02",
+          "enemy_id": "map8_terragal",
+          "dungeon_id": "map8_crystal_palace",
+          "fixed_battle_floor": 8,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map8_terragal",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B08-03",
+            "enemy_id": "map9_aqueris",
+            "dungeon_id": "map9_dragon_reef",
+            "fixed_battle_floor": 7,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map9_aqueris",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B08-08",
+            "enemy_id": "map15_zorken",
+            "dungeon_id": "map15_earth_forge",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map15_zorken",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s08_a",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map8_terragal",
+          "dungeon_id": "map8_crystal_palace"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S08-A-2",
+      "provisional_item_id": "boss_unique_s08_a_2",
+      "group": "S08-A",
+      "source_star": 8,
+      "category": "shield",
+      "slot": "shield",
+      "subtype": "great_shield",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "great_shield_s9",
+      "reference_base_after_quality_removal": {
+        "def": 126,
+        "res": 16
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 113,
+        "res": 14
+      },
+      "fixed_reference": {
+        "group": "great_shield",
+        "weight": 5,
+        "spd_pct": -10,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "earth",
+        "value": 26
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B08-02",
+          "enemy_id": "map8_terragal",
+          "dungeon_id": "map8_crystal_palace",
+          "fixed_battle_floor": 8,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map8_terragal",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B08-09",
+            "enemy_id": "map16_balkran",
+            "dungeon_id": "map16_stone_gate",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map16_balkran",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B06-01",
+            "enemy_id": "map4_canopy_caeloth",
+            "dungeon_id": "map4_firmament_altar",
+            "fixed_battle_floor": 6,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map4_canopy_caeloth",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s08_a",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map8_terragal",
+          "dungeon_id": "map8_crystal_palace"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S08-B-1",
+      "provisional_item_id": "boss_unique_s08_b_1",
+      "group": "S08-B",
+      "source_star": 8,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "spear",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "weapon_spear_2h_s9",
+      "reference_base_after_quality_removal": {
+        "weapon": 859
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 859
+      },
+      "fixed_reference": {
+        "type": "spear",
+        "hands": 2,
+        "weight": 6,
+        "spd_pct": -5,
+        "hit_pp": 4,
+        "crit_pp": 0,
+        "str_ref": 0.6,
+        "dex_ref": 0.4,
+        "mag_ref": 0,
+        "native_element": "pierce",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "water"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B08-03",
+          "enemy_id": "map9_aqueris",
+          "dungeon_id": "map9_dragon_reef",
+          "fixed_battle_floor": 7,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map9_aqueris",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B08-02",
+            "enemy_id": "map8_terragal",
+            "dungeon_id": "map8_crystal_palace",
+            "fixed_battle_floor": 8,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map8_terragal",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B08-01",
+            "enemy_id": "map7_molzea",
+            "dungeon_id": "map7_slime_cavern",
+            "fixed_battle_floor": 4,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map7_molzea",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s08_b",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map9_aqueris",
+          "dungeon_id": "map9_dragon_reef"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S08-C-1",
+      "provisional_item_id": "boss_unique_s08_c_1",
+      "group": "S08-C",
+      "source_star": 8,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "gun",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "weapon_gun_1h_s9",
+      "reference_base_after_quality_removal": {
+        "weapon": 915
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 869
+      },
+      "fixed_reference": {
+        "type": "gun",
+        "hands": 1,
+        "weight": 6,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0.8,
+        "mag_ref": 0,
+        "native_element": "pierce",
+        "dual_eligible": true
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "buffed_target_normal_damage_add_pct",
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B08-06",
+          "enemy_id": "map13_procros",
+          "dungeon_id": "map13_twin_clocktower",
+          "fixed_battle_floor": 5,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map13_procros",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B08-07",
+            "enemy_id": "map13_retrocros",
+            "dungeon_id": "map13_twin_clocktower",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map13_retrocros",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B06-03",
+            "enemy_id": "map5_tower_arkon",
+            "dungeon_id": "map5_central_elevator",
+            "fixed_battle_floor": 4,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map5_tower_arkon",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B06-04",
+            "enemy_id": "map5_core_lumegis",
+            "dungeon_id": "map5_ancient_city_heart",
+            "fixed_battle_floor": 7,
+            "star": 6,
+            "existing_rare_material_id": "ms_unique_mid_map5_core_lumegis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s08_c",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map13_procros",
+          "dungeon_id": "map13_twin_clocktower"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 24.002743484108237,
+          "p50": 24,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997264979679931,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.50666719476618,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8339822856663778,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 21.00583526215902,
+          "p50": 20,
+          "p90": 28,
+          "p95": 30,
+          "prob30": 0.9555964137108447,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986793359051017,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805517,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S08-C-2",
+      "provisional_item_id": "boss_unique_s08_c_2",
+      "group": "S08-C",
+      "source_star": 8,
+      "category": "armor",
+      "slot": "body",
+      "subtype": "heavy",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "heavy_body_s9",
+      "reference_base_after_quality_removal": {
+        "def": 148,
+        "res": 70
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 133,
+        "res": 63
+      },
+      "fixed_reference": {
+        "group": "heavy",
+        "weight": 7,
+        "spd_pct": -5,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "incoming_single_target_direct_physical_damage_reduction_pct",
+        "value": 8
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B08-06",
+          "enemy_id": "map13_procros",
+          "dungeon_id": "map13_twin_clocktower",
+          "fixed_battle_floor": 5,
+          "star": 8,
+          "existing_rare_material_id": "ms_unique_mid_map13_procros",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B08-07",
+            "enemy_id": "map13_retrocros",
+            "dungeon_id": "map13_twin_clocktower",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map13_retrocros",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B08-05",
+            "enemy_id": "map10_noxiam",
+            "dungeon_id": "map10_twin_temple",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map10_noxiam",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B07-05",
+            "enemy_id": "map12_volnia",
+            "dungeon_id": "map12_lightning_pass",
+            "fixed_battle_floor": 6,
+            "star": 7,
+            "existing_rare_material_id": "ms_unique_mid_map12_volnia",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s08_c",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map13_procros",
+          "dungeon_id": "map13_twin_clocktower"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 24.002743484108237,
+          "p50": 24,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997264979679931,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.50666719476618,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8339822856663778,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 21.00583526215902,
+          "p50": 20,
+          "p90": 28,
+          "p95": 30,
+          "prob30": 0.9555964137108447,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986793359051017,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805517,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-A-1",
+      "provisional_item_id": "boss_unique_s09_a_1",
+      "group": "S09-A",
+      "source_star": 9,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "katana",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "weapon_katana_2h_s10",
+      "reference_base_after_quality_removal": {
+        "weapon": 1054
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 1054
+      },
+      "fixed_reference": {
+        "type": "katana",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": 0,
+        "hit_pp": 0,
+        "crit_pp": 5,
+        "str_ref": 0.5,
+        "dex_ref": 0.5,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "thunder"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-04",
+          "enemy_id": "map13_tonerio",
+          "dungeon_id": "map13_rift_gate",
+          "fixed_battle_floor": 3,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map13_tonerio",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-05",
+            "enemy_id": "map14_lumiard",
+            "dungeon_id": "map14_radiant_gallery",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-11",
+            "enemy_id": "map16_noctalis",
+            "dungeon_id": "map16_shadow_depths",
+            "fixed_battle_floor": 6,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map16_noctalis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_a",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map13_tonerio",
+          "dungeon_id": "map13_rift_gate"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-B-1",
+      "provisional_item_id": "boss_unique_s09_b_1",
+      "group": "S09-B",
+      "source_star": 9,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "staff",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "weapon_staff_2h_s10",
+      "reference_base_after_quality_removal": {
+        "weapon": 879,
+        "spell": 245,
+        "mnd": 11
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 879,
+        "spell": 245,
+        "mnd": 11
+      },
+      "fixed_reference": {
+        "type": "staff",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0,
+        "mag_ref": 1,
+        "native_element": "none",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "light"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-05",
+          "enemy_id": "map14_lumiard",
+          "dungeon_id": "map14_radiant_gallery",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-04",
+            "enemy_id": "map13_tonerio",
+            "dungeon_id": "map13_rift_gate",
+            "fixed_battle_floor": 3,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map13_tonerio",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-02",
+            "enemy_id": "map10_elphine",
+            "dungeon_id": "map10_fairy_grove",
+            "fixed_battle_floor": 6,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map10_elphine",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_b",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map14_lumiard",
+          "dungeon_id": "map14_radiant_gallery"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-B-2",
+      "provisional_item_id": "boss_unique_s09_b_2",
+      "group": "S09-B",
+      "source_star": 9,
+      "category": "armor",
+      "slot": "head",
+      "subtype": "light",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "light_head_s10",
+      "reference_base_after_quality_removal": {
+        "def": 35,
+        "res": 98
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 32,
+        "res": 88
+      },
+      "fixed_reference": {
+        "group": "light",
+        "weight": 1,
+        "spd_pct": 1,
+        "eva_pp": 1
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "light",
+        "value": 22
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-05",
+          "enemy_id": "map14_lumiard",
+          "dungeon_id": "map14_radiant_gallery",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-11",
+            "enemy_id": "map16_noctalis",
+            "dungeon_id": "map16_shadow_depths",
+            "fixed_battle_floor": 6,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map16_noctalis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B08-02",
+            "enemy_id": "map8_terragal",
+            "dungeon_id": "map8_crystal_palace",
+            "fixed_battle_floor": 8,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map8_terragal",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_b",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map14_lumiard",
+          "dungeon_id": "map14_radiant_gallery"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-C-1",
+      "provisional_item_id": "boss_unique_s09_c_1",
+      "group": "S09-C",
+      "source_star": 9,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "scythe",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "weapon_scythe_2h_s10",
+      "reference_base_after_quality_removal": {
+        "weapon": 1054,
+        "scythe_spell": 188
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 1054,
+        "scythe_spell": 188
+      },
+      "fixed_reference": {
+        "type": "scythe",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.6,
+        "dex_ref": 0.4,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "dark"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-11",
+          "enemy_id": "map16_noctalis",
+          "dungeon_id": "map16_shadow_depths",
+          "fixed_battle_floor": 6,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map16_noctalis",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-04",
+            "enemy_id": "map13_tonerio",
+            "dungeon_id": "map13_rift_gate",
+            "fixed_battle_floor": 3,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map13_tonerio",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-05",
+            "enemy_id": "map14_lumiard",
+            "dungeon_id": "map14_radiant_gallery",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_c",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map16_noctalis",
+          "dungeon_id": "map16_shadow_depths"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 23.999999999883265,
+          "p50": 23,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.8997557889670134,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.47708489825763,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8340595676740353,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 20.987654320800996,
+          "p50": 20,
+          "p90": 27,
+          "p95": 30,
+          "prob30": 0.9556704321372049,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986747633121166,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.9944080094805519,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-D-1",
+      "provisional_item_id": "boss_unique_s09_d_1",
+      "group": "S09-D",
+      "source_star": 9,
+      "category": "cloak",
+      "slot": "cloak",
+      "subtype": "cloak",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "cloak_travel_s10",
+      "reference_base_after_quality_removal": {
+        "res": 36
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "res": 32
+      },
+      "fixed_reference": {
+        "group": "cloak",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp_multi",
+        "elements": [
+          "fire",
+          "ice",
+          "thunder"
+        ],
+        "value_each": 18
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-06",
+          "enemy_id": "map14_ignia",
+          "dungeon_id": "map14_three_rings",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_ignia",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B09-07",
+            "enemy_id": "map14_glacia",
+            "dungeon_id": "map14_three_rings",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_glacia",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B09-08",
+            "enemy_id": "map14_tonia",
+            "dungeon_id": "map14_three_rings",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_tonia",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B08-05",
+            "enemy_id": "map10_noxiam",
+            "dungeon_id": "map10_twin_temple",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map10_noxiam",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-01",
+            "enemy_id": "map6_rivel",
+            "dungeon_id": "map6_blizzard_gates",
+            "fixed_battle_floor": 2,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map6_rivel",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_d",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map14_ignia",
+          "dungeon_id": "map14_three_rings"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 24.005475635186862,
+          "p50": 24,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.899697251810998,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.53499037589971,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.833906139031881,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 21.023651399084404,
+          "p50": 20,
+          "p90": 28,
+          "p95": 30,
+          "prob30": 0.9555229355676679,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986839081044767,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.994408009480552,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S09-D-2",
+      "provisional_item_id": "boss_unique_s09_d_2",
+      "group": "S09-D",
+      "source_star": 9,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "charm",
+      "gear_star": 9,
+      "required_level": 80,
+      "reference_item_id": "acc_stat_mp_s9",
+      "reference_base_after_quality_removal": {
+        "mp": 76
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "mp": 53
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_direct_magic_mp_cost_reduction_pct",
+        "elements": [
+          "fire",
+          "ice",
+          "thunder"
+        ],
+        "value": 12
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B09-06",
+          "enemy_id": "map14_ignia",
+          "dungeon_id": "map14_three_rings",
+          "fixed_battle_floor": 5,
+          "star": 9,
+          "existing_rare_material_id": "ms_unique_high_map14_ignia",
+          "existing_rare_rate": 0.5,
+          "quantity": 4
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B09-07",
+            "enemy_id": "map14_glacia",
+            "dungeon_id": "map14_three_rings",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_glacia",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B09-08",
+            "enemy_id": "map14_tonia",
+            "dungeon_id": "map14_three_rings",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_tonia",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-09",
+            "enemy_id": "map15_axion",
+            "dungeon_id": "map15_automaton_works",
+            "fixed_battle_floor": 6,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map15_axion",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B08-04",
+            "enemy_id": "map10_luciam",
+            "dungeon_id": "map10_twin_temple",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map10_luciam",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s09_d",
+          "quantity": 1,
+          "rate": 0.2,
+          "source_enemy_id": "map14_ignia",
+          "dungeon_id": "map14_three_rings"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 24.005475635186862,
+          "p50": 24,
+          "p90": 31,
+          "p95": 33,
+          "prob30": 0.899697251810998,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 23.53499037589971,
+          "p50": 21,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.833906139031881,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 21.023651399084404,
+          "p50": 20,
+          "p90": 28,
+          "p95": 30,
+          "prob30": 0.9555229355676679,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 12.986839081044767,
+          "p50": 12,
+          "p90": 18,
+          "p95": 21,
+          "prob30": 0.994408009480552,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-A-1",
+      "provisional_item_id": "boss_unique_s10_a_1",
+      "group": "S10-A",
+      "source_star": 10,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "bow",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "weapon_bow_2h_s11",
+      "reference_base_after_quality_removal": {
+        "weapon": 1285
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 1285
+      },
+      "fixed_reference": {
+        "type": "bow",
+        "hands": 2,
+        "weight": 4,
+        "spd_pct": 0,
+        "hit_pp": 6,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 1,
+        "mag_ref": 0,
+        "native_element": "pierce",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "wind"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-06",
+          "enemy_id": "map12_aerion",
+          "dungeon_id": "map12_dragon_peak",
+          "fixed_battle_floor": 6,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map12_aerion",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-08",
+            "enemy_id": "map15_ignelard",
+            "dungeon_id": "map15_crimson_kiln",
+            "fixed_battle_floor": 8,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map15_ignelard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-04",
+            "enemy_id": "map13_tonerio",
+            "dungeon_id": "map13_rift_gate",
+            "fixed_battle_floor": 3,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map13_tonerio",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_a",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map12_aerion",
+          "dungeon_id": "map12_dragon_peak"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-B-1",
+      "provisional_item_id": "boss_unique_s10_b_1",
+      "group": "S10-B",
+      "source_star": 10,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "greatsword",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "weapon_greatsword_2h_s11",
+      "reference_base_after_quality_removal": {
+        "weapon": 1556
+      },
+      "base_multiplier": 1,
+      "base": {
+        "weapon": 1556
+      },
+      "fixed_reference": {
+        "type": "greatsword",
+        "hands": 2,
+        "weight": 6,
+        "spd_pct": -15,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_element_replace",
+        "element": "fire"
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-08",
+          "enemy_id": "map15_ignelard",
+          "dungeon_id": "map15_crimson_kiln",
+          "fixed_battle_floor": 8,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map15_ignelard",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-06",
+            "enemy_id": "map12_aerion",
+            "dungeon_id": "map12_dragon_peak",
+            "fixed_battle_floor": 6,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map12_aerion",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-05",
+            "enemy_id": "map11_centra",
+            "dungeon_id": "map11_genesis_chamber",
+            "fixed_battle_floor": 9,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map11_centra",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_b",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map15_ignelard",
+          "dungeon_id": "map15_crimson_kiln"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-B-2",
+      "provisional_item_id": "boss_unique_s10_b_2",
+      "group": "S10-B",
+      "source_star": 10,
+      "category": "armor",
+      "slot": "body",
+      "subtype": "heavy",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "heavy_body_s11",
+      "reference_base_after_quality_removal": {
+        "def": 192,
+        "res": 91
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 173,
+        "res": 82
+      },
+      "fixed_reference": {
+        "group": "heavy",
+        "weight": 7,
+        "spd_pct": -5,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_resistance_pp",
+        "element": "fire",
+        "value": 26
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-08",
+          "enemy_id": "map15_ignelard",
+          "dungeon_id": "map15_crimson_kiln",
+          "fixed_battle_floor": 8,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map15_ignelard",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-06",
+            "enemy_id": "map14_ignia",
+            "dungeon_id": "map14_three_rings",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_ignia",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-05",
+            "enemy_id": "map14_lumiard",
+            "dungeon_id": "map14_radiant_gallery",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map14_lumiard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_b",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map15_ignelard",
+          "dungeon_id": "map15_crimson_kiln"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-C-1",
+      "provisional_item_id": "boss_unique_s10_c_1",
+      "group": "S10-C",
+      "source_star": 10,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "whip",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "weapon_whip_1h_s11",
+      "reference_base_after_quality_removal": {
+        "weapon": 944
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 897
+      },
+      "fixed_reference": {
+        "type": "whip",
+        "hands": 1,
+        "weight": 3,
+        "spd_pct": 5,
+        "hit_pp": 5,
+        "crit_pp": 0,
+        "str_ref": 0.2,
+        "dex_ref": 0.8,
+        "mag_ref": 0,
+        "native_element": "blunt",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "normal_attack_status_add_pp",
+        "status": "toxic",
+        "value": 15
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-02",
+          "enemy_id": "map7_micolard",
+          "dungeon_id": "map7_mycelium_maze",
+          "fixed_battle_floor": 8,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map7_micolard",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B09-03",
+            "enemy_id": "map12_gairos",
+            "dungeon_id": "map12_titan_village",
+            "fixed_battle_floor": 5,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map12_gairos",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-07",
+            "enemy_id": "map14_eldris",
+            "dungeon_id": "map14_forbidden_vault",
+            "fixed_battle_floor": 7,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map14_eldris",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_c",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map7_micolard",
+          "dungeon_id": "map7_mycelium_maze"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-C-2",
+      "provisional_item_id": "boss_unique_s10_c_2",
+      "group": "S10-C",
+      "source_star": 10,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "necklace",
+      "gear_star": 10,
+      "required_level": 90,
+      "reference_item_id": "acc_stat_hp_s10",
+      "reference_base_after_quality_removal": {
+        "hp": 278
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "hp": 195
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "status_resistance_pp",
+        "statuses": [
+          "toxic"
+        ],
+        "value": 50
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-02",
+          "enemy_id": "map7_micolard",
+          "dungeon_id": "map7_mycelium_maze",
+          "fixed_battle_floor": 8,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map7_micolard",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-01",
+            "enemy_id": "map6_dorgan",
+            "dungeon_id": "map6_ice_arena",
+            "fixed_battle_floor": 5,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map6_dorgan",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-03",
+            "enemy_id": "map9_spinor",
+            "dungeon_id": "map9_spear_hall",
+            "fixed_battle_floor": 5,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map9_spinor",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_c",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map7_micolard",
+          "dungeon_id": "map7_mycelium_maze"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-D-1",
+      "provisional_item_id": "boss_unique_s10_d_1",
+      "group": "S10-D",
+      "source_star": 10,
+      "category": "shield",
+      "slot": "shield",
+      "subtype": "great_shield",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "great_shield_s11",
+      "reference_base_after_quality_removal": {
+        "def": 160,
+        "res": 22
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 144,
+        "res": 20
+      },
+      "fixed_reference": {
+        "group": "great_shield",
+        "weight": 5,
+        "spd_pct": -10,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "guarding_direct_damage_reduction_pct",
+        "value": 12
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-03",
+          "enemy_id": "map9_spinor",
+          "dungeon_id": "map9_spear_hall",
+          "fixed_battle_floor": 5,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map9_spinor",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-04",
+            "enemy_id": "map10_seivan",
+            "dungeon_id": "map10_sword_palace",
+            "fixed_battle_floor": 7,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map10_seivan",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B08-09",
+            "enemy_id": "map16_balkran",
+            "dungeon_id": "map16_stone_gate",
+            "fixed_battle_floor": 5,
+            "star": 8,
+            "existing_rare_material_id": "ms_unique_mid_map16_balkran",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_d",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map9_spinor",
+          "dungeon_id": "map9_spear_hall"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-D-2",
+      "provisional_item_id": "boss_unique_s10_d_2",
+      "group": "S10-D",
+      "source_star": 10,
+      "category": "armor",
+      "slot": "arm",
+      "subtype": "heavy",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "heavy_arm_s11",
+      "reference_base_after_quality_removal": {
+        "def": 107,
+        "res": 41
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 96,
+        "res": 37
+      },
+      "fixed_reference": {
+        "group": "heavy",
+        "weight": 4,
+        "spd_pct": -2,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "incoming_critical_damage_reduction_pct",
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-03",
+          "enemy_id": "map9_spinor",
+          "dungeon_id": "map9_spear_hall",
+          "fixed_battle_floor": 5,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map9_spinor",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-09",
+            "enemy_id": "map16_galzea",
+            "dungeon_id": "map16_reversal_gate",
+            "fixed_battle_floor": 3,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map16_galzea",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-02",
+            "enemy_id": "map7_micolard",
+            "dungeon_id": "map7_mycelium_maze",
+            "fixed_battle_floor": 8,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map7_micolard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_d",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map9_spinor",
+          "dungeon_id": "map9_spear_hall"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S10-E-1",
+      "provisional_item_id": "boss_unique_s10_e_1",
+      "group": "S10-E",
+      "source_star": 10,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "fist",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "weapon_fist_2h_s11",
+      "reference_base_after_quality_removal": {
+        "weapon": 1104
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 1049
+      },
+      "fixed_reference": {
+        "type": "fist",
+        "hands": 2,
+        "weight": 2,
+        "spd_pct": 10,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.8,
+        "dex_ref": 0.2,
+        "mag_ref": 0,
+        "native_element": "blunt",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "target_low_hp_normal_damage_add_pct",
+        "threshold_hp_below_pct": 50,
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B10-09",
+          "enemy_id": "map16_galzea",
+          "dungeon_id": "map16_reversal_gate",
+          "fixed_battle_floor": 3,
+          "star": 10,
+          "existing_rare_material_id": "ms_unique_high_map16_galzea",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-01",
+            "enemy_id": "map6_dorgan",
+            "dungeon_id": "map6_ice_arena",
+            "fixed_battle_floor": 5,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map6_dorgan",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-03",
+            "enemy_id": "map9_spinor",
+            "dungeon_id": "map9_spear_hall",
+            "fixed_battle_floor": 5,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map9_spinor",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s10_e",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map16_galzea",
+          "dungeon_id": "map16_reversal_gate"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S11-A-1",
+      "provisional_item_id": "boss_unique_s11_a_1",
+      "group": "S11-A",
+      "source_star": 11,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "axe",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "weapon_axe_2h_s12",
+      "reference_base_after_quality_removal": {
+        "weapon": 1819
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 1728
+      },
+      "fixed_reference": {
+        "type": "axe",
+        "hands": 2,
+        "weight": 6,
+        "spd_pct": -10,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 1,
+        "dex_ref": 0,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "species_direct_weapon_damage_add_pct",
+        "species": "beast",
+        "value": 20
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B11-01",
+          "enemy_id": "map17_valgar",
+          "dungeon_id": "map17_wild_plains",
+          "fixed_battle_floor": 6,
+          "star": 11,
+          "existing_rare_material_id": "ms_unique_high_map17_valgar",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-05",
+            "enemy_id": "map11_centra",
+            "dungeon_id": "map11_genesis_chamber",
+            "fixed_battle_floor": 9,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map11_centra",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B11-03",
+            "enemy_id": "map18_dolve",
+            "dungeon_id": "map18_army_graves",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map18_dolve",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s11_a",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map17_valgar",
+          "dungeon_id": "map17_wild_plains"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S11-B-1",
+      "provisional_item_id": "boss_unique_s11_b_1",
+      "group": "S11-B",
+      "source_star": 11,
+      "category": "armor",
+      "slot": "body",
+      "subtype": "medium",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "medium_body_s12",
+      "reference_base_after_quality_removal": {
+        "def": 148,
+        "res": 125
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 133,
+        "res": 113
+      },
+      "fixed_reference": {
+        "group": "medium",
+        "weight": 4,
+        "spd_pct": 0,
+        "eva_pp": 1
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "own_low_hp_direct_damage_reduction_pct",
+        "threshold_hp_lte_pct": 50,
+        "value": 10
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B11-02",
+          "enemy_id": "map18_zalvan",
+          "dungeon_id": "map18_army_graves",
+          "fixed_battle_floor": 6,
+          "star": 11,
+          "existing_rare_material_id": "ms_unique_high_map18_zalvan",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B11-03",
+            "enemy_id": "map18_dolve",
+            "dungeon_id": "map18_army_graves",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map18_dolve",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B11-04",
+            "enemy_id": "map18_morgna",
+            "dungeon_id": "map18_army_graves",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map18_morgna",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B11-01",
+            "enemy_id": "map17_valgar",
+            "dungeon_id": "map17_wild_plains",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map17_valgar",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B09-11",
+            "enemy_id": "map16_noctalis",
+            "dungeon_id": "map16_shadow_depths",
+            "fixed_battle_floor": 6,
+            "star": 9,
+            "existing_rare_material_id": "ms_unique_high_map16_noctalis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s11_b",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map18_zalvan",
+          "dungeon_id": "map18_army_graves"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 26.00182737034813,
+          "p50": 26,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.819171140514259,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.50457788311229,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8249563390833625,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.482101845454956,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949057089498884,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945623855937377,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404682,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S11-B-2",
+      "provisional_item_id": "boss_unique_s11_b_2",
+      "group": "S11-B",
+      "source_star": 11,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "necklace",
+      "gear_star": 11,
+      "required_level": 100,
+      "reference_item_id": "acc_stat_mnd_s11",
+      "reference_base_after_quality_removal": {
+        "mnd": 70
+      },
+      "base_multiplier": 0.5,
+      "base": {
+        "mnd": 35
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "lethal_survival_hp",
+        "hp": 1,
+        "max_per_expedition_per_member": 1,
+        "exclude_instant_death": true,
+        "direct_damage_only": true
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B11-02",
+          "enemy_id": "map18_zalvan",
+          "dungeon_id": "map18_army_graves",
+          "fixed_battle_floor": 6,
+          "star": 11,
+          "existing_rare_material_id": "ms_unique_high_map18_zalvan",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B11-03",
+            "enemy_id": "map18_dolve",
+            "dungeon_id": "map18_army_graves",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map18_dolve",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B11-04",
+            "enemy_id": "map18_morgna",
+            "dungeon_id": "map18_army_graves",
+            "fixed_battle_floor": 6,
+            "star": 11,
+            "existing_rare_material_id": "ms_unique_high_map18_morgna",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-02",
+            "enemy_id": "map7_micolard",
+            "dungeon_id": "map7_mycelium_maze",
+            "fixed_battle_floor": 8,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map7_micolard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-04",
+            "enemy_id": "map10_seivan",
+            "dungeon_id": "map10_sword_palace",
+            "fixed_battle_floor": 7,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map10_seivan",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s11_b",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map18_zalvan",
+          "dungeon_id": "map18_army_graves"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 26.00182737034813,
+          "p50": 26,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.819171140514259,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.50457788311229,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.8249563390833625,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.482101845454956,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949057089498884,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945623855937377,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404682,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-A-1",
+      "provisional_item_id": "boss_unique_s12_a_1",
+      "group": "S12-A",
+      "source_star": 12,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "tome",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "weapon_tome_2h_s12",
+      "reference_base_after_quality_removal": {
+        "weapon": 1107,
+        "spell": 324
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 1052,
+        "spell": 308
+      },
+      "fixed_reference": {
+        "type": "tome",
+        "hands": 2,
+        "weight": 4,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0,
+        "mag_ref": 1,
+        "native_element": "none",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "element_direct_attack_magic_res_ignore_pct",
+        "element": "none",
+        "value": 15
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-09",
+          "enemy_id": "map20_elnagis",
+          "dungeon_id": "map20_dragon_expanses",
+          "fixed_battle_floor": 8,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map20_elnagis",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-06",
+            "enemy_id": "map12_aerion",
+            "dungeon_id": "map12_dragon_peak",
+            "fixed_battle_floor": 6,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map12_aerion",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-08",
+            "enemy_id": "map15_ignelard",
+            "dungeon_id": "map15_crimson_kiln",
+            "fixed_battle_floor": 8,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map15_ignelard",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_a",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map20_elnagis",
+          "dungeon_id": "map20_dragon_expanses"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-A-2",
+      "provisional_item_id": "boss_unique_s12_a_2",
+      "group": "S12-A",
+      "source_star": 12,
+      "category": "accessory",
+      "slot": "accessory",
+      "subtype": "charm",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "acc_stat_mp_s12",
+      "reference_base_after_quality_removal": {
+        "mp": 109
+      },
+      "base_multiplier": 0.7,
+      "base": {
+        "mp": 76
+      },
+      "fixed_reference": {
+        "group": "accessory",
+        "weight": 0,
+        "spd_pct": 0,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "incoming_element_direct_magic_damage_reduction_pct",
+        "element": "none",
+        "value": 10
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-09",
+          "enemy_id": "map20_elnagis",
+          "dungeon_id": "map20_dragon_expanses",
+          "fixed_battle_floor": 8,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map20_elnagis",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B12-01",
+            "enemy_id": "map17_arcelion",
+            "dungeon_id": "map17_origin_tree",
+            "fixed_battle_floor": 10,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map17_arcelion",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B12-08",
+            "enemy_id": "map20_ornesia",
+            "dungeon_id": "map20_void_core",
+            "fixed_battle_floor": 9,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map20_ornesia",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_a",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map20_elnagis",
+          "dungeon_id": "map20_dragon_expanses"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-B-1",
+      "provisional_item_id": "boss_unique_s12_b_1",
+      "group": "S12-B",
+      "source_star": 12,
+      "category": "armor",
+      "slot": "arm",
+      "subtype": "heavy",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "heavy_arm_s12",
+      "reference_base_after_quality_removal": {
+        "def": 120,
+        "res": 45
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 108,
+        "res": 41
+      },
+      "fixed_reference": {
+        "group": "heavy",
+        "weight": 4,
+        "spd_pct": -2,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "single_target_weapon_attack_crit_pp",
+        "value": 8
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-07",
+          "enemy_id": "map19_arvel",
+          "dungeon_id": "map19_last_arena",
+          "fixed_battle_floor": 2,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_arvel",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B12-03",
+            "enemy_id": "map19_regva",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_regva",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B12-02",
+            "enemy_id": "map18_zolmadia",
+            "dungeon_id": "map18_end_sanctum",
+            "fixed_battle_floor": 10,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map18_zolmadia",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_b",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map19_arvel",
+          "dungeon_id": "map19_last_arena"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-C-1",
+      "provisional_item_id": "boss_unique_s12_c_1",
+      "group": "S12-C",
+      "source_star": 12,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "staff",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "weapon_staff_2h_s12",
+      "reference_base_after_quality_removal": {
+        "weapon": 1352,
+        "spell": 291,
+        "mnd": 13
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 1284,
+        "spell": 276,
+        "mnd": 12
+      },
+      "fixed_reference": {
+        "type": "staff",
+        "hands": 2,
+        "weight": 5,
+        "spd_pct": -5,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0,
+        "dex_ref": 0,
+        "mag_ref": 1,
+        "native_element": "none",
+        "dual_eligible": false
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "low_hp_recipient_heal_add_pct",
+        "threshold_hp_below_pct": 50,
+        "value": 20,
+        "exclude_revive": true
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-01",
+          "enemy_id": "map17_arcelion",
+          "dungeon_id": "map17_origin_tree",
+          "fixed_battle_floor": 10,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map17_arcelion",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [],
+        "support_materials": [
+          {
+            "anonymous_code": "B10-07",
+            "enemy_id": "map14_eldris",
+            "dungeon_id": "map14_forbidden_vault",
+            "fixed_battle_floor": 7,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map14_eldris",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B12-09",
+            "enemy_id": "map20_elnagis",
+            "dungeon_id": "map20_dragon_expanses",
+            "fixed_battle_floor": 8,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map20_elnagis",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_c",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map17_arcelion",
+          "dungeon_id": "map17_origin_tree"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 25.99999999988573,
+          "p50": 25,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8192026959732175,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.481251280335357,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.825060619239589,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.470666391141044,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8949874145192244,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945616034295686,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-D-1",
+      "provisional_item_id": "boss_unique_s12_d_1",
+      "group": "S12-D",
+      "source_star": 12,
+      "category": "weapon",
+      "slot": "weapon",
+      "subtype": "sword",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "weapon_sword_1h_s12",
+      "reference_base_after_quality_removal": {
+        "weapon": 1229
+      },
+      "base_multiplier": 0.95,
+      "base": {
+        "weapon": 1168
+      },
+      "fixed_reference": {
+        "type": "sword",
+        "hands": 1,
+        "weight": 3,
+        "spd_pct": 0,
+        "hit_pp": 0,
+        "crit_pp": 0,
+        "str_ref": 0.8,
+        "dex_ref": 0.2,
+        "mag_ref": 0,
+        "native_element": "slash",
+        "dual_eligible": true
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "after_guard_next_normal_damage_add_pct",
+        "value": 25,
+        "consumes_on_next_normal": true
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-03",
+          "enemy_id": "map19_regva",
+          "dungeon_id": "map19_blade_fort",
+          "fixed_battle_floor": 6,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_regva",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B12-04",
+            "enemy_id": "map19_sein",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_sein",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B12-05",
+            "enemy_id": "map19_dolk",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_dolk",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B12-06",
+            "enemy_id": "map19_verdi",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_verdi",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B12-07",
+            "enemy_id": "map19_arvel",
+            "dungeon_id": "map19_last_arena",
+            "fixed_battle_floor": 2,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_arvel",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B10-04",
+            "enemy_id": "map10_seivan",
+            "dungeon_id": "map10_sword_palace",
+            "fixed_battle_floor": 7,
+            "star": 10,
+            "existing_rare_material_id": "ms_unique_high_map10_seivan",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_d",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map19_regva",
+          "dungeon_id": "map19_blade_fort"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 26.002738633736854,
+          "p50": 26,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8191553784708152,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.51591627277589,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.82490469951459,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.487746685300486,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8948650405853463,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945627766708114,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    },
+    {
+      "code": "S12-D-2",
+      "provisional_item_id": "boss_unique_s12_d_2",
+      "group": "S12-D",
+      "source_star": 12,
+      "category": "shield",
+      "slot": "shield",
+      "subtype": "great_shield",
+      "gear_star": 12,
+      "required_level": 110,
+      "reference_item_id": "great_shield_s12",
+      "reference_base_after_quality_removal": {
+        "def": 179,
+        "res": 24
+      },
+      "base_multiplier": 0.9,
+      "base": {
+        "def": 161,
+        "res": 22
+      },
+      "fixed_reference": {
+        "group": "great_shield",
+        "weight": 5,
+        "spd_pct": -10,
+        "eva_pp": 0
+      },
+      "reference_trait_policy": "retain structural fixed fields only; replace/omit reference special resistances or special effects; apply designed effect; mobility overrides spd/eva",
+      "effect": {
+        "kind": "covering_direct_damage_reduction_pct",
+        "value": 15
+      },
+      "recipe": {
+        "main": {
+          "anonymous_code": "B12-03",
+          "enemy_id": "map19_regva",
+          "dungeon_id": "map19_blade_fort",
+          "fixed_battle_floor": 6,
+          "star": 12,
+          "existing_rare_material_id": "ms_unique_high_map19_regva",
+          "existing_rare_rate": 0.5,
+          "quantity": 5
+        },
+        "co_boss_materials": [
+          {
+            "anonymous_code": "B12-04",
+            "enemy_id": "map19_sein",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_sein",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B12-05",
+            "enemy_id": "map19_dolk",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_dolk",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          },
+          {
+            "anonymous_code": "B12-06",
+            "enemy_id": "map19_verdi",
+            "dungeon_id": "map19_blade_fort",
+            "fixed_battle_floor": 6,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_verdi",
+            "existing_rare_rate": 0.5,
+            "quantity": 1
+          }
+        ],
+        "support_materials": [
+          {
+            "anonymous_code": "B12-07",
+            "enemy_id": "map19_arvel",
+            "dungeon_id": "map19_last_arena",
+            "fixed_battle_floor": 2,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map19_arvel",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          },
+          {
+            "anonymous_code": "B12-02",
+            "enemy_id": "map18_zolmadia",
+            "dungeon_id": "map18_end_sanctum",
+            "fixed_battle_floor": 10,
+            "star": 12,
+            "existing_rare_material_id": "ms_unique_high_map18_zolmadia",
+            "existing_rare_rate": 0.5,
+            "quantity": 3
+          }
+        ],
+        "legend": {
+          "id": "craft_legend_s12_d",
+          "quantity": 1,
+          "rate": 0.15,
+          "source_enemy_id": "map19_regva",
+          "dungeon_id": "map19_blade_fort"
+        },
+        "other_materials": [],
+        "gold_fee": null
+      },
+      "simulated": {
+        "A": {
+          "mean": 26.002738633736854,
+          "p50": 26,
+          "p90": 33,
+          "p95": 35,
+          "prob30": 0.8191553784708152,
+          "nodes": 3
+        },
+        "B": {
+          "mean": 24.51591627277589,
+          "p50": 22,
+          "p90": 35,
+          "p95": 42,
+          "prob30": 0.82490469951459,
+          "nodes": 3
+        },
+        "C": {
+          "mean": 23.487746685300486,
+          "p50": 23,
+          "p90": 31,
+          "p95": 34,
+          "prob30": 0.8948650405853463,
+          "nodes": 3
+        },
+        "C_search_upper_bound": {
+          "mean": 14.945627766708114,
+          "p50": 13,
+          "p90": 21,
+          "p95": 26,
+          "prob30": 0.9772146739404681,
+          "nodes": 3
+        }
+      }
+    }
+  ],
+  "simulation": {
+    "method": "Exact probability distribution per dungeon, independent Bernoulli draws per material per successful clear; completion within one dungeon is max of all requirements; total is sum across distinct dungeons. Existing rare p=.5; search upper bound p=.9 all existing rare, legend unchanged. No battle failure, fees, search cost, other material consumption. P90 in summary is mean of each recipe P90; rounded UI differs.",
+    "summary": {
+      "A": {
+        "all": {
+          "mean": 23.000608815306812,
+          "p50": 22.19047619047619,
+          "p90": 29.666666666666668,
+          "p95": 31.642857142857142,
+          "minMean": 11.99999999992388,
+          "maxMean": 26.002738633736854
+        },
+        "byTier": [
+          {
+            "mean": 14.666666666569155,
+            "p50": 13.666666666666666,
+            "p90": 19.666666666666668,
+            "p95": 21.333333333333332,
+            "minMean": 11.99999999992388,
+            "maxMean": 15.999999999891791
+          },
+          {
+            "mean": 17.99999999988391,
+            "p50": 17,
+            "p90": 24,
+            "p95": 26,
+            "minMean": 17.99999999988391,
+            "maxMean": 17.99999999988391
+          },
+          {
+            "mean": 24.00117415981592,
+            "p50": 23.285714285714285,
+            "p90": 31,
+            "p95": 33,
+            "minMean": 23.999999999883265,
+            "maxMean": 24.005475635186862
+          },
+          {
+            "mean": 26.000537176863794,
+            "p50": 25.235294117647058,
+            "p90": 33,
+            "p95": 35,
+            "minMean": 25.99999999988573,
+            "maxMean": 26.002738633736854
+          }
+        ]
+      },
+      "B": {
+        "all": {
+          "mean": 22.54256625507043,
+          "p50": 20,
+          "p90": 33.857142857142854,
+          "p95": 40.595238095238095,
+          "minMean": 14.694214875748663,
+          "maxMean": 24.51591627277589
+        },
+        "byTier": [
+          {
+            "mean": 17.360881542393937,
+            "p50": 14.666666666666666,
+            "p90": 29.666666666666668,
+            "p95": 35.666666666666664,
+            "minMean": 14.694214875748663,
+            "maxMean": 18.694214875716575
+          },
+          {
+            "mean": 18.694214875716572,
+            "p50": 16,
+            "p90": 31,
+            "p95": 37,
+            "minMean": 18.694214875716575,
+            "maxMean": 18.694214875716575
+          },
+          {
+            "mean": 23.489583151707727,
+            "p50": 21,
+            "p90": 35,
+            "p95": 42,
+            "minMean": 23.47708489825763,
+            "maxMean": 23.53499037589971
+          },
+          {
+            "mean": 24.488073820949175,
+            "p50": 22,
+            "p90": 35,
+            "p95": 42,
+            "minMean": 24.481251280335357,
+            "maxMean": 24.51591627277589
+          }
+        ]
+      },
+      "C": {
+        "all": {
+          "mean": 20.235854206558564,
+          "p50": 19.476190476190474,
+          "p90": 26.69047619047619,
+          "p95": 29.333333333333332,
+          "minMean": 9.999999999936632,
+          "maxMean": 23.487746685300486
+        },
+        "byTier": [
+          {
+            "mean": 12.666666666581905,
+            "p50": 11.666666666666666,
+            "p90": 17.333333333333332,
+            "p95": 19.333333333333332,
+            "minMean": 9.999999999936632,
+            "maxMean": 13.999999999904544
+          },
+          {
+            "mean": 14.863999999859033,
+            "p50": 14,
+            "p90": 20,
+            "p95": 22,
+            "minMean": 14.863999999859033,
+            "maxMean": 14.863999999859033
+          },
+          {
+            "mean": 20.99539403789263,
+            "p50": 20,
+            "p90": 27.285714285714285,
+            "p95": 30,
+            "minMean": 20.987654320800996,
+            "maxMean": 21.023651399084404
+          },
+          {
+            "mean": 23.474021185079078,
+            "p50": 23,
+            "p90": 31,
+            "p95": 34,
+            "minMean": 23.470666391141044,
+            "maxMean": 23.487746685300486
+          }
+        ]
+      },
+      "Csearch": {
+        "all": {
+          "mean": 12.658531160928552,
+          "p50": 11.285714285714286,
+          "p90": 17.571428571428573,
+          "p95": 21.023809523809526,
+          "minMean": 5.555555555536466,
+          "maxMean": 14.945627766708114
+        },
+        "byTier": [
+          {
+            "mean": 7.037037037016486,
+            "p50": 7,
+            "p90": 8.333333333333334,
+            "p95": 9,
+            "minMean": 5.555555555536466,
+            "maxMean": 7.777777777756495
+          },
+          {
+            "mean": 9.332118093176438,
+            "p50": 8,
+            "p90": 13,
+            "p95": 15,
+            "minMean": 9.332118093176438,
+            "maxMean": 9.332118093176438
+          },
+          {
+            "mean": 12.986767229385944,
+            "p50": 12,
+            "p90": 18,
+            "p95": 21,
+            "minMean": 12.986747633121166,
+            "maxMean": 12.986839081044767
+          },
+          {
+            "mean": 14.945618334772643,
+            "p50": 13,
+            "p90": 21,
+            "p95": 26,
+            "minMean": 14.945616034295686,
+            "maxMean": 14.945627766708114
+          }
+        ]
+      }
+    },
+    "full_collection": {
+      "A": {
+        "mean": 954.1354493632765,
+        "nNodes": 59,
+        "ordinaryTotal": 499,
+        "legendTotal": 0,
+        "maxTail": 9.656719868189612e-13,
+        "maxDemand": 21
+      },
+      "B": {
+        "mean": 836.7494898056719,
+        "nNodes": 59,
+        "ordinaryTotal": 376,
+        "legendTotal": 42,
+        "maxTail": 9.678924328682115e-13,
+        "maxDemand": 15
+      },
+      "C": {
+        "mean": 805.8780468543958,
+        "nNodes": 59,
+        "ordinaryTotal": 418,
+        "legendTotal": 39,
+        "maxTail": 9.795497746267756e-13,
+        "maxDemand": 17
+      },
+      "Csearch": {
+        "mean": 482.3442579674882,
+        "nNodes": 59,
+        "ordinaryTotal": 418,
+        "legendTotal": 39,
+        "maxTail": 9.865441796819141e-13,
+        "maxDemand": 17
+      }
+    },
+    "natural_progression": [
+      {
+        "prior": 0,
+        "retained": 1,
+        "extra": 805.9
+      },
+      {
+        "prior": 3,
+        "retained": 1,
+        "extra": 629.9
+      },
+      {
+        "prior": 3,
+        "retained": 0.5,
+        "extra": 714.3
+      },
+      {
+        "prior": 5,
+        "retained": 1,
+        "extra": 522.7
+      },
+      {
+        "prior": 5,
+        "retained": 0.5,
+        "extra": 655
+      },
+      {
+        "prior": 10,
+        "retained": 1,
+        "extra": 318.3
+      },
+      {
+        "prior": 10,
+        "retained": 0.5,
+        "extra": 519.7
+      }
+    ],
+    "actual_boss_codes_hidden_in_player_output": true
+  }
+}
