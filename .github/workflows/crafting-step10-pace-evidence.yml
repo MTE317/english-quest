@@ -1,0 +1,63 @@
+name: STEP10 crafting pace evidence recovery
+on:
+  pull_request:
+    branches: [dot/crafting-step9-10-integration-20270102]
+    paths:
+      - '.github/workflows/crafting-step10-pace-evidence.yml'
+      - 'game/verification/crafting-step10-pace/**'
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.event.pull_request.number == 1145 && github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruct immutable source and exact-profile worktrees
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/pull/1142/head
+          mkdir -p /tmp/pace-evidence
+          for i in 0 1 2 3; do
+            git show d0454a0:game/verification/crafting-step10-supply/results/preliminary/ordinary-part${i}.jsonl.gz | gzip -dc
+          done | gzip -n > /tmp/pace-evidence/supply-verified-equivalent.jsonl.gz
+          sha256sum /tmp/pace-evidence/supply-verified-equivalent.jsonl.gz > /tmp/pace-evidence/source-sha256.txt
+          echo "Source #1142 d0454a0: preliminary receipts; independent final settlement had 15375/15375 canonical records identical, hash a19bf8f55f3c0346ef0ca677bf1d7778fe2de0106b989fbbfa40b68b4d8956ce. Reconstructing model with equivalent preserved input, not a new independent final supply run." > /tmp/pace-evidence/PROVENANCE.txt
+          for pair in baseline:80fbf186ee7a6059188daa878e3d0ea422d20d5c final:440499f38f4ce94cab8ea1a182807e3ed439b845; do
+            label=${pair%%:*}
+            ref=${pair#*:}
+            git worktree add --detach /tmp/pace-${label} "${ref}"
+            mkdir -p /tmp/pace-${label}/game/verification/crafting-step10-pace
+            cp game/verification/crafting-step10-pace/*.mjs /tmp/pace-${label}/game/verification/crafting-step10-pace/
+          done
+      - name: Run both exact production profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          for label in baseline final; do
+            (
+              cd "/tmp/pace-${label}/game"
+              node verification/crafting-step10-pace/run.mjs \
+                --supply /tmp/pace-evidence/supply-verified-equivalent.jsonl.gz \
+                --seed 20270102 --boss-trials 2000 --boss-cap 1000 \
+                --region-cap 200 --region-trials 6 \
+                --out "/tmp/pace-evidence/${label}"
+            )
+          done
+          node game/verification/crafting-step10-pace/compare.mjs /tmp/pace-evidence/baseline /tmp/pace-evidence/final /tmp/pace-evidence/comparison.json
+          cat /tmp/pace-evidence/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step10-pace-recovered-evidence
+          path: /tmp/pace-evidence/
+          retention-days: 90
