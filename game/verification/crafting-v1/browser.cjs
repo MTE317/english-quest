@@ -26,6 +26,7 @@ async function fixture(page){
     const {normalizeSessionGame}=await import('./js/game-state.js?v=collection-xp-d-1');
     const {defaultEquipmentChoice,quoteEquipmentCraft}=await import('./js/crafting-recipes-v1.js');
     const {magicStoneCatalog}=await import('./js/magic-stone-catalog.js');
+    const {sellPrice}=await import('./js/town.js?v=collection-xp-d-1');
     const data=await loadGameData(flags),s=new GameSession();normalizeSessionGame(data,s);
     const model=data.fixedEquipmentCatalog.get(s.game.party[0].equip.weapon.id);
     const c=defaultEquipmentChoice(data,s.game,model.id),q=quoteEquipmentCraft(data,s.game,c);
@@ -38,7 +39,7 @@ async function fixture(page){
         (g.discoveredMaterials??={})[id]=true;
       }
     });
-    return {id:model.id,name:model.name,subtype:model.subtype,cost:q.gold,payments:q.payments,gem:gem.name,gemGold:recipe.gold};
+    return {id:model.id,name:model.name,subtype:model.subtype,cost:q.gold,payments:q.payments,gem:gem.name,gemGold:recipe.gold,oldUid:s.game.party[0].equip.weapon.uid,oldSale:sellPrice(data,s.game.party[0].equip.weapon)};
   },flags);
 }
 async function exerciseTown(browser,width){
@@ -92,6 +93,23 @@ async function exerciseTown(browser,width){
     await detail.getByRole('button',{name:'装備する',exact:true}).click();
     await page.waitForFunction(({key,uid})=>JSON.parse(localStorage.getItem(key)).game.party[0].equip.weapon.uid===uid,{key,uid:item.uid});
     await overflow(page,'equip crafted gear');
+    await page.getByRole('button',{name:'魔石',exact:true}).click();
+    await page.getByRole('button',{name:'装着する',exact:true}).first().click();
+    await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.magicStoneV1.instances.some(s=>s.ownerMemberId),key);
+    await page.locator('.stone-slots button').first().click();
+    await page.getByRole('button',{name:'解除する',exact:true}).first().click();
+    await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.magicStoneV1.instances.every(s=>!s.ownerMemberId),key);
+    await page.goto(base+'/game/index.html?facility=items&tab=sell');
+    await page.getByRole('heading',{name:'装備売却'}).waitFor();
+    assert.equal(await page.getByLabel('処分対象品質').count(),0);
+    const beforeSale=(await read(page)).game;
+    await page.locator('.fixed-ui-page .fg-tile').filter({hasText:seed.name}).first().click();
+    await page.locator('dialog.fg-dialog[open]').getByRole('button',{name:'売却',exact:true}).click();
+    await page.waitForFunction(({key,uid})=>!JSON.parse(localStorage.getItem(key)).game.storage.gear.some(g=>g.uid===uid),{key,uid:seed.oldUid});
+    assert.equal((await read(page)).game.gold,beforeSale.gold+seed.oldSale);
+    assert.equal((await read(page)).game.party[0].equip.weapon.uid,item.uid);
+    assert.equal((await read(page)).game.craftedEquipmentV1[seed.id],true);
+    await overflow(page,'sell');
     await page.goto(base+'/game/party.html?tab=storage');
     await page.locator('[data-storage-tab="materials"]').click();
     await page.locator('[data-storage-category="craft-common"]').click();
@@ -117,7 +135,7 @@ async function exerciseTown(browser,width){
     assert.deepEqual((await read(page)).game,saved.game);
     await overflow(page,'backup');
     assert.deepEqual(errors,[]);assert.deepEqual(httpErrors,[]);
-    console.log(JSON.stringify({width,profile:'crafting',syntheticStock:true,workshop:true,magic:true,equip:true,materials:true,guild:true,backup:true,errors:errors.length,httpErrors:httpErrors.length}));
+    console.log(JSON.stringify({width,profile:'crafting',syntheticStock:true,workshop:true,magic:true,equip:true,stoneEquipRemove:true,sale:true,materials:true,guild:true,backup:true,errors:errors.length,httpErrors:httpErrors.length}));
   }finally{await ctx.close();}
 }
 async function exerciseNaturalBattle(browser,width){
@@ -153,11 +171,22 @@ async function exerciseNaturalBattle(browser,width){
     assert.ok(count>0);assert.ok(won,'first starter encounter did not win within 40 correct answers');
     const pre=(await read(page));assert.equal(pre.run.backpack.gear.length,0);
     const materials=Object.values(pre.run.backpack.materials).reduce((a,b)=>a+b,0);
-    await page.reload();await win.waitFor();assert.deepEqual((await read(page)).run.backpack,pre.run.backpack);assert.equal(await daily(),count);
     await overflow(page,'natural battle victory');
     assert.equal(await win.getByText(/装備 ×0/).count(),0);
+    await page.reload();await page.locator('.ex-field').waitFor();assert.deepEqual((await read(page)).run.backpack,pre.run.backpack);assert.equal(await daily(),count);
+    if(pre.run.state==='cleared'){
+      await named('町に帰る').click();await named('町へ戻る').click();await page.locator('#facility-list').waitFor();
+    }else{
+      await page.getByRole('button',{name:/帰還の羽で帰る/}).click();await named('使って帰還').click();
+      await page.getByRole('heading',{name:'遠征精算完了'}).waitFor();
+    }
+    const returned=await read(page);assert.equal(returned.run,null);
+    for(const [id,quantity] of Object.entries(pre.run.backpack.materials))assert.equal(returned.game.storage.materials[id]??0,(pre.game.storage.materials[id]??0)+quantity);
+    assert.equal(returned.game.storage.gear.length,0);assert.equal(await daily(),count);
+    await page.goto(base+'/game/index.html');await page.locator('#facility-list').waitFor();
+    const afterReload=await read(page);assert.deepEqual(afterReload.game.storage,returned.game.storage);assert.equal(afterReload.game.gold,returned.game.gold);assert.equal(await daily(),count);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({width,profile:'crafting',syntheticStock:false,firstBattleWin:true,questions:count,materials,gear:0,resume:true,errors:0}));
+    console.log(JSON.stringify({width,profile:'crafting',syntheticStock:false,firstBattleWin:true,questions:count,materials,gear:0,resume:true,return:true,errors:0}));
   }finally{await ctx.close();}
 }
 (async()=>{
