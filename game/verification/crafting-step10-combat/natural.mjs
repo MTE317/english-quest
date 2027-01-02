@@ -33,13 +33,13 @@ const runnerHash=createHash('sha256').update(readFileSync(new URL(import.meta.ur
 const out=process.env.OUT;assert(out,'OUT required');const checkpoint=process.env.CHECKPOINT??out+'.checkpoint.json';
 const conf={seed:+(process.env.SEED??20270102),accuracy:+(process.env.ACCURACY??.8),profile:process.env.PROFILE??'standard',craftPreference:process.env.PREFERENCE??'gear',maxQuestions:+(process.env.BATTLE_LIMIT??400)};
 assert(['gear','stone'].includes(conf.craftPreference));const p=getPolicy(conf.profile);
-const limit=+(process.env.TRIPS??80);assert(Number.isSafeInteger(limit)&&limit>0);
+const limit=+(process.env.TRIPS??80),maxWall=+(process.env.MAX_WALL_MS??0);assert(Number.isSafeInteger(limit)&&limit>0&&Number.isSafeInteger(maxWall)&&maxWall>=0);const startedAt=Date.now();
 const slotOrder=['weapon','body','head','arm','offhand','cloak','accessory1','accessory2'];
 const session=new GameSession({storage:new MemoryStorage(),now:()=>1700000000000});
-let trip=0,visits={},losses={},last={},lastProgress=0,progress=0;
+let trip=0,visits={},losses={},last={},lastProgress=0,progress=0,zeroXpStreak=0,lastMovement=0,movement=0,stopReason='trip_cap';
 if(existsSync(checkpoint)){
  const saved=JSON.parse(readFileSync(checkpoint));assert.equal(saved.sha,sha);assert.equal(saved.runnerHash,runnerHash);assert.deepEqual(saved.conf,conf);
- assert(session.startNew(saved.game));({trip,visits,losses,last,lastProgress,progress}=saved);
+ assert(session.startNew(saved.game));({trip,visits,losses,last,lastProgress,progress}=saved);zeroXpStreak=saved.zeroXpStreak??0;lastMovement=saved.lastMovement??trip;movement=saved.movement??0;
  const observed=(existsSync(out)?readFileSync(out,'utf8').split('\n').filter(Boolean):[]);assert.equal(observed.length,trip,'checkpoint/log mismatch');
 }else{assert(!existsSync(out));assert(session.startNew(createNewGame(d,defaultPartySpecs(d))));}
 const prefs={warrior:['attack','self_buff','passive'],knight:['ally_buff','party_buff','attack','passive'],thief:['attack','status','debuff','passive'],white_mage:['heal','heal_all','cure','cure_all','revive','passive'],bard:['party_buff','ally_buff','cure','attack','passive'],black_mage:['attack','passive','debuff']};
@@ -142,6 +142,7 @@ function selectEffects(g,node){
 }
 function finiteAssets(g){assert(Number.isSafeInteger(g.gold)&&g.gold>=0);assert(g.party.length===6);for(const [id,n] of Object.entries(g.storage.materials))assert(Number.isSafeInteger(n)&&n>0&&d.materials.has(id));for(const m of g.party)assert(Number.isSafeInteger(m.ap)&&m.ap>=0);}
 for(;trip<limit;){
+ if(maxWall&&Date.now()-startedAt>=maxWall){stopReason='wall_budget_checkpoint';break;}
  const before=summary(session.game);
  session.transactTown(g=>g.party.forEach(train));
  const apSpent=before.ap.reduce((s,n)=>s+n,0)-session.game.party.reduce((s,m)=>s+m.ap,0);
@@ -198,10 +199,18 @@ for(;trip<limit;){
  finiteAssets(session.game);
  trip++;visits[node.id]=(visits[node.id]??0)+1;last[node.id]=trip;if(outcome==='loss')losses[node.id]=(losses[node.id]??0)+1;
  const now=after.known+after.regions+after.highestClear;if(now>progress){progress=now;lastProgress=trip;}
+ zeroXpStreak=xp===0?zeroXpStreak+1:0;
+ const moved=after.lv.reduce((s,n)=>s+n,0)+after.slotStars.reduce((s,m)=>s+Object.values(m).reduce((n,v)=>n+v,0),0)+after.known+after.regions+after.craftStar+after.highestClear;
+ if(moved>movement){movement=moved;lastMovement=trip;}
  const row={sha,runnerHash,conf,trip,site:node.id,star:node.rank,visit:visits[node.id],seed,outcome,battles,wins,questions,correct,rounds,ko,xp,ap,apSpent,before,prep,after,upgrades,stone,saleGold,shopCost:shop.cost,chosen,paid:quote.materials,draws,carry:carryResult,battleRows};
  appendFileSync(out,JSON.stringify(row)+'\n');
  console.error('trip',trip,'star',node.rank,outcome,'Lv',after.lv[0],'G',after.gold,'craft',upgrades.crafted.length);
- if(session.run)break; // preserve timeout evidence; cannot pretend cleared.
- const temp=checkpoint+'.tmp';writeFileSync(temp,JSON.stringify({sha,runnerHash,conf,trip,visits,losses,last,lastProgress,progress,game:session.game}));renameSync(temp,checkpoint);
- if(after.highestClear===12||after.gold<(d.worldRoutes.expeditionFee??0))break;
+ if(session.run){stopReason='battle_timeout';break;} // preserve timeout evidence; cannot pretend cleared.
+ const temp=checkpoint+'.tmp';writeFileSync(temp,JSON.stringify({sha,runnerHash,conf,trip,visits,losses,last,lastProgress,progress,lastMovement,movement,zeroXpStreak,game:session.game}));renameSync(temp,checkpoint);
+ if(session.game.cleared?.map20_void_core){stopReason='main_final_clear';break;}
+ if(after.gold<(d.worldRoutes.expeditionFee??0)){stopReason='unaffordable_departure';break;}
+ if(trip-lastMovement>=100&&zeroXpStreak>=50){stopReason='100_trips_no_progress_50_zero_xp';break;}
 }
+
+writeFileSync(out+'.status.json',JSON.stringify({sha,runnerHash,conf,trip,limit,maxWall,stopReason,zeroXpStreak,lastMovement,highestClear:summary(session.game).highestClear,mainFinalCleared:Boolean(session.game.cleared?.map20_void_core),resumable:!session.run},null,2)+'\n');
+console.error('Campaign end',stopReason,trip);

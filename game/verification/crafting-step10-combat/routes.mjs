@@ -22,8 +22,20 @@ const fixtures=new Map();
 const savedKits=new Map(['early','late'].flatMap(label=>gunzipSync(readFileSync(new URL('../final-playtest-gate-20261231/battle/'+label+'-kits.jsonl.gz',import.meta.url))).toString().trim().split('\n').map(l=>{const r=JSON.parse(l);return [r.star,r.fixture]})));
 const bp={quality:0,stones:'none',carryProfile:'standard',bounty:'skip',recovery:'native',profile:'standard',withdraw:false,memo:!!globalThis.__championObservationHook,maxQuestions:400,seed:conf.seed};
 function base(star){
- const kit=savedKits.get(star);
+ const kit=structuredClone(savedKits.get(star));
  assert(kit?.length===6,'historical legal gear identities missing at ★'+star);
+ // Historical recommendation evidence has a single ★1 instrument at each
+ // of ★6 and ★11. Those are not valid same-star reference kits. Move only
+ // the two mismatched archive entries to the corresponding current series.
+ for(const m of kit)for(const [slot,gear] of Object.entries(m.gear)){
+   const model=pub.fixedEquipmentCatalog.get(gear.id);assert(model);
+   if(model.star===star)continue;
+   assert.equal(model.id,'weapon_instrument_1h_s1');
+   assert.equal(slot,'weapon');assert([6,11].includes(star));
+   const matches=pub.fixedEquipmentCatalog.atStar(star).filter(r=>r.series===model.series&&r.fixed.weight===model.fixed.weight);
+   assert.equal(matches.length,1);
+   m.gear[slot]={...gear,id:matches[0].id,star};
+ }
  return kit;
 }
 function routeLevel(n){
@@ -43,6 +55,14 @@ function kit(n,arm,accuracy){
   fixtures.set(key,f);
  }
  return {cfg,fixture:fixtures.get(key),level};
+}
+if(process.env.CHECK_KITS_ONLY==='1'){
+ for(const star of conf.stars){
+  const n=nodes.find(r=>r.rank===star);assert(n);
+  for(const arm of conf.arms)kit(n,arm,.8);
+ }
+ console.log('Legal same-star fixtures checked: '+conf.stars.length+' stars × '+conf.arms.length+' arms');
+ process.exit(0);
 }
 for(let ni=0;ni<nodes.length;ni++){
  const n=nodes[ni];if(ni%conf.shard[1]!==conf.shard[0])continue;

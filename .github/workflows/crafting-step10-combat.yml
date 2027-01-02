@@ -54,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plan: [standard-a,standard-b,advanced-95]
+        plan: [standard-a,standard-b,advanced-95,advanced-long]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,6 +73,7 @@ jobs:
             standard-a) export SEED=20270102;;
             standard-b) export SEED=20270103;;
             advanced-95) export SEED=20270104 ACCURACY=0.95 PROFILE=advanced PREFERENCE=stone;;
+            advanced-long) export SEED=20270105 TRIPS=1200 MAX_WALL_MS=1800000 PROFILE=advanced;;
           esac
           set +e
           timeout 36m node --import ./game/verification/champion-arena/memoize.mjs game/verification/crafting-step10-combat/natural.mjs 2>&1 | tee "results/natural-$PLAN.log"
@@ -114,7 +115,7 @@ jobs:
           console.log('Campaigns:',r.naturalRuns.map(n=>({key:n.key,trips:n.trips,maxStar:n.maxStar,highestClear:n.highestClear})));
           // A failed shard or incomplete all-site standard screen is not a verified pass.
           const standard=Object.entries(r.matched).filter(([key])=>key.startsWith('0.8/')).reduce((n,[,v])=>n+v.n,0);
-          if(r.routeSiteCount!==123||standard!==246||r.naturalRuns.length!==3)process.exitCode=1;
+          if(r.routeSiteCount!==123||standard!==246||r.naturalRuns.length!==4)process.exitCode=1;
           JS
       - uses: actions/upload-artifact@v4
         if: always()
