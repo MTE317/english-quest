@@ -1,0 +1,124 @@
+name: Crafting STEP10 native combat and earned progression
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'game/verification/crafting-step10-combat/*.mjs'
+      - '.github/workflows/crafting-step10-combat.yml'
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        plan: [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,s1,s4,s7,s12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Matched actual expedition simulation
+        shell: bash
+        env:
+          PLAN: ${{ matrix.plan }}
+        run: |
+          mkdir -p results
+          export OUT="results/route-$PLAN.jsonl"
+          if [[ "$PLAN" == r* ]]; then
+            export SHARD="${PLAN#r}/12" TRIALS=2 RATES=0.8 SEED=20270102
+          else
+            export STARS="${PLAN#s}" TRIALS=1 RATES=0.95 SEED=20270103
+          fi
+          set +e
+          timeout 36m node --import ./game/verification/champion-arena/memoize.mjs game/verification/crafting-step10-combat/routes.mjs 2>&1 | tee "results/route-$PLAN.log"
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > "results/route-$PLAN.exit"
+          set -e
+          if [[ -f "$OUT" ]]; then gzip "$OUT"; fi
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craft-combat-route-${{ matrix.plan }}
+          path: results/
+          retention-days: 30
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        plan: [standard-a,standard-b,advanced-95]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Real earned new-save campaign
+        shell: bash
+        env:
+          PLAN: ${{ matrix.plan }}
+        run: |
+          mkdir -p results
+          export OUT="results/natural-$PLAN.jsonl" TRIPS=120 ACCURACY=0.8 PROFILE=standard PREFERENCE=gear
+          case "$PLAN" in
+            standard-a) export SEED=20270102;;
+            standard-b) export SEED=20270103;;
+            advanced-95) export SEED=20270104 ACCURACY=0.95 PROFILE=advanced PREFERENCE=stone;;
+          esac
+          set +e
+          timeout 36m node --import ./game/verification/champion-arena/memoize.mjs game/verification/crafting-step10-combat/natural.mjs 2>&1 | tee "results/natural-$PLAN.log"
+          rc=${PIPESTATUS[0]}
+          echo "$rc" > "results/natural-$PLAN.exit"
+          set -e
+          if [[ -f "$OUT" ]]; then gzip "$OUT"; fi
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craft-combat-natural-${{ matrix.plan }}
+          path: results/
+          retention-days: 30
+  summary:
+    if: always()
+    needs: [route,campaign]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: craft-combat-*
+          path: results/
+      - name: Calculate weighted and distribution summaries
+        shell: bash
+        run: |
+          mapfile -t raw < <(find results -name '*.jsonl.gz' | sort)
+          node game/verification/crafting-step10-combat/summarize.mjs "${raw[@]}" > results/summary.json
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('results/summary.json'));
+          console.log('Sites / route trials / matched pairs:',r.routeSiteCount,r.routes,r.matchedPairs);
+          console.log('Campaigns:',r.naturalRuns.map(n=>({key:n.key,trips:n.trips,maxStar:n.maxStar,highestClear:n.highestClear})));
+          // A failed shard or incomplete all-site standard screen is not a verified pass.
+          const standard=Object.entries(r.matched).filter(([key])=>key.startsWith('0.8/')).reduce((n,[,v])=>n+v.n,0);
+          if(r.routeSiteCount!==123||standard!==246||r.naturalRuns.length!==3)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: craft-combat-summary
+          path: results/summary.json
+          retention-days: 30
