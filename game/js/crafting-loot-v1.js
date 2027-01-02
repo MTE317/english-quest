@@ -3,6 +3,8 @@ import { makeRare, rareHabitatId } from './rare-species.js';
 import { magicUniqueSource } from './magic-stone-economy.js?v=magic-stone-economy-2';
 
 const key=(id,star)=>id+':'+star;
+// Shared by the reward dispatcher and the disclosed rare-encounter UI.
+export const CRAFT_RARE_EQUIPMENT_ROLLS=Object.freeze({commonTrials:4,commonChance:.8,rareTrials:2,rareChance:.6});
 const byEnemy=new Map(CRAFT_DROP_ROWS.map(row=>[key(row[0],row[1]),row]));
 const bySite=new Map(CRAFT_RARE_ROWS.map(row=>[row[0],row]));
 const added=new Map(CRAFT_MATERIAL_ROWS.map(([id,name,rank,kind,sellPrice])=>[id,{
@@ -71,8 +73,9 @@ export function rollCraftRareBonus(site,star,species,rng){
   if(type==='gold')return {gold:payload,materials};
   if(type==='equipment'){
     const [common,pool]=payload;
-    for(let i=0;i<4;i++)if(sample(rng)<.8)add(materials,common);
-    for(let i=0;i<2;i++)if(sample(rng)<.6)add(materials,pool[Math.floor(sample(rng)*pool.length)]);
+    const {commonTrials,commonChance,rareTrials,rareChance}=CRAFT_RARE_EQUIPMENT_ROLLS;
+    for(let i=0;i<commonTrials;i++)if(sample(rng)<commonChance)add(materials,common);
+    for(let i=0;i<rareTrials;i++)if(sample(rng)<rareChance)add(materials,pool[Math.floor(sample(rng)*pool.length)]);
   }else if(type==='magic'){
     const [core,trials,p]=payload;
     for(let i=0;i<trials;i++)if(sample(rng)<p)add(materials,core);
@@ -80,7 +83,14 @@ export function rollCraftRareBonus(site,star,species,rng){
   return {gold:0,materials};
 }
 
-export function craftRareRewardType(site,star,species){
+export function craftRareRewardInfo(site,star,species){
   const row=bySite.get(site);
-  return row?.[1]===star&&row[2]===species?row[3]:null;
+  if(row?.[1]!==star||row[2]!==species)return null;
+  const [, , ,type,payload]=row;
+  if(type==='equipment')return {type,...CRAFT_RARE_EQUIPMENT_ROLLS};
+  if(type==='gold')return {type,gold:payload};
+  if(type==='ap')return {type,ap:payload};
+  if(type==='magic')return {type,materialId:payload[0],trials:payload[1],chance:payload[2]};
+  return null;
 }
+export function craftRareRewardType(site,star,species){return craftRareRewardInfo(site,star,species)?.type??null;}

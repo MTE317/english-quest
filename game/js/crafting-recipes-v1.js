@@ -1,3 +1,4 @@
+import { lootSearchCost } from './loot-search.js?v=magic-stone-economy-2';
 // Staged equipment creation. All transactions use the existing fixed catalog,
 // shared storage and the save session's atomic town transaction.
 import { magicStoneReturnedStar } from './magic-stone-unlocks.js';
@@ -185,7 +186,7 @@ export function executeEquipmentCraft(data,game,choice,expectedToken){
 export function planCraftLootSearchPayment(data,game,star,priorPayments={}){
   need(craftingRecipesActive(data)&&validStar(star),'戦利品探索の検証モードが不正です。');
   const eligible=search.get(star),req=targetMaterialRequirements(data,game);
-  const cost=star<=8?20:30,materials={};
+  const cost=lootSearchCost(star),materials={};
   const details=eligible.map(([id,base])=>{
     const held=stock(game)[id]??0,prior=priorPayments[id]??0,target=req[id]??0;
     need(integer(held)&&integer(prior)&&held>=prior,'戦利品探索の所持素材が不正です。');

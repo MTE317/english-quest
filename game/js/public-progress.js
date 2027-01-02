@@ -36,6 +36,10 @@ function assertHoldings(data, game, run = null) {
 }
 
 function assertDropState(data, run) {
+  // Missing staged flags used to fail only when victory tried to pay loot.
+  // Block the invalid save before resume/write, without changing public saves.
+  if(data.craftingNoQualityV1===true&&(run.craftingLootV1!==true||run.bossCraftingV1!==true||!hasIndividualDropRevision(run.fixedEquipmentDropSite?.revision)))
+    throw Error('装備制作の遠征スナップショットが不正です。');
   if(Object.hasOwn(run,"bossCraftingV1")&&(run.bossCraftingV1!==true||data.bossCraftingV1!==true||run.craftingLootV1!==true))throw Error("固有装備の遠征スナップショットが不正です。");
   if(Object.hasOwn(run,'craftingLootV1')&&(run.craftingLootV1!==true||data.craftingLootV1!==true||!hasIndividualDropRevision(run.fixedEquipmentDropSite?.revision)))
     throw Error('制作素材の遠征スナップショットが不正です。');

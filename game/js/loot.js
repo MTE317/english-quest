@@ -311,7 +311,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       if(crafting)fixedDropOptionsForRun(ruleSnapshot,dungeonId,star,null);
       const defeated = awardStones();
       if(crafting){
-        // Equipment itself is not yet craftable at this stage. Never mint direct gear.
+        // Equipment is created in the workshop. Never mint direct gear on a victory in this profile.
         const extra=rollCraftRareBonus(dungeonId,star,special?.monsterId,equipmentRng);
         gold+=extra.gold;
         for(const [id,count] of Object.entries(extra.materials))mats[id]=(mats[id]??0)+count;

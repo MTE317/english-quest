@@ -134,6 +134,10 @@ test('actual departure and battle restart keep the new-save and reward rules pin
   assert.equal(session.run.snapshot.craftingNoQualityV1,true);
   const reload=new GameSession({storage:ss});normalizeSessionGame(d,reload);
   assert.equal(reload.run.craftingNoQualityV1,true);
+  for(const flag of ['craftingLootV1','bossCraftingV1']){
+    const broken=structuredClone(reload.run),copy=structuredClone(reload.game),before=structuredClone(copy);
+    delete broken[flag];assert.throws(()=>normalizeGame(d,copy,broken),/スナップショット/);assert.deepEqual(copy,before);
+  }
   startNextBattle(d,reload);assert.ok(reload.run.battle);
   const again=new GameSession({storage:ss});normalizeSessionGame(d,again);
   assert.ok(again.run.battle);assert.equal(again.run.craftingNoQualityV1,true);

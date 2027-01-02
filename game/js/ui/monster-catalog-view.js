@@ -1,5 +1,5 @@
 import { revealedUniqueMaterialSites } from './magic-material-disclosure.js?v=level-relative-playtest-5-star1-1';
-import { CRAFT_RARE_ROWS } from '../crafting-loot-v1-data.js';
+import { craftRareRewardInfo } from '../crafting-loot-v1.js';
 import {previewArenaEnemy} from '../arena-playtest-enemies.js?v=level-relative-playtest-5-star1-1';
 import { monsterUniqueDropHint, monsterUniqueDropBadge, craftingMonsterDropsAtSite } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
 import { displayPercent, displayEffectText } from '../ui-number-format.js';
@@ -132,10 +132,12 @@ function rareDetail(data,game,monster,dungeonId) {
         dropRows(['エピック','レジェンダリー','アーティファクト','オリジン']
           .map((name,i)=>({name,chance:weights[i+3]/100})))];
     if(data.craftingRecipesV1===true){
-      const row=CRAFT_RARE_ROWS.find(r=>r[0]===site&&r[2]===id);
-      if(row?.[3]==='gold')prize=note('追加ゴールド ＋'+row[4].toLocaleString('ja-JP')+' G');
-      else if(row?.[3]==='equipment')prize=[note('通常素材4回×80%／レア素材2回×60%（独立抽選）'),note('入手候補は該当地点の素材から抽選')];
-      else if(row?.[3]==='magic')prize=[prize,note('追加：'+data.materials.get(row[4][0]).name+' '+row[4][1]+'回×'+Math.round(row[4][2]*100)+'%')];
+      const row=craftRareRewardInfo(site,e.star,id);
+      if(row?.type==='gold')prize=note('追加ゴールド ＋'+row.gold.toLocaleString('ja-JP')+' G');
+      else if(row?.type==='equipment')prize=[note('通常素材'+row.commonTrials+'回×'+Math.round(row.commonChance*100)+'%／レア素材'+row.rareTrials+'回×'+Math.round(row.rareChance*100)+'%（独立抽選）'),note('入手候補は該当地点の素材から抽選')];
+      else if(row?.type==='magic')prize=[prize,note('追加：'+data.materials.get(row.materialId).name+' '+row.trials+'回×'+Math.round(row.chance*100)+'%')];
+      else if(row?.type==='ap')prize=note('対象の仲間ごとに ＋'+row.ap+' AP');
+      else prize=note('報酬情報を確認できません。');
     }
     return [section('★'+e.star+' '+data.dungeons.get(site).name,
       known.hp ? pairs([['Lv',e.lv],['HP',e.hp]]) : locked('hp'),

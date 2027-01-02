@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CRAFT_MATERIAL_ROWS, CRAFT_DROP_ROWS, CRAFT_RARE_ROWS } from '../js/crafting-loot-v1-data.js';
-import { rollCraftEnemyMaterials, rollCraftRareBonus, installCraftingLootV1 } from '../js/crafting-loot-v1.js';
+import { rollCraftEnemyMaterials, rollCraftRareBonus, installCraftingLootV1, craftRareRewardInfo } from '../js/crafting-loot-v1.js';
 import { loadPublicGameData, loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { rollBattleLoot } from '../js/loot.js';
 import { fixedSiteForNode } from '../js/fixed-equipment-acquisition.js';
@@ -44,6 +44,13 @@ test('all 56 rare habitats: exact award counts, independent hits/misses, all des
   for(const [site,star,species,type,payload] of CRAFT_RARE_ROWS){
     counts[type]=(counts[type]??0)+1;
     assert.equal(makeRare(site).monsterId,species);
+    const info=craftRareRewardInfo(site,star,species);
+    assert.equal(info.type,type);
+    assert.equal(craftRareRewardInfo(site,star,'unknown'),null);
+    if(type==='equipment')assert.deepEqual(info,{type,commonTrials:4,commonChance:.8,rareTrials:2,rareChance:.6});
+    else if(type==='gold')assert.deepEqual(info,{type,gold:payload});
+    else if(type==='ap')assert.deepEqual(info,{type,ap:payload});
+    else assert.deepEqual(info,{type,materialId:payload[0],trials:payload[1],chance:payload[2]});
     const miss=rollCraftRareBonus(site,star,species,constant(.9999));
     const hit=rollCraftRareBonus(site,star,species,constant(0));
     assert.deepEqual(rollCraftRareBonus(site,star,null,sequence([])),{gold:0,materials:{}});
