@@ -1,5 +1,6 @@
+import { rollCraftRareBonus } from './crafting-loot-v1.js';
 import { LOOT_SEARCH_KEY } from './loot-search.js?v=magic-stone-economy-2';
-import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js?v=loot-search-1';
+import { fixedEquipmentRun, assertFixedParty, hasIndividualDropRevision, fixedDropOptionsForRun, fixedVictoryEquipmentDescriptors } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { mintFixedEquipmentBatch } from './fixed-equipment.js?v=fixed-equipment-v1';
 import { materialAActive, rollBattleMaterialA } from './material-economy-a.js?v=magic-stone-economy-2';
 import { materialCleanupActive } from "./material-cleanup.js?v=loot-search-1";
@@ -255,6 +256,9 @@ export function rollStrongEnemyGear(data,game,enemy,rng,generation=0,armorGenera
  */
 export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game, equipmentRng = null, magicRng = rng } = {}) {
   const fixed=fixedEquipmentRun(ruleSnapshot);
+  const crafting=ruleSnapshot?.craftingLootV1===true;
+  if(crafting&&(!fixed||data.craftingLootV1!==true||!hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision)||typeof magicRng!=='function'||magicRng===rng||magicRng===equipmentRng))
+    throw Error('制作素材の遠征スナップショットが不正です。');
   if(fixed){assertFixedParty(data,game,ruleSnapshot);if(typeof equipmentRng!=='function'||equipmentRng===rng)throw Error('装備専用の乱数が必要です。');}
   else if(fixedEquipmentRun(game))throw Error('固定装備の遠征スナップショットがありません。');
   const rareType=enemies.find(e=>e.rare)?.types?.[0];
@@ -292,7 +296,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
       const rare=special?{id:special.monsterId,reward:special.rare.reward}:null;
       const drops = materialAActive(data)
         ? rollBattleMaterialA(dungeonId,star,defeated,rng,{
-            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision),lootSearch,
+            rare,rareType,multiplier:ruleSnapshot.jewelDropMultiplier??1,fixedEquipment:fixed,magicRng,perEnemy:fixed&&hasIndividualDropRevision(ruleSnapshot.fixedEquipmentDropSite?.revision),lootSearch,craftRng:crafting?equipmentRng:null,
           })
         : rollBattleStones(dungeonId,star,defeated,rng,rare);
       for (const [id,count] of Object.entries(drops)) mats[id]=(mats[id]??0)+count;
@@ -301,7 +305,15 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const rewards = () => ({gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear});
     if (fixed) {
       if (!stoneV3 || !materialAActive(data)) throw Error('固定装備の素材経済が未設定です。');
+      if(crafting)fixedDropOptionsForRun(ruleSnapshot,dungeonId,star,null);
       const defeated = awardStones();
+      if(crafting){
+        // Equipment itself is not yet craftable at this stage. Never mint direct gear.
+        const extra=rollCraftRareBonus(dungeonId,star,special?.monsterId,equipmentRng);
+        gold+=extra.gold;
+        for(const [id,count] of Object.entries(extra.materials))mats[id]=(mats[id]??0)+count;
+        return rewards();
+      }
       const descriptors = fixedVictoryEquipmentDescriptors(data.fixedEquipmentCatalog,ruleSnapshot,dungeonId,star,defeated.map(e=>e.role),equipmentRng,
         {rareEquipment:special?.rare.reward==='equipment',lootSearch});
       gear.push(...mintFixedEquipmentBatch(data.fixedEquipmentCatalog,game,descriptors));

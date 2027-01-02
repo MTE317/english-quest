@@ -575,9 +575,10 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps, currentWor
 
 const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false } = {}) {
+export function loadGameData({ publishEquipment = true, legacySkillFixtures = false, legacyWorldFixtures = false, legacyCalendarFixtures = false, legacyEquipmentFixtures = false, legacyBattleFixtures = false, legacyStrongEnemyFixtures = false, includeFixedEquipmentCatalog = false, fixedEquipmentPublicRelease = false, craftingLootV1 = false } = {}) {
+  if (craftingLootV1 && !fixedEquipmentPublicRelease) throw Error('制作素材の検証には固定装備公開版が必要です。');
   if (fixedEquipmentPublicRelease) includeFixedEquipmentCatalog = true;
-  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease]);
+  const cacheKey = JSON.stringify([publishEquipment, legacySkillFixtures, legacyWorldFixtures, legacyCalendarFixtures, legacyEquipmentFixtures, legacyBattleFixtures, legacyStrongEnemyFixtures, includeFixedEquipmentCatalog, fixedEquipmentPublicRelease, craftingLootV1]);
   if (!cached.has(cacheKey)) {
     const loading = (async () => {
       // 公開版は★1〜7の個別表と★8〜12の統合表。旧試遊は指定した範囲だけ読む。
@@ -716,6 +717,10 @@ export function loadGameData({ publishEquipment = true, legacySkillFixtures = fa
         for(const row of FIXED_CATALYST_MATERIALS)if(!data.materials.has(row.id))data.materials.set(row.id,row);
         const {installMagicStoneEconomy}=await import('./magic-stone-economy.js?v=magic-stone-economy-2');
         await installMagicStoneEconomy(data);
+        if(craftingLootV1){
+          const {installCraftingLootV1}=await import('./crafting-loot-v1.js');
+          installCraftingLootV1(data);
+        }
 
         data.fixedEquipmentHpMp = buildFixedHpMpTable((await loadJson('fixed_equipment_hpmp_v1.json')).data);
         if(data.jobs.some(j=>!data.fixedEquipmentHpMp[j.id])) throw Error('新装備ジョブHPMP未定義');
