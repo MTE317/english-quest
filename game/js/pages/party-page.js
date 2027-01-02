@@ -190,7 +190,7 @@ function showParty() {
 // ---------------- 1人の詳しい画面 ----------------
 function gearLabel(gear, member) {
   const def = gearDef(data, gear);
-  if (fixedEquipmentRun(session.game)) return fixedDisplayName(def.name) + ' +' + gear.quality + '（★' + def.star + (fixedHandsLabel(def) ? '・' + fixedHandsLabel(def) : '') + '・重量' + def.fixedTraits.weight + '）';
+  if (fixedEquipmentRun(session.game)) return fixedDisplayName(def.name) + (data.craftingNoQualityV1===true||data.fixedEquipmentCatalog.get(gear.id)?.bossUnique?'':' +' + gear.quality) + '（★' + def.star + (fixedHandsLabel(def) ? '・' + fixedHandsLabel(def) : '') + '・重量' + def.fixedTraits.weight + '）';
   const apt = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
   const enh = gear.enh ? `+${gear.enh}` : '';
   return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : usesEquipmentWeight(member) ? `・重量${definitionWeight(data,def)}` : ''}）`;
@@ -501,12 +501,12 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         const gear = m.equip[source];
         const def = gear ? gearDef(data, gear) : null;
         const rarity = gear && !fixedEquipmentRun(session.game) ? gearRarity(gear) : null;
-        const rarityName = gear ? (fixedEquipmentRun(session.game)?'品質 +'+gear.quality:gearRarityLabel(data, rarity)) : null;
+        const rarityName = gear ? (fixedEquipmentRun(session.game)?(data.craftingNoQualityV1===true||data.fixedEquipmentCatalog.get(gear.id)?.bossUnique?null:'品質 +'+gear.quality):gearRarityLabel(data, rarity)) : null;
         const name = source !== slot ? `【両手持ち】${gearLabel(gear, m)}` : gear ? gearLabel(gear, m) : '未装備';
         const icon = equipmentIcon(def, data) ?? armorIcon(slot);
         const button = el('button', { type: 'button',
           'data-rarity': rarity, title: rarityName,
-          'aria-label': gear ? `${SLOT_LABEL[slot]}、${name}、${rarityName}` : null,
+          'aria-label': gear ? [SLOT_LABEL[slot],name,rarityName].filter(Boolean).join('、') : null,
           'aria-pressed': 'false', 'aria-controls': equipmentPanel.id, onclick: () => selectSlot(slot) },
           el('span', { class: 'equipment-slot-label' },
             icon ?? el('span', { 'aria-hidden': 'true' }, slotIcons[slot]),

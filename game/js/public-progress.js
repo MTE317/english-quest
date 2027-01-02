@@ -1,6 +1,6 @@
 import { assertItemCarry } from './item-carry.js?v=item-carry-2';
 // 公開版の読込・保存で共用。戦利品を引き直したり、異常な在庫を空にしたりしない。
-import { assertFixedParty, assertFixedRewardRng, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
+import { assertFixedParty, assertFixedRewardRng, hasIndividualDropRevision, fixedDropOptionsForRun, legacyFixedSiteForNode } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { validateFocus } from './fixed-equipment-drops.js?v=loot-search-1';
 import { assertItemCounts, assertShopBalances } from './gold.js?v=skill-growth-2';
 import { computeStats, offhandWeapon } from './character.js?v=collection-xp-d-1';
@@ -36,6 +36,13 @@ function assertHoldings(data, game, run = null) {
 }
 
 function assertDropState(data, run) {
+  // Missing staged flags used to fail only when victory tried to pay loot.
+  // Block the invalid save before resume/write, without changing public saves.
+  if(data.craftingNoQualityV1===true&&(run.craftingLootV1!==true||run.bossCraftingV1!==true||!hasIndividualDropRevision(run.fixedEquipmentDropSite?.revision)))
+    throw Error('装備制作の遠征スナップショットが不正です。');
+  if(Object.hasOwn(run,"bossCraftingV1")&&(run.bossCraftingV1!==true||data.bossCraftingV1!==true||run.craftingLootV1!==true))throw Error("固有装備の遠征スナップショットが不正です。");
+  if(Object.hasOwn(run,'craftingLootV1')&&(run.craftingLootV1!==true||data.craftingLootV1!==true||!hasIndividualDropRevision(run.fixedEquipmentDropSite?.revision)))
+    throw Error('制作素材の遠征スナップショットが不正です。');
   assertFixedRewardRng(run);
   const star = data.dungeons.get(run.dungeonId)?.rank;
   if (!star) throw Error('固定装備の遠征地点が不正です。');

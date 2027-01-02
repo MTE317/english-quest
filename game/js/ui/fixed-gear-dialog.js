@@ -6,7 +6,7 @@ export function gearTile(data, gear, { count=1, catalog=false, current=false, in
   const name = fixedDisplayName(gear.name);
   const hands = fixedHandsLabel(gear);
   const flags = [gear.locked && '保護中', gear.available === false && '装備不可'].filter(Boolean);
-  const label = [name, hands, '★' + gear.star, !catalog && '品質 +' + gear.quality,
+  const label = [name, hands, '★' + gear.star, !catalog && !gear.bossUnique && !gear.noQuality && '品質 +' + gear.quality,
     count > 1 && count + '個', ...flags].filter(Boolean).join('、');
   const tile = el('button', {
     type:'button', class:current ? 'fg-current' : 'fg-tile',
@@ -17,7 +17,7 @@ export function gearTile(data, gear, { count=1, catalog=false, current=false, in
     },
   }, current ? fixedGearHeading(gear) : [
     el('span', {class:'fg-rank'}, el('span', {class:'fg-star'}, '★'+gear.star),
-      !catalog && el('span', {class:'fg-grade'}, ' +' + gear.quality)),
+      !catalog && !gear.bossUnique && !gear.noQuality && el('span', {class:'fg-grade'}, ' +' + gear.quality)),
     el('span', {class:'fg-sprite'}, fixedGearIcon(gear),
       count > 1 && el('span', {class:'fg-stack'}, '×'+count)),
     el('span', {class:'fg-name'}, name),

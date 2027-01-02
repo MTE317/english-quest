@@ -2,7 +2,7 @@ import { materialASite,jewelId } from '../material-economy-a.js?v=magic-stone-ec
 import { magicCoreId,magicSiteImprints } from '../magic-stone-economy.js?v=magic-stone-economy-2';
 import { catalystSources } from '../fixed-equipment-economy.js?v=loot-search-1';
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
-import { monsterUniqueDropHint } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
+import { monsterUniqueDropHint, craftingMonsterDropsAtSite } from './unique-material-hints.js?v=level-relative-playtest-5-star1-1';
 import { revealedUniqueMaterialSites, magicMaterialPresentation } from './magic-material-disclosure.js?v=level-relative-playtest-5-star1-1';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { el,render } from '../dom.js?v=step9-debug-cleanup-1';
@@ -14,7 +14,7 @@ import { dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=collection-x
 import { materialIcon } from './item-icons.js?v=unique-crystals-extra-1';
 import { guildHabitatOffers,hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 
-const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
+const kindName={jewel:'宝珠',common:'通常素材',rare:'希少素材',season_rare:'希少素材',boss:'ボス素材',legend:'レジェンド素材',rarity_crystal:'魔晶石',essence:'エッセンス',material:'素材',magic_core:'魔石原石',magic_imprint:'刻印石',magic_unique:'敵固有素材',magic_catalyst:'武器触媒'};
 const materialKind=def=>kindName[def.stoneType]??(def.id?.startsWith('ms_catalyst_')?'武器触媒':kindName[def.kind])??'その他の素材';
 // The existing acquisition history and already unlocked bestiary drop rows are
 // the only disclosure boundaries. Never enumerate undiscovered master names.
@@ -36,7 +36,7 @@ export function materialCatalogRows(data,game) {
     if(!monster||monster.isRare||monster.arenaOnly||!monsterUnlocks(monster,game.catalog?.defeats?.[id]??0).drops)continue;
     for(const site of sitesFor(data,game,monster)) {
       if(fixedEquipmentRun(game)&&!site.observed&&!hasGuildHabitat(game,site.id))continue;
-      const drops=fixedEquipmentRun(game)?catalystSources(monster.types).map(id=>({id})):dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
+      const drops=fixedEquipmentRun(game)?[...catalystSources(monster.types).map(id=>({id})),...craftingMonsterDropsAtSite(data,game,monster,site.id)]:dropRefreshMonsterInfo(data,game,monster,site.id)?.rewards?.find(r=>r.star===site.star)?.materials??[];
       for(const drop of drops) {
         const row=ensure(drop.id);if(!row)continue;
         if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===id))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:id,monsterName:monster.name});
@@ -55,7 +55,20 @@ export function materialCatalogRows(data,game) {
       row.regions=magicMaterialPresentation(data,game,id).regions??[];
       if(hint?.status==='material')row.dropMonster={id:monster.id,name:monster.name,chance:hint.chance};
     }
-    for(const site of sites)row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});
+    for(const site of sites)if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===site.enemyId))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});
+  }
+  if(data.craftingRecipesV1===true&&fixedEquipmentRun(game))for(const enemyId of game.catalog?.monsters??[]){
+    const monster=catalogMonster(data,enemyId),hint=monsterUniqueDropHint(data,game,monster);
+    if(hint?.status!=='material'||!hint.id.startsWith('craft_rare_'))continue;
+    const row=ensure(hint.id);
+    if(!row)continue;
+    row.regions=magicMaterialPresentation(data,game,hint.id).regions??[];
+    row.dropMonster={id:monster.id,name:monster.name,chance:hint.chance};
+  }
+  if(data.craftingNoQualityV1===true)for(const row of rows.values()){
+    if(!row.collected||!data.legendSource?.(row.id))continue;
+    for(const site of revealedUniqueMaterialSites(data,game,row.id))
+      if(!row.sources.some(s=>s.siteId===site.id&&s.monsterId===site.enemyId))row.sources.push({siteId:site.id,siteName:site.name,star:site.star,monsterId:site.enemyId,monsterName:site.enemyName});
   }
   // A purchased site explains its independent site rewards without exposing
   // any hidden encounter. Known/owned material names alone do not reveal sites.

@@ -84,3 +84,13 @@
 .stone-ui .stone-current .stone-overview { margin-bottom:4px; }
 .stone-detail select { width:100%; margin:8px 0; }
 @media (min-width:761px) { .stone-owner-filters { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* Only the equipment workshop needs a wider label/card layout. Stone UI stays unchanged. */
+.equipment-crafting-workshop .stone-filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+.equipment-crafting-workshop .stone-filters label {min-width:0;overflow-wrap:anywhere;}
+.equipment-crafting-workshop .stone-filters select {display:block;width:100%;}
+.equipment-crafting-workshop .stone-costs li > strong {flex:none;max-width:44%;white-space:normal;overflow-wrap:anywhere;text-align:right;}
+.equipment-crafting-workshop .stone-grid .fg-heading {max-width:100%;min-width:0;}
+.equipment-crafting-workshop .stone-grid .fg-copy {min-width:0;overflow-wrap:anywhere;}
+@media(max-width:480px){.equipment-crafting-workshop .stone-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(min-width:761px){.equipment-crafting-workshop .stone-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}

@@ -59,6 +59,7 @@ function start(tier,carry){
     questionPool:shuffle(pool),stoneId:lex.wordsById.get(pool[0]).stoneId,
     onHitStackingGeneration:activeOnHitStacking(data),...(horizonMpBudget&&{horizonMpBudget})}, (run,game)=>{
     if(game.fixedEquipmentSchema)run.fixedEquipmentSchema=game.fixedEquipmentSchema;
+    if(game.craftingNoQualityV1===true)run.craftingNoQualityV1=true;
     pinEnemyActionCounts(data,run);
     pinArenaPlaytestBalance(data,run);
     run.enemyConceptRevision=activeEnemyConceptRevision(data);

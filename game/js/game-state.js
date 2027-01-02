@@ -1,3 +1,4 @@
+import { normalizeEquipmentCraftTarget, normalizeEquipmentCraftHistory } from './crafting-recipes-v1.js';
 import { fixedEquipmentRun, assertFixedParty } from './fixed-equipment-acquisition.js?v=loot-search-1';
 import { assertPublicProgress, assertPublicSave } from './public-progress.js?v=collection-xp-d-1';
 import { issueFixedStartingEquipment } from './fixed-equipment-starter.js?v=collection-xp-d-1';
@@ -66,6 +67,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE, fixedE
     ...(stoneV3Active(data)?{adventureStoneVersion:3}:{}),
     ...(materialCleanupActive(data)?{materialCleanupVersion:data.materialCleanupVersion}:{}),
     nextUid: 1,
+    ...(data.craftingNoQualityV1===true?{craftingNoQualityV1:true}:{}),
     ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C,...(data.introEquipmentTrial.decor&&{cloakAccessoryTrial:INTRO_EQUIPMENT_V1}),...(data.introEquipmentTrial.maxStar>1&&{introEquipmentTrialMaxStar:data.introEquipmentTrial.maxStar})}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
@@ -205,6 +207,8 @@ function assertGameProgress(data, game, run) {
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   assertGameProgress(data, game, run);
+  normalizeEquipmentCraftTarget(data,game);
+  normalizeEquipmentCraftHistory(data,game);
   if(magicStoneRecipeProgressActive(data)&&game.magicStoneRecipeProgress===undefined){
     // The departure snapshot is the last town state for an in-progress v5 save.
     game.magicStoneRecipeProgress={star:magicStoneReturnedStar(data,run?.snapshot??game),pendingFrom:null};

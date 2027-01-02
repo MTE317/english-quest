@@ -70,13 +70,14 @@ const nearZero=1e-12;
 
 // C50 subtracts authored half BEFORE converting, even when the weapon and
 // authored elements overlap. C8 converts only the fixed physical component.
-export function convertMagicStoneParts(root,{elements,elementShares,basicShares,base,kind,fixedElements=[],temporary=false,legacyElement=false,offhand=false,actualMixed=false}){
+export function convertMagicStoneParts(root,{elements,elementShares,basicShares,base,kind,fixedElements=[],temporary=false,legacyElement=false,bossIntrinsic=false,offhand=false,actualMixed=false}){
   const unchanged={elements,shares:elementShares,converted:false,matching:null};
   const stone=root.stones.find(s=>s.exclusive==='element');
   if(!stone||offhand)return unchanged;
   const mode=magicStoneGuard(root.originSkillId,stone.effectId), el=stone.effectId.slice(5);
   if((mode==='M'||mode==='MX'&&actualMixed)&&base==='mag'&&kind==='mag'&&elements.includes(el))
     return {...unchanged,matching:{el,rate:pct(stone.fixedMagicBonus)}};
+  if(bossIntrinsic&&base==='weapon'&&elements.includes(el)&&mode==='C12')return {...unchanged,matching:{el,rate:pct(stone.fixedMagicBonus??0)}};
   if(base!=='weapon'||temporary||legacyElement||!['C12','C8','C50'].includes(mode))return unchanged;
   const source=weights(elements,basicShares??elementShares), eligible=new Map(source);
   let matching=null;

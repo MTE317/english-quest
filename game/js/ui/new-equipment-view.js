@@ -1,3 +1,4 @@
+import { targetMaterialRequirements } from '../crafting-recipes-v1.js';
 import { equipmentFocusView } from './equipment-focus.js';
 import { matchesDropFocus } from '../fixed-equipment-focus.js';
 import { stoneEffectText } from './stone-effect-text.js';
@@ -17,7 +18,7 @@ import { fixedDisplayName, fixedHandsLabel } from './fixed-gear-card.js?v=equipm
 import { gearTile } from './fixed-gear-dialog.js?v=equipment-names-magic-1';
 import { storagePage } from '../storage-list.js?v=equipment-ui2-1';
 const button=(label,onclick,disabled=false)=>el('button',{type:'button',onclick,disabled},label);
-const quality=g=>fixedDisplayName(g.name)+' +'+g.quality+'（★'+g.star+(fixedHandsLabel(g)?'・'+fixedHandsLabel(g):'')+'）';
+const quality=g=>fixedDisplayName(g.name)+(g.noQuality||g.bossUnique?'':' +'+g.quality)+'（★'+g.star+(fixedHandsLabel(g)?'・'+fixedHandsLabel(g):'')+'）';
 const note=text=>el('p',{class:'small muted'},text);
 const row=(label,content)=>el('label',{},label,content);
 const select=(options,value,change,label)=>el('select',{class:'select','aria-label':label,onchange:e=>change(e.target.value)},options.map(([id,text])=>el('option',{value:id,selected:String(id)===String(value)},text)));
@@ -84,10 +85,17 @@ export function fixedPicker({data,game,member,slot,state,readOnly,onEquip,onUneq
 }
 const inventoryTabs = [['gear','武具'],['materials','素材'],['items','道具']];
 const materialCategories = [['','すべて'],['core','原石'],['imprint','刻印石'],['unique','固有素材'],['other','その他']];
+const craftingMaterialCategories=[...materialCategories.slice(0,-1),['craft-common','通常素材'],['craft-rare','レア素材'],['legend','レジェンド素材'],['other','その他']];
+const materialCategoryOptions=data=>data.craftingNoQualityV1===true?craftingMaterialCategories:materialCategories;
 const itemCategories = [['','すべて'],['consumable','消耗品'],['jewel','宝珠']];
 const gearCategories = [['','全装備'],['weapon','武器'],['armor','防具'],['accessory','装飾品'],['stone','魔石']];
 
-function materialCategory(id) {
+function materialCategory(id,data) {
+  if(data.craftingNoQualityV1===true){
+    if(id.startsWith('craft_common_'))return 'craft-common';
+    if(id.startsWith('craft_rare_'))return 'craft-rare';
+    if(data.legendSource?.(id))return 'legend';
+  }
   if (id.startsWith('ms_core_')) return 'core';
   if (/^(ms_imprint_|imprint_stone_)/.test(id)) return 'imprint';
   if (id.startsWith('ms_unique_')) return 'unique';
@@ -99,21 +107,22 @@ function materialCategory(id) {
 export function fixedStockRows(data,game) {
   const materials=[],items=[],stones=[];
   const materialStock=game.storage.materials??{};
+  const target=targetMaterialRequirements(data,game);
   const addMaterial=(id,def)=>{
     const count=materialStock[id];
     if (!(count>0)) return;
     if (!def) throw Error('現行マスターにない素材です。セーブ管理から初期化してください。');
     const jewel=id.startsWith('adventure_jewel_');
-    const category=jewel?'jewel':materialCategory(id);
-    const label=materialCategories.find(([key])=>key===category)?.[1]??'素材';
+    const category=jewel?'jewel':materialCategory(id,data);
+    const label=materialCategoryOptions(data).find(([key])=>key===category)?.[1]??'素材';
     const description=def?.description??(def?(category==='other'?'素材':label+'・魔石制作に使用'):'未対応の素材');
     (jewel?items:materials).push({id:'material:'+id,name:def?.name??'未対応の素材',count,category,
-      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description});
+      icon:()=>materialIcon(def,id),description:jewel?(def?.description??'冒険追加効果に使用'):description,...((target[id]||data.craftingNoQualityV1===true&&['unique','legend'].includes(category))?{extra:[target[id]&&'制作目標：'+target[id]+'個必要',data.craftingNoQualityV1===true&&category==='unique'&&data.equipmentCraftMaterialIdsV1?.has(id)&&'装備・魔石制作で共有',data.craftingNoQualityV1===true&&category==='legend'&&'売却・戦利品探索の支払い対象外'].filter(Boolean)}:{})});
   };
   // Stable master order rather than the order in which items were collected.
   for (const [id,def] of data.materials) addMaterial(id,def);
   for (const id of Object.keys(materialStock).filter(id=>!data.materials.has(id)).sort()) addMaterial(id,null);
-  const categories=new Map(materialCategories.map(([key],index)=>[key,index]));
+  const categories=new Map(materialCategoryOptions(data).map(([key],index)=>[key,index]));
   materials.sort((a,b)=>categories.get(a.category)-categories.get(b.category));
   const toolStock=game.items??{};
   const consumables=[];
@@ -174,7 +183,7 @@ export function fixedStorageView(data,game,state,onProtect){
     state.inventoryTab=tab;
     const view=state.inventoryViews[tab]??={};
     const entries=tab==='materials'?stock.materials:stock.items;
-    const options=tab==='gear'?gearCategories:(tab==='materials'?materialCategories:itemCategories)
+    const options=tab==='gear'?gearCategories:(tab==='materials'?materialCategoryOptions(data):itemCategories)
       .filter(([id])=>!['other','retired'].includes(id)||entries.some(entry=>entry.category===id));
     if (!options.some(([id])=>id===view.category)) view.category='';
     const tabs=el('div',{class:'district-switch storage-tabs',role:'group','aria-label':'所持品の種類'},
@@ -206,13 +215,13 @@ export function fixedCatalogView(data,game,state){
   const draw=()=>{
     const star=Number(state.star??1);
     const filter=equipmentFocusView(data,star,state,draw);
-    const all=data.fixedEquipmentCatalog.atStar(star).filter(g=>!state.equipmentFocus||matchesDropFocus(g,state.equipmentFocus));
+    const all=[...data.fixedEquipmentCatalog.atStar(star),...data.fixedEquipmentCatalog.models.filter(g=>g.bossUnique&&g.star===star&&known.has(g.id))].filter(g=>!state.equipmentFocus||matchesDropFocus(g,state.equipmentFocus));
     render(root,row('★',select(Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)]),state.star??1,v=>{state.star=v;state.page=0;draw();},'装備の★')),
       filter,note(all.filter(g=>known.has(g.id)).length+' / '+all.length+' 入手済み'),
       ...gearPage(draw,all,state,g=>{
         if(!known.has(g.id))return el('span',{class:'fg-unknown'},'未入手');
         const version=quality=>fixedGearView(data,{id:g.id,uid:1,quality,equipmentSchema:FIXED_EQUIPMENT_SCHEMA});
-        return gearTile(data,version(0),{catalog:true,inspect:()=>({versions:[0,1,2,3].map(version)})});
+        return gearTile(data,version(0),{catalog:true,inspect:()=>g.bossUnique||data.craftingNoQualityV1===true?{}:({versions:[0,1,2,3].map(version)})});
       }));};
   draw();return root;
 }
@@ -257,13 +266,13 @@ import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../bulk-gear-selli
 export function fixedDisposalView(data,game,state,act){
   const root=el('section',{class:'panel'});
   const draw=()=>{
-    const filter={stars:state.star?[Number(state.star)]:Array.from({length:12},(_,i)=>i+1),qualities:state.quality!==undefined&&state.quality!==''?[Number(state.quality)]:[0,1,2,3]};
+    const filter={stars:state.star?[Number(state.star)]:Array.from({length:12},(_,i)=>i+1),qualities:data.craftingNoQualityV1===true?[0]:state.quality!==undefined&&state.quality!==''?[Number(state.quality)]:[0,1,2,3]};
     const targets=bulkSellTargets(data,game,filter);
     const quote=bulkSellQuote(data,targets);
     const summary=quote.total+' G';
     render(root,el('h3',{},'装備売却'),note('武器・防具などを売却できます。装備中・保護中は対象外です。'),
       row('★',select([['','すべて'],...Array.from({length:12},(_,i)=>[i+1,'★'+(i+1)])],state.star??'',v=>{state.star=v;state.page=0;draw();},'処分対象★')),
-      row('品質',select([['','すべて'],...[0,1,2,3].map(i=>[i,'+'+i])],state.quality??'',v=>{state.quality=v;state.page=0;draw();},'処分対象品質')),
+      data.craftingNoQualityV1!==true&&row('品質',select([['','すべて'],...[0,1,2,3].map(i=>[i,'+'+i])],state.quality??'',v=>{state.quality=v;state.page=0;draw();},'処分対象品質')),
       button('選択条件で一括売却（'+targets.length+'個）',()=>{
         if(!confirm(targets.length+'個を売却しますか？\n'+summary))return;
         act(g=>'売却：'+sellGearMany(data,g,filter,quote).total+' G');

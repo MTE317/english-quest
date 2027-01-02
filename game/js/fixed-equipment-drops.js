@@ -193,6 +193,7 @@ export function fixedQualityDistribution(star,role,boost=false,previous=false) {
  * quantity/quality are already-paid snapshot options, not purchase APIs.
  * The function returns immutable-value descriptors; mint exactly once at settlement. */
 export function rollFixedEquipmentDrops(catalog,options,rng=Math.random) {
+  if(catalog?.noQualityV1===true)return [];
   const {star,role,quantity=false,quality=false,lootSearch=false} = options;
   requireCatalog(catalog);validateEquipmentStar(star);requireRole(role);
   if(typeof quantity!=='boolean'||typeof quality!=='boolean'||typeof lootSearch!=='boolean') throw new TypeError('ドロップ効果は真偽値です');

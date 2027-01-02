@@ -1,3 +1,4 @@
+import { targetMaterialConflicts } from '../crafting-recipes-v1.js';
 import { fixedEquipmentRun } from '../fixed-equipment-acquisition.js?v=loot-search-1';
 import { fixedDisposalView } from './new-equipment-view.js?v=level-relative-playtest-5-star1-1';
 import { usesEquipmentWeight } from '../equipment-weight.js?v=gear12-1';
@@ -156,6 +157,7 @@ function sellingCatalog(data, game, act, state) {
         description: material ? `${stars(def.rank)} ／ ${materialKind}` : def.description,
         actions: [...new Set([1, ...(owned >= 5 ? [5] : []), owned])].map(count => ({
           title: '売却を確認', count, total: price * count,
+          warning: data.craftingRecipesV1===true&&material&&targetMaterialConflicts(data,game,{[id]:count}).length?'制作目標に必要な素材が不足します。':null,
           label: count === owned && count > 1 ? `全部売る（${count}個）` : `${count}個売る`,
           run: () => act(g => `${def.name}を${count}個売った（+${goldText(sellStack(data, g, kind, id, count))}）`),
         })),

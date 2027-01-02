@@ -1,3 +1,7 @@
+import { CRAFT_DROP_ROWS } from '../crafting-loot-v1-data.js';
+import { catalogMonster } from '../monster-catalog.js?v=enemy-category-icons-1';
+import { knownHabitatSites } from '../monster-catalog-details.js?v=level-relative-playtest-5-star1-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=loot-search-1';
 // Public, read-only material hints. Never expose totals or unknown drops.
 // Only already disclosed, never-acquired sources are eligible.
 import { MAGIC_STONE_UNIQUE_MATERIALS } from '../magic-stone-unique-data.js';
@@ -21,15 +25,39 @@ export function monsterUniqueDropHint(data,game,monster){
   if(!game.catalog?.monsters?.includes(monster.id)||
      !monsterUnlocks(monster,game.catalog?.defeats?.[monster.id]??0,game.catalog?.affinities?.[monster.id]).drops)
     return {status:'unknown'};
+  if(data.craftingRecipesV1===true){
+    const row=CRAFT_DROP_ROWS.find(r=>r[0]===monster.id);
+    return row?{status:'material',id:row[3],name:data.materials.get(row[3]).name,chance:row[5]}:{status:'none'};
+  }
   const row=magicUniqueSource(monster.id);
   return row?{status:'material',id:row.id,name:row.name,chance:row.chance}:{status:'none'};
 }
 
+// Known enemy and confirmed location must both be present before exposing
+// the star-dependent common material and exact source.
+export function craftingMonsterDropsAtSite(data,game,monster,siteId){
+  if(data.craftingRecipesV1!==true||monsterUniqueDropHint(data,game,monster)?.status!=='material')return [];
+  const site=knownHabitatSites(data,game,monster).find(s=>s.id===siteId&&(s.observed||hasGuildHabitat(game,s.id)));
+  if(!site)return [];
+  const row=CRAFT_DROP_ROWS.find(r=>r[0]===monster.id&&r[1]===site.star);
+  if(!row)return [];
+  return [[row[2],row[4]],[row[3],row[5]]].map(([id,chance])=>({id,name:data.materials.get(id).name,chance}));
+}
 export function siteUncollectedMaterials(data,game,siteId){
   if(!active(data,game))return [];
   const node=data.worldRoutes?.nodes?.find(n=>n.id===siteId&&!n.pending);
   if(!node||!game.worldJourney?.seen?.includes(node.key))return [];
   const uncollected=[];
+  if(data.craftingRecipesV1===true){
+    const byId=new Map();
+    for(const enemyId of game.catalog?.monsters??[]){
+      const monster=catalogMonster(data,enemyId);
+      for(const row of craftingMonsterDropsAtSite(data,game,monster,siteId))
+        if(!game.discoveredMaterials?.[row.id]&&!(game.storage?.materials?.[row.id]>0)&&!byId.has(row.id))
+          byId.set(row.id,{...row,enemyName:monster.name});
+    }
+    return [...byId.values()].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+  }
   for(const row of sourcesBySite.get(siteId)??[]){
     // Acquisition history, not current stock: crafting and sale must never
     // revive a hint. Positive stock also covers an older, not yet recorded save.
@@ -56,7 +84,7 @@ export function siteUniqueMaterialPanel(data,game,siteId){
     el('ul',{class:'unique-source-list'},rows.map(row=>
       el('li',{},materialIcon(row.id),el('div',{},el('strong',{},row.name),
         el('small',{},row.enemyName)),el('strong',{},pct(row.chance))))),
-    el('p',{class:'small muted'},'固有素材の基礎ドロップ率（敵1体あたり）。'));
+    el('p',{class:'small muted'},data.craftingRecipesV1===true?'通常・レア素材の基礎ドロップ率（敵1体あたり）。':'固有素材の基礎ドロップ率（敵1体あたり）。'));
 }
 
 export function monsterUniqueDropBadge(data,game,monster){

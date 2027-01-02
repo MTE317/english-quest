@@ -1,3 +1,5 @@
+import { equipmentCraftingWorkshop } from '../ui/equipment-crafting-view.js';
+import { craftingRecipesActive } from '../crafting-recipes-v1.js';
 import { backupStatus } from '../save-backup.js?v=collection-xp-d-1';
 import { stoneWorkshop } from '../ui/stone-view.js?v=level-relative-playtest-5-star1-1';
 import { fixedLootCatalogView } from '../ui/fixed-loot-view.js?v=loot-search-1';
@@ -37,6 +39,13 @@ installGameShell('town', session);
 session.installAutoSave(window);
 let data;
 const workshopSelection = {};
+const equipmentWorkshopSelection={};
+let workshopTab='magic';
+function workshop(){
+  if(!craftingRecipesActive(data))return [stoneWorkshop(data,session,workshopSelection,draw)];
+  return [sectionTabs({id:'crafting-workshop',label:'工房',tabs:[['equipment','装備制作'],['magic','魔石制作']],active:workshopTab,panelId:'crafting-workshop-panel',onSelect:key=>{workshopTab=key;draw();}}),
+    el('div',{id:'crafting-workshop-panel',role:'tabpanel'},workshopTab==='equipment'?equipmentCraftingWorkshop(data,session,equipmentWorkshopSelection,draw):stoneWorkshop(data,session,workshopSelection,draw))];
+}
 const itemShopSelection = {};
 let flash = null;
 let templeMember = 0;
@@ -71,7 +80,7 @@ const facilityCards = [
   { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ダンジョン情報・図鑑・実績', show: guild },
   { id: 'temple', name: '神殿', icon: 'temple', detail: 'ジョブチェンジ', show: temple },
   { id: 'workshop', name: '工房', icon: 'workshop', detail: '魔石の制作',
-    show: () => [stoneWorkshop(data,session,workshopSelection,draw)] },
+    show: workshop },
   { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
   { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝利で転職先が増える' },
   { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },

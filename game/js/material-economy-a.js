@@ -1,3 +1,4 @@
+import { rollCraftEnemyMaterials } from './crafting-loot-v1.js';
 import { PUBLIC_JEWEL_FEES, PUBLIC_BOUNTY_FEES } from './public-gold-economy.js';
 import { advancePreviousMagicBattleImprint,advancePreviousMagicUnique,advancePreviousMagicClearImprint } from './magic-stone-reward-rng-compat.js';
 import { rollCatalysts, FIXED_CATALYST_MATERIALS } from './fixed-equipment-economy.js?v=loot-search-1';
@@ -38,7 +39,9 @@ export function rollRareMagicMaterials(star,rng){
   }
   return out;
 }
-export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng,perEnemy=false,lootSearch=false}={}){
+export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=null,multiplier=1,fixedEquipment=false,magicRng=rng,perEnemy=false,lootSearch=false,craftRng=null}={}){
+  if(craftRng&&(!fixedEquipment||!perEnemy||typeof craftRng!=='function'||craftRng===rng||craftRng===magicRng||magicRng===rng))
+    throw Error('制作素材には独立乱数と個体別抽選が必要です。');
   const p=sites[site], out={};if(!p)return out;
   const role=Math.max(-1,...enemies.map(e=>C.roleOrder.indexOf(e.role)));
   if(role>=0){
@@ -62,7 +65,7 @@ export function rollBattleMaterialA(site,star,enemies,rng,{rare=null,rareType=nu
     // Keep the expedition RNG position stable for catalysts and subsequent encounters.
     if(role>=0){rng();rng();}
     if(magicRng!==rng)advancePreviousMagicUnique(rng,star,enemies);
-    for(const [id,count] of Object.entries(rollMagicUniqueMaterials(star,enemies,magicRng,{perEnemy,lootSearch})))add(out,id,count);
+    for(const [id,count] of Object.entries(craftRng ? rollCraftEnemyMaterials(star,enemies,craftRng,magicRng,{lootSearch}) : rollMagicUniqueMaterials(star,enemies,magicRng,{perEnemy,lootSearch})))add(out,id,count);
     if(rare?.reward==='crystal'){
       if(perEnemy)for(const [id,count] of Object.entries(rollRareMagicMaterials(star,magicRng)))add(out,id,count);
       else for(let i=0;i<3;i++)add(out,pickMagicSiteImprint(site,magicRng));

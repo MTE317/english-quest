@@ -37,7 +37,7 @@ export function fixedGearView(data,gear) {
     // UI selection id is a physical UID, never model ID or quality.
     id:gear.uid,uid:gear.uid,modelId:p.id,name:p.name,star:p.star,quality:p.quality,
     slot:p.slot,slotLabel:slotLabels[p.slot]??p.slot,type:p.subtype,typeLabel:typeLabel(data,p),
-    category:p.category,series:p.series,requiredLevel:p.requiredLevel,locked:gear.locked===true,
+    category:p.category,...(p.noQuality?{noQuality:true}:{}),...(p.bossUnique?{bossUnique:true}:{}),series:p.series,requiredLevel:p.requiredLevel,locked:gear.locked===true,
     base:{...p.base},fixed:structuredClone(p.fixed),specialLines:fixedSpecialLines(p.fixed.special??{}),
   };
 }

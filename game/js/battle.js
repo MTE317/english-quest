@@ -26,6 +26,7 @@ import { magicStoneBattleLoadouts, startMagicStoneRoot, magicStoneDirectRoot, co
   stoneComponentBonus, stoneAccuracy, recordStoneLock, stonePenetration, stoneCritical, stoneLimitedDamage, rootStoneValue, loadoutStoneValue, stoneProcAttempts, takeMatchingProcRate, combineStoneStatusRate, DOT_IDS } from './magic-stone-combat.js';
 import { magicStoneCatalog } from './magic-stone-catalog.js';
 import {isFixedEquipmentGear} from './fixed-equipment.js?v=fixed-equipment-v1';
+import {bossEffect,bossPassiveEffects,snapshotBossTarget,bossAttackBonus,bossIncomingCut,bossMpSave,bossHealingBonus} from './boss-equipment-effects.js';
 import {fixedBattleWeaponType,FIXED_BATTLE_WEAPON_RULES,usesFixedEquipment,fixedLoadout,isFixedPersonalDirect,fixedDirectDamageBonus,fixedIncomingDamageMultiplier,fixedRoundRestoration,spendFixedPhoenix} from './fixed-equipment-combat.js?v=fixed-equipment-combat-v1';
 import { delayOpeningEscape, rareHit, rareTurn, rareDefeat } from './rare-species.js';
 import { rareRewards } from './rare-rewards.js?v=collection-xp-d-1';
@@ -990,7 +991,7 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     f2Ward(data,game,b,m,i,savior);b.f2Rescued=true;m.hp=1;log(b,m.name+'は不屈の灯に救われた');return;
   }
   if(m.hp<=0&&finalBeforeFatal(data,game,b,i,source)){log(b,`${m.name}は命の護符で踏みとどまった！`);return;}
-  if(wasAlive&&m.hp<=0&&spendFixedPhoenix(equippedSpecials(data,m),b.fixedPhoenixUsed,m.id)){
+  if(wasAlive&&m.hp<=0&&spendFixedPhoenix([...equippedSpecials(data,m),...(source?.side==='enemy'&&source?.direct===true?bossPassiveEffects(data,m).filter(e=>e.kind==='lethal_survival_hp').map(e=>({...e,lethal_survival_hp:e.hp})):[])],b.fixedPhoenixUsed,m.id)){
     m.hp=1;log(b,`${m.name}は不死鳥の護符で踏みとどまった！`);return;
   }
   if (m.hp <= 0) {finalOnKO(data,game,b,i,source);koAlly(game, b, i);}
@@ -1104,6 +1105,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
   const extraSave=expandedMpSave(battle,actor,skill);
   const reduction = Math.min(cap, battleAffix(data,member, 'MP_SAVE') / 100
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
+    + (isFixedPersonalDirect(skill,{voluntary:true})&&skill.effect?.base==='mag'?bossMpSave([...bossPassiveEffects(data,member),bossEffect(data,member.equip?.weapon)],elements):0)
     + extraSave + sovereignMp + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
     + finalMpSave(data,member,skill,battle,actor)
@@ -1955,7 +1957,7 @@ export function resolvePending(data, game, b, correct) {
   }
   if(horizonActor)b.horizonActionActor=i;
   if (act.type === 'redesignGuard') {
-    a.redesignGuard=guardForAnswer(b,correct,cm);a.advancedAction.executed=true;log(b,m.name+'は防御した');
+    a.redesignGuard=guardForAnswer(b,correct,cm);if(bossEffect(data,m.equip?.weapon)?.kind==='after_guard_next_normal_damage_add_pct'||bossEffect(data,m.equip?.offhand)?.kind==='after_guard_next_normal_damage_add_pct')a.bossGuardCharge=true;a.advancedAction.executed=true;log(b,m.name+'は防御した');
   } else if (act.type === 'attack') {
     a.advancedAction.selectedNormal=true;
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
@@ -2173,7 +2175,16 @@ function seaOnPrimaryKill(data,game,b,actor){
   }
 }
 
-export function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id), formula = null) {
+export function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id), formula = null, {selectedNormal=false}={}) {
+  const profile=baseAttackProfile(data,member,ally,enemy,skill,offhand,elementRate,formula);
+  const effect=selectedNormal&&!skill?bossEffect(data,profile.weapon):null;
+  if(effect?.kind==='normal_attack_element_replace'&&!profile.imbued&&!ally.weaponEnchant?.remaining&&!allySeaEnchant(ally)){
+    const shares=new Map([[effect.element,1]]);
+    return {...profile,elements:[effect.element],elementShares:shares,basicShares:shares,bossIntrinsic:true};
+  }
+  return profile;
+}
+function baseAttackProfile(data, member, ally, enemy, skill, offhand, elementRate, formula) {
   const weapon = offhand ? member.equip.offhand : member.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
   const base = skill?.effect.base ?? 'weapon';
@@ -2296,7 +2307,7 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
       unknownChoice = true;
       return 1;
     };
-    const profile = attackProfile(data, member, ally, enemy, skill, false, knownRate, formula);
+    const profile = attackProfile(data, member, ally, enemy, skill, false, knownRate, formula,{selectedNormal:action.type==="attack"&&!ally.beast});
     // A preview borrows the persisted departure loadout, without creating an
     // action root in the live battle. Respect the same guards and conversion
     // inputs as the actual direct attack; matching-only stones leave affinity unchanged.
@@ -2362,8 +2373,8 @@ function stoneAttackPlan(data,member,ally,skill,profile,root,{offhand=false}={})
   const fixedElements=design(skill)?.fixed??skill?.effect.rules?.sea_fixed??industryRule(skill)?.elements??
     (skill?.effect.element&&skill.effect.element!=='best'?[skill.effect.element,...(skill.effect.rules?.secondary_element??[])]:[]);
   return convertMagicStoneParts(root,{elements,elementShares,basicShares,base,kind,
-    fixedElements,temporary:Boolean(ally.imbue||allySeaEnchant(ally)),offhand,
-    legacyElement:!basicShares&&Object.keys(weapon?battleGearEffects(data,member,weapon):{}).some(key=>key.startsWith('ELEMENT:')),
+    fixedElements,temporary:Boolean(ally.imbue||allySeaEnchant(ally)),offhand,bossIntrinsic:profile.bossIntrinsic===true,
+    legacyElement:profile.bossIntrinsic===true||!basicShares&&Object.keys(weapon?battleGearEffects(data,member,weapon):{}).some(key=>key.startsWith('ELEMENT:')),
     actualMixed:Boolean(ally.advancedAction?.sovereignCast?.switched||elements.some(el=>!root.authoredSkillElements.includes(el)))});
 }
 
@@ -2371,7 +2382,7 @@ function stoneAttackPlan(data,member,ally,skill,profile,root,{offhand=false}={})
  * 1回の攻撃のダメージ（会心・命中を含む）
  * @param skill null なら通常攻撃
  */
-function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionBonus = 0, reaction = false, selectedNormal = false, stonePrimary = false } = {}) {
+function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionBonus = 0, reaction = false, selectedNormal = false, stonePrimary = false, bossRoot = null } = {}) {
   const m = game.party[i];
   const a = b.allies[i];
   // Remove the main-hand series bonus before the stat cap. Apply only the striking hand below.
@@ -2426,7 +2437,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     ||Object.values(a.masterEffects??{}).some(effect=>effect.industryWeak>0);
   const formula = seaSkillFormula(b,skill)??(industryWeakActive?{...seaC50,affinityMode:'split'}:null);
   const split = formula && formula.affinityMode !== 'legacy';
-  const profile = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  const profile = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null,{selectedNormal:Boolean(bossRoot&&stonePrimary&&direct&&selectedNormal&&!skill)});
   let blended=false;
   if(direct&&a.bridge&&weaponSkill(skill)&&design(skill)?.fav&&!design(skill).fixed&&!skill.effect.rules?.proxy_attack){
     const shares=new Map(profile.basicShares??profile.elementShares??profile.elements.map(el=>[el,1/profile.elements.length]));
@@ -2442,6 +2453,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       blended=y;
     }
   }
+  const bossDirect=Boolean(bossRoot&&stonePrimary)&&isFixedPersonalDirect(skill,{voluntary:direct,reaction,selectedNormal});
+  const striking=bossDirect&&data.bossCraftingV1===true?bossEffect(data,profile.weapon):null;
   const { weapon, wt, base, kind, elements: els, elementShares, basicShares, imbued, seaShared } = profile;
   const stoneRoot=split?magicStoneDirectRoot(b,m,i,skill,{primary:stonePrimary,reaction,selectedNormal}):null;
   const stonePlan=stoneRoot?stoneAttackPlan(data,m,a,skill,profile,stoneRoot,{offhand}):null;
@@ -2500,7 +2513,12 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const modernAffixes=affixBattleV2(data,b);
   const accessories=equippedSpecials(data,m);
   const fixedDirect=isFixedPersonalDirect(skill,{voluntary:direct,reaction,selectedNormal});
-  const fixedBonus=fixedDirect&&accessories.length?fixedDirectDamageBonus(accessories,m.hp,maxHp(data,m)):0;
+  const uniqueEffects=bossDirect&&data.bossCraftingV1===true?[...bossPassiveEffects(data,m),...(striking?[striking]:[])]:[];
+  const unique=uniqueEffects.length?bossAttackBonus(uniqueEffects.filter(e=>e.kind!=='element_direct_attack_magic_res_ignore_pct'||els.includes(e.element)),{
+    target:bossRoot?.targets?.[e]??snapshotBossTarget(enemy),normal:selectedNormal&&!skill,weapon:base==='weapon',magic:base==='mag'&&skill?.kind==='attack',
+    single:bossRoot?.single===true,guardCharge:bossRoot?.guardCharge===true&&(!offhand||bossEffect(data,m.equip?.weapon)?.kind!=="after_guard_next_normal_damage_add_pct")}):{damage:0,crit:0,pierce:0,resIgnore:0};
+  penetration+=unique.pierce;bonusCrit+=unique.crit;
+  const fixedBonus=(fixedDirect&&accessories.length?fixedDirectDamageBonus(accessories,m.hp,maxHp(data,m)):0)+unique.damage;
   // Opt-in C50/Affix V2 trial: only the existing ELEM_DMG reader is
   // classified here. Passives, fields and weakness effects stay on their old paths.
   const separateEquipmentElement = split && modernAffixes
@@ -2610,7 +2628,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const magicalPierce=modernAffixes && (split || kind==='mag')
     ? Math.min(.9,cappedEquipmentRate(data,m,'RES_PIERCE')+(j==='V2-black_mage-A02'?.10:j==='V2-archaeologist-A03'&&f2Analyzed?.30:0)) : 0;
   const exposure=magic=>enemy.redesignPassives?.some(p=>p.id==='K68')?1:bossIncomingDefenseRate(enemy,magic);
-  const defense = (kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce))*exposure(kind==='mag');
+  const defense = (kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-Math.min(.9,magicalPierce+(els.every(el=>uniqueEffects.some(e=>e.kind==='element_direct_attack_magic_res_ignore_pct'&&e.element===el))?unique.resIgnore:0))))*exposure(kind==='mag');
   const df = defense * redesignStatModifier(data,b,enemy,kind === 'phys' ? 'def' : 'res');
   const rate = el => {
     const v=elementMul(data,enemy,el);
@@ -2639,7 +2657,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const raw = rate(el), weak = raw >= 1.5;
     const defenseKind = physical ? 'def' : 'res';
     const extra=hitIndex===1&&physical?firstPhysical:0;
-    const penetration=Math.min(.9,(physical?pierce:magicalPierce)+extra);
+    const penetration=Math.min(.9,(physical?pierce:magicalPierce+(uniqueEffects.some(e=>e.kind==='element_direct_attack_magic_res_ignore_pct'&&e.element===el)?unique.resIgnore:0))+extra);
     const partDf = enemy[defenseKind] * (physical?exposure(kind==='mag'):1) * (1-(stone?stonePenetration(stoneRoot,physical,penetration):penetration))
       * redesignStatModifier(data,b,enemy,defenseKind);
     const floorResist = skill?.effect.noresist && raw > 0 ? Math.max(1, raw) : raw;
@@ -2737,8 +2755,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
         +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el);
-    const componentFactor=(el,physical,stone=false)=>equipmentElementFactor(el)*partFactor(el,physical,stone)
-      *finalDamageMultiplier(data,game,b,i,skill,physical?'phys':'mag')*offensiveIncenseMultiplier(b,physical,rate(el)>=1.5);
+    const componentFactor=(el,physical,stone=false)=>{if(profile.bossIntrinsic)physical=kind==='phys';return equipmentElementFactor(el)*partFactor(el,physical,stone)
+      *finalDamageMultiplier(data,game,b,i,skill,physical?'phys':'mag')*offensiveIncenseMultiplier(b,physical,rate(el)>=1.5);};
     if(stoneRoot){
       const criticalStone=stoneCritical(stoneRoot,crit,criticalFactor);
       // Same rolled accuracy, critical and variance; no extra random draw.
@@ -2759,6 +2777,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       },elementShares);
     }else{
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) => {
+      if(profile.bossIntrinsic)physical=kind==='phys';
       const contribution=
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore,{reaction})
         +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
@@ -2934,7 +2953,10 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const weaponAll = normalAll > 0 ? memberMods(data, m).whip ?? normalAll : 0;
   const sweep = selectedNormal && !skill && mainDef?.fixedTraits?.normal_all_pct;
   const sweepTargets = sweep ? livingEnemies(b) : null;
+  const bossRoot=data.bossCraftingV1===true?{targets:b.enemies.map(snapshotBossTarget),guardCharge:selectedNormal&&b.voluntaryActor===i&&a.bossGuardCharge===true,single:kind==="enemy"&&!sweep&&!(selectedTargets?.length>1),status:null}:null;
+  if(bossRoot?.guardCharge)delete a.bossGuardCharge;
   const allMul = sweep ? sweepMultiplier(sweep, sweepTargets.length) : !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;
+  if(bossRoot&&allMul)bossRoot.single=false;
   if (!skill) log(b, `${m.name}の攻撃！`);
   // 初撃は命中や正誤にかかわらず一行動で消費。全体・連打・二刀目には同じ倍率を渡す。
   const firstBonus = a.firstAttackUsed ? 0 : Math.min(f(data, 'first_hit_cap'), Math.max(0, battleAffix(data,m, 'FIRST_HIT') / 100));
@@ -3023,7 +3045,20 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
     if(m.skillRefreshVersion>=15)afterExpandedAttack(data,game,b,i,skill,primaryHits,selectedNormal);
-    resolveStoneProc(data,game,b,i,skill);
+    if(bossRoot?.status){
+      const effect=bossRoot.status,enemy=b.enemies[primaryTarget],st=data.statusEffects.get(effect.status);
+      // Consume the single stone-proc slot on this root, even on immunity or failure.
+      const attempts=stoneProcAttempts(b,skill);
+      if(b.magicStoneRoot)b.magicStoneRoot.procAttempted=true;
+      const same=attempts.find(x=>x.target===primaryTarget&&x.id===effect.status);
+      if(st&&enemyCanAct(enemy)&&!enemy.statuses?.[effect.status]&&!(effect.status==="poison"&&enemy.statuses?.toxic)){
+        const rate=combineStoneStatusRate(effect.value/100*Math.min(1,Math.max(0,cm)),same?.rate??0);
+        const finalRate=enemyStatusChance(data,enemy,b.round,effect.status,rate,CONTROL_KINDS.has(st.kind));
+        const probability=passiveBeforeStatusChance(b,enemy,effect.status,finalRate);
+        passiveStatusAttempted(b,enemy,effect.status,finalRate);
+        if(probability>0&&chance(b,probability))applyLandedEnemyStatus(data,game,b,primaryTarget,effect.status,stoneStatusSource(data,game,b,i,effect.status,1,{proc:true}));
+      }
+    }else resolveStoneProc(data,game,b,i,skill);
     // Resolve at most one extra V4 ailment across this action's primary hits,
     // before any follow-up attacks. Natural attacks transformed into a proxy
     // skill and reaction/trap/follow-up skills are not eligible.
@@ -3118,7 +3153,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       if (spread) struck.add(e);
       if (weaponSkill(skill) && a.advancedAction?.executed) (a.advancedAction.weaponTargets??=[]).push(e);
       const strike = randomHits ? { ...skill, effect: { ...skill.effect, hits: [randomHits[n]] } } : skill;
-      const r = attackDamage(data, game, b, i, e, strike, cm, { actionBonus, stonePrimary:true });
+      const r = attackDamage(data, game, b, i, e, strike, cm, { actionBonus, stonePrimary:true, bossRoot });
       const before = b.enemies[e].hp;
       hitEnemy(data, game, b, i, e, r.damage, { ...r, prefix: describeHit(r), primaryAction: true });
       primaryHits.push({target:e,damage:Math.max(0,before-b.enemies[e].hp),elements:r.authoredElements??r.elements,killed:before>0&&b.enemies[e].hp<=0});
@@ -3147,7 +3182,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if(skill?.id==='V2-spellblade-A90')strike={...skill,effect:{...skill.effect,m:skill.effect.m/2,hitPoints:[0]}};
     if(skill?.id==='V2-monk-A06'&&a.f2Weapon&&a.f2Weapon!==skill.id&&a.lastWeaponTarget!==e)
       strike={...skill,effect:{...skill.effect,hitPoints:[(skill.effect.hitPoints?.[0]??0)+10]}};
-    const r = attackDamage(data, game, b, i, e, strike, scale, { actionBonus, selectedNormal, stonePrimary:true });
+    const r = attackDamage(data, game, b, i, e, strike, scale, { actionBonus, selectedNormal, stonePrimary:true, bossRoot });
     const before = b.enemies[e].hp;
     const primaryDamage = Math.round(r.damage * (allMul ?? 1));
     const preserved = hitEnemy(data, game, b, i, e, primaryDamage, {
@@ -3216,7 +3251,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     let secondLanded=false, secondDealt=0;
     if (!skill && offhandWeapon(data, m) && b.enemies[e].hp > 0) {
-      const r2 = attackDamage(data, game, b, i, e, null, cm, { offhand: true, actionBonus, selectedNormal, stonePrimary:true });
+      const r2 = attackDamage(data, game, b, i, e, null, cm, { offhand: true, actionBonus, selectedNormal, stonePrimary:true, bossRoot });
       const secondRate = generation === DEX_COMBAT ? data.combatRulebook.weaponBalance.secondHand : data.balance.battle.dual_wield_second_hit;
       const secondDamage = Math.round(r2.damage * secondRate);
       const beforeSecond = b.enemies[e].hp;
@@ -3237,6 +3272,10 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
           if (status) inflictByActor(data, game, b, i, e, [status.name, Math.min(0.5, value / 100)], cm);
         }
       }
+    }
+    if(bossRoot&&selectedNormal&&!skill&&e===primaryTarget){
+      const main=dealt>0?bossEffect(data,m.equip.weapon):null,off=secondDealt>0?bossEffect(data,m.equip.offhand):null;
+      bossRoot.status=[main,off].find(e=>e?.kind==='normal_attack_status_add_pp')??null;
     }
     if (skill && r.landed && r.damage > 0) {
       applyAttackStatuses(data, game, b, i, e, skill.effect, cm,(!b.magicStoneRoot||b.magicStoneRoot.originSkillId===skill.id)&&!skill.effect.rules?.proxy_attack&&!skill.effect.rules?.companion_attack&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t)));
@@ -3645,7 +3684,8 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
     +(low?sovereignValue(p,'healLow'):0);
   const received=low?sovereignEffects(b.allies[target],'sovereignHealReceived'):0;
-  const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, actor);
+  const uniqueHeal=b.voluntaryActor===actor&&['heal','heal_all'].includes(data.skills.get(b.allies[actor]?.advancedAction?.skillId)?.kind)?bossHealingBonus([...bossPassiveEffects(data,caster),...(bossEffect(data,caster.equip?.weapon)?[bossEffect(data,caster.equip.weapon)]:[])],recipient.hp,maxHp(data,recipient)):0;
+  const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign + uniqueHeal) * (1 + received), shieldRate, actor);
   if (healed > 0) for (const passive of passives) {
     if (passive.on_target_healing) {
       const { cut, turns } = passive.on_target_healing;
@@ -6045,6 +6085,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
     {name:actionName, kind:'attack', basic:!intent.sweep, magic:actionMagic,
       element:attackElement, targets:intent.sweep ? 'all' : 1, status:enemy.status});
   announce(actionName);
+  const singleIncoming=!intent.sweep&&(skill?.targets==null||Number(skill.targets)===1);
   const attackStatuses=redesigned?(skill.ailments??[]):[{id:skill?skill.status:enemy.status,rate:skill?skill.statusRate:enemy.statusRate}].filter(x=>x.id);
   const stanceReactions = [], gearReactions = [];
   let redesignDealt=0;const redesignHitTargets=[];
@@ -6162,7 +6203,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null,redesignExtra=fa
         + (typeMagic?legendValue(data,target,'magicCut'):0);
       const sovereignCut=typeMagic||!usesSkillRefresh(data,target)||target.skillRefreshVersion<15?0:sovereignEffects(ta,'sovereignPhysicalCut')+
         Math.max(0,...game.party.map((f,j)=>f.hp>0&&!isPetrified(b,j)?sovereignMax(passiveRules(data,f),'partyPhysicalCut'):0));
-      return extraCut+sovereignCut+bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
+      const uniqueCut=bossIncomingCut(bossPassiveEffects(data,target),{magic:typeMagic,elements,single:singleIncoming,guarding:Boolean(activeCommandGuard(b,t)),covering:t!==original,hp:target.hp,maxHp:maxHp(data,target)});
+      return uniqueCut+extraCut+sovereignCut+bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
         + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
         + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key))
