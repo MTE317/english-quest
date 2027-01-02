@@ -96,6 +96,48 @@ def main():
     for (rank,trip),rows in sorted(pairgroups.items()):
         pairrows.append({'star':rank,'trip':trip,'samples':len(rows),'difference':{k:stats([r[k] for r in rows]) for k in rows[0]}})
     with open(a.out/'paired.json','w',encoding='utf-8') as f:json.dump(pairrows,f,ensure_ascii=False,indent=2)
+    target_pairs=collections.defaultdict(dict)
+    for r in checks:
+        if r['arm']=='search' and r['trial']==0:
+            target_pairs[(r['site'],r['trip'],r['star'])][r['targetPolicy']]=r
+    target_groups=collections.defaultdict(list)
+    for (site,trip,star_no),arms in target_pairs.items():
+        if set(arms)=={'ordinary','protected'}:
+            before,after=fields(arms['ordinary']),fields(arms['protected'])
+            protected_req=sum(n for i,n in arms['protected']['targetReq'].items() if kind(i) in ('rare','imprint','catalyst'))
+            target_groups[(star_no,trip)].append({'protectedRequirement':protected_req,**{k:after[k]-before[k] for k in ('searchUses','searchUnits','net_rare','netMaterials','saleRevenue')}})
+    target_rows=[{'star':rank,'trip':trip,'samples':len(rows),'difference':{k:stats([r[k] for r in rows]) for k in rows[0]}} for (rank,trip),rows in sorted(target_groups.items())]
+    with open(a.out/'protected-paired.json','w',encoding='utf-8') as f:json.dump(target_rows,f,ensure_ascii=False,indent=2)
+    # Use an identical protected recipe against matched no-search inventory
+    # (the target has no effect when search is not used). This answers whether
+    # extra gross rare results actually unlock a desired recipe earlier.
+    tripseries=group(trips,('site','trial','targetPolicy','arm'))
+    goalrefs={(r['site'],r['trial']):r for r in checks if r['targetPolicy']=='protected' and r['arm']=='search' and r['trip']==1}
+    afford=[]
+    for (site,trial),ref in goalrefs.items():
+        p=tripseries.get((site,trial,'protected','search'),[]);n=tripseries.get((site,trial,'ordinary','none'),[])
+        if not p or not n:continue
+        req,cost=ref['targetReq'],ref['targetCost']
+        contains_rare=any(kind(i) in ('rare','imprint','catalyst') for i in req)
+        horizon=min(max(r['trip'] for r in p),max(r['trip'] for r in n))
+        when=lambda rows:next((r['trip'] for r in sorted(rows,key=lambda r:r['trip']) if r['trip']<=horizon and r['balance']>=cost and all(r['stock'].get(i,0)>=x for i,x in req.items())),None)
+        after,before=when(p),when(n)
+        if not a.allow_incomplete:
+            assert after==next((r['trip'] for r in sorted(p,key=lambda r:r['trip']) if r['targetAffordable'] and r['trip']<=horizon),None)
+        afford.append({'star':ref['star'],'site':site,'trial':trial,'horizon':horizon,'protectedRecipeRequiresRare':contains_rare,'noSearchFirstReady':before,'searchFirstReady':after})
+    afford_summary=[]
+    for rank,items in sorted(group(afford,('star',)).items()):
+        samples=[r for r in items if r['protectedRecipeRequiresRare']]
+        if not samples:continue
+        def outcome(r):
+            after,before=r['searchFirstReady'],r['noSearchFirstReady']
+            if after is None and before is None:return 'both_censored'
+            if before is None or after is not None and after<before:return 'earlier'
+            if after is None or before is not None and after>before:return 'later'
+            return 'same'
+        groups_ready=collections.Counter(outcome(r) for r in samples)
+        afford_summary.append({'star':rank[0],'nRareTarget':len(samples),'outcome':dict(groups_ready),'noSearchReadyBy20':sum(r['noSearchFirstReady'] is not None for r in samples),'searchReadyBy20':sum(r['searchFirstReady'] is not None for r in samples)})
+    with open(a.out/'target-affordability.json','w',encoding='utf-8') as f:json.dump({'summary':afford_summary,'developerRows':afford},f,ensure_ascii=False,indent=2)
     def fmt(s):return f"{s['mean']:.1f} / {s['median']:.1f} / {s['p90']:.1f}"
     report=['# STEP10 conditional material supply / economy audit','',f"Coverage: {len({r['site'] for r in trips})} sites, {len(trips):,} successful repeated expeditions, {sum(r['battles'] for r in trips):,} settled battles; {len(checks):,} checkpoints. Data are not win rates. All runs forced victories through native expedition and town settlement functions.",'','Fixed seeds and actual per-site trajectories. Every site × independent series equally weighted; each cell is mean / median / P90. P90 nearest-rank and site-specific results are preliminary when N is small. No fabricated materials; starter G only. Synthetic site / recipe progress granted; no equipment/stone crafting or combat consumptions in supply streams. Bounties challenged when encountered. First-clear rewards included once.','', '## 20-clear gross/net amounts; no search (ordinary target)','', '|★|N|Common|Rare incl shared|Legend|Net earned G|Separate sale revenue|','|--:|--:|--:|--:|--:|--:|--:|']
     for r in star:
@@ -109,6 +151,13 @@ def main():
     for r in star:
         if r['trip']==20 and r['targetPolicy']=='protected':
             s=r['stats'];report.append(f"|{r['star']}|{r['samples']}|{fmt(s['searchUses'])}|{fmt(s['searchUnits'])}|{fmt(s['net_rare'])}|{fmt(s['targetReady'])}|")
-    report += ['','The separate resale branch executes actual material sales against a copy, retaining four of each sellable material and the chosen recipe requirements. Its cash is not added to the retained-stock supply arm; never count both the sold material and its proceeds in a crafting comparison. No direct gear drops. Legend and other unsellable materials are excluded by actual shop rules.','', 'All 1/3/5/10/20 checkpoint aggregates: summary.json; per-site: site.csv; per-material count distributions (including zeros across trials): materials.jsonl.gz; paired comparison: paired.json. Exact raw trip records and reproducible runner provided separately. No balance table modification.']
+    report+=['','## Protected vs ordinary target: paired sensitivity','', '|★|N|Reserved rare/imprint/catalyst units for goal|Search uses change|Total stock change|','|--:|--:|--:|--:|--:|']
+    for r in target_rows:
+        if r['trip']==20:
+            s=r['difference'];report.append(f"|{r['star']}|{r['samples']}|{fmt(s['protectedRequirement'])}|{fmt(s['searchUses'])}|{fmt(s['netMaterials'])}|")
+    report+=['','## Same protected goal: first craft availability, compared with no search','', 'A protected recipe may require a rare/imprint/catalyst unit. Only those goals counted below. No crafting or spending beyond search is simulated. Both-censored means neither trajectory reaches affordability before the 20-clear observation limit.', '', '|★|N rare goals|Earlier with search|Later with search|Same reached|Both censored|','|--:|--:|--:|--:|--:|--:|']
+    for r in afford_summary:
+        o=r['outcome'];report.append(f"|{r['star']}|{r['nRareTarget']}|{o.get('earlier',0)}|{o.get('later',0)}|{o.get('same',0)}|{o.get('both_censored',0)}|")
+    report += ['','The separate resale branch executes actual material sales against a copy, retaining four of each sellable material and the chosen recipe requirements. Its cash is not added to the retained-stock supply arm; never count both the sold material and its proceeds in a crafting comparison. No direct gear drops. Legend and other unsellable materials are excluded by actual shop rules.','', 'All 1/3/5/10/20 checkpoint aggregates: summary.json; per-site: site.csv; per-material count distributions (including zeros across trials): materials.jsonl.gz; paired comparison: paired.json and protected-paired.json. Exact raw trip records and reproducible runner provided separately. No balance table modification.']
     (a.out/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
 if __name__=='__main__':main()
