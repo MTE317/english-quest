@@ -1,0 +1,18 @@
+{
+  "beforeSha": [
+    "80fbf186ee7a6059188daa878e3d0ea422d20d5c"
+  ],
+  "afterSha": [
+    "80fbf186ee7a6059188daa878e3d0ea422d20d5c"
+  ],
+  "beforeCanonicalSha256": "a19bf8f55f3c0346ef0ca677bf1d7778fe2de0106b989fbbfa40b68b4d8956ce",
+  "afterCanonicalSha256": "a19bf8f55f3c0346ef0ca677bf1d7778fe2de0106b989fbbfa40b68b4d8956ce",
+  "beforeRows": 15375,
+  "afterRows": 15375,
+  "matchedRows": 15375,
+  "missingAfter": 0,
+  "newAfter": 0,
+  "changedRows": 0,
+  "changedByCondition": [],
+  "changedFields": {}
+}

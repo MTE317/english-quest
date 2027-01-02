@@ -1,0 +1,1227 @@
+{
+  "summary": [
+    {
+      "star": 1,
+      "nRareTarget": 7,
+      "outcome": {
+        "same": 6,
+        "both_censored": 1
+      },
+      "noSearchReadyBy20": 6,
+      "searchReadyBy20": 6
+    },
+    {
+      "star": 2,
+      "nRareTarget": 7,
+      "outcome": {
+        "same": 7
+      },
+      "noSearchReadyBy20": 7,
+      "searchReadyBy20": 7
+    },
+    {
+      "star": 3,
+      "nRareTarget": 10,
+      "outcome": {
+        "same": 9,
+        "both_censored": 1
+      },
+      "noSearchReadyBy20": 9,
+      "searchReadyBy20": 9
+    },
+    {
+      "star": 4,
+      "nRareTarget": 10,
+      "outcome": {
+        "same": 8,
+        "both_censored": 2
+      },
+      "noSearchReadyBy20": 8,
+      "searchReadyBy20": 8
+    },
+    {
+      "star": 5,
+      "nRareTarget": 15,
+      "outcome": {
+        "same": 15
+      },
+      "noSearchReadyBy20": 15,
+      "searchReadyBy20": 15
+    },
+    {
+      "star": 6,
+      "nRareTarget": 11,
+      "outcome": {
+        "same": 11
+      },
+      "noSearchReadyBy20": 11,
+      "searchReadyBy20": 11
+    },
+    {
+      "star": 7,
+      "nRareTarget": 12,
+      "outcome": {
+        "earlier": 1,
+        "same": 10,
+        "both_censored": 1
+      },
+      "noSearchReadyBy20": 11,
+      "searchReadyBy20": 11
+    },
+    {
+      "star": 8,
+      "nRareTarget": 12,
+      "outcome": {
+        "same": 12
+      },
+      "noSearchReadyBy20": 12,
+      "searchReadyBy20": 12
+    },
+    {
+      "star": 9,
+      "nRareTarget": 11,
+      "outcome": {
+        "same": 11
+      },
+      "noSearchReadyBy20": 11,
+      "searchReadyBy20": 11
+    },
+    {
+      "star": 10,
+      "nRareTarget": 10,
+      "outcome": {
+        "same": 10
+      },
+      "noSearchReadyBy20": 10,
+      "searchReadyBy20": 10
+    },
+    {
+      "star": 11,
+      "nRareTarget": 9,
+      "outcome": {
+        "same": 8,
+        "both_censored": 1
+      },
+      "noSearchReadyBy20": 8,
+      "searchReadyBy20": 8
+    },
+    {
+      "star": 12,
+      "nRareTarget": 9,
+      "outcome": {
+        "same": 9
+      },
+      "noSearchReadyBy20": 9,
+      "searchReadyBy20": 9
+    }
+  ],
+  "developerRows": [
+    {
+      "star": 1,
+      "site": "map1_grassland",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 1,
+      "site": "map1_woods",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 1,
+      "site": "map1_hill",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 12,
+      "searchFirstReady": 12
+    },
+    {
+      "star": 1,
+      "site": "map1_field",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 8,
+      "searchFirstReady": 8
+    },
+    {
+      "star": 5,
+      "site": "map1_castle",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 2,
+      "site": "map2_old_catacombs",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 2,
+      "site": "map2_misty_marsh",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 2,
+      "site": "map2_blue_crystal_cave",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 3,
+      "site": "map2_windward_trail",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 3,
+      "site": "map3_wave_shore",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 3,
+      "site": "map3_seabreeze_cliffs",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 3,
+      "site": "map3_pearl_cove",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 12,
+      "searchFirstReady": 12
+    },
+    {
+      "star": 4,
+      "site": "map3_moontide_altar",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 5,
+      "site": "map3_abyssal_trench",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 4,
+      "site": "map4_obsidian_crags",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 13,
+      "searchFirstReady": 13
+    },
+    {
+      "star": 5,
+      "site": "map4_cloudcrest_ridge",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 5,
+      "site": "map4_thundercrest",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 6,
+      "site": "map4_firmament_altar",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 5,
+      "site": "map5_transport",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 10,
+      "searchFirstReady": 10
+    },
+    {
+      "star": 5,
+      "site": "map5_autonomous_district",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 7,
+      "searchFirstReady": 7
+    },
+    {
+      "star": 5,
+      "site": "map5_alloy_vault",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 14,
+      "searchFirstReady": 14
+    },
+    {
+      "star": 6,
+      "site": "map5_corrosion_lab",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 7,
+      "searchFirstReady": 7
+    },
+    {
+      "star": 7,
+      "site": "map5_sector_zero",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 8
+    },
+    {
+      "star": 6,
+      "site": "map6_azure_cave",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 8,
+      "site": "map6_white_ravine",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 10,
+      "site": "map6_ice_arena",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 5,
+      "site": "map7_wind_glade",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 7,
+      "site": "map7_insect_nest",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 10,
+      "site": "map7_mycelium_maze",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 3,
+      "site": "map8_ghost_inn",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 8,
+      "site": "map8_crystal_palace",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 4,
+      "site": "map9_tidal_canal",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 7,
+      "site": "map9_pirate_haven",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 10,
+      "site": "map9_spear_hall",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 12,
+      "searchFirstReady": 12
+    },
+    {
+      "star": 6,
+      "site": "map10_frozen_lake",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 8,
+      "searchFirstReady": 8
+    },
+    {
+      "star": 8,
+      "site": "map10_twin_temple",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 10,
+      "site": "map10_sword_palace",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 6,
+      "site": "map11_vein_corridor",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 11,
+      "searchFirstReady": 11
+    },
+    {
+      "star": 8,
+      "site": "map11_predator_house",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 10,
+      "site": "map11_genesis_chamber",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 7,
+      "site": "map12_lightning_pass",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 9,
+      "site": "map12_titan_village",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 6,
+      "site": "map13_lost_ruins",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 8,
+      "site": "map13_twin_clocktower",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 10,
+      "site": "map13_eternal_gap",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 19,
+      "searchFirstReady": 19
+    },
+    {
+      "star": 8,
+      "site": "map14_silent_shelves",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 9,
+      "site": "map14_radiant_gallery",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 10,
+      "site": "map14_forbidden_vault",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 8,
+      "searchFirstReady": 8
+    },
+    {
+      "star": 8,
+      "site": "map15_earth_forge",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 7,
+      "searchFirstReady": 7
+    },
+    {
+      "star": 9,
+      "site": "map15_automaton_works",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 7,
+      "site": "map16_inverted_mesa",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 9,
+      "site": "map16_falling_steps",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 10,
+      "site": "map16_reversal_gate",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 11,
+      "site": "map17_wild_plains",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 12,
+      "site": "map17_frost_field",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 11,
+      "searchFirstReady": 11
+    },
+    {
+      "star": 11,
+      "site": "map18_dead_wastes",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 15,
+      "searchFirstReady": 15
+    },
+    {
+      "star": 11,
+      "site": "map18_final_marker",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 12,
+      "site": "map18_end_sanctum",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 12,
+      "site": "map19_immortal_camp",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 12,
+      "site": "map19_last_arena",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 11,
+      "site": "map20_alien_nest",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 12,
+      "site": "map20_dragon_expanses",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 1,
+      "site": "map1_well",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 1,
+      "site": "map1_old_road",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 1,
+      "site": "map1_highway",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 3,
+      "site": "map1_valley",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 2,
+      "site": "map2_sluice_ruins",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 2,
+      "site": "map2_white_quarry",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 2,
+      "site": "map2_stoneguard_pass",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 4,
+      "site": "map2_sealed_reservoir",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 3,
+      "site": "map2_forest_king_gate",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 11,
+      "searchFirstReady": 11
+    },
+    {
+      "star": 3,
+      "site": "map3_coral_shoals",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 13,
+      "searchFirstReady": 13
+    },
+    {
+      "star": 3,
+      "site": "map3_surfsong_cave",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 4,
+      "site": "map3_drowned_quarter",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 8,
+      "searchFirstReady": 8
+    },
+    {
+      "star": 4,
+      "site": "map3_ocean_palace",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 4,
+      "site": "map4_ash_foothills",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 15,
+      "searchFirstReady": 15
+    },
+    {
+      "star": 5,
+      "site": "map4_scorching_ascent",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 5,
+      "site": "map4_meltcrystal_cavern",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 5,
+      "site": "map4_starfall_spring",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 6,
+      "site": "map4_primeval_dragon_den",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 5,
+      "site": "map5_abandoned_foundry",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 17,
+      "searchFirstReady": 17
+    },
+    {
+      "star": 5,
+      "site": "map5_sealed_corridor",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 6,
+      "site": "map5_central_elevator",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 6,
+      "site": "map5_ancient_city_heart",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 4,
+      "site": "map6_glacier_trail",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 7,
+      "site": "map6_crystal_mine",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 9,
+      "site": "map6_blizzard_gates",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 4,
+      "site": "map7_spore_woods",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 7,
+      "site": "map7_dream_garden",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 13,
+      "searchFirstReady": 13
+    },
+    {
+      "star": 8,
+      "site": "map7_slime_cavern",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 2,
+      "site": "map8_salt_plain",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 4,
+      "site": "map8_salt_crypt",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 3,
+      "site": "map9_drift_beach",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 19,
+      "searchFirstReady": 19
+    },
+    {
+      "star": 6,
+      "site": "map9_sky_isles",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 8,
+      "site": "map9_dragon_reef",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 5,
+      "site": "map10_hall_of_echoes",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 7,
+      "site": "map10_black_chapel",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 17,
+      "searchFirstReady": 17
+    },
+    {
+      "star": 9,
+      "site": "map10_fairy_grove",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 5,
+      "site": "map11_pulsing_shell",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 7,
+      "site": "map11_tidal_tunnel",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 9,
+      "site": "map11_magic_wall",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 19,
+      "searchFirstReady": 19
+    },
+    {
+      "star": 6,
+      "site": "map12_wind_gate",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 8,
+      "site": "map12_hollow_cliffs",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 10,
+      "site": "map12_dragon_peak",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 1,
+      "searchFirstReady": 1
+    },
+    {
+      "star": 7,
+      "site": "map13_still_corridor",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 9,
+      "site": "map13_rift_gate",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 7,
+      "site": "map14_archive_court",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 8,
+      "site": "map14_warded_hall",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 9,
+      "site": "map14_three_rings",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 7,
+      "searchFirstReady": 7
+    },
+    {
+      "star": 7,
+      "site": "map15_mutant_waste",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": null,
+      "searchFirstReady": null
+    },
+    {
+      "star": 9,
+      "site": "map15_scorched_lab",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 12,
+      "searchFirstReady": 12
+    },
+    {
+      "star": 10,
+      "site": "map15_crimson_kiln",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 8,
+      "site": "map16_stone_gate",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 4,
+      "searchFirstReady": 4
+    },
+    {
+      "star": 9,
+      "site": "map16_shadow_depths",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    },
+    {
+      "star": 11,
+      "site": "map17_sacred_garden",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 7,
+      "searchFirstReady": 7
+    },
+    {
+      "star": 11,
+      "site": "map17_primeval_woods",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 6,
+      "searchFirstReady": 6
+    },
+    {
+      "star": 12,
+      "site": "map17_origin_tree",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 11,
+      "site": "map18_army_graves",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 12,
+      "site": "map18_demon_keep",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 12,
+      "searchFirstReady": 12
+    },
+    {
+      "star": 11,
+      "site": "map19_iron_field",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 9,
+      "searchFirstReady": 9
+    },
+    {
+      "star": 12,
+      "site": "map19_blade_fort",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 2,
+      "searchFirstReady": 2
+    },
+    {
+      "star": 11,
+      "site": "map20_stardust_drift",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 5,
+      "searchFirstReady": 5
+    },
+    {
+      "star": 12,
+      "site": "map20_void_core",
+      "trial": 0,
+      "horizon": 20,
+      "protectedRecipeRequiresRare": true,
+      "noSearchFirstReady": 3,
+      "searchFirstReady": 3
+    }
+  ]
+}
