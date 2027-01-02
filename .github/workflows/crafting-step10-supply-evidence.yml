@@ -1,0 +1,74 @@
+name: Crafting STEP10 supply evidence (draft only)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - 'game/verification/crafting-step10-supply/**'
+      - '.github/workflows/crafting-step10-supply-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    if: github.head_ref == 'dot/crafting-step10-supply-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [ordinary-0, ordinary-1, ordinary-2, ordinary-3, protected-0, protected-1, candidate-low, candidate-middle, rare-source]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run native settlement replay
+        env:
+          SCENARIO: ${{ matrix.case }}
+        run: |
+          mkdir -p raw
+          p=game/verification/crafting-step10-supply
+          case "$SCENARIO" in
+            ordinary-*) node "$p/measure.mjs" --trials 2 --shard "${SCENARIO#ordinary-}/4" --out "raw/$SCENARIO.jsonl" ;;
+            protected-*) node "$p/measure.mjs" --trials 1 --arms search --target protected --shard "${SCENARIO#protected-}/2" --out "raw/$SCENARIO.jsonl" ;;
+            candidate-low) CRAFT_VERIFY_SEARCH_COST=10,15 node --import "./$p/candidate-search-cost.mjs" "$p/measure.mjs" --representative --trials 1 --arms search --target protected --out "raw/$SCENARIO.jsonl" ;;
+            candidate-middle) CRAFT_VERIFY_SEARCH_COST=15,25 node --import "./$p/candidate-search-cost.mjs" "$p/measure.mjs" --representative --trials 1 --arms search --target protected --out "raw/$SCENARIO.jsonl" ;;
+            rare-source) node "$p/measure.mjs" --site map2_old_catacombs --arms none --trials 10 --offset 10 --traceEnemies --out "raw/$SCENARIO.jsonl" ;;
+          esac
+          gzip -n -9 raw/*.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supply-${{ matrix.case }}
+          path: raw/
+  aggregate:
+    if: github.head_ref == 'dot/crafting-step10-supply-20270102'
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: supply-*
+          merge-multiple: true
+          path: raw
+      - name: Aggregate and verify equivalence
+        run: |
+          p=game/verification/crafting-step10-supply
+          mkdir -p results
+          python "$p/summarize.py" --out results raw/ordinary-*.gz raw/protected-*.gz
+          python "$p/compare.py" --before "$p"/results/preliminary/ordinary-*.gz "$p"/results/preliminary/protected-*.gz --after raw/ordinary-*.gz raw/protected-*.gz --out results/compare.json
+          python -c 'import json; d=json.load(open("results/compare.json")); assert d["matchedRows"]==15375 and d["changedRows"]==0 and d["missingAfter"]==0 and d["newAfter"]==0'
+          python "$p/candidate-summary.py" --baseline raw/protected-*.gz --candidate raw/candidate-*.gz --out results/candidate-summary.json
+          node "$p/rate-ledger.mjs" > results/rate-ledger.json
+          python -c 'import json,gzip; rows=[r for r in map(json.loads,gzip.open("raw/rare-source.jsonl.gz","rt")) if r["kind"]=="trip"]; result={"trips":len(rows),"battles":sum(r["battles"] for r in rows),"sourceAppearances":sum(r["enemyCounts"].get("ice_ghost",0) for r in rows),"drops":sum(r["materials"].get("craft_rare_ice_ghost",0) for r in rows)}; assert result["trips"]==200 and result["drops"]>0; json.dump(result,open("results/rare-source.json","w"),indent=2)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crafting-step10-supply-final-evidence
+          path: results/
