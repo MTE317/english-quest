@@ -35,11 +35,11 @@ export function bossAttackBonus(effects,{target,normal,weapon,magic,single,guard
   }
   return {damage,crit,pierce,resIgnore};
 }
-export function bossIncomingCut(effects,{magic,elements,single,guarding,critical,covering,hp,maxHp}){
+export function bossIncomingCut(effects,{magic,elements,single,guarding,covering,hp,maxHp}){
   return effects.reduce((sum,e)=>{
     const hit=e.kind==='incoming_single_target_direct_physical_damage_reduction_pct'&&!magic&&single
       ||e.kind==='guarding_direct_damage_reduction_pct'&&guarding
-      ||e.kind==='incoming_critical_damage_reduction_pct'&&critical
+      ||e.kind==='incoming_multi_target_direct_damage_reduction_pct'&&!single
       ||e.kind==='own_low_hp_direct_damage_reduction_pct'&&hp*100<=maxHp*e.threshold_hp_lte_pct
       ||e.kind==='incoming_element_direct_magic_damage_reduction_pct'&&magic&&elements.includes(e.element)
       ||e.kind==='covering_direct_damage_reduction_pct'&&covering;

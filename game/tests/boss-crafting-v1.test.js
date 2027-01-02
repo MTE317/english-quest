@@ -66,7 +66,7 @@ test('all conditional modifier families calculate in existing additive category 
   const atk=bossAttackBonus(effects,{target,normal:true,weapon:true,magic:true,single:true,guardCharge:true});
   assert.ok(atk.damage>.5&&atk.crit>0&&atk.pierce>0&&atk.resIgnore>0);
   assert.equal(bossAttackBonus(effects.filter(e=>e.kind==='target_low_hp_normal_damage_add_pct'),{target:{...target,hp:50},normal:true}).damage,0);
-  assert.ok(bossIncomingCut(effects,{magic:true,elements:['none'],single:true,guarding:true,critical:true,covering:true,hp:50,maxHp:100})>.5);
+  assert.ok(bossIncomingCut(effects,{magic:true,elements:['none'],single:false,guarding:true,covering:true,hp:50,maxHp:100})>.5);
   assert.equal(bossMpSave(effects,['fire']),.12);
   assert.equal(bossMpSave(effects,['dark']),0);
   assert.equal(bossHealingBonus(effects,49,100),.2);

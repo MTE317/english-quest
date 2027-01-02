@@ -61,7 +61,7 @@ function resistances(values, name, status=false) {
 function traits(data, g) {
   const f = g.fixed, rows = [];
   if (f.native_element) {
-    rows.push(['攻撃属性', f.native_element.split('|').map(k => attribute(data,k)).join('・')]);
+    rows.push([f.bossEffect?.kind==='normal_attack_element_replace'?'武器本来の属性':'攻撃属性', f.native_element.split('|').map(k => attribute(data,k)).join('・')]);
     const refs = ['str','dex','mag'].filter(k => f[k + '_ref'] > 0)
       .map(k => labels[k] + ' ' + Math.round(f[k + '_ref'] * 100) + '%');
     if (refs.length) rows.push(['威力に影響', refs.join(' ＋ ')]);
@@ -97,7 +97,7 @@ function traits(data, g) {
       incoming_single_target_direct_physical_damage_reduction_pct:()=> '単体直接物理ダメージ '+plus+'軽減',
       element_direct_magic_mp_cost_reduction_pct:()=>e.elements.map(x=>attribute(data,x)).join('・')+'の直接攻撃魔法 MP消費 '+plus+'軽減',
       guarding_direct_damage_reduction_pct:()=> '防御中の直接ダメージ '+plus+'軽減',
-      incoming_critical_damage_reduction_pct:()=> '会心ダメージ '+plus+'軽減（検証中）',
+      incoming_multi_target_direct_damage_reduction_pct:()=> '複数・全体対象の直接ダメージ '+plus+'軽減',
       target_low_hp_normal_damage_add_pct:()=> 'HP50%未満の敵への通常攻撃ダメージ +'+plus,
       species_direct_weapon_damage_add_pct:()=>species(e.species)+'への直接武器攻撃ダメージ +'+plus,
       own_low_hp_direct_damage_reduction_pct:()=> 'HP50%以下で直接ダメージ '+plus+'軽減',
