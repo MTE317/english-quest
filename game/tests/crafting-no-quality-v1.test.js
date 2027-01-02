@@ -15,6 +15,7 @@ import {fixedGearView} from '../js/ui/fixed-equipment-bridge.js?v=collection-xp-
 import {fixedGearHeading,fixedGearDetails} from '../js/ui/fixed-gear-card.js?v=equipment-names-magic-1';
 import {fixedCatalogView,fixedDisposalView} from '../js/ui/new-equipment-view.js';
 import {CRAFTING_BASE_ROWS} from '../js/crafting-no-quality-v1-data.js';
+import {magicStoneCatalog} from '../js/magic-stone-catalog.js';
 const flags={fixedEquipmentPublicRelease:true,craftingLootV1:true,bossCraftingV1:true};
 const dp=loadLiveData({...flags,craftingNoQualityV1:true}),previous=loadLiveData(flags);
 const gp=d=>createNewGame(d,defaultPartySpecs(d));
@@ -36,7 +37,16 @@ test('all 1499 models expose approved design base, not legacy quality 0; unchang
     if(!row.bossUnique)assert.equal(ref.qualityBase.length,4);
   }
   assert.equal(g.nextUid,initial+1499);assert.equal(changed,1457);
-  assert.equal(d.magicStoneRecipesV1.size,old.magicStoneRecipesV1.size);
+  // Catalog exposes get(), not a size property. Verify all 738 actual
+  // recipes rather than accidentally comparing undefined with undefined.
+  const stones=magicStoneCatalog.listItems();
+  assert.equal(stones.length,738);
+  for(const {itemId} of stones){
+    const current=d.magicStoneRecipesV1.get(itemId);
+    assert.ok(current);
+    assert.deepEqual(current,old.magicStoneRecipesV1.get(itemId));
+    assert.deepEqual(current,live.magicStoneRecipesV1.get(itemId));
+  }
   assert.equal(d.materials.size,old.materials.size);
   const oldGame=gp(old);
   const ordinary=old.fixedEquipmentCatalog.models.find(r=>!r.bossUnique);
